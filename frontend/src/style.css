@@ -1,0 +1,12 @@
+:root { font-family: system-ui, "Microsoft YaHei", sans-serif; color: #182a37; background: #f3f6f5; line-height: 1.7; }
+body { margin: 0; }
+main { max-width: 760px; margin: 8vh auto; padding: 24px; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+section { border-top: 1px solid #bbc9c3; margin: 32px 0; padding-top: 12px; }
+.eyebrow, .ready { color: #145840; }
+.unavailable { color: #8b361e; }
+.note { color: #4e5f67; font-size: .9rem; }
+button { background: #145840; color: white; padding: 10px 20px; border: 0; border-radius: 6px; font: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+button:focus-visible { outline: 3px solid #b65b0e; outline-offset: 3px; }
