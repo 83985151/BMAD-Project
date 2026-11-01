@@ -20,7 +20,7 @@ MySQL8.4.13 已作为项目独立进程在127.0.0.1:3307运行。后端8080与�
 | 重启数据库恢复 | 200 UP |
 | 重启后迁移记录 | 仍为1，不重复迁移 |
 
-原始结构化证据见 [local-runtime-checks.json](verification/local-runtime-checks.json)。之前前端构建与3项MVC测试仍有效，范围见 [integration-report.md](integration-report.md)。未将健康页、认证拦截或迁移基线认定为登录、活动、报名故事完成；未执行核心业务并发或性能验收。
+原始结构化证据见 [local-runtime-checks.json](verification/local-runtime-checks.json)。之前前端构建与3项MVC测试仍有效，范围见 [integration-report.md](archive/integration-report.md)。未将健康页、认证拦截或迁移基线认定为登录、活动、报名故事完成；未执行核心业务并发或性能验收。
 
 ## 本机运行配置
 

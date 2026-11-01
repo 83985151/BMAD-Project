@@ -1,0 +1,1058 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 10-30-2026 12:32
+last_updated: 11-01-2026 20:36
+project: BMAD-Project
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/planning-artifacts/club-event-registration/stories
+development_status:
+  epic-1: backlog
+  1-1-三类用户在可运行工程中完成登录: backlog
+  1-2-按角色与资源归属限制访问: backlog
+  1-3-管理员维护社团及负责人归属: backlog
+  1-4-管理员维护三类账号状态: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-负责人创建活动并提交待审核: backlog
+  2-2-负责人修改本社团待审核活动: backlog
+  2-3-管理员审核通过或驳回活动: backlog
+  2-4-学生浏览和搜索已发布活动: backlog
+  2-5-学生查看活动详情与权威状态: backlog
+  2-6-负责人按规则修改已发布活动与容量: backlog
+  2-7-负责人手动关闭本社团活动报名: backlog
+  2-8-管理员填写原因下架已发布活动: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-学生获得可靠的有效报名或候补结果: backlog
+  3-2-学生查看本人报名和历史状态: backlog
+  3-3-学生取消报名并自动释放或递补名额: backlog
+  3-4-负责人调整容量后保持报名和候补一致: backlog
+  3-5-负责人查看本社团有效与候补名单: backlog
+  3-6-负责人下载本社团完整-excel-名单: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-管理员查询全局活动并定位违规活动: backlog
+  4-2-管理员查询审核下架及处理记录: backlog
+  4-3-管理员按明确规则处置异常报名并留痕: backlog
+  epic-4-retrospective: optional
+planning_readiness:
+  gate: CONCERNS
+  proceed_with_open_items_authorized: true
+  authorization_source: 用户在说明阻塞项处理方式后回复“好的 请继续前面的工作”
+  plan_status: draft
+  team_assignment_confirmed: false
+  readiness_report: _bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md
+  note: 初始基线不是实施进度。21故事保持backlog，4史诗backlog，4复盘optional。已有基础工程不等于登录完成。
+sprints:
+- id: 1
+  name: 身份、活动发布与发现
+  relative_window: 第1—2周建议，起止日期待团队确定
+  start_date:
+  end_date:
+  capacity_confirmed: false
+  goal: 打通登录/权限、社团归属、活动创建编辑审核及学生浏览详情，准备关闭/容量/下架入口。
+  stories:
+  - 1-1-三类用户在可运行工程中完成登录
+  - 1-2-按角色与资源归属限制访问
+  - 1-3-管理员维护社团及负责人归属
+  - 2-1-负责人创建活动并提交待审核
+  - 2-2-负责人修改本社团待审核活动
+  - 2-3-管理员审核通过或驳回活动
+  - 2-4-学生浏览和搜索已发布活动
+  - 2-5-学生查看活动详情与权威状态
+  - 2-6-负责人按规则修改已发布活动与容量
+  - 2-7-负责人手动关闭本社团活动报名
+  - 2-8-管理员填写原因下架已发布活动
+  parallel_preparation:
+    C:
+    - 候补/名单规则建议
+    - 测试数据与隔离方案
+    - 并发和时间边界方案
+    - 实验A候选故事可比性核对
+  exit_criteria:
+  - 承诺范围的验收、测试、交叉评审与修复复核有证据
+  - 活动管理零报名增量不得替代真实报名集成验证
+  - 未完成项显式转入下一次计划，不冒充done
+- id: 2
+  name: 报名候补闭环、管理员查询与质量验收
+  relative_window: 第3—4周建议，依赖Sprint 1出口
+  start_date:
+  end_date:
+  capacity_confirmed: false
+  goal: 打通报名、本人状态、取消递补、容量与活动取消集成、名单；按容量推进导出和异常治理，执行质量验收。
+  stories:
+  - 1-4-管理员维护三类账号状态
+  - 3-1-学生获得可靠的有效报名或候补结果
+  - 3-2-学生查看本人报名和历史状态
+  - 3-3-学生取消报名并自动释放或递补名额
+  - 3-4-负责人调整容量后保持报名和候补一致
+  - 3-5-负责人查看本社团有效与候补名单
+  - 3-6-负责人下载本社团完整-excel-名单
+  - 4-1-管理员查询全局活动并定位违规活动
+  - 4-2-管理员查询审核下架及处理记录
+  - 4-3-管理员按明确规则处置异常报名并留痕
+  parallel_preparation:
+    B:
+    - 活动/报名跨模块集成
+    - 协助并发与回滚问题定位
+    - 评审A代码、维护工程与README
+    A:
+    - 需求同步和用户可见信息核对
+    - 评审C代码
+    - 实验A公平性核对及演示准备
+  exit_criteria:
+  - 核心报名链路在真实MySQL上通过并发、幂等、时间、越权及取消失效验证
+  - 按固定条件记录NFR原始结果与复测
+  - 实验A及复盘由C记录实际结果，不造数据
+  - 仍未完成的故事继续保留实际状态，范围调整需团队决定
+story_metadata:
+  1-1-三类用户在可运行工程中完成登录:
+    story_id: '1.1'
+    title: 三类用户在可运行工程中完成登录
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/1-1-login.md
+    proposed_sprint: 1
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on: []
+    open_questions: []
+    blocking_items:
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: needs-review
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  1-2-按角色与资源归属限制访问:
+    story_id: '1.2'
+    title: 按角色与资源归属限制访问
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/1-2-access-control.md
+    proposed_sprint: 1
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-1-三类用户在可运行工程中完成登录
+    open_questions: []
+    blocking_items:
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: needs-review
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  1-3-管理员维护社团及负责人归属:
+    story_id: '1.3'
+    title: 管理员维护社团及负责人归属
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-1-三类用户在可运行工程中完成登录
+    - 1-2-按角色与资源归属限制访问
+    open_questions:
+    - Q-05
+    - Q-11
+    blocking_items:
+    - Q-05
+    - Q-11
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  1-4-管理员维护三类账号状态:
+    story_id: '1.4'
+    title: 管理员维护三类账号状态
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/1-4-account-status.md
+    proposed_sprint: 2
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-1-三类用户在可运行工程中完成登录
+    - 1-2-按角色与资源归属限制访问
+    open_questions:
+    - Q-05
+    - Q-12
+    blocking_items:
+    - Q-05
+    - Q-12
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-1-负责人创建活动并提交待审核:
+    story_id: '2.1'
+    title: 负责人创建活动并提交待审核
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-1-create-event.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-2-按角色与资源归属限制访问
+    - 1-3-管理员维护社团及负责人归属
+    open_questions:
+    - 'Q-06'
+    - 'Q-11'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-11'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-2-负责人修改本社团待审核活动:
+    story_id: '2.2'
+    title: 负责人修改本社团待审核活动
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-2-edit-pending-event.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-1-负责人创建活动并提交待审核
+    open_questions:
+    - 'Q-06'
+    blocking_items:
+    - 'Q-06'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-3-管理员审核通过或驳回活动:
+    story_id: '2.3'
+    title: 管理员审核通过或驳回活动
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-3-review-event.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-1-负责人创建活动并提交待审核
+    - 2-2-负责人修改本社团待审核活动
+    open_questions:
+    - 'Q-06'
+    blocking_items:
+    - 'Q-06'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-4-学生浏览和搜索已发布活动:
+    story_id: '2.4'
+    title: 学生浏览和搜索已发布活动
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-4-browse-search-events.md
+    proposed_sprint: 1
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-2-按角色与资源归属限制访问
+    - 2-3-管理员审核通过或驳回活动
+    open_questions:
+    - 'Q-07'
+    - 'Q-08'
+    blocking_items:
+    - 'Q-07'
+    - 'Q-08'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-5-学生查看活动详情与权威状态:
+    story_id: '2.5'
+    title: 学生查看活动详情与权威状态
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-5-event-details.md
+    proposed_sprint: 1
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-4-学生浏览和搜索已发布活动
+    open_questions:
+    - 'Q-06'
+    - 'Q-07'
+    - 'Q-08'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-07'
+    - 'Q-08'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-6-负责人按规则修改已发布活动与容量:
+    story_id: '2.6'
+    title: 负责人按规则修改已发布活动与容量
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-6-edit-published-capacity.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-2-负责人修改本社团待审核活动
+    - 2-3-管理员审核通过或驳回活动
+    - 2-5-学生查看活动详情与权威状态
+    open_questions:
+    - 'Q-06'
+    blocking_items:
+    - 'Q-06'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-7-负责人手动关闭本社团活动报名:
+    story_id: '2.7'
+    title: 负责人手动关闭本社团活动报名
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-3-管理员审核通过或驳回活动
+    - 2-5-学生查看活动详情与权威状态
+    open_questions:
+    - 'Q-06'
+    blocking_items:
+    - 'Q-06'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  2-8-管理员填写原因下架已发布活动:
+    story_id: '2.8'
+    title: 管理员填写原因下架已发布活动
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-8-take-down-event.md
+    proposed_sprint: 1
+    proposed_owner: B
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: C
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-3-管理员审核通过或驳回活动
+    - 2-5-学生查看活动详情与权威状态
+    open_questions: []
+    blocking_items:
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: needs-review
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-1-学生获得可靠的有效报名或候补结果:
+    story_id: '3.1'
+    title: 学生获得可靠的有效报名或候补结果
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-1-register-and-waitlist.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-2-按角色与资源归属限制访问
+    - 2-3-管理员审核通过或驳回活动
+    - 2-5-学生查看活动详情与权威状态
+    - 2-6-负责人按规则修改已发布活动与容量
+    - 2-7-负责人手动关闭本社团活动报名
+    - 2-8-管理员填写原因下架已发布活动
+    open_questions:
+    - 'Q-06'
+    - 'Q-11'
+    - 'Q-13'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-11'
+    - 'Q-13'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-2-学生查看本人报名和历史状态:
+    story_id: '3.2'
+    title: 学生查看本人报名和历史状态
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-2-my-registrations.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 3-1-学生获得可靠的有效报名或候补结果
+    open_questions:
+    - 'Q-06'
+    - 'Q-13'
+    - 'Q-14'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-13'
+    - 'Q-14'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-3-学生取消报名并自动释放或递补名额:
+    story_id: '3.3'
+    title: 学生取消报名并自动释放或递补名额
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-3-cancel-and-promote.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 3-1-学生获得可靠的有效报名或候补结果
+    - 3-2-学生查看本人报名和历史状态
+    open_questions:
+    - 'Q-06'
+    - 'Q-13'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-13'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-4-负责人调整容量后保持报名和候补一致:
+    story_id: '3.4'
+    title: 负责人调整容量后保持报名和候补一致
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-4-capacity-waitlist-integration.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 2-6-负责人按规则修改已发布活动与容量
+    - 2-7-负责人手动关闭本社团活动报名
+    - 2-8-管理员填写原因下架已发布活动
+    - 3-3-学生取消报名并自动释放或递补名额
+    open_questions:
+    - 'Q-06'
+    - 'Q-13'
+    blocking_items:
+    - 'Q-06'
+    - 'Q-13'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-5-负责人查看本社团有效与候补名单:
+    story_id: '3.5'
+    title: 负责人查看本社团有效与候补名单
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-5-view-registration-roster.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P0
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 3-3-学生取消报名并自动释放或递补名额
+    - 3-4-负责人调整容量后保持报名和候补一致
+    open_questions:
+    - 'Q-13'
+    - 'Q-15'
+    blocking_items:
+    - 'Q-13'
+    - 'Q-15'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  3-6-负责人下载本社团完整-excel-名单:
+    story_id: '3.6'
+    title: 负责人下载本社团完整 Excel 名单
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 3-5-负责人查看本社团有效与候补名单
+    open_questions:
+    - 'Q-10'
+    - 'Q-15'
+    blocking_items:
+    - 'Q-10'
+    - 'Q-15'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  4-1-管理员查询全局活动并定位违规活动:
+    story_id: '4.1'
+    title: 管理员查询全局活动并定位违规活动
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md
+    proposed_sprint: 2
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-2-按角色与资源归属限制访问
+    - 2-3-管理员审核通过或驳回活动
+    - 2-8-管理员填写原因下架已发布活动
+    open_questions:
+    - 'Q-05'
+    - 'Q-16'
+    blocking_items:
+    - 'Q-05'
+    - 'Q-16'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  4-2-管理员查询审核下架及处理记录:
+    story_id: '4.2'
+    title: 管理员查询审核下架及处理记录
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-2-admin-audit-history.md
+    proposed_sprint: 2
+    proposed_owner: A
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: B
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 1-2-按角色与资源归属限制访问
+    - 2-3-管理员审核通过或驳回活动
+    - 2-8-管理员填写原因下架已发布活动
+    - 4-1-管理员查询全局活动并定位违规活动
+    open_questions:
+    - 'Q-05'
+    - 'Q-16'
+    blocking_items:
+    - 'Q-05'
+    - 'Q-16'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+  4-3-管理员按明确规则处置异常报名并留痕:
+    story_id: '4.3'
+    title: 管理员按明确规则处置异常报名并留痕
+    story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-3-admin-registration-remediation.md
+    proposed_sprint: 2
+    proposed_owner: C
+    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    reviewer: A
+    proposed_priority: P1
+    priority_confirmed: false
+    estimate:
+    depends_on:
+    - 3-3-学生取消报名并自动释放或递补名额
+    - 3-4-负责人调整容量后保持报名和候补一致
+    - 3-5-负责人查看本社团有效与候补名单
+    - 4-1-管理员查询全局活动并定位违规活动
+    - 4-2-管理员查询审核下架及处理记录
+    open_questions:
+    - 'Q-05'
+    - 'Q-06'
+    - 'Q-13'
+    - 'Q-16'
+    blocking_items:
+    - 'Q-05'
+    - 'Q-06'
+    - 'Q-13'
+    - 'Q-16'
+    - R-UPSTREAM
+    - R-CONTRACT
+    - R-SYNC
+    readiness: has-open-questions
+    evidence:
+      commits: []
+      tests: []
+      reviews: []
+      fix_verification: []
+blocking_items:
+- id: Q-05
+  title: 任务领取与团队容量
+  status: open
+  proposed_owner: B
+  collaborators:
+  - A
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.3'
+  - '1.4'
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
+  resolution:
+  evidence: []
+- id: Q-06
+  title: 剩余活动生命周期
+  status: open
+  proposed_owner: A
+  collaborators:
+  - B
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '2.1'
+  - '2.2'
+  - '2.3'
+  - '2.5'
+  - '2.6'
+  - '2.7'
+  - '3.1'
+  - '3.2'
+  - '3.3'
+  - '3.4'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确草稿/驳回/结束、过去时间、自然截止后的容量操作；已确认截止比较和下架规则不重问。
+  resolution:
+  evidence: []
+- id: Q-07
+  title: 性能测量环境与方法
+  status: open
+  proposed_owner: C
+  collaborators:
+  - A
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '2.4'
+  - '2.5'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 固定机器、环境、采样、预热和P95测量方法；保留原始数据。
+  resolution:
+  evidence: []
+- id: Q-08
+  title: 性能测试数据与负载
+  status: open
+  proposed_owner: C
+  collaborators:
+  - A
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '2.4'
+  - '2.5'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 确定列表/详情的数据量和请求负载，并记录P95≤2秒的可重复执行方法。
+  resolution:
+  evidence: []
+- id: Q-10
+  title: Excel生成库
+  status: open
+  proposed_owner: C
+  collaborators:
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '3.6'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 在3.6前选定兼容当前后端的库，补真实xlsx生成、读取与下载测试。基础技术栈已确认，不重选。
+  resolution:
+  evidence: []
+- id: Q-11
+  title: 社团停用影响
+  status: open
+  proposed_owner: A
+  collaborators:
+  - B
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.3'
+  - '2.1'
+  - '3.1'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确停用后的负责人操作、活动可见性和既有报名处置，更新权限与业务验收。
+  resolution:
+  evidence: []
+- id: Q-12
+  title: 账号停用影响
+  status: open
+  proposed_owner: A
+  collaborators:
+  - B
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.4'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确三类账号停用、既有会话与历史数据策略，形成确定预期。
+  resolution:
+  evidence: []
+- id: Q-13
+  title: 候补稳定顺序和显示
+  status: open
+  proposed_owner: C
+  collaborators:
+  - A
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '3.1'
+  - '3.2'
+  - '3.3'
+  - '3.4'
+  - '3.5'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确服务端稳定排序键、同时间决胜、显示序号及取消再报名的尾部顺序，并给可执行示例。
+  resolution:
+  evidence: []
+- id: Q-14
+  title: 三分钟用户流程验收
+  status: open
+  proposed_owner: C
+  collaborators:
+  - A
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '3.2'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确起止点、账号、初始数据、计时和通过标准，记录真实执行结果。
+  resolution:
+  evidence: []
+- id: Q-15
+  title: 名单与导出口径
+  status: open
+  proposed_owner: C
+  collaborators:
+  - A
+  - B
+  owner_confirmed: false
+  affected_stories:
+  - '3.5'
+  - '3.6'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 明确字段、状态、顺序、完整数据与读取一致性；包括活动取消历史和空名单。
+  resolution:
+  evidence: []
+- id: Q-16
+  title: 管理员异常报名动作
+  status: open
+  proposed_owner: A
+  collaborators:
+  - B
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 列明允许的异常处置、权限、原因与审计，4.3验收不再保留未决分支。
+  resolution:
+  evidence: []
+- id: R-UPSTREAM
+  title: 已确认规则同步上游
+  status: open
+  proposed_owner: A
+  collaborators:
+  - B
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.1'
+  - '1.2'
+  - '1.3'
+  - '1.4'
+  - '2.1'
+  - '2.2'
+  - '2.3'
+  - '2.4'
+  - '2.5'
+  - '2.6'
+  - '2.7'
+  - '2.8'
+  - '3.1'
+  - '3.2'
+  - '3.3'
+  - '3.4'
+  - '3.5'
+  - '3.6'
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 将六项已确认规则同步到PRD/简报/架构，消除关闭后递补与下架仅隐藏的旧歧义，不改变已确认内容。
+  resolution:
+  evidence: []
+- id: R-CONTRACT
+  title: 公共接口和质量契约
+  status: open
+  proposed_owner: B
+  collaborators:
+  - A
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.1'
+  - '1.2'
+  - '1.3'
+  - '1.4'
+  - '2.1'
+  - '2.2'
+  - '2.3'
+  - '2.4'
+  - '2.5'
+  - '2.6'
+  - '2.7'
+  - '2.8'
+  - '3.1'
+  - '3.2'
+  - '3.3'
+  - '3.4'
+  - '3.5'
+  - '3.6'
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 
+    BR-07/08的重复请求成功语义已确认；仍须固定HTTP/业务码与字段、跨轮次幂等/响应丢失/故障恢复、状态检查优先级、锁超时/死锁重试、时间精度与序列化，以及测试隔离和数据清理；每个受影响故事开工前收敛。
+  resolution:
+  evidence: []
+  partial_resolution: 2026-11-01，谭园园确认BR-07和BR-08；其余事项保持open，不自动提高故事状态。
+- id: R-SYNC
+  title: 工程评审与同步证据
+  status: open
+  proposed_owner: B
+  collaborators:
+  - A
+  - C
+  owner_confirmed: false
+  affected_stories:
+  - '1.1'
+  - '1.2'
+  - '1.3'
+  - '1.4'
+  - '2.1'
+  - '2.2'
+  - '2.3'
+  - '2.4'
+  - '2.5'
+  - '2.6'
+  - '2.7'
+  - '2.8'
+  - '3.1'
+  - '3.2'
+  - '3.3'
+  - '3.4'
+  - '3.5'
+  - '3.6'
+  - '4.1'
+  - '4.2'
+  - '4.3'
+  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolution_criteria: 'PR #2据本人操作已关闭；后续文档PR需正式评审与合并，并记录各成员同步和独立启动结果。远程分支存在不等于最新本地修改已上传。'
+  resolution:
+  evidence: []
+course_deliverables:
+  project_context:
+    path: project-context.md
+    specific_rules: 16
+    structural_check: passed
+    remaining: A/C使用与质量细节随实际决定补齐，不等于全部约定已实现
+  sprint_tracking:
+    initial_baseline_created: true
+    continuous_updates: 待真实开发持续维护
+    multiple_git_commits: 尚未满足；不制造提交或回填历史
+tracking_notes:
+- development_status是故事状态的唯一事实源。story_metadata是补充信息，不创建第二套进度。
+- 中文状态键由安装版BMAD按史诗标题生成；已有英文故事文件保留，通过story_metadata.story_file定位，不创建重复故事。
+- 故事原文status:draft描述文档成熟度，不能直接当作开发状态；需要修改故事时同步审核准备条件。
+- 重新运行原BMAD生成器会保留高级状态与自定义字段，但标题改动会改变键；先dry-run核对孤儿、映射和依赖，禁止盲目fresh覆盖。
+- blocking_items的open表示待决事项；不是新造故事状态。解除阻塞不自动使故事done。
+- 实验A先由A/B/C确认可比故事与输入隔离，再执行；候选故事未确认，不提前完成其全部代码污染对照。
+review_follow_up:
+  reviewer: 谭园园
+  role: B
+  date: '2026-11-01'
+  C_baseline: c94b37d918242324c1534cb050ac0c81e8c534d5
+  C_review_commit: 5739c64
+  response_log: docs/reviews/B-response-to-C-review.md
+  newly_confirmed_contracts:
+  - 'BR-07: 当前有效/候补重复报名返回已有结果，幂等成功'
+  - 'BR-08: 已关闭未取消活动重复关闭返回已关闭，幂等成功'
+  progress_changed: false
+  remaining: 生命周期、排序、动态撤权、名单快照、幂等恢复和NFR条件仍未全部确定

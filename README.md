@@ -1,6 +1,49 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-本地工作分支为 `feat/B-project-foundation`，尚未提交或推送。包含 Vue 工程检查页、Spring Boot 健康接口与安全边界、真实 MySQL/Flyway 联调、21个故事和实现规则。登录、活动和报名业务尚未实现，故事1.1尚未完成。
+基础工程已由用户提交到 `feat/B-project-foundation` 并创建PR #2。后续项目规则与冲刺规划在本地 `docs/B-sprint-planning` 分支整理，尚未提交或推送；不据此认定PR已正式批准或合并。包含 Vue 工程检查页、Spring Boot 健康接口与安全边界、真实 MySQL/Flyway 联调、21个故事和实现规则。登录、活动和报名业务尚未实现，故事1.1尚未完成。
+
+
+## 从这里找文件
+
+| 你想查看什么 | 唯一维护位置 |
+| --- | --- |
+| 产品简报、需求与架构 | [_bmad-output/planning-artifacts/club-event-registration/](_bmad-output/planning-artifacts/club-event-registration/) 下的product-brief.md、prd.md、architecture.md |
+| 史诗 | [epics.md](_bmad-output/planning-artifacts/club-event-registration/epics.md) |
+| 21个故事 | [stories/](_bmad-output/planning-artifacts/club-event-registration/stories/) |
+| 项目实现规则 | [project-context.md](project-context.md) |
+| 两个冲刺安排及阻塞项处理 | [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md) |
+| 当前故事进度 | [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| 已确认业务规则 | [confirmed-business-rules.md](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) |
+| 准备情况及尚未解决的问题 | [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md) |
+| Git提交、PR与评审约定 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
+| 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
+
+```text
+BMAD-Project/
+├─ README.md                 项目入口、启动与文档导航
+├─ project-context.md        课程要求的实现规则
+├─ GIT_WORKFLOW.md           团队协作约定
+├─ AGENTS.md                 AI使用的精简项目规则
+├─ _bmad-output/             项目规划和进度，不是可以全部忽略的临时文件
+│  ├─ planning-artifacts/club-event-registration/
+│  │  ├─ product-brief.md、prd.md、architecture.md
+│  │  ├─ epics.md、stories/
+│  │  ├─ confirmed-business-rules.md、分工.md
+│  │  └─ sprint-plan.md、implementation-readiness.md、epics-validation.md
+│  └─ implementation-artifacts/sprint-status.yaml
+├─ frontend/                 Vue源码与依赖声明
+├─ backend/                  Java源码、测试与Flyway迁移
+├─ database/                 建库/开发账号初始化示例
+├─ scripts/                  启动、停止和验证脚本
+├─ tools/                    项目级Maven配置
+├─ docs/                     reviews审阅、verification证据、archive历史归档
+├─ _bmad/、.agents/          仓库已有BMAD配置与技能，日常无需逐个阅读
+└─ .local/                   仅本机数据/凭据/日志，Git已忽略
+```
+
+课程核心文件、运行工程和辅助报告的上传范围见 [文档分类](docs/README.md#哪些是必需哪些只是辅助)；历史准备/接入报告已集中到 `docs/archive/`，日常无需阅读。
+
+根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。将来新增课程要求的decision-log.md、retrospective.md时按分工放根目录；当前不创建空文件冒充完成。
 
 ## 环境
 
@@ -73,3 +116,7 @@ A 接续故事1.1/1.2的账号、登录、CSRF令牌和会话；B 维护故事�
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
 AI使用：本轮由Codex协助规划、工程及运行检查；三位成员的实际工具、模型和用途由各人如实补充。
+
+## 冲刺计划与状态维护
+
+项目规则见 [project-context.md](project-context.md)，两个冲刺草案见 [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md)，实际状态唯一来源见 [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)，准备检查见 [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md)。本轮初始状态全部backlog，未将规划文件或基础工程计为登录功能完成；B随A/C的真实开发、测试、评审和修复维护证据与状态。
