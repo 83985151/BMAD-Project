@@ -1,0 +1,9 @@
+PASS: real-mysql-version-and-loopback-binding
+PASS: flyway-v1-success-record
+PASS: database-reachable-with-project-account
+PASS: project-account-cannot-read-system-account-table
+PASS: backend-database-health
+PASS: frontend-document-served
+PASS: frontend-proxy-to-real-backend-and-mysql
+PASS: business-endpoint-rejects-unauthenticated-through-proxy
+Saved sanitized verification evidence: F:\BMAD-B-review\docs\verification\local-runtime-checks.json
