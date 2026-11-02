@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-30T11:11:17+08:00",
+  "scope": "real MySQL, Flyway, HTTP and frontend development proxy; not business stories or NFR",
+  "mysqlPort": 3307,
+  "databaseOutageExercised": true,
+  "checks": [
+    {
+      "name": "real-mysql-version-and-loopback-binding",
+      "passed": true,
+      "observed": "8.4.13\t3307\t127.0.0.1"
+    },
+    {
+      "name": "flyway-v1-success-record",
+      "passed": true,
+      "observed": "1"
+    },
+    {
+      "name": "database-reachable-with-project-account",
+      "passed": true,
+      "observed": "flyway_schema_history"
+    },
+    {
+      "name": "project-account-cannot-read-system-account-table",
+      "passed": true,
+      "observed": "access denied as expected; diagnostics omitted"
+    },
+    {
+      "name": "backend-database-health",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "frontend-document-served",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "frontend-proxy-to-real-backend-and-mysql",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "business-endpoint-rejects-unauthenticated-through-proxy",
+      "passed": true,
+      "observed": 401
+    },
+    {
+      "name": "actual-database-outage-produces-503-not-fake-up",
+      "passed": true,
+      "observed": 503
+    },
+    {
+      "name": "database-restart-recovers-health",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "database-restart-preserves-single-v1-record",
+      "passed": true,
+      "observed": "1"
+    }
+  ]
+}

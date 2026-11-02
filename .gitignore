@@ -43,3 +43,10 @@ venv/
 /_tmp_ppt/
 
 # Keep BMAD configuration, skills, and planning artifacts versioned.
+
+# Java foundation artifacts
+backend/target/
+.idea/
+
+# Private local database, credentials, process IDs and logs
+/.local/
