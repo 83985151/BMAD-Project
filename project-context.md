@@ -1,10 +1,10 @@
 ---
 title: 社团活动系统项目实现规则
 status: adopted
-updated: 2026-11-01
+updated: 2026-11-08
 repository: https://github.com/83985151/BMAD-Project
 repository_access: local-clone-verified
-scope: 基础工程已提交并发布分支；PR #2据本人操作已关闭，B规划及审查修订仍在本地维护
+scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接续
 ---
 # 项目实现规则
 
@@ -90,3 +90,9 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 ## 10. 2026-11-01 C审查跟进
 
 维护人：谭园园（角色B）。本次按已确认规则修正文档旧句，并确认BR-07/08两项响应语义。根AGENTS.md中的重复不占额、同活动锁、关闭不重开等约束与本文件一致，无需改写其管理区块。重复请求的具体HTTP/业务码、请求标识、旧轮次防护、锁超时/死锁重试、时间精度、候补键、名单快照和停用生效点仍待接口评审，不由本次文档整理擅自确定。C的Q编号与B的Q-编号按内容映射，处理记录见 docs/reviews/B-response-to-C-review.md。
+
+## 登录数据库准备（2026-11-08）
+
+维护人：谭园园（角色B）。按A本次请求新增V2，不改V1；app_user稳定BIGINT主键、唯一用户名、BCrypt摘要、单角色外键、ACTIVE/DISABLED状态和UTC毫秒时间。用户名大小写不敏感、重音敏感的具体数据库口径交A/C评审；未来修改已执行结构必须追加迁移。账号停用的旧Session撤销时机仍不在本轮决定。
+
+开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。A继续实现认证、Principal及Session/CSRF；C评审本轮B代码，不把数据库准备写成Story1.1全部完成。
