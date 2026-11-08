@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-01-2026 20:36
+last_updated: 11-08-2026 21:10
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -1056,3 +1056,17 @@ review_follow_up:
   - 'BR-08: 已关闭未取消活动重复关闭返回已关闭，幂等成功'
   progress_changed: false
   remaining: 生命周期、排序、动态撤权、名单快照、幂等恢复和NFR条件仍未全部确定
+
+# B 在故事1.1内完成的数据库准备子任务；不替代A的登录故事状态。
+login_database_preparation:
+  story_id: '1.1'
+  updated: 2026-11-08
+  owner: B
+  reviewer: C
+  v2_implemented: true
+  safe_development_initializer_implemented: true
+  independent_mysql_verified: true
+  code_review_approved: false
+  authentication_implemented: false
+  existing_development_database_migrated: false
+  contract: docs/login-database-contract.md

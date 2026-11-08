@@ -1,6 +1,6 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-基础工程已由用户提交到 `feat/B-project-foundation` 并创建PR #2。后续项目规则与冲刺规划在本地 `docs/B-sprint-planning` 分支整理，尚未提交或推送；不据此认定PR已正式批准或合并。包含 Vue 工程检查页、Spring Boot 健康接口与安全边界、真实 MySQL/Flyway 联调、21个故事和实现规则。登录、活动和报名业务尚未实现，故事1.1尚未完成。
+当前包含 Vue 工程检查页、Spring Boot 健康接口与安全边界、MySQL/Flyway 基线、21个故事和项目规则。本轮为 A 接续 Story1.1 增加 V2 用户/角色结构及三类开发账号安全初始化；登录页面、数据库认证、Session 和 CSRF 流程仍由 A 实现，不能将数据库准备认作登录功能完成。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
 
 
 ## 从这里找文件
@@ -81,7 +81,7 @@ MySQL ZIP 取自 [MySQL 官方下载页](https://dev.mysql.com/downloads/mysql/8
 可另用 `database/bootstrap.example.sql` 创建数据库与开发账号。只在本机替换示例密码，不上传真实密码。在后端终端设置：
 
 ```powershell
-$env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/club_events?serverTimezone=Asia/Shanghai'
+$env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/club_events?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true'
 $env:DB_USERNAME = 'club_dev'
 $localDbSecret = Read-Host '输入本机开发数据库密码' -AsSecureString
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $localDbSecret).Password
@@ -91,7 +91,27 @@ mvn.cmd -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settin
 
 另开前端终端运行 `npm.cmd ci`、`npm.cmd run dev`。手动方式默认3306，与项目脚本的独立3307实例分开。Spring不会自动读取 `.env`。遇到本机 Java 临时路径错误时优先使用上方已验证的脚本方式。
 
-Flyway 启动时执行迁移；当前 V1 仅检查连接，不提前创建领域表。已执行的迁移不得回写。当前实际数据库只含 Flyway 历史表，用户/活动/报名表按对应故事新增。
+Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_role、app_user 并插入三个角色，不插默认用户或密码。已有开发库在运行本分支应用/初始化工具时才升级，不能把隔离测试执行结果当作每台电脑都已迁移。活动、社团和报名结构仍按后续故事增加，已执行的迁移不得回写。
+
+## 为 A 准备登录开发账号
+
+先按上方说明准备并启动项目独立 MySQL，再在项目根目录执行：
+
+```powershell
+# 默认隐藏输入三类开发密码；已有本机加密凭据则复用
+./scripts/Initialize-DevAccounts.ps1
+# 或生成随机密码，仅存本机 Windows 用户加密副本，不打印密码
+./scripts/Initialize-DevAccounts.ps1 -GeneratePasswords
+```
+
+工具打包后端，通过独立 CLI 执行迁移并准备 dev_student（STUDENT）、dev_manager（CLUB_MANAGER）、dev_admin（ADMIN）。账号表只保存 BCrypt 摘要；本机凭据位于 Git 忽略的 `.local/credentials/dev-accounts/default/`，不要复制到其他电脑或提交。开发用户名是公开说明，密码没有统一默认值；密码读取/测试注入方法见 [接入说明](docs/login-database-contract.md)。
+
+重复执行不会改已有ID、摘要、角色或状态；发现密码/角色冲突或账号停用就失败，不自动重置。已有MySQL的手动方式须成套提供 DB_URL、DB_USERNAME、DB_PASSWORD；不会从仓库读取明文密码。当前只是账号准备，不会开启可用登录入口。
+
+```powershell
+# 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
+./scripts/Test-AccountDatabase.ps1 -MySqlHome '你的MySQL8.4程序目录'
+```
 
 ## 检查与证据
 
@@ -111,7 +131,7 @@ Flyway 启动时执行迁移；当前 V1 仅检查连接，不提前创建领域
 
 ## 接续工作
 
-A 接续故事1.1/1.2的账号、登录、CSRF令牌和会话；B 维护故事依赖及冲刺状态并评审A的代码；C 独立复现工程并评审B的修改。当前没有演示登录账号。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将草稿或未测试的故事标完成。
+A 使用本轮用户/角色结构接续故事1.1/1.2的数据库认证、页面、CSRF令牌和会话；B 维护故事依赖及冲刺状态并评审A的代码；C 按分工评审B的数据库准备。三类开发账号须由各成员本机初始化，没有仓库默认密码，也不代表登录已可用。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将草稿或未测试的故事标完成。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
