@@ -140,3 +140,13 @@ AI使用：本轮由Codex协助规划、工程及运行检查；三位成员的�
 ## 冲刺计划与状态维护
 
 项目规则见 [project-context.md](project-context.md)，两个冲刺草案见 [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md)，实际状态唯一来源见 [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)，准备检查见 [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md)。本轮初始状态全部backlog，未将规划文件或基础工程计为登录功能完成；B随A/C的真实开发、测试、评审和修复维护证据与状态。
+
+## B 活动锁基础接口
+
+PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistration(Long)`、UTC毫秒时钟及V3最小 `club_event` 表；V1/V2保持原样。调用方必须先鉴权，并在同一数据源的非只读 READ_COMMITTED 外层事务中调用，锁持有到提交或回滚。接入、字段、异常和未完成边界见 [活动锁接入说明](docs/event-lock-integration.md)。
+
+```powershell
+./scripts/Test-EventLock.ps1 -MySqlHome '本机MySQL8.4程序目录'
+```
+
+此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。

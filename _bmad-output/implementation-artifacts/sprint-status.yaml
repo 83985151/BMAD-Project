@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-08-2026 21:10
+last_updated: 11-08-2026 23:34
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -1066,7 +1066,24 @@ login_database_preparation:
   v2_implemented: true
   safe_development_initializer_implemented: true
   independent_mysql_verified: true
-  code_review_approved: false
+  code_review_approved: true
+  merged_pr: 8
   authentication_implemented: false
   existing_development_database_migrated: false
   contract: docs/login-database-contract.md
+
+# B活动锁技术子任务，不代表任何整条业务故事完成。
+event_access_preparation:
+  updated: 2026-11-08
+  owner: B
+  reviewer: C
+  baseline: ba0faeb648a0ad98f344574db965c821f531c501
+  branch: feat/B-event-access
+  contract: docs/event-lock-integration.md
+  v3_minimal_event_table_implemented: true
+  shared_transaction_lock_implemented: true
+  mysql_event_tests_passed: 12
+  code_review_approved: false
+  complete_event_creation_implemented: false
+  actual_registration_integration_verified: false
+  existing_development_database_migrated: false
