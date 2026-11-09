@@ -84,4 +84,20 @@ class AuthControllerTest {
         mvc.perform(post("/api/auth/logout").with(csrf()).session(session)).andExpect(status().isNoContent());
         mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void loginRotatesSessionIdAndRejectsStaleCsrfToken() throws Exception {
+        when(accounts.findByUsername("dev_student")).thenReturn(Optional.of(
+                new AccountRepository.AccountRecord(1, "dev_student", new BCryptPasswordEncoder().encode("correct-password"), "STUDENT", "ACTIVE")));
+        MockHttpSession session = new MockHttpSession();
+        String originalId = session.getId();
+        mvc.perform(get("/api/auth/csrf").session(session)).andExpect(status().isOk());
+        mvc.perform(post("/api/auth/login").with(csrf()).session(session).contentType("application/json")
+                        .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
+                .andExpect(status().isOk());
+        org.junit.jupiter.api.Assertions.assertNotEquals(originalId, session.getId());
+        mvc.perform(post("/api/auth/logout").session(session).header("X-XSRF-TOKEN", "stale-token"))
+                .andExpect(status().isForbidden());
+    }
 }
+
