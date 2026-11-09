@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-08-2026 23:34
+last_updated: 11-09-2026 21:33
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -1087,3 +1087,17 @@ event_access_preparation:
   complete_event_creation_implemented: false
   actual_registration_integration_verified: false
   existing_development_database_migrated: false
+
+# C已反馈独立复现，但测试补强后仍需C最终复核。
+event_access_review_follow_up:
+  updated: 2026-11-09
+  owner: B
+  reviewer: C
+  database_wait_dependency_observed: true
+  refreshed_event_suite_passed: 12
+  refreshed_total_passed: 83
+  account_suite_skipped: 9
+  final_member_approval: false
+  evidence: docs/verification/B-event-access/event-summary.json
+  migration_coordination: V4安排给C报名存储，排在V3之后；A及未推送分支仍需知悉并避免冲突
+  deletion_contract: 报名引用club_event.event_id并使用ON DELETE RESTRICT，不通过删除实现活动取消

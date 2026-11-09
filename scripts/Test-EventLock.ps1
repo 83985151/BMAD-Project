@@ -32,6 +32,7 @@ datadir="$dataUnix"
 port=$Port
 bind-address=127.0.0.1
 mysqlx=OFF
+performance-schema=ON
 character-set-server=utf8mb4
 default-storage-engine=InnoDB
 log-error="$errorUnix"
@@ -41,7 +42,8 @@ $server = $null
 $ownsConnectedServer = $false
 $rootSecret = ''
 $testSecret = $null
-$envNames = @('EVENT_LOCK_MYSQL_TEST','EVENT_LOCK_TEST_URL','EVENT_LOCK_TEST_USER','EVENT_LOCK_TEST_PASSWORD','MYSQL_PWD')
+$observerSecret = $null
+$envNames = @('EVENT_LOCK_MYSQL_TEST','EVENT_LOCK_TEST_URL','EVENT_LOCK_TEST_USER','EVENT_LOCK_TEST_PASSWORD','EVENT_LOCK_OBSERVER_USER','EVENT_LOCK_OBSERVER_PASSWORD','MYSQL_PWD')
 $previous = @{}
 foreach($key in $envNames) { $previous[$key] = [Environment]::GetEnvironmentVariable($key,'Process') }
 try {
@@ -72,6 +74,11 @@ try {
   $nextRootSecret = $null
   $testSecret = New-LocalPassword
   [void](Invoke-LocalSql $runtime 'root' $rootSecret "CREATE DATABASE $database; CREATE USER 'event_lock_test'@'127.0.0.1' IDENTIFIED BY '$testSecret'; GRANT ALL PRIVILEGES ON $database.* TO 'event_lock_test'@'127.0.0.1';")
+  # 观测仅用于本次隔离实例；不扩大业务测试账号权限，不使用全局PROCESS。
+  $observerSecret = New-LocalPassword
+  [void](Invoke-LocalSql $runtime 'root' $rootSecret "CREATE USER 'event_lock_observer'@'127.0.0.1' IDENTIFIED BY '$observerSecret'; GRANT SELECT ON performance_schema.data_lock_waits TO 'event_lock_observer'@'127.0.0.1'; GRANT SELECT ON performance_schema.data_locks TO 'event_lock_observer'@'127.0.0.1'; GRANT SELECT ON performance_schema.threads TO 'event_lock_observer'@'127.0.0.1';")
+  $env:EVENT_LOCK_OBSERVER_USER = 'event_lock_observer'
+  $env:EVENT_LOCK_OBSERVER_PASSWORD = $observerSecret
   $env:EVENT_LOCK_MYSQL_TEST = 'true'
   $env:EVENT_LOCK_TEST_URL = "jdbc:mysql://127.0.0.1:$Port/${database}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true"
   $env:EVENT_LOCK_TEST_USER = 'event_lock_test'
@@ -109,7 +116,17 @@ try {
       throw "本次测试未完整执行：$suite"
     }
   }
-  [pscustomobject]@{ date=(Get-Date -Format o); scope='V3活动锁基础结构，非真实报名或 NFR 验收'; mysqlVersion=$version.Out.Trim(); suites=$summaries; productionMigrationExecuted=$false } |
+  $evidenceLines=@(Get-Content -LiteralPath (Join-Path $runRoot 'maven.log') | Where-Object {$_ -match 'EVENT_LOCK_WAIT_EVIDENCE='})
+  if($evidenceLines.Count -ne 1){throw '缺少唯一的本次数据库锁等待证据'}
+  $lockWaitEvidence=($evidenceLines[0] -replace '^.*EVENT_LOCK_WAIT_EVIDENCE=','') | ConvertFrom-Json
+  if($lockWaitEvidence.object_schema -ne $database -or $lockWaitEvidence.object_name -ne 'club_event' -or
+     $lockWaitEvidence.index_name -ne 'PRIMARY' -or $lockWaitEvidence.record_key -ne '1' -or
+     $lockWaitEvidence.lock_type -ne 'RECORD' -or $lockWaitEvidence.waiting_status -ne 'WAITING' -or
+     $lockWaitEvidence.blocking_status -ne 'GRANTED' -or
+     [long]$lockWaitEvidence.waiting_connection -eq [long]$lockWaitEvidence.blocking_connection -or
+     $lockWaitEvidence.confirmed_before_owner_commit -ne $true -or
+     $lockWaitEvidence.waiter_incomplete_when_observed -ne $true) {throw '锁等待证据与本次隔离记录不匹配'}
+  [pscustomobject]@{ date=(Get-Date -Format o); lockWaitEvidence=$lockWaitEvidence; scope='V3活动锁基础结构，非真实报名或 NFR 验收'; mysqlVersion=$version.Out.Trim(); suites=$summaries; productionMigrationExecuted=$false } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
   Write-Host "验证完成，隔离证据：$runRoot"
 } finally {
@@ -127,6 +144,6 @@ try {
     }
   } finally {
     foreach($key in $envNames) { [Environment]::SetEnvironmentVariable($key,$previous[$key],'Process') }
-    $rootSecret=$null; $testSecret=$null
+    $rootSecret=$null; $testSecret=$null; $observerSecret=$null
   }
 }

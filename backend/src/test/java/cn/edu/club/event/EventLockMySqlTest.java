@@ -27,6 +27,8 @@ import org.springframework.transaction.support.*;
 class EventLockMySqlTest {
     static AnnotationConfigApplicationContext context;
     static JdbcTemplate jdbc;
+    static JdbcTemplate observer;
+    static String testSchema;
     static EventRegistrationAccess access;
     static PlatformTransactionManager manager;
     static TransactionTemplate tx;
@@ -55,6 +57,19 @@ class EventLockMySqlTest {
     @BeforeAll static void connect() {
         context = new AnnotationConfigApplicationContext(Config.class);
         jdbc = context.getBean(JdbcTemplate.class);
+        DriverManagerDataSource dsForObserver=context.getBean(DriverManagerDataSource.class);
+        String observerUser=System.getenv("EVENT_LOCK_OBSERVER_USER");
+        String observerPassword=System.getenv("EVENT_LOCK_OBSERVER_PASSWORD");
+        if(observerUser==null || observerPassword==null) {
+            throw new IllegalArgumentException("需要隔离脚本创建的只读锁观测账号");
+        }
+        // 独立数据源，不加入持锁线程的事务，不在业务账号上增加观测权限。
+        testSchema=jdbc.queryForObject("SELECT DATABASE()",String.class);
+        String observerUrl=dsForObserver.getUrl().replace("/"+testSchema+"?","/performance_schema?");
+        observer=new JdbcTemplate(new DriverManagerDataSource(
+            observerUrl+"&connectTimeout=2000&socketTimeout=2000",observerUser,observerPassword));
+        observer.setQueryTimeout(2);
+        assertEquals("performance_schema",observer.queryForObject("SELECT DATABASE()",String.class));
         access = context.getBean(EventRegistrationAccess.class);
         manager = context.getBean(PlatformTransactionManager.class);
         tx = template(TransactionDefinition.ISOLATION_READ_COMMITTED, false);
@@ -69,6 +84,8 @@ class EventLockMySqlTest {
         accountBaseline=jdbc.queryForList("SELECT * FROM app_user ORDER BY user_id");
         Flyway.configure().dataSource(ds).load().migrate();
         assertEquals(accountBaseline, jdbc.queryForList("SELECT * FROM app_user ORDER BY user_id"));
+        assertThrows(DataAccessException.class,() -> observer.queryForObject(
+            "SELECT COUNT(*) FROM "+testSchema+".app_user",Integer.class));
         // 仅测试夹具，模拟同连接关联写；不是C的报名表或真实报名集成。
         jdbc.execute("CREATE TABLE event_lock_probe (event_id BIGINT PRIMARY KEY, marker INT NOT NULL) ENGINE=InnoDB");
     }
@@ -246,14 +263,17 @@ class EventLockMySqlTest {
             public Clock withZone(ZoneId zone){return this;}
             public Instant instant(){return instant.get();}
         });
-        CountDownLatch started=new CountDownLatch(1);
+        CompletableFuture<Long> waitingConnection=new CompletableFuture<>();
         TransactionStatus owner=manager.getTransaction(tx);
         ExecutorService executor=Executors.newSingleThreadExecutor();
         try {
             access.lockForRegistration(1L);
-            Future<RegistrationDecision> waiter=executor.submit(() -> tx.execute(status -> {
+            long ownerConnection=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);
+            Future<RegistrationDecision> waiter=executor.submit(() -> {
+              try {
+                return tx.execute(status -> {
                 assertTrue(time.now().isBefore(deadline));
-                started.countDown();
+                waitingConnection.complete(jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class));
                 LockedEvent locked=access.lockForRegistration(1L);
                 assertEquals(42, locked.capacity());
                 assertEquals("PUBLISHED", locked.lifecycle().code());
@@ -264,9 +284,20 @@ class EventLockMySqlTest {
                     new RegistrationFacts.Activity(false,false,locked.deadline(),locked.capacity(),0),
                     afterLock,new RegistrationFacts.Request("waiter",RegistrationFacts.Preconditions.absent()),
                     Optional.empty(),Optional.empty(),Optional.empty()));
-            }));
-            assertTrue(started.await(10,TimeUnit.SECONDS));
-            assertThrows(TimeoutException.class, () -> waiter.get(200,TimeUnit.MILLISECONDS));
+                });
+              } catch(RuntimeException | Error failure) {
+                waitingConnection.completeExceptionally(failure);
+                throw failure;
+              }
+            });
+            long waiterConnection=waitingConnection.get(10,TimeUnit.SECONDS);
+            assertNotEquals(ownerConnection,waiterConnection);
+            Map<String,Object> evidence=awaitDatabaseLockWait(ownerConnection,waiterConnection,waiter);
+            assertFalse(waiter.isDone(),"确认数据库锁等待时，等待者不能已结束");
+            evidence.put("confirmed_before_owner_commit",true);
+            evidence.put("waiter_incomplete_when_observed",true);
+            System.out.println("EVENT_LOCK_WAIT_EVIDENCE="+
+                new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(evidence));
             jdbc.update("UPDATE club_event SET capacity=42 WHERE event_id=1");
             instant.set(deadline.plusNanos(999999));
             manager.commit(owner);
@@ -278,6 +309,56 @@ class EventLockMySqlTest {
             executor.shutdownNow();
             assertTrue(executor.awaitTermination(10,TimeUnit.SECONDS));
         }
+    }
+
+
+    private static Map<String,Object> awaitDatabaseLockWait(
+            long ownerConnection,long waiterConnection,Future<?> waiter) throws Exception {
+        long limit=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+        while(System.nanoTime()<limit) {
+            List<Map<String,Object>> rows=observer.queryForList("""
+                SELECT requesting_thread.PROCESSLIST_ID AS waiting_connection,
+                       blocking_thread.PROCESSLIST_ID AS blocking_connection,
+                       requested.OBJECT_SCHEMA AS object_schema,
+                       requested.OBJECT_NAME AS object_name,
+                       requested.INDEX_NAME AS index_name,
+                       requested.LOCK_TYPE AS lock_type,
+                       requested.LOCK_DATA AS record_key,
+                       requested.LOCK_STATUS AS waiting_status,
+                       held.LOCK_STATUS AS blocking_status
+                FROM performance_schema.data_lock_waits waits
+                JOIN performance_schema.threads requesting_thread
+                  ON requesting_thread.THREAD_ID=waits.REQUESTING_THREAD_ID
+                JOIN performance_schema.threads blocking_thread
+                  ON blocking_thread.THREAD_ID=waits.BLOCKING_THREAD_ID
+                JOIN performance_schema.data_locks requested
+                  ON requested.ENGINE=waits.ENGINE
+                 AND requested.ENGINE_LOCK_ID=waits.REQUESTING_ENGINE_LOCK_ID
+                JOIN performance_schema.data_locks held
+                  ON held.ENGINE=waits.ENGINE
+                 AND held.ENGINE_LOCK_ID=waits.BLOCKING_ENGINE_LOCK_ID
+                WHERE requesting_thread.PROCESSLIST_ID=?
+                  AND blocking_thread.PROCESSLIST_ID=?
+                  AND requested.OBJECT_SCHEMA=?
+                  AND held.OBJECT_SCHEMA=?
+                  AND requested.OBJECT_NAME='club_event' AND held.OBJECT_NAME='club_event'
+                  AND requested.INDEX_NAME='PRIMARY' AND held.INDEX_NAME='PRIMARY'
+                  AND requested.LOCK_TYPE='RECORD' AND held.LOCK_TYPE='RECORD'
+                  AND requested.LOCK_DATA='1' AND held.LOCK_DATA='1'
+                  AND requested.LOCK_STATUS='WAITING' AND held.LOCK_STATUS='GRANTED'
+                """,waiterConnection,ownerConnection,testSchema,testSchema);
+            if(!rows.isEmpty()) {
+                assertEquals(1,rows.size(),"应精确匹配本次主键记录的等待依赖");
+                return rows.get(0);
+            }
+            if(waiter.isDone()) {
+                waiter.get();
+                fail("等待者已经结束，但没有观测到本次活动记录的数据库锁等待");
+            }
+            // 这里只给数据库观测轮询让出时间，不以固定等待时长证明锁已发生。
+            Thread.sleep(25);
+        }
+        throw new AssertionError("10秒内未观测到本次等待连接被持锁连接阻塞；不释放事务冒充成功等待");
     }
 
 }

@@ -62,7 +62,7 @@ JDBC将UTC DATETIME(3)读为LocalDateTime，再显式按UTC转Instant，不依�
 # 缓存完整可加 -Offline；可用 -MavenRepository 指定缓存。
 ```
 
-工具启动全新本机实例、随机端口和 `b_event_lock_` 随机库，临时密码不打印、不提交。只授权本次测试库，结束时关闭本次实例；数据及诊断保存在忽略的 `.local/event-lock-tests/`，不重置已有开发库。通过clean package避免残留类或旧报告冒充结果。
+工具启动全新本机实例、随机端口和 `b_event_lock_` 随机库，临时密码不打印、不提交。业务测试账号只授权本次测试库；临时观测账号仅可读Performance Schema的data_lock_waits、data_locks、threads三表，不授予全局PROCESS。结束时关闭本次实例；数据及诊断保存在忽略的 `.local/event-lock-tests/`，不重置已有开发库。通过clean package避免残留类或旧报告冒充结果。
 
 验证范围包含V2升级V3、迁移校验及重跑、字段约束/主键、无事务/只读/隔离/跨数据源拒绝、同活动不同连接阻塞、不同活动独立、提交后最新快照、外层关联失败整体回滚释放锁、跨JVM时区映射及毫秒时钟，并保留C纯判断和原MVC回归。未启用独立MySQL环境时这些数据库测试明确跳过，不得记为通过。
 
@@ -79,3 +79,23 @@ C评审本轮B实现，接入时开上述外层事务并提供统一占额、报
 证据见 [活动锁摘要](verification/B-event-access/event-summary.json)、[活动锁Maven原始记录](verification/B-event-access/event-maven-output.txt)、[账号兼容回归摘要](verification/B-event-access/account-regression-summary.json)、[账号回归Maven原始记录](verification/B-event-access/account-regression-maven-output.txt)。证据是B本机结果，C正式评审及独立复现另行记录。
 
 最终活动锁轮补测已覆盖：V2既有账号全部字段保留、成功等待后读取最新容量、等待期间跨过截止后按锁后时间拒绝，以及不同JDBC会话时区的UTC映射。测试脚本变更口令前核对服务端数据目录，正常关闭失败时只终止本脚本启动的实例。
+
+## 2026-11-09 C复核意见跟进
+
+我接受C提出的成功等待测试补强：线程启动和200ms超时不能证明已进入数据库锁等待。现改为等待连接先提供真实CONNECTION_ID，由独立只读观测连接（默认连接Performance Schema且不能读取账号表）查询MySQL的data_lock_waits/data_locks/threads，精确匹配本次持锁/等待连接、当前隔离库、club_event主键记录1及WAITING→GRANTED依赖。只有观测到实际依赖且等待者未结束，才更新容量、推进可控时钟并提交持锁事务，随后检查最新容量和锁后截止判断。25ms间隔仅用于观测轮询，10秒是失败上限，均不作为已发生等待的证据；无证据会失败，不退回固定延迟判断。
+
+实际依赖行以EVENT_LOCK_WAIT_EVIDENCE记录在本轮Maven日志，并由脚本校验后写入event-summary.json的lockWaitEvidence。临时观测凭据不输出，环境变量在清理后恢复，生产账号和开发库权限不变。
+
+原理依据：[MySQL data_lock_waits说明](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html)及[data_locks说明](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-locks-table.html)。这些表记录等待锁与持有锁之间的实际依赖；本轮不通过线程启动或Future尚未返回推断数据库状态。
+
+C已报告本人电脑复现83项通过、9项账号测试跳过，尚未Approve。这是C的反馈，不冒充本人的运行记录或最终批准。B修订后的实际运行结果在执行结束后记录。
+
+### 报名迁移与删除约定
+
+我同意C报名表引用club_event.event_id，使用ON DELETE RESTRICT：有报名关联的活动禁止物理删除，活动取消仍通过状态变更、报名失效和历史保留实现，不级联删除报名。此处记录B对C提案的接受，不等于C的V4已经实现或执行。
+
+本轮已核对远端现有分支，没有发现V4；B为C报名存储安排V4，执行顺序V1→V2→V3活动表→V4报名存储。A及其他成员后续新增迁移需避开这一安排，实际落文件前仍须同步核对；未推送的本地分支不在远端检查范围内。本轮没有创建V4、改写V1/V2/V3或替C设计报名表。生命周期映射、停用规则和完整业务验收继续保留原边界。
+
+本次修订实测：2026-11-09，在MySQL8.4.13新隔离实例中83项通过（活动MySQL12、C纯判断67、MVC3、时钟1），9项账号测试明确跳过。实际观测到等待连接53被持锁连接52阻塞，当前库club_event/PRIMARY/记录1的请求状态WAITING，持有状态GRANTED；观测发生在持锁事务提交前，之后最新容量及截止判断断言通过。原始记录和锁等待证据已更新到上述event-maven-output.txt/event-summary.json。连接ID只对应这一运行，复现时以新记录为准。未重跑账号专项、不把旧账号证据误记为本轮新执行。
+
+独立代码复核建议已落实：观测账号不再读取业务库，只有三张Performance Schema表的SELECT权限；实测断言其不能读取app_user。等待线程若在返回连接ID前失败，原始异常会传回主线程，不再只留下超时。最终隔离复测仍为83项通过、9项账号测试跳过，无失败或错误。
