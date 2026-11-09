@@ -10,6 +10,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
@@ -18,7 +20,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/api/system/health", "/api/auth/csrf", "/api/auth/login").permitAll()
                 .anyRequest().authenticated());
-        http.csrf(csrf -> csrf.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()));
+        http.csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository()));
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> {
                     response.setStatus(401);
@@ -40,5 +42,8 @@ public class SecurityConfig {
 
     @Bean
     PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+
+    @Bean
+    CsrfTokenRepository csrfTokenRepository() { return new HttpSessionCsrfTokenRepository(); }
 
 }
