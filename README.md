@@ -1,6 +1,6 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-当前包含 Vue 工程检查页、Spring Boot 健康接口与安全边界、MySQL/Flyway 基线、21个故事和项目规则。本轮为 A 接续 Story1.1 增加 V2 用户/角色结构及三类开发账号安全初始化；登录页面、数据库认证、Session 和 CSRF 流程仍由 A 实现，不能将数据库准备认作登录功能完成。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
+当前包含 Story 1.1 登录功能：Vue 登录页、Spring Boot 数据库认证、Session、CSRF、退出和三类开发账号初始化；同时保留 MySQL/Flyway 基线、21个故事和项目规则。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
 
 
 ## 从这里找文件
@@ -106,7 +106,20 @@ Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_ro
 
 工具打包后端，通过独立 CLI 执行迁移并准备 dev_student（STUDENT）、dev_manager（CLUB_MANAGER）、dev_admin（ADMIN）。账号表只保存 BCrypt 摘要；本机凭据位于 Git 忽略的 `.local/credentials/dev-accounts/default/`，不要复制到其他电脑或提交。开发用户名是公开说明，密码没有统一默认值；密码读取/测试注入方法见 [接入说明](docs/login-database-contract.md)。
 
-重复执行不会改已有ID、摘要、角色或状态；发现密码/角色冲突或账号停用就失败，不自动重置。已有MySQL的手动方式须成套提供 DB_URL、DB_USERNAME、DB_PASSWORD；不会从仓库读取明文密码。当前只是账号准备，不会开启可用登录入口。
+重复执行不会改已有ID、摘要、角色或状态；发现密码/角色冲突或账号停用就失败，不自动重置。已有MySQL的手动方式须成套提供 DB_URL、DB_USERNAME、DB_PASSWORD；不会从仓库读取明文密码。
+
+## Story 1.1 登录接口
+
+统一登录入口使用以下接口，身份和角色均由数据库认证结果决定，前端提交的角色字段不会生效：
+
+| 接口 | 功能 |
+| --- | --- |
+| `GET /api/auth/csrf` | 获取 CSRF Token |
+| `POST /api/auth/login` | JSON 登录，建立服务端 Session |
+| `GET /api/auth/me` | 获取当前登录身份和数据库角色 |
+| `POST /api/auth/logout` | 失效当前 Session |
+
+Session Cookie 保持 HttpOnly；写操作要求 `X-XSRF-TOKEN`。登录页位于 `frontend/src/App.vue`，认证实现位于 `backend/src/main/java/cn/edu/club/security/`。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -118,6 +131,10 @@ Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_ro
 ```powershell
 # 构建与3项MVC测试：使用项目Maven配置，不修改全局镜像
 ./scripts/verify.ps1
+# Story 1.1 完整后端测试（本机 Maven 3.9+）
+cd backend
+mvn -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settings.xml test
+cd ..
 # 已启动环境的真实数据库、HTTP及前端代理检查
 ./scripts/Test-LocalDev.ps1
 # 加测数据库停止时503、重启恢复200、迁移记录保持唯一
@@ -125,7 +142,7 @@ Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_ro
 ./scripts/Test-LocalDev.ps1 -ExerciseDatabaseOutage
 ```
 
-已通过前端生产构建、3项MVC测试、真实MySQL/Flyway/前端代理11项检查，以及完整停启复测。MVC测试中的数据库健康服务为模拟；真实运行证据独立保存在 `docs/verification/local-runtime-checks.json`。这些检查不替代登录、事务、并发、候补或NFR验收，三台组员电脑也尚未独立复现。详情见 `docs/database-integration-report.md`。
+Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离测试），全部通过；前端生产构建成功，真实环境已验证 MySQL 8.4.13、后端 8080、前端 5173、CSRF、登录、Session 和退出。原始测试结果与运行环境记录见 `docs/verification/A-login-test-results.md`。这些检查不替代后续权限故事、报名并发或NFR验收，三台组员电脑也尚未独立复现。详情见 `docs/database-integration-report.md`。
 
 本机全局阿里云镜像超时，Maven命令同时指定 `-gs` 与 `-s` 为项目 `tools/maven-central-settings.xml`。不更改全局设置；个人带凭据的配置不得提交。启动脚本可传 `-MavenRepository` 指定本机缓存目录。
 
@@ -140,3 +157,13 @@ AI使用：本轮由Codex协助规划、工程及运行检查；三位成员的�
 ## 冲刺计划与状态维护
 
 项目规则见 [project-context.md](project-context.md)，两个冲刺草案见 [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md)，实际状态唯一来源见 [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)，准备检查见 [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md)。本轮初始状态全部backlog，未将规划文件或基础工程计为登录功能完成；B随A/C的真实开发、测试、评审和修复维护证据与状态。
+
+## B 活动锁基础接口
+
+PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistration(Long)`、UTC毫秒时钟及V3最小 `club_event` 表；V1/V2保持原样。调用方必须先鉴权，并在同一数据源的非只读 READ_COMMITTED 外层事务中调用，锁持有到提交或回滚。接入、字段、异常和未完成边界见 [活动锁接入说明](docs/event-lock-integration.md)。
+
+```powershell
+./scripts/Test-EventLock.ps1 -MySqlHome '本机MySQL8.4程序目录'
+```
+
+此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。
