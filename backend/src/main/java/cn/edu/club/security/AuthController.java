@@ -15,6 +15,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,9 +27,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository contexts = new HttpSessionSecurityContextRepository();
+    private final CsrfTokenRepository csrfTokens;
 
-    public AuthController(AuthenticationManager authenticationManager) {
+    public AuthController(AuthenticationManager authenticationManager, CsrfTokenRepository csrfTokens) {
         this.authenticationManager = authenticationManager;
+        this.csrfTokens = csrfTokens;
     }
 
     @GetMapping("/csrf")
@@ -37,18 +40,22 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request,
                                    HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
+        Authentication authentication;
         try {
-            Authentication authentication = authenticationManager.authenticate(
+            authentication = authenticationManager.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated(request.username(), request.password()));
-            SecurityContext context = SecurityContextHolder.createEmptyContext();
-            context.setAuthentication(authentication);
-            SecurityContextHolder.setContext(context);
-            contexts.saveContext(context, httpRequest, httpResponse);
-            return ResponseEntity.ok(Identity.from(authentication));
         } catch (Exception ex) {
             SecurityContextHolder.clearContext();
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS"));
         }
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        SecurityContextHolder.setContext(context);
+        httpRequest.getSession(true);
+        httpRequest.changeSessionId();
+        csrfTokens.saveToken(null, httpRequest, httpResponse);
+        contexts.saveContext(context, httpRequest, httpResponse);
+        return ResponseEntity.ok(Identity.from(authentication));
     }
 
     @GetMapping("/me")
@@ -57,6 +64,7 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest request) {
         SecurityContextHolder.clearContext();
+        csrfTokens.saveToken(null, request, null);
         HttpSession session = request.getSession(false);
         if (session != null) session.invalidate();
         return ResponseEntity.noContent().build();
@@ -72,3 +80,4 @@ public class AuthController {
         }
     }
 }
+
