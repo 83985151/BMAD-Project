@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-08T23:29:59.7657009+08:00",
+  "scope": "V2用户角色迁移和开发账号初始化，非真实登录或NFR验收",
+  "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "suites": [
+    {
+      "suite": "cn.edu.club.account.AccountDatabaseMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventLockMySqlTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11
+    },
+    {
+      "suite": "cn.edu.club.registration.domain.RegistrationDecisionPolicyTest",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.system.SystemControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.time.BusinessTimeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "packagedInitializer": "passed",
+  "credentialScriptIdempotency": "passed",
+  "credentialGroupConcurrencyGuard": "passed",
+  "productionMigrationExecuted": false
+}
