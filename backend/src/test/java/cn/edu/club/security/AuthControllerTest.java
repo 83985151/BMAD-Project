@@ -1,6 +1,7 @@
 package cn.edu.club.security;
 
 import cn.edu.club.account.AccountRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -19,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Import({SecurityConfig.class, DatabaseUserDetailsService.class})
 class AuthControllerTest {
     @Autowired MockMvc mvc;
+    @Autowired ObjectMapper objectMapper;
     @MockitoBean AccountRepository accounts;
 
     @Test
@@ -90,12 +92,23 @@ class AuthControllerTest {
                 new AccountRepository.AccountRecord(1, "dev_student", new BCryptPasswordEncoder().encode("correct-password"), "STUDENT", "ACTIVE")));
         MockHttpSession session = new MockHttpSession();
         String originalId = session.getId();
-        mvc.perform(get("/api/auth/csrf").session(session)).andExpect(status().isOk());
-        mvc.perform(post("/api/auth/login").with(csrf()).session(session).contentType("application/json")
+        var preLoginCsrfResponse = mvc.perform(get("/api/auth/csrf").session(session))
+                .andExpect(status().isOk()).andReturn();
+        String preLoginToken = objectMapper.readTree(preLoginCsrfResponse.getResponse().getContentAsString())
+                .get("token").asText();
+        mvc.perform(post("/api/auth/login").session(session)
+                        .header("X-CSRF-TOKEN", preLoginToken).contentType("application/json")
                         .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
                 .andExpect(status().isOk());
         org.junit.jupiter.api.Assertions.assertNotEquals(originalId, session.getId());
-        mvc.perform(post("/api/auth/logout").session(session).header("X-XSRF-TOKEN", "stale-token"))
+        mvc.perform(post("/api/auth/logout").session(session).header("X-CSRF-TOKEN", preLoginToken))
                 .andExpect(status().isForbidden());
+        var authenticatedCsrfResponse = mvc.perform(get("/api/auth/csrf").session(session))
+                .andExpect(status().isOk()).andReturn();
+        String authenticatedToken = objectMapper.readTree(authenticatedCsrfResponse.getResponse().getContentAsString())
+                .get("token").asText();
+        org.junit.jupiter.api.Assertions.assertNotEquals(preLoginToken, authenticatedToken);
+        mvc.perform(post("/api/auth/logout").session(session).header("X-CSRF-TOKEN", authenticatedToken))
+                .andExpect(status().isNoContent());
     }
 }
