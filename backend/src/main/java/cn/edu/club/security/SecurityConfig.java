@@ -33,8 +33,7 @@ public class SecurityConfig {
                     response.getWriter().write("{\"code\":\"ACCESS_DENIED\"}");
                 }));
         return http.build();
-    }
-
+}
     @Bean
     AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();

@@ -29,8 +29,7 @@ class AuthControllerTest {
                         .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("dev_student"))
                 .andExpect(jsonPath("$.role").value("STUDENT"));
-    }
-
+}
     @Test
     void wrongPasswordAndDisabledAccountAreRejected() throws Exception {
         when(accounts.findByUsername("dev_student")).thenReturn(Optional.of(

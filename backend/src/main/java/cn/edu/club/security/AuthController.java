@@ -32,8 +32,7 @@ public class AuthController {
     public AuthController(AuthenticationManager authenticationManager, CsrfTokenRepository csrfTokens) {
         this.authenticationManager = authenticationManager;
         this.csrfTokens = csrfTokens;
-    }
-
+}
     @GetMapping("/csrf")
     public CsrfResponse csrf(CsrfToken token) { return new CsrfResponse(token.getToken()); }
 
@@ -56,8 +55,7 @@ public class AuthController {
         csrfTokens.saveToken(null, httpRequest, httpResponse);
         contexts.saveContext(context, httpRequest, httpResponse);
         return ResponseEntity.ok(Identity.from(authentication));
-    }
-
+}
     @GetMapping("/me")
     public Identity me(Authentication authentication) { return Identity.from(authentication); }
 
