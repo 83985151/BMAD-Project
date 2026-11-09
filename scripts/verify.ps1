@@ -7,6 +7,8 @@ Push-Location (Join-Path $repoRoot 'frontend')
 try {
   & npm.cmd ci
   if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
+  & npm.cmd test
+  if ($LASTEXITCODE -ne 0) { throw 'frontend tests failed' }
   & npm.cmd run build
   if ($LASTEXITCODE -ne 0) { throw 'frontend build failed' }
 } finally { Pop-Location }

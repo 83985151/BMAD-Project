@@ -17,7 +17,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(AuthController.class)
-@Import({SecurityConfig.class, DatabaseUserDetailsService.class})
+@Import({SecurityConfig.class, DatabaseUserDetailsService.class, CurrentUserProvider.class,
+        SecurityExceptionHandler.class})
 class AuthControllerTest {
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper objectMapper;
@@ -30,7 +31,10 @@ class AuthControllerTest {
         mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
                         .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.username").value("dev_student"))
-                .andExpect(jsonPath("$.role").value("STUDENT"));
+                .andExpect(jsonPath("$.userId").value("1"))
+                .andExpect(jsonPath("$.role").value("STUDENT"))
+                .andExpect(jsonPath("$.accountStatus").value("ACTIVE"))
+                .andExpect(jsonPath("$.password").doesNotExist());
 }
     @Test
     void wrongPasswordAndDisabledAccountAreRejected() throws Exception {
@@ -49,12 +53,14 @@ class AuthControllerTest {
     @Test
     void allDatabaseRolesAreReturnedAndClientCannotChooseAnotherRole() throws Exception {
         String hash = new BCryptPasswordEncoder().encode("correct-password");
-        for (String[] account : new String[][]{{"dev_student", "STUDENT"}, {"dev_manager", "CLUB_MANAGER"}, {"dev_admin", "ADMIN"}}) {
+        for (String[] account : new String[][]{{"dev_student", "STUDENT", "11"},
+                {"dev_manager", "CLUB_MANAGER", "22"}, {"dev_admin", "ADMIN", "33"}}) {
             when(accounts.findByUsername(account[0])).thenReturn(Optional.of(
-                    new AccountRepository.AccountRecord(1, account[0], hash, account[1], "ACTIVE")));
+                    new AccountRepository.AccountRecord(Long.parseLong(account[2]), account[0], hash, account[1], "ACTIVE")));
             mvc.perform(post("/api/auth/login").with(csrf()).contentType("application/json")
-                            .content("{\"username\":\"" + account[0] + "\",\"password\":\"correct-password\",\"role\":\"ADMIN\"}"))
-                    .andExpect(status().isOk()).andExpect(jsonPath("$.role").value(account[1]));
+                            .content("{\"username\":\"" + account[0] + "\",\"password\":\"correct-password\",\"role\":\"ADMIN\",\"userId\":\"999\"}"))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.userId").value(account[2]))
+                    .andExpect(jsonPath("$.role").value(account[1]));
         }
     }
 
@@ -81,7 +87,11 @@ class AuthControllerTest {
                 .andExpect(status().isOk()).andReturn();
         MockHttpSession session = (MockHttpSession) login.getRequest().getSession(false);
         mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isOk())
-                .andExpect(jsonPath("$.username").value("dev_student"));
+                .andExpect(jsonPath("$.userId").value("1"))
+                .andExpect(jsonPath("$.username").value("dev_student"))
+                .andExpect(jsonPath("$.role").value("STUDENT"))
+                .andExpect(jsonPath("$.accountStatus").value("ACTIVE"))
+                .andExpect(jsonPath("$.password").doesNotExist());
         mvc.perform(post("/api/auth/logout").with(csrf()).session(session)).andExpect(status().isNoContent());
         mvc.perform(get("/api/auth/me").session(session)).andExpect(status().isUnauthorized());
     }
