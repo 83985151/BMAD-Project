@@ -2,7 +2,7 @@
 story_id: '1.4'
 epic: 1
 title: 管理员维护三类账号状态
-status: in-progress
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -14,8 +14,8 @@ priority_confirmed: false
 depends_on: ['1.1', '1.2']
 requirements: [FR-001, FR-009, NFR-004, NFR-005]
 architecture: [ADR-001, ADR-002, ADR-004]
-open_questions: [Q-05]
-updated: 2026-11-10
+open_questions: []
+updated: 2026-11-11
 ---
 # Story 1.4: 管理员维护三类账号状态
 
@@ -25,7 +25,7 @@ So that 无效或被停用的身份不能继续取得不应拥有的访问权限
 
 ## 范围与责任
 
-建议 A 领取，尚未获得三人实际领取确认。交付账号状态管理页面、接口和测试；复用 1.1 的账号数据及 1.2 的认证授权能力。不扩展注册、重置密码和任意提权功能。
+负责人 A（已确认），评审人 B。账号状态管理页面、接口及测试已完成；复用 1.1 的账号数据和 1.2 的认证授权能力，不扩展注册、重置密码和任意提权功能。PR #18 已通过 B 的 APPROVED 评审并于 2026-11-10 合并到 main。
 
 ## 前置依赖与准备条件
 
@@ -77,13 +77,13 @@ So that 无效或被停用的身份不能继续取得不应拥有的访问权限
 ## 工作拆解
 
 - [x] A 已按 BR-09 确认 Q-12，并记录状态转换、管理员保护和 Session 撤销规则。
-- [ ] 实现管理员账号列表、状态动作及错误反馈。
-- [ ] 接入账号状态检查和已确认的会话失效策略，并确保仅在停用事务提交后撤销 Session。
-- [ ] 覆盖至少两个 Session 全部撤销、事务回滚不撤销、登录/停用并发、旧 Session GET 与携带旧 CSRF token 的 POST 均返回 401、重新启用不恢复旧 Session，以及三类账号、越权和管理员保护测试。
-- [ ] B 评审，A 修复并同步开发账号说明。
+- [x] 实现管理员账号列表、状态动作及错误反馈。
+- [x] 接入账号状态检查和已确认的会话失效策略，并确保仅在停用事务提交后撤销 Session。
+- [x] 覆盖多 Session 撤销、事务回滚、登录/停用并发、旧 Session GET/旧 CSRF POST 的 401、重新启用不恢复旧 Session，以及三类账号、越权和管理员保护测试；验证结果见 `docs/verification/A-story-1.4-review-fixes.md`。
+- [x] B 完成最终 APPROVED 评审；A 根据评审意见修复并更新开发说明，PR #18 已合并。
 ## 交付与评审要求
 
-- 故事结构已由用户确认，Q-12 已由 BR-09 关闭；本文件仍记录为规划/实施规格，代码尚未因本次文档决策而实现或测试。只有实际完成 AC、自动化测试、B 评审和修复复核后才能标记 done。
+- 故事结构已由用户确认，Q-12 已由 BR-09 关闭；Story 1.4 的 AC、自动化测试、B 最终评审及修复复核均已完成，PR #18 于 2026-11-10 合并到 main。测试证据见 `docs/verification/A-story-1.4-review-fixes.md`。Story 1.4 标记为 done 不代表整个项目的 NFR 验收已完成。
 - 交付包含该功能的页面、后端、所需数据库迁移及自动化测试；仅创建当前故事需要的实体。
 - 同步 README 中受影响的环境、初始化、启动和测试命令；证据记录实际执行命令、输入和输出，不预填通过结果。
 - 按原分工：A 的代码由 B 评审，B 的代码由 C 评审，C 的代码由 A 评审；作者修复后由评审人复核。

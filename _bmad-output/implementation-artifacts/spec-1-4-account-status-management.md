@@ -2,7 +2,7 @@
 title: 'Story 1.4 管理员维护三类账号状态'
 type: 'feature'
 created: '2026-11-10'
-status: 'in-review'
+status: 'done'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'b2bfbde43f389a2cdc1c91c3e4688323dac12c1b'
@@ -73,6 +73,15 @@ context:
 - `npm --prefix frontend run build` -- 生产构建通过。
 
 **2026-11-10 评审修订：** 同一浏览器连续登录会移除 Session ID 轮换前的 Registry 登记；补审后的登录、账号授权和 Session 清理针对性后端 18/18 通过。隔离 MySQL 8.4.13 的 `AccountDatabaseMySqlTest` 12/12 实际执行、0 跳过，覆盖真实事务回滚后账号与旧 Session 保持有效、停用提交夹在认证与新 Session 登记之间不遗留可用 Session，以及管理员并发至少一次停用成功且最终恰好保留一名 ACTIVE ADMIN。完整隔离运行 205 项、0 失败/错误，58 项其他模块的环境开关测试跳过。
+
+## Final Review and Merge
+
+- Pull request: [#18](https://github.com/83985151/BMAD-Project/pull/18), merged into `main` on 2026-11-10.
+- Final source commit: `95b9284f62f210f59704ad82bd14f856d5c94d2d`; merge commit: `d5cef34433deb34f61e0c7a88986976c1a495355`.
+- Reviewer B submitted **APPROVED** after rechecking the final fixes. The final review found no merge-blocking issue.
+- Independent final review verification: full backend run 208 total (150 passed, 58 environment-gated skipped, 0 failures/errors); `AccountDatabaseMySqlTest` 12/12 executed; targeted backend 18/18 and real HTTP container probes 2/2 passed.
+- Frontend was unchanged in the final review round; the previously reviewed 22 frontend tests and production build remained the applicable evidence. The separate run recorded in `docs/verification/A-story-1.4-review-fixes.md` records its own frontend/backend/MySQL results.
+- No production database migration was executed. Story 1.4 is complete against its recorded acceptance scope; this does not claim whole-project NFR completion.
 
 ## Review Triage Log
 

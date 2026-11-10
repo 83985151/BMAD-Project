@@ -1,0 +1,31 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/BMAD-PR15-review/frontend
+
+ ❯ src/components/ClubManagement.test.js (0 test)
+ ❯ src/club-app.test.js (0 test)
+ ❯ src/auth-feedback.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth-feedback.test.js [ src/auth-feedback.test.js ]
+Error: Cannot find module '/@fs/C:/Users/卢怡庭/.codex/worktrees/review-pr15-clubs/BMAD-Project/frontend/src/auth-feedback.test.js'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/club-app.test.js [ src/club-app.test.js ]
+Error: Cannot find module '/@fs/C:/Users/卢怡庭/.codex/worktrees/review-pr15-clubs/BMAD-Project/frontend/src/club-app.test.js'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/ClubManagement.test.js [ src/components/ClubManagement.test.js ]
+Error: Cannot find module '/@fs/C:/Users/卢怡庭/.codex/worktrees/review-pr15-clubs/BMAD-Project/frontend/src/components/ClubManagement.test.js'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  no tests
+   Start at  16:58:42
+   Duration  1.72s (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 4.17s)
+

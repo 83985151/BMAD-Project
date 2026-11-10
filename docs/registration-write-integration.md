@@ -1,5 +1,7 @@
 # C 首次报名原子写入切片
 
+后续真实社团接入见[首次报名社团接入说明](registration-club-integration.md)。下文保留PR #19的历史实现及34项验证记录，其中临时ClubEligibility、缺失依赖及返回值描述不作为新接入版本的契约。
+
 ## 2026-11-10 当前接入状态（优先于下方历史方案）
 
 报名分支feat/C-registration-write已从07b615d052ae2e2827b97ed3e0471bcb913af011安全快进至本轮fetch的main：b2bfbde43f389a2cdc1c91c3e4688323dac12c1b，包含PR16生命周期门禁。同步前全部未跟踪报名代码与旧证据备份于.local/registration-write-before-lifecycle，未提交代码保留。

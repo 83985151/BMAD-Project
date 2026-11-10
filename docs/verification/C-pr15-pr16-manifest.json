@@ -1,0 +1,119 @@
+{
+  "preparedDate": "2026-11-10",
+  "branch": "docs/C-pr15-pr16-reproduction",
+  "preparationBase": "59e7b54b4a7b1ea64982285c89ad5b3dc72ec14c",
+  "testsRerunDuringPreparation": false,
+  "reviewedCommits": {
+    "PR15": "6aee9849ecb431628c15fa611381dca4c12d15ae",
+    "PR16": "49b2460a4b71632113e1d4ee1788883254c1eb71"
+  },
+  "pr15EnvironmentRestoreIssue": "修复代码已只读核对；20项测试结果依据此前提供的执行结论，未附专项原始日志，本证据包无法独立核验该次执行。",
+  "files": [
+    {
+      "file": "docs/verification/C-pr15-review/frontend-ascii-build-output.txt",
+      "sha256": "a50ea31284f2d067b6c6e7308685daa188858e80d8863f77617d4dcc596850d6",
+      "bytes": 389
+    },
+    {
+      "file": "docs/verification/C-pr15-review/frontend-ascii-test-output.txt",
+      "sha256": "fc340762bbb7a243e127c11a801e9aa8a074b04e0fd1af8f9ad95962ac9c74d6",
+      "bytes": 414
+    },
+    {
+      "file": "docs/verification/C-pr15-review/frontend-test-output.txt",
+      "sha256": "ba1bb23abcc38e5de0a8aa229858a4d1e776f7ff643ab741f3704e52ed3e0db3",
+      "bytes": 1295
+    },
+    {
+      "file": "docs/verification/C-pr15-review/http-console.txt",
+      "sha256": "fd1e24178120db81f1bebbda6a8c322b0584d671bd359bb86648901567321589",
+      "bytes": 1173
+    },
+    {
+      "file": "docs/verification/C-pr15-review/http-summary.json",
+      "sha256": "5e9b0e52d3bb1f2fc5cb8d1dec3ea136141b31851e68b94e9cb02465831a6ec1",
+      "bytes": 2496
+    },
+    {
+      "file": "docs/verification/C-pr15-review/independent-summary.json",
+      "sha256": "33c87ce6c64b08112a78b90bcc372879e2c9ac3d4ff7c65d947fd0b1d11fbb7b",
+      "bytes": 12710
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-ascii-output.txt",
+      "sha256": "95ceb21369c1ef5f87564c6d77bfe978070e0e3795c88ca7f7f6475cabfc9b1d",
+      "bytes": 448
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-online-output.txt",
+      "sha256": "a6cb379daf7b3bce11fc9e04489cfa0238a49419c982c5648439b88c8f6f7bf7",
+      "bytes": 397
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-output.txt",
+      "sha256": "fbbd951429d29ff0a7cf740a027fb6f915415f022d09b4547e3e66fe3d2259a6",
+      "bytes": 294
+    },
+    {
+      "file": "docs/verification/C-pr15-review/package-output.txt",
+      "sha256": "4fa6091a8730c2f641102a8f7a6176c350d9a89abffa2d2059190d149cd94ac7",
+      "bytes": 1923
+    },
+    {
+      "file": "docs/verification/C-pr15-review/review.md",
+      "sha256": "f97b85b69c611440e8b49eac45e70877ad86da95ebdaf5a12af547bd06b06415",
+      "bytes": 8692,
+      "previousSha256": "4493d352fb0d40df0aa4698caba7ced884259a30e48c7d642c2eecf21e83c70c",
+      "previousSha256Scope": "历史清单值，原校验对象未明确；不作为 Git blob 校验依据"
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-console-ascii.txt",
+      "sha256": "c5ca81c269f88d3f5c15f510a78512312708d2ad113f40627ca20a54fc32d879",
+      "bytes": 20107
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-maven-output.txt",
+      "sha256": "2d96b55de75a4f9ca987c46d6106f623d297aa0ea9b5e2ffe9267680ba085d6c",
+      "bytes": 20015
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-summary.json",
+      "sha256": "d10cb57ea2835f38219ecde012494db46b197839866b0d860c3c818d73a72ff7",
+      "bytes": 2035
+    },
+    {
+      "file": "docs/verification/C-pr16-review/maven-output.txt",
+      "sha256": "a8ba2d07d6b88ddd6fb6356a5b6b1e457ef30736c365b53a0dbed9380b163db2",
+      "bytes": 3196
+    },
+    {
+      "file": "docs/verification/C-pr16-review/review.md",
+      "sha256": "1305d15f21d3bddfc5b225d7950829a1ff689eccd936952c641462ff45b3a281",
+      "bytes": 1883
+    },
+    {
+      "file": "docs/verification/C-pr16-review/summary.json",
+      "sha256": "31cef5187d65b68f0982e2579a2b1089324a4f859ce7b475f4c0739b3f4c513a",
+      "bytes": 761
+    },
+    {
+      "file": "docs/verification/C-pr15-review/environment-restoration-recheck.json",
+      "sha256": "e34c3fbad0d229b98924b7bcde57dae7b8597197e16163f6ad0dfb7b7a76537e",
+      "bytes": 772
+    }
+  ],
+  "followUp": {
+    "recordedDate": "2026-11-10",
+    "pr": 15,
+    "reviewedCommit": "55a1d7d3f6cb0724f675201b2d87848b90417887",
+    "issue": "进程环境变量缺失值被恢复为空字符串",
+    "status": "修复代码已只读核对；20项测试结果依据此前提供的执行结论，未附专项原始日志，本证据包无法独立核验该次执行。",
+    "resultSource": "用户在本轮明确告知环境恢复专项已独立执行20项通过；本次仅整理记录，未重新执行测试",
+    "testsPassed": 20,
+    "scope": "环境恢复专项，包含恢复辅助函数及两份脚本finally路径；不代表重跑全部社团业务测试",
+    "reranFullBusinessSuite": false,
+    "rawLog": "本次未提供或新增专项原始日志，不补造；历史业务日志保留"
+  },
+  "hashObject": "最终暂存区 Git blob 原始字节，不含 blob 头；非工作区字节",
+  "postCommitVerification": "待提交后对提交中全部18条逐项核验；本轮未提交，未声称已完成"
+}

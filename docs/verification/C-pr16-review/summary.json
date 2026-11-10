@@ -1,0 +1,30 @@
+{
+  "reviewDate": "2026-11-10",
+  "commit": "49b2460a4b71632113e1d4ee1788883254c1eb71",
+  "source": "本地origin/pr/16，未fetch或访问GitHub讨论",
+  "exitCode": 0,
+  "suites": [
+    {
+      "name": "cn.edu.club.event.EventLifecycleRegistrationPolicyTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.edu.club.event.EventLifecycleTest",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "cn.edu.club.registration.domain.RegistrationDecisionPolicyTest",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "scope": "纯Java状态门禁和既有策略组合，非MySQL/身份/生产写入联调"
+}

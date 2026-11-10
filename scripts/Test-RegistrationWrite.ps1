@@ -87,6 +87,7 @@ try {
   $mavenArgs += 'test'
   $verificationFiles = @('backend/src/test/java/cn/edu/club/registration/RegistrationWriteMySqlTest.java','scripts/Test-RegistrationWrite.ps1','backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java','backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java','backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java','backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java','backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java','backend/src/main/java/cn/edu/club/time/BusinessTime.java')
   $verificationFiles += @('backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java','backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java','backend/src/main/java/cn/edu/club/event/LockedEvent.java','backend/src/main/java/cn/edu/club/event/EventLifecycle.java','backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java','backend/pom.xml','scripts/Local-Dev.Common.ps1','tools/maven-central-settings.xml')
+  $verificationFiles += @('backend/src/main/java/cn/edu/club/club/ClubService.java','backend/src/main/java/cn/edu/club/club/ClubRepository.java','backend/src/main/java/cn/edu/club/club/ClubFailure.java')
   $verificationFiles += @(Get-ChildItem (Join-Path $repoRoot 'backend/src/main/resources/db/migration') -Filter 'V*.sql' | ForEach-Object { 'backend/src/main/resources/db/migration/'+$_.Name })
   $verificationSources = @($verificationFiles | ForEach-Object {
     [pscustomobject]@{file=$_; sha256=(Get-FileHash -LiteralPath (Join-Path $repoRoot $_) -Algorithm SHA256).Hash}
@@ -103,7 +104,7 @@ try {
   [xml]$xml = Get-Content -LiteralPath $report -Raw
   $suite = $xml.testsuite
   if($suite.name -ne 'cn.edu.club.registration.RegistrationWriteMySqlTest' -or
-     [int]$suite.tests -ne 34 -or [int]$suite.skipped -ne 0 -or
+     [int]$suite.tests -ne 49 -or [int]$suite.skipped -ne 0 -or
      [int]$suite.errors -ne 0 -or [int]$suite.failures -ne 0) { throw '测试未完整通过，不生成成功摘要。' }
   $hashes = @(Get-ChildItem (Join-Path $repoRoot 'backend/src/main/resources/db/migration') -Filter 'V*.sql' |
     Sort-Object Name | ForEach-Object { [pscustomobject]@{file=$_.Name; sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} })
@@ -113,7 +114,7 @@ try {
     }
   }
   $summary = [pscustomobject]@{
-    date=(Get-Date -Format o); scope='首次报名与真实B活动锁的V4原子写入及两请求竞争；非完整身份/报名/NFR验收'
+    date=(Get-Date -Format o); scope='首次报名接入真实ClubService、停用并发及同requestId重试；本地隔离验证，非CI或完整故事/NFR验收'
     baseline=(git -C $repoRoot rev-parse HEAD); mysqlVersion=$version.Out.Trim(); database=$database
     freshIsolatedInstance=$true; existingDevelopmentDatabaseTouched=$false
     suite=$suite.name; tests=[int]$suite.tests; failures=[int]$suite.failures; errors=[int]$suite.errors; skipped=[int]$suite.skipped
@@ -159,7 +160,7 @@ if($testsPassed) {
   $summary | Add-Member -NotePropertyName cleanupChecksPassed -NotePropertyValue $true
   $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
   # 所有测试和清理检查通过后才发布；发布失败则还原上一份正式证据。
-  $evidence = Join-Path $repoRoot 'docs/verification/C-registration-write'
+  $evidence = Join-Path $repoRoot 'docs/verification/C-registration-club-integration'
   $backup = Join-Path $runRoot 'previous-evidence'
   [void](New-Item -ItemType Directory -Path $backup)
   $files = @('maven-output.txt','summary.json')
