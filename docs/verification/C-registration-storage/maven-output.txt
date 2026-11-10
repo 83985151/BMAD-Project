@@ -1,0 +1,82 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory F:\BMAD-Project\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.registration.RegistrationStorageMySqlTest
+22:46:53.930 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.000 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.043 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `c_registration_storage_4cd53a24d4cb`.`flyway_schema_history` does not exist yet
+22:46:54.050 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.034s)
+22:46:54.077 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `c_registration_storage_4cd53a24d4cb`.`flyway_schema_history` ...
+22:46:54.160 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_registration_storage_4cd53a24d4cb`: << Empty Schema >>
+22:46:54.168 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_registration_storage_4cd53a24d4cb` to version "1 - baseline"
+22:46:54.176 [main] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +---+
+| 1 |
++---+
+| 1 |
++---+
+
+22:46:54.224 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `c_registration_storage_4cd53a24d4cb`, now at version v1 (execution time 00:00.009s)
+22:46:54.252 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.259 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.264 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.013s)
+22:46:54.287 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_registration_storage_4cd53a24d4cb`: 1
+22:46:54.297 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_registration_storage_4cd53a24d4cb` to version "2 - accounts and roles"
+22:46:54.353 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `c_registration_storage_4cd53a24d4cb`, now at version v2 (execution time 00:00.041s)
+22:46:54.362 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.383 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.394 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.008s)
+22:46:54.396 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_registration_storage_4cd53a24d4cb`: 2
+22:46:54.396 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_registration_storage_4cd53a24d4cb` to version "3 - event registration access"
+22:46:54.431 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `c_registration_storage_4cd53a24d4cb`, now at version v3 (execution time 00:00.017s)
+22:46:54.466 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.466 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.489 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.008s)
+22:46:54.497 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_registration_storage_4cd53a24d4cb`: 3
+22:46:54.500 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_registration_storage_4cd53a24d4cb` to version "4 - registration storage"
+22:46:54.597 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `c_registration_storage_4cd53a24d4cb`, now at version v4 (execution time 00:00.088s)
+22:46:54.632 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.632 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.648 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.008s)
+22:46:54.764 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.779 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.792 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.008s)
+22:46:54.798 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_registration_storage_4cd53a24d4cb`: 4
+22:46:54.798 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema `c_registration_storage_4cd53a24d4cb` is up to date. No migration necessary.
+22:46:54.814 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:45571/c_registration_storage_4cd53a24d4cb?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+22:46:54.824 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:46:54.833 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.012s)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.088 s -- in cn.edu.club.registration.RegistrationStorageMySqlTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.735 s
+[INFO] Finished at: 2026-11-09T22:46:55+08:00
+[INFO] ------------------------------------------------------------------------

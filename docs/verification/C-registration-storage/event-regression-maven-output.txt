@@ -1,0 +1,134 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ club-event-api ---
+[INFO] Deleting F:\BMAD-Project\backend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 19 source files to F:\BMAD-Project\backend\target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory F:\BMAD-Project\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 7 source files to F:\BMAD-Project\backend\target\test-classes
+[INFO] /F:/BMAD-Project/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: F:\BMAD-Project\backend\src\test\java\cn\edu\club\system\SystemControllerTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /F:/BMAD-Project/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.account.AccountDatabaseMySqlTest
+[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 9, Time elapsed: 0.021 s -- in cn.edu.club.account.AccountDatabaseMySqlTest
+[INFO] Running cn.edu.club.event.EventLockMySqlTest
+22:27:33.622 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:43407/b_event_lock_57b28bcaa79d?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+22:27:33.685 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:27:33.725 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `b_event_lock_57b28bcaa79d`.`flyway_schema_history` does not exist yet
+22:27:33.725 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.037s)
+22:27:33.754 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `b_event_lock_57b28bcaa79d`.`flyway_schema_history` ...
+22:27:33.868 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `b_event_lock_57b28bcaa79d`: << Empty Schema >>
+22:27:33.885 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `b_event_lock_57b28bcaa79d` to version "1 - baseline"
+22:27:33.886 [main] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +---+
+| 1 |
++---+
+| 1 |
++---+
+
+22:27:33.921 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `b_event_lock_57b28bcaa79d` to version "2 - accounts and roles"
+22:27:33.990 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema `b_event_lock_57b28bcaa79d`, now at version v2 (execution time 00:00.046s)
+22:27:34.157 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:43407/b_event_lock_57b28bcaa79d?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+22:27:34.173 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:27:34.187 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.012s)
+22:27:34.196 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `b_event_lock_57b28bcaa79d`: 2
+22:27:34.200 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `b_event_lock_57b28bcaa79d` to version "3 - event registration access"
+22:27:34.220 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema `b_event_lock_57b28bcaa79d`, now at version v3 (execution time 00:00.016s)
+EVENT_LOCK_WAIT_EVIDENCE={"waiting_connection":53,"blocking_connection":52,"object_schema":"b_event_lock_57b28bcaa79d","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"1","waiting_status":"WAITING","blocking_status":"GRANTED","confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true}
+22:27:35.619 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:43407/b_event_lock_57b28bcaa79d?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+22:27:35.623 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:27:35.655 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:27:35.663 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.006s)
+22:27:35.676 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+22:27:35.685 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.007s)
+22:27:35.685 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `b_event_lock_57b28bcaa79d`: 3
+22:27:35.685 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema `b_event_lock_57b28bcaa79d` is up to date. No migration necessary.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.696 s -- in cn.edu.club.event.EventLockMySqlTest
+[INFO] Running cn.edu.club.registration.domain.RegistrationDecisionPolicyTest
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in cn.edu.club.registration.domain.RegistrationDecisionPolicyTest
+[INFO] Running cn.edu.club.registration.RegistrationStorageMySqlTest
+[WARNING] Tests run: 11, Failures: 0, Errors: 0, Skipped: 11, Time elapsed: 0.001 s -- in cn.edu.club.registration.RegistrationStorageMySqlTest
+[INFO] Running cn.edu.club.security.AuthControllerTest
+22:27:36.122 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cn.edu.club.security.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:27:36.219 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.security.AuthControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-09T22:27:36.630+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : Starting AuthControllerTest using Java 17 with PID 16200 (started by luyiting in F:\BMAD-Project\backend)
+2026-11-09T22:27:36.635+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : No active profile set, falling back to 1 default profile: "default"
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-09T22:27:38.187+08:00  INFO 16200 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name cn.edu.club.security.DatabaseUserDetailsService
+2026-11-09T22:27:38.874+08:00  INFO 16200 --- [club-event-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-09T22:27:38.874+08:00  INFO 16200 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-09T22:27:38.876+08:00  INFO 16200 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-09T22:27:38.902+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : Started AuthControllerTest in 2.616 seconds (process running for 7.491)
+2026-11-09T22:27:40.108+08:00  WARN 16200 --- [club-event-api] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> cn.edu.club.security.AuthController.login(cn.edu.club.security.AuthController$LoginRequest,jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse) with 2 errors: [Field error in object 'loginRequest' on field 'password': rejected value []; codes [NotBlank.loginRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.password,password]; arguments []; default message [password]]; default message [must not be blank]] [Field error in object 'loginRequest' on field 'username': rejected value []; codes [NotBlank.loginRequest.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.username,username]; arguments []; default message [username]]; default message [must not be blank]] ]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.871 s -- in cn.edu.club.security.AuthControllerTest
+[INFO] Running cn.edu.club.system.SystemControllerTest
+2026-11-09T22:27:40.963+08:00  INFO 16200 --- [club-event-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cn.edu.club.system.SystemControllerTest]: SystemControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-09T22:27:40.990+08:00  INFO 16200 --- [club-event-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.system.SystemControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-09T22:27:41.029+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.system.SystemControllerTest   : Starting SystemControllerTest using Java 17 with PID 16200 (started by luyiting in F:\BMAD-Project\backend)
+2026-11-09T22:27:41.030+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.system.SystemControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-11-09T22:27:41.362+08:00  INFO 16200 --- [club-event-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-09T22:27:41.362+08:00  INFO 16200 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-09T22:27:41.362+08:00  INFO 16200 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-09T22:27:41.373+08:00  INFO 16200 --- [club-event-api] [           main] c.edu.club.system.SystemControllerTest   : Started SystemControllerTest in 0.379 seconds (process running for 9.962)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.470 s -- in cn.edu.club.system.SystemControllerTest
+[INFO] Running cn.edu.club.time.BusinessTimeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in cn.edu.club.time.BusinessTimeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 109, Failures: 0, Errors: 0, Skipped: 20
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ club-event-api ---
+[INFO] Building jar: F:\BMAD-Project\backend\target\club-event-api-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.5.16:repackage (repackage) @ club-event-api ---
+[INFO] Replacing main artifact F:\BMAD-Project\backend\target\club-event-api-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to F:\BMAD-Project\backend\target\club-event-api-0.1.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.602 s
+[INFO] Finished at: 2026-11-09T22:27:42+08:00
+[INFO] ------------------------------------------------------------------------

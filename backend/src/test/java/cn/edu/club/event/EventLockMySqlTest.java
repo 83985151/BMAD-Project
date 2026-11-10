@@ -82,7 +82,8 @@ class EventLockMySqlTest {
             .encode(java.util.UUID.randomUUID().toString());
         jdbc.update("INSERT INTO app_user(username,password_hash,role_code,account_status,created_at,updated_at) VALUES ('migration_probe',?,'STUDENT','DISABLED','2026-11-08 01:00:00.123','2026-11-08 01:01:00.456')", privateHash);
         accountBaseline=jdbc.queryForList("SELECT * FROM app_user ORDER BY user_id");
-        Flyway.configure().dataSource(ds).load().migrate();
+        // 本套件固定验证V2→V3；后续报名迁移由独立存储套件验证。
+        Flyway.configure().dataSource(ds).target("3").load().migrate();
         assertEquals(accountBaseline, jdbc.queryForList("SELECT * FROM app_user ORDER BY user_id"));
         assertThrows(DataAccessException.class,() -> observer.queryForObject(
             "SELECT COUNT(*) FROM "+testSchema+".app_user",Integer.class));
@@ -216,7 +217,7 @@ class EventLockMySqlTest {
 
     @Test void v2UpgradeToV3CanValidateAndRepeatWithoutChangingRows() {
         DriverManagerDataSource ds=context.getBean(DriverManagerDataSource.class);
-        Flyway flyway=Flyway.configure().dataSource(ds).load();
+        Flyway flyway=Flyway.configure().dataSource(ds).target("3").load();
         assertEquals("3", flyway.info().current().getVersion().getVersion());
         flyway.validate();
         assertEquals(0, flyway.migrate().migrationsExecuted);

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-09T22:46:55.3484790+08:00",
+  "scope": "V4报名存储结构及JDBC约束，非真实报名服务/并发/NFR验收",
+  "baseline": "7d7d866242bafa72ef13f9ef0c46b4588cda13fc",
+  "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "database": "c_registration_storage_4cd53a24d4cb",
+  "freshIsolatedInstance": true,
+  "existingDevelopmentDatabaseTouched": false,
+  "suite": "cn.edu.club.registration.RegistrationStorageMySqlTest",
+  "tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "migrations": [
+    {
+      "file": "V1__baseline.sql",
+      "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+    },
+    {
+      "file": "V2__accounts_and_roles.sql",
+      "sha256": "A9F2731D87761BCEFA502A3AED42292779ECC481AE848C414CA81B52181C7CAD"
+    },
+    {
+      "file": "V3__event_registration_access.sql",
+      "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+    },
+    {
+      "file": "V4__registration_storage.sql",
+      "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+    }
+  ],
+  "verificationSources": [
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/RegistrationStorageMySqlTest.java",
+      "sha256": "679CA17C29B069DF26B0C328BEDF8A67714E5C0976EB767180BE840C1CCE51D9"
+    },
+    {
+      "file": "scripts/Test-RegistrationStorage.ps1",
+      "sha256": "6A5CD53E2BF1C85A275F7F31D5883D0660B8CF101FD0F8C5C4CA875EFF1E23E8"
+    }
+  ],
+  "isolatedInstanceStopped": true,
+  "environmentRestored": true,
+  "cleanupChecksPassed": true
+}
