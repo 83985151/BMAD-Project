@@ -1,7 +1,7 @@
 ---
 title: 社团活动系统项目实现规则
 status: adopted
-updated: 2026-11-08
+updated: 2026-11-10
 repository: https://github.com/83985151/BMAD-Project
 repository_access: local-clone-verified
 scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接续
@@ -54,6 +54,7 @@ scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接
 
 15. 按BR-07，当前有效或候补重复报名返回已有结果，按幂等成功处理；不重复占额或重置队列，跨轮次/恢复协议等仍需确定。
 16. 按BR-08，已手动关闭且未取消活动的合法重复关闭返回“已关闭”，按幂等成功处理；不重新开放，不擅定其他状态转换资格。
+17. 按BR-09，账号只使用ACTIVE/DISABLED；仅ADMIN可管理，禁止自停用及停用最后一名有效ADMIN；停用事务提交后撤销目标账号全部Session，事务回滚不得撤销；旧Session的GET和携带旧CSRF token的受保护POST均返回401，重新启用不恢复旧Session；登录/停用并发不得留下可用Session。首版使用进程内SessionRegistry，不增加数据库迁移或session_version。
 
 ## 5. 接口与时间提案
 
@@ -69,7 +70,7 @@ A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评�
 
 ## 7. 仍需补齐
 
-MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后续PR评审/合并与组员同步、登录实现与账号、Q-06生命周期、Q-11/12停用、Q-13排序、Q-15导出、Q-16异常动作、NFR测试条件仍需补齐。六项业务规则不重复询问。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`，基础工程已有提交 c94b37d及已关闭的PR #2；本轮文档接续未执行commit或push。
+MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后续PR评审/合并与组员同步、Q-06生命周期、Q-11社团停用、Q-13排序、Q-15导出、Q-16异常动作、NFR测试条件仍需补齐；Q-12账号状态规则已由BR-09确认，待Story 1.4实现和验证。六项业务规则不重复询问。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`，基础工程已有提交 c94b37d及已关闭的PR #2；Q-12文档同步已提交至PR #14分支，等待B复核。
 
 ## 8. Git 协作入口
 
@@ -99,7 +100,11 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 
 ## Story 1.2 身份与授权基础设施（2026-11-09）
 
-维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Q-12 旧 Session 撤销时机仍未决定，因此既有 Session 中的账号状态不会在本故事中即时复查。
+维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 当时未决定旧 Session 撤销时机；该问题已由 2026-11-10 的 BR-09 收敛，具体撤销策略由 Story 1.4 实现，不回写 Story 1.2 的历史实现范围。
+
+## Story 1.4 账号状态管理规则（2026-11-10）
+
+维护人：A。Q-12 已由用户授权一次性收敛，并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；事务回滚不得撤销会话；旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均返回 401；登录与停用并发不得留下可用 Session；重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。上述为已确定的验收约束，代码和测试仍由 Story 1.4 完成。
 
 ## 活动锁接口接续（2026-11-08）
 
@@ -113,3 +118,10 @@ EventRegistrationAccess只加入调用方非只读READ_COMMITTED事务；同时�
 维护人：谭园园（角色B）。A已明确确认我负责Story1.3/P1，具体业务规则见 [社团契约](docs/design/club-management-contract.md)。Q-11不再是待决业务项，其他故事及Q-12不自动关闭。负责人角色沿用CLUB_MANAGER，不新增ORGANIZER，不迁移角色，保留用户ID/密码/状态。
 
 C的V4已进入main；V5已核对无编号冲突并移入默认迁移链，不开启乱序。旧活动非空库先拒绝，长期开发库本轮不升级。归属每次从数据库读取，不写Session。管理员内部存储方法不能代替A的统一授权；对活动操作必须结合A的资源范围校验、活动锁及社团状态锁。停用只禁新业务/负责人写，保留既有读、合规学生取消及符合活动规则的递补，不用社团停用直接改写报名/活动状态。页面/API已沿用A本地接入的统一身份与授权组件；真实验证和C评审以本轮记录为准，不能据此声称A已远程合并。
+
+## 2026-11-10：报名生命周期最小识别
+
+维护人：谭园园（角色B）。我在本轮采用PENDING_REVIEW、REJECTED、PUBLISHED、CANCELLED四个代码，A/C本轮核对仍待。报名提交/重试构造C事实前使用EventLifecycle.cancelledForRegistration()：仅PUBLISHED为false、CANCELLED为true；其余状态抛内部异常停止该入口处理，不默认开放。false不能替代关闭、服务器截止、社团状态及请求前置条件判断；合法同轮只读重试与新增/重报分开。学生取消/递补及名单不套用新增门禁。完整草稿/结束/重提仍属Q-06剩余项。详见 [生命周期接入说明](docs/design/event-lifecycle-contract.md)，不修改C生产逻辑、不回写迁移。
+
+
+Q-11来源补记：PR11中A已明确社团软停用规则，C随后核对B的0b3875f82045cb8af918e4fa5a2d05bd05658e0d并同意文档合并。因此旧章节的Q-11待确认描述仅作历史记录；以生命周期接入说明的确认溯源及报名契约末尾补充为准。Q-06剩余问题仍未关闭；Q-12账号会话已由PR14的BR-09确认，Story1.4仍待实现验证。
