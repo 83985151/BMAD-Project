@@ -15,6 +15,8 @@ import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
+import org.springframework.boot.web.servlet.ServletListenerRegistrationBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 
 @Configuration
 public class SecurityConfig {
@@ -54,5 +56,12 @@ public class SecurityConfig {
 
     @Bean
     SessionRegistry sessionRegistry() { return new SessionRegistryImpl(); }
+
+    @Bean
+    @ConditionalOnBean(SessionRevocationService.class)
+    ServletListenerRegistrationBean<SessionRegistryCleanupListener> sessionRegistryCleanupListener(
+            SessionRevocationService sessions) {
+        return new ServletListenerRegistrationBean<>(new SessionRegistryCleanupListener(sessions));
+    }
 
 }

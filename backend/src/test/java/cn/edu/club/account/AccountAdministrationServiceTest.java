@@ -10,6 +10,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @ExtendWith(MockitoExtension.class)
 class AccountAdministrationServiceTest {
@@ -38,5 +40,27 @@ class AccountAdministrationServiceTest {
         admin(); when(accounts.findById(3)).thenReturn(Optional.of(record(3,"STUDENT","ACTIVE")));
         var result=service.changeStatus(3,"DISABLED");
         verify(accounts).updateStatus(3,"DISABLED"); assertEquals("3",result.userId()); assertEquals("STUDENT",result.role()); assertEquals("DISABLED",result.accountStatus());
+    }
+
+    @Test void revokesSessionsOnlyAfterCommit() {
+        admin(); when(accounts.findById(3)).thenReturn(Optional.of(record(3,"STUDENT","ACTIVE")));
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            service.changeStatus(3,"DISABLED");
+            verify(sessions,never()).revokeAll(3);
+            TransactionSynchronizationManager.getSynchronizations().forEach(TransactionSynchronization::afterCommit);
+            verify(sessions).revokeAll(3);
+        } finally { TransactionSynchronizationManager.clearSynchronization(); }
+    }
+
+    @Test void rollbackDoesNotRevokeSessions() {
+        admin(); when(accounts.findById(3)).thenReturn(Optional.of(record(3,"STUDENT","ACTIVE")));
+        TransactionSynchronizationManager.initSynchronization();
+        try {
+            service.changeStatus(3,"DISABLED");
+            TransactionSynchronizationManager.getSynchronizations().forEach(
+                    synchronization -> synchronization.afterCompletion(TransactionSynchronization.STATUS_ROLLED_BACK));
+            verify(sessions,never()).revokeAll(3);
+        } finally { TransactionSynchronizationManager.clearSynchronization(); }
     }
 }

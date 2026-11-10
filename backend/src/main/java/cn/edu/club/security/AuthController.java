@@ -69,10 +69,30 @@ public class AuthController {
         csrfTokens.saveToken(null, httpRequest, httpResponse);
         contexts.saveContext(context, httpRequest, httpResponse);
         AuthenticatedUser user=(AuthenticatedUser) authentication.getPrincipal();
-        var sessionService=sessions.getIfAvailable(); if (sessionService != null) sessionService.register(httpRequest.getSession(false).getId(), user);
-        if (sessionService != null && !accounts.isActive(user.userId())) { sessionService.revokeAll(user.userId()); httpRequest.getSession(false).invalidate(); SecurityContextHolder.clearContext(); return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS")); }
+        var sessionService = sessions.getIfAvailable();
+        if (sessionService != null) sessionService.register(httpRequest.getSession(false).getId(), user);
+        try {
+            if (sessionService != null && !accounts.isActive(user.userId())) {
+                cleanupFailedLogin(httpRequest, httpResponse, sessionService);
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS"));
+            }
+        } catch (RuntimeException ex) {
+            cleanupFailedLogin(httpRequest, httpResponse, sessionService);
+            throw ex;
+        }
         return ResponseEntity.ok(currentUsers.requireCurrentUser());
 }
+
+    private void cleanupFailedLogin(HttpServletRequest request, HttpServletResponse response,
+                                    SessionRevocationService sessionService) {
+        SecurityContextHolder.clearContext();
+        csrfTokens.saveToken(null, request, response);
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            sessionService.remove(session.getId());
+            session.invalidate();
+        }
+    }
     @GetMapping("/me")
     public CurrentUser me() { return currentUsers.requireCurrentUser(); }
 

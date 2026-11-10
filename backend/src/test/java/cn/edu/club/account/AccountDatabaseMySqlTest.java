@@ -5,6 +5,9 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.concurrent.*;
+import cn.edu.club.security.*;
+import static org.mockito.Mockito.*;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -21,6 +24,8 @@ class AccountDatabaseMySqlTest {
     static JdbcTemplate jdbc;
     static Flyway flyway;
     static DevelopmentAccounts accounts;
+    static DriverManagerDataSource dataSource;
+    static DataSourceTransactionManager transactionManager;
     static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     String student, manager, admin;
 
@@ -29,15 +34,16 @@ class AccountDatabaseMySqlTest {
         if (url == null || !url.matches("jdbc:mysql://127\\.0\\.0\\.1:[0-9]+/b_login_db_[0-9a-f]{12}\\?.*")) {
             throw new IllegalArgumentException("仅允许本机隔离账号测试库");
         }
-        DriverManagerDataSource ds = new DriverManagerDataSource(url,
+        dataSource = new DriverManagerDataSource(url,
             System.getenv("ACCOUNT_DATABASE_TEST_USER"),System.getenv("ACCOUNT_DATABASE_TEST_PASSWORD"));
-        jdbc = new JdbcTemplate(ds);
+        transactionManager = new DataSourceTransactionManager(dataSource);
+        jdbc = new JdbcTemplate(dataSource);
         assertTrue(jdbc.queryForObject("SELECT VERSION()", String.class).startsWith("8.4."));
-        Flyway.configure().dataSource(ds).target("1").load().migrate();
+        Flyway.configure().dataSource(dataSource).target("1").load().migrate();
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='app_user'", Integer.class));
-        flyway = Flyway.configure().dataSource(ds).load();
+        flyway = Flyway.configure().dataSource(dataSource).load();
         flyway.migrate();
-        accounts = new DevelopmentAccounts(jdbc, new TransactionTemplate(new DataSourceTransactionManager(ds)));
+        accounts = new DevelopmentAccounts(jdbc, new TransactionTemplate(transactionManager));
     }
 
     @BeforeEach void clearAndChoosePrivatePasswords() {
@@ -143,5 +149,42 @@ class AccountDatabaseMySqlTest {
             }
             return null;
         });
+    }
+
+    @Test void concurrentAdministratorsCannotDisableEveryAdministrator() throws Exception {
+        seed();
+        jdbc.update("INSERT INTO app_user(username,password_hash,role_code) VALUES ('second_admin',?,'ADMIN')", encoder.encode(password()));
+        long first = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='dev_admin'", Long.class);
+        long second = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='second_admin'", Long.class);
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> firstAttempt = executor.submit(() -> disableAsOtherAdministrator(first, second, barrier));
+            Future<?> secondAttempt = executor.submit(() -> disableAsOtherAdministrator(second, first, barrier));
+            awaitAttempt(firstAttempt);
+            awaitAttempt(secondAttempt);
+        } finally {
+            executor.shutdownNow();
+        }
+        assertTrue(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM app_user WHERE role_code='ADMIN' AND account_status='ACTIVE'", Integer.class) >= 1);
+    }
+
+    private static void disableAsOtherAdministrator(long targetId, long actorId, CyclicBarrier barrier) {
+        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            try { barrier.await(10, TimeUnit.SECONDS); }
+            catch (Exception ex) { throw new IllegalStateException(ex); }
+            AccessAuthorizer access = mock(AccessAuthorizer.class);
+            when(access.requireRole(UserRole.ADMIN)).thenReturn(new CurrentUser(actorId, "admin", UserRole.ADMIN, AccountStatus.ACTIVE));
+            new AccountAdministrationService(new AccountRepository(new JdbcTemplate(dataSource)), access,
+                    mock(SessionRevocationService.class)).changeStatus(targetId, "DISABLED");
+        });
+    }
+
+    private static void awaitAttempt(Future<?> attempt) throws Exception {
+        try { attempt.get(20, TimeUnit.SECONDS); }
+        catch (ExecutionException expectedConflictOrDeadlock) {
+            assertNotNull(expectedConflictOrDeadlock.getCause());
+        }
     }
 }

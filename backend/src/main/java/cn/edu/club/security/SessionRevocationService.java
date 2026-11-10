@@ -1,6 +1,5 @@
 package cn.edu.club.security;
 
-import java.util.Objects;
 import org.springframework.security.core.session.SessionInformation;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.stereotype.Service;
