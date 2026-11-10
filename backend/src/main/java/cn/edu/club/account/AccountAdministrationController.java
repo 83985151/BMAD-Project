@@ -11,6 +11,6 @@ public class AccountAdministrationController {
     private final AccountAdministrationService service;
     public AccountAdministrationController(AccountAdministrationService service) { this.service=service; }
     @GetMapping public List<AccountAdministrationService.AccountView> list() { return service.list(); }
-    @PatchMapping("/{userId}/status") public ResponseEntity<AccountAdministrationService.AccountView> update(@PathVariable long userId, @Valid @RequestBody StatusRequest request) { return ResponseEntity.ok(service.changeStatus(userId, request.accountStatus())); }
+    @PatchMapping("/{userId}/status") public ResponseEntity<AccountAdministrationService.AccountView> update(@PathVariable("userId") long userId, @Valid @RequestBody StatusRequest request) { return ResponseEntity.ok(service.changeStatus(userId, request.accountStatus())); }
     public record StatusRequest(@NotBlank String accountStatus) {}
 }
