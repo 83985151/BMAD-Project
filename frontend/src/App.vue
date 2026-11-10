@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import ClubManagement from './components/ClubManagement.vue'
+import EventCreation from './components/EventCreation.vue'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
@@ -17,18 +18,18 @@ async function clubRequest(url, options = {}) {
     let body = {}; try { body = await r.json() } catch {}
     if (r.status === 401) {
       identity.value = null; csrf = ''; error.value = authFailureMessage(401)
-      throw new Error(error.value)
+      throw Object.assign(new Error(error.value), { status: 401 })
     }
     if (r.status === 403) {
       const me = await fetch('/api/auth/me')
       if (me.status === 401) {
         identity.value = null; csrf = ''; error.value = authFailureMessage(401)
-        throw new Error(error.value)
+        throw Object.assign(new Error(error.value), { status: 401 })
       }
       if (me.ok) { csrf = ''; await loadCsrf() }
-      throw new Error(body.message || authFailureMessage(403))
+      throw Object.assign(new Error(body.message || authFailureMessage(403)), { status: 403 })
     }
-    throw new Error(body.message || '社团操作失败，请稍后重试。')
+    const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.fieldErrors = body.fieldErrors || {}; throw failure
   }
   return r.status === 204 ? null : r.json()
 }
@@ -55,6 +56,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
       <nav aria-label="当前角色菜单"><a href="#account-status">账号与身份</a><span>当前权限：{{ roleLabel(identity.role) }}</span></nav>
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
+    <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>

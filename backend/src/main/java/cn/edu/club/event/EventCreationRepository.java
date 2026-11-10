@@ -1,0 +1,49 @@
+package cn.edu.club.event;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class EventCreationRepository {
+    private final JdbcTemplate jdbc;
+    public EventCreationRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
+    public record Event(long eventId, long clubId, String title, String content, String location,
+                        Instant startsAt, Instant deadline, int capacity, Instant createdAt,
+                        String lifecycle, boolean registrationClosed, String publicCancellationReason) {}
+    private static final String SELECT = "SELECT event_id,club_id,title,content,location,starts_at,deadline,capacity,created_at,lifecycle,registration_closed,public_cancellation_reason FROM club_event";
+    public long insert(long clubId, EventCreationInput input, Instant now) {
+        var key = new GeneratedKeyHolder();
+        jdbc.update(connection -> {
+            var statement = connection.prepareStatement("INSERT INTO club_event(club_id,title,content,location,starts_at,deadline,capacity,created_at,lifecycle,registration_closed,public_cancellation_reason) VALUES (?,?,?,?,?,?,?,?,'PENDING_REVIEW',FALSE,NULL)", Statement.RETURN_GENERATED_KEYS);
+            statement.setLong(1, clubId); statement.setString(2, input.title());
+            statement.setString(3, input.content()); statement.setString(4, input.location());
+            statement.setObject(5, LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC));
+            statement.setObject(6, LocalDateTime.ofInstant(input.deadline(), ZoneOffset.UTC));
+            statement.setInt(7, input.capacity()); statement.setObject(8, LocalDateTime.ofInstant(now, ZoneOffset.UTC));
+            return statement;
+        }, key);
+        return key.getKey().longValue();
+    }
+    public Optional<Event> find(long eventId, long clubId) {
+        return jdbc.query(SELECT + " WHERE event_id=? AND club_id=?", this::map, eventId, clubId).stream().findFirst();
+    }
+    public List<Event> list(long clubId) { return jdbc.query(SELECT + " WHERE club_id=? ORDER BY event_id DESC", this::map, clubId); }
+    private Event map(ResultSet rs, int row) throws SQLException {
+        return new Event(rs.getLong("event_id"), rs.getLong("club_id"), rs.getString("title"), rs.getString("content"),
+            rs.getString("location"), instant(rs,"starts_at"), instant(rs,"deadline"), rs.getInt("capacity"),
+            instant(rs,"created_at"), rs.getString("lifecycle"), rs.getBoolean("registration_closed"), rs.getString("public_cancellation_reason"));
+    }
+    private static Instant instant(ResultSet rs, String name) throws SQLException {
+        LocalDateTime value = rs.getObject(name, LocalDateTime.class);
+        return value == null ? null : value.toInstant(ZoneOffset.UTC);
+    }
+}

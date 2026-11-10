@@ -1,0 +1,112 @@
+// @vitest-environment jsdom
+import { afterEach, expect, test, vi } from 'vitest'
+import { mount, flushPromises } from '@vue/test-utils'
+import { nextTick } from 'vue'
+import EventCreation from './EventCreation.vue'
+const event = { eventId:'9007199254740993', clubId:'9007199254740995', title:'活动', content:'<script>literal</script>', location:'地点', capacity:3, deadline:'2030-01-02T00:00:00Z', startsAt:'2030-01-03T00:00:00Z', createdAt:'2030-01-01T00:00:00Z', lifecycle:'PENDING_REVIEW' }
+async function fill(w) {
+ for(const [field,value] of Object.entries({title:' 活动 ',content:'内容',location:' 地点 ',capacity:'3',deadline:'2030-01-02T08:00:00',startsAt:'2030-01-03T08:00:00'})) await w.get(`[name="${field}"]`).setValue(value)
+}
+test('submits only allowed fields, displays pending, refreshes and re-reads exact string ID',async()=>{
+ const request=vi.fn(async(url,options)=>options?.method?event:url.endsWith(event.eventId)?event:[event])
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
+ const body=JSON.parse(request.mock.calls.find(([,o])=>o?.method)[1].body)
+ expect(Object.keys(body).sort()).toEqual(['capacity','content','deadline','location','startsAt','title']);expect(body.title).toBe('活动');expect(body.capacity).toBe(3)
+ expect(w.text()).toContain('已提交，状态：待审核');expect(w.get('article').text()).toContain(event.eventId)
+ expect(w.get('article').find('script').exists()).toBe(false)
+ await w.findAll('li button')[0].trigger('click');await flushPromises();expect(request).toHaveBeenLastCalledWith('/api/manager/events/'+event.eventId)
+ w.unmount();const refreshed=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();expect(refreshed.text()).toContain(event.eventId)
+})
+test('invalid fields stop POST and Unicode character limits permit emoji',async()=>{
+ const request=vi.fn().mockResolvedValue([]);const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.get('form').trigger('submit');await flushPromises()
+ expect(request).toHaveBeenCalledTimes(1);expect(w.text()).toContain('必填')
+ await fill(w);await w.get('[name="title"]').setValue('😀'.repeat(101));await w.get('form').trigger('submit');await flushPromises();expect(request).toHaveBeenCalledTimes(1)
+ await w.get('[name="title"]').setValue('\u0085'+'😀'.repeat(100)+'\u0085');await w.get('[name="capacity"]').setValue('1.5');await w.get('form').trigger('submit');await flushPromises();expect(request).toHaveBeenCalledTimes(1)
+})
+test('server field rejection preserves all input',async()=>{
+ const request=vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(Object.assign(new Error('截止无效'),{status:400,fieldErrors:{deadline:'必须晚于服务器时间'}}))
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
+ expect(w.get('[name="title"]').element.value).toBe(' 活动 ');expect(w.text()).toContain('必须晚于服务器时间');expect(w.text()).not.toContain('已提交')
+})
+test.each([undefined,500])('unknown %s prevents double submission and requires result check before new cleared form',async(status)=>{
+ const request=vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(Object.assign(new Error('offline'),{status})).mockResolvedValue([event])
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
+ expect(w.text()).toContain('提交结果未知');await w.get('form').trigger('submit');await flushPromises();expect(request.mock.calls.filter(([,o])=>o?.method)).toHaveLength(1)
+ await w.findAll('button').find(b=>b.text().includes('检查／刷新')).trigger('click');await flushPromises();expect(w.text()).toContain(event.eventId)
+ await w.findAll('button').find(b=>b.text().includes('开始填写另一项')).trigger('click');expect(w.get('[name="title"]').element.value).toBe('');expect(request.mock.calls.filter(([,o])=>o?.method)).toHaveLength(1)
+})
+test('pending submission disables duplicate writes and successful response survives failed list refresh',async()=>{
+ let finish;const request=vi.fn().mockResolvedValueOnce([]).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve})).mockRejectedValueOnce(new Error('list offline'))
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');expect(w.text()).toContain('提交中')
+ await w.get('form').trigger('submit');expect(request.mock.calls.filter(([,o])=>o?.method)).toHaveLength(1);finish(event);await flushPromises()
+ expect(w.text()).toContain('已提交，状态：待审核');expect(w.text()).toContain('list offline');expect(w.text()).not.toContain('提交结果未知')
+})
+test('loading, empty and failed current club lists remain distinct',async()=>{
+ const w=mount(EventCreation,{props:{userId:'7',request:()=>new Promise(()=>{})}});await nextTick();expect(w.text()).toContain('读取中');expect(w.text()).not.toContain('暂无活动');w.unmount()
+ const failed=mount(EventCreation,{props:{userId:'7',request:vi.fn().mockRejectedValue(new Error('归属不存在'))}});await flushPromises();expect(failed.text()).toContain('归属不存在');expect(failed.text()).not.toContain('暂无活动')
+ const empty=mount(EventCreation,{props:{userId:'7',request:vi.fn().mockResolvedValue([])}});await flushPromises();expect(empty.text()).toContain('暂无活动')
+})
+
+afterEach(() => { sessionStorage.clear(); vi.useRealTimers(); document.body.innerHTML = '' })
+const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
+const button = (w, text) => w.findAll('button').find(b => b.text().includes(text))
+test('superseded detail responses cannot replace latest selection', async () => {
+ const one = deferred(), two = deferred(), second = {...event,eventId:'2',title:'第二项'}
+ const request = vi.fn(url => url.endsWith('/events') ? Promise.resolve([event,second]) : url.endsWith('/2') ? two.promise : one.promise)
+ const w = mount(EventCreation,{props:{userId:'7',request}}); await flushPromises()
+ await w.findAll('li button')[0].trigger('click'); await w.findAll('li button')[1].trigger('click')
+ two.resolve(second); await flushPromises(); one.resolve(event); await flushPromises()
+ expect(w.get('article').text()).toContain('第二项'); expect(w.get('article').text()).not.toContain(event.eventId)
+})
+test.each(['failure','changed'])('reload %s clears former club results and ignores pending former detail',async mode=>{
+ const detail = deferred(), reload = deferred(); let lists = 0
+ const request = vi.fn(url => url.endsWith('/events') ? (++lists===1 ? Promise.resolve([event]) : reload.promise) : detail.promise)
+ const w = mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.find('li button').trigger('click')
+ await button(w,'检查／刷新').trigger('click');expect(w.findAll('li')).toHaveLength(0)
+ if(mode==='failure')reload.reject(new Error('归属已失效'));else reload.resolve([{...event,eventId:'2',clubId:'other',title:'新社团'}])
+ await flushPromises();detail.resolve(event);await flushPromises()
+ expect(w.find('article').exists()).toBe(false);expect(w.text()).not.toContain(event.eventId)
+})
+test('pre-submission list response cannot authorize a later unknown result',async()=>{
+ const oldList=deferred(),post=deferred();let lists=0
+ const request=vi.fn((url,options)=>options?.method?post.promise:(++lists===1?oldList.promise:Promise.resolve([event])))
+ const w=mount(EventCreation,{props:{userId:'7',request}});await fill(w);await w.get('form').trigger('submit')
+ post.reject(new Error('offline'));await flushPromises();oldList.resolve([event]);await flushPromises()
+ expect(w.text()).toContain('提交结果未知');expect(button(w,'开始填写另一项')).toBeUndefined();expect(w.findAll('li')).toHaveLength(0)
+ await button(w,'检查／刷新').trigger('click');await flushPromises();expect(button(w,'开始填写另一项')).toBeDefined()
+})
+test('pending marker survives re-entry, is user-scoped, stores no fields and never replays POST',async()=>{
+ const post=deferred();const request=vi.fn((url,o)=>o?.method?post.promise:Promise.resolve([event]))
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit')
+ expect(sessionStorage.getItem('event-creation-submission:7')).toBe('pending');expect(sessionStorage.length).toBe(1)
+ w.unmount();await flushPromises();const check=deferred();const recovery=vi.fn(()=>check.promise)
+ const reentered=mount(EventCreation,{props:{userId:'7',request:recovery}});await nextTick()
+ expect(reentered.text()).toContain('提交结果未知');expect(button(reentered,'开始填写另一项')).toBeUndefined()
+ await reentered.get('form').trigger('submit');expect(recovery).toHaveBeenCalledTimes(1)
+ check.resolve([event]);await flushPromises();expect(button(reentered,'开始填写另一项')).toBeDefined()
+ const other=mount(EventCreation,{props:{userId:'8',request:vi.fn().mockResolvedValue([])}});await flushPromises();expect(other.text()).not.toContain('提交结果未知')
+ expect(request.mock.calls.filter(([,o])=>o?.method)).toHaveLength(1)
+})
+test('bounded pending timeout aborts request, retains unknown marker and ignores late success',async()=>{
+ vi.useFakeTimers();const post=deferred();const request=vi.fn((url,o)=>o?.method?post.promise:Promise.resolve([]))
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit')
+ const options=request.mock.calls.find(([,o])=>o?.method)[1];expect(options.signal.aborted).toBe(false)
+ await vi.advanceTimersByTimeAsync(15000);await flushPromises();expect(options.signal.aborted).toBe(true)
+ expect(w.text()).toContain('提交结果未知');expect(w.text()).not.toContain('提交中');expect(sessionStorage.getItem('event-creation-submission:7')).toBe('unknown')
+ post.resolve(event);await flushPromises();expect(w.text()).not.toContain('已提交，状态');expect(request.mock.calls.filter(([,o])=>o?.method)).toHaveLength(1)
+})
+test('links field errors to inputs and focuses the first invalid input',async()=>{
+ const w=mount(EventCreation,{attachTo:document.body,props:{userId:'7',request:vi.fn().mockResolvedValue([])}});await flushPromises();await w.get('form').trigger('submit');await nextTick()
+ const input=w.get('[name="title"]');expect(input.attributes('aria-invalid')).toBe('true')
+ expect(input.attributes('aria-describedby')).toBe('event-title-error');expect(w.get('#event-title-error').text()).toContain('必填');expect(document.activeElement).toBe(input.element);w.unmount()
+})
+test.each(['UTC','America/Los_Angeles'])('Beijing payload and visible time remain fixed under device TZ %s',async tz=>{
+ const previous=process.env.TZ;process.env.TZ=tz
+ try{
+  const request=vi.fn(async(url,o)=>o?.method?event:url.endsWith(event.eventId)?event:[event]);const w=mount(EventCreation,{props:{userId:'7',request}})
+  await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
+  const sent=JSON.parse(request.mock.calls.find(([,o])=>o?.method)[1].body)
+  expect(sent.deadline).toBe('2030-01-02T00:00:00.000Z');expect(sent.startsAt).toBe('2030-01-03T00:00:00.000Z')
+  expect(w.get('article').text()).toContain('北京时间');expect(w.get('article').text()).toContain('2030/01/02 08:00:00');w.unmount()
+ }finally{if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
+})

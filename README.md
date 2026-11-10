@@ -200,3 +200,49 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 ```
 
 本轮28项HTTP检查通过，包含社团停用后账号、活动、报名及历史保留；证据见 `docs/verification/club-management-http-checks.json`。前端20项交互/身份测试全部通过，生产构建通过。完整活动、报名功能及NFR不在本故事验收范围，C正式评审仍待。
+
+
+## 负责人创建活动（Story 2.1，本地待评审）
+
+我（B）增加负责人创建入口及 `POST /api/manager/events`、`GET /api/manager/events` 和
+`GET /api/manager/events/{eventId}`。身份沿用真实 Session，写入须带 CSRF；当前社团每次从数据库读取，
+未分配返回隐藏资源404，停用社团拒绝创建409但保留读取。管理员仍使用原有社团管理入口。
+新活动固定为 `PENDING_REVIEW`、未关闭、无公开取消原因；创建不等于发布。
+
+创建请求只接受 `title`、`content`、`location`、`capacity`、`deadline`、`startsAt`。
+标题/地点去首尾Unicode空白后为1–100/1–200字符，内容为非空白纯文本1–5000字符；
+长度按Unicode码点计数。容量为1–2147483647的JSON整数，不接受数字字符串或小数。
+时间须带时区偏移的ISO-8601，保存UTC毫秒；取得负责人/归属/社团锁后读取服务器时间，
+统一截断毫秒后要求 `now < deadline < startsAt`。对外ID均为字符串；非法字段400带 `fieldErrors`。
+请求夹带身份、社团、目标状态或额外字段会明确拒绝。
+
+页面保留校验失败的输入。网络中断或服务端5xx时提示提交结果未知，禁止自动重放；先检查本社团创建结果，
+必要时请管理员核实，勿重复提交同一活动。刷新后可从本社团列表重新取得活动ID并授权读取。
+界面只把内容作为文本显示，不执行其中的HTML。
+
+V6仅追加当前故事字段，已有最小活动行的未知字段保留NULL，不补造历史或自动发布。
+V1–V5不变；本分支依赖PR #15，不能提前独立合并。本轮不升级日常开发数据库。
+
+隔离验证（PowerShell；MySQLHome指向已有MySQL 8.4二进制目录）：
+
+```powershell
+./scripts/Test-EventCreation.ps1 -MySqlHome '本机MySQL8.4目录'
+mvn.cmd --batch-mode --no-transfer-progress -gs tools/maven-central-settings.xml -s tools/maven-central-settings.xml -f backend/pom.xml package
+./scripts/Test-EventCreationHttp.ps1 -MySqlHome '本机MySQL8.4目录'
+```
+
+第一个脚本新建独立数据目录/随机凭据测试V1–V6、回滚、实际InnoDB锁等待、归属和停用并发，
+只执行活动创建测试组；第二个脚本先按项目Maven配置打包当前源码，再使用新隔离库检查真实Session HTTP，并记录源码、JAR哈希及Git修订。
+两者仅停止本脚本创建的进程，脱敏结果在各自忽略目录的summary JSON中。
+前端在依赖齐全时运行 `npm test` 和 `npm run build`；锁文件不需改变。
+实际结果与已修复的验证问题见 [活动创建验证记录](docs/verification/event-creation-checks.md)。
+尚待C正式评审及A/C对新增限制的核对，不把本地验证记为团队批准或done。
+
+
+### 活动创建评审修复接续
+
+活动表单按北京时间（Asia/Shanghai，UTC+08:00）解释输入和显示结果，与设备时区无关，后端仍保存UTC毫秒。
+提交前仅按当前用户在sessionStorage写入pending/unknown标记，不保存表单或任何凭据；刷新或重新进入后，
+先重新检查创建结果，绝不重放POST。等待提交超过15秒会中止客户端等待并提示结果未知，不能据此认定服务端未保存。
+较早返回的列表/详情不覆盖新选择，归属读取失败清除旧结果；字段错误关联输入并聚焦首个错误。
+修复后的针对性验证及与首轮记录的差别见验证文档末尾；完整回归由后续复核单独执行。

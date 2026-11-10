@@ -1,0 +1,160 @@
+﻿param([Parameter(Mandatory)][string]$MySqlHome)
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'Local-Dev.Common.ps1')
+$repoRoot=(Get-LocalDevPaths).Repo
+Push-Location $repoRoot
+try {
+$reviewRoot=(Get-Location).Path
+$proof=Join-Path $reviewRoot ('.local/event-http-tests/'+[guid]::NewGuid().ToString('N'))
+[void](New-Item -ItemType Directory -Path $proof -Force)
+function FreePort { $l=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);try{$l.Start();return $l.LocalEndpoint.Port}finally{$l.Stop()} }
+# Always build this working source tree; never trust a previously present JAR.
+function SourceManifest {
+ $files = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'backend/src/main') -Recurse -File) + @(Get-Item -LiteralPath (Join-Path $repoRoot 'backend/pom.xml'))
+ @($files | Sort-Object FullName | ForEach-Object { [pscustomobject]@{path=[IO.Path]::GetRelativePath($repoRoot,$_.FullName).Replace('\','/');sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} })
+}
+$sourceFiles = SourceManifest
+$sourceManifest = $sourceFiles | ConvertTo-Json -Compress
+$settings = Join-Path $repoRoot 'tools/maven-central-settings.xml'
+& mvn.cmd --batch-mode --no-transfer-progress -gs $settings -s $settings -f (Join-Path $repoRoot 'backend/pom.xml') -DskipTests package *> (Join-Path $proof 'build.log')
+if($LASTEXITCODE -ne 0){throw '当前源码打包失败；不会使用旧JAR，诊断保留在本次隔离日志。'}
+if((SourceManifest | ConvertTo-Json -Compress) -ne $sourceManifest){throw '源码在打包期间改变，请重新运行验证。'}
+$jar = Join-Path $repoRoot 'backend/target/club-event-api-0.1.0-SNAPSHOT.jar'
+$artifactHash = (Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
+$sourceHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($sourceManifest)))
+$gitDirArgument = '--git-dir=' + (Join-Path $repoRoot '.git')
+$revision = (& git $gitDirArgument "--work-tree=$repoRoot" rev-parse HEAD).Trim()
+if($LASTEXITCODE -ne 0){throw '无法记录验证修订版本。'}
+$dbPort=FreePort;$apiPort=FreePort
+$MySqlHome=(Resolve-Path -LiteralPath $MySqlHome).Path
+$credentialSet='event-http-'+[guid]::NewGuid().ToString('N').Substring(0,24)
+$mysqlVersion=Invoke-PrivateNative -Executable (Join-Path $MySqlHome 'bin/mysqld.exe') -Arguments @('--no-defaults','--version')
+if($mysqlVersion.ExitCode -ne 0 -or $mysqlVersion.Out -notmatch '8[.]4[.]'){throw '需要MySQL8.4程序目录'}
+$data=Join-Path $proof 'data';$config=Join-Path $proof 'my.ini'
+if(Test-Path -LiteralPath $data){throw 'Review database exists; refuse reuse without inspection'}
+@"
+[mysqld]
+basedir="$($mysqlHome.Replace('\','/'))"
+datadir="$($data.Replace('\','/'))"
+port=$dbPort
+bind-address=127.0.0.1
+mysqlx=OFF
+log-error="$((Join-Path $proof 'mysql.log').Replace('\','/'))"
+"@ | Set-Content -LiteralPath $config -Encoding utf8
+$runtime=[pscustomobject]@{Home=$mysqlHome;Port=$dbPort}
+$mysql=$null;$backend=$null;$rootSecret=New-LocalPassword;$appSecret=New-LocalPassword
+$prior=@{};foreach($key in @('DB_URL','DB_USERNAME','DB_PASSWORD','MYSQL_PWD')){$prior[$key]=[Environment]::GetEnvironmentVariable($key,'Process')}
+$checks=[Collections.Generic.List[object]]::new()
+function Check([string]$Name,[bool]$Ok){$checks.Add([pscustomobject]@{name=$Name;passed=$Ok});if(-not $Ok){throw "Check failed: $Name"};Write-Host "PASS: $Name"}
+try{
+ $env:MYSQL_PWD=$null
+ $init=Invoke-PrivateNative -Executable (Join-Path $mysqlHome 'bin/mysqld.exe') -Arguments @("--defaults-file=$config",'--initialize-insecure')
+ if($init.ExitCode -ne 0){throw 'Review MySQL initialization failed'}
+ $mysql=Start-Process -FilePath (Join-Path $mysqlHome 'bin/mysqld.exe') -ArgumentList @("--defaults-file=`"$config`"") -WindowStyle Hidden -PassThru
+ for($i=0;$i -lt 100 -and -not (Test-LocalPort $dbPort);$i++){Start-Sleep -Milliseconds 200}
+ $actual=Invoke-LocalSql $runtime 'root' '' 'SELECT @@datadir;'
+ if([IO.Path]::GetFullPath($actual).TrimEnd('\','/') -ne [IO.Path]::GetFullPath($data).TrimEnd('\','/')){throw 'Review datadir mismatch'}
+ [void](Invoke-LocalSql $runtime 'root' '' "ALTER USER 'root'@'localhost' IDENTIFIED BY '$rootSecret'; CREATE DATABASE club_events; CREATE USER 'club_dev'@'127.0.0.1' IDENTIFIED BY '$appSecret'; GRANT ALL ON club_events.* TO 'club_dev'@'127.0.0.1';")
+ $env:DB_URL="jdbc:mysql://127.0.0.1:$dbPort/club_events?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true";$env:DB_USERNAME='club_dev';$env:DB_PASSWORD=$appSecret
+ ./scripts/Initialize-DevAccounts.ps1 -SkipBuild -GeneratePasswords -CredentialSet $credentialSet *> (Join-Path $proof 'initialize.log')
+ [void](Invoke-LocalSql $runtime 'club_dev' $appSecret "USE club_events; UPDATE app_user SET user_id=9007199254740993 WHERE username='dev_student';")
+ $javaInfo=Invoke-PrivateNative -Executable (Get-Command java.exe).Source -Arguments @('-XshowSettings:properties','-version')
+ $jdk=[regex]::Match($javaInfo.Out+$javaInfo.Error,'(?m)^\s*java[.]home\s*=\s*(.+?)\s*$').Groups[1].Value.Trim()
+ $jar=Join-Path $reviewRoot 'backend/target/club-event-api-0.1.0-SNAPSHOT.jar'
+ $tempPath=Join-Path $proof 'java-tmp';[void](New-Item -ItemType Directory -Path $tempPath -Force)
+ $backend=Start-Process -FilePath (Join-Path $jdk 'bin/java.exe') -ArgumentList @("-Djava.io.tmpdir=`"$tempPath`"","-Djdk.net.unixdomain.tmpdir=`"$tempPath`"",'-jar',"`"$jar`"","--server.port=$apiPort") -WorkingDirectory $reviewRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $proof 'backend.log') -RedirectStandardError (Join-Path $proof 'backend-error.log')
+ $base="http://127.0.0.1:$apiPort";$ready=$false
+ for($i=0;$i -lt 90;$i++){try{if((Invoke-RestMethod "$base/api/system/health" -TimeoutSec 2).status -eq 'UP'){$ready=$true;break}}catch{};if($backend.HasExited){throw 'Review backend exited'};Start-Sleep -Milliseconds 250}
+ Check 'real-database-backend-health' $ready
+ function Http([string]$Path,[string]$Method='GET',[object]$Session=$null,[hashtable]$Headers=@{},[string]$Body=''){
+  if($Session){[void]$Session.Headers.Remove('X-CSRF-TOKEN')}
+  $args=@{Uri=$base+$Path;Method=$Method;SkipHttpErrorCheck=$true;TimeoutSec=10;Headers=$Headers};if($Session){$args.WebSession=$Session};if($Body){$args.Body=$Body;$args.ContentType='application/json'};Invoke-WebRequest @args
+ }
+ $sessions=@{}
+ foreach($role in @('student','manager','admin')){
+  $session=[Microsoft.PowerShell.Commands.WebRequestSession]::new()
+  $token=((Http '/api/auth/csrf' 'GET' $session).Content|ConvertFrom-Json).token
+  $secret=Get-PlainCredential ".local/credentials/dev-accounts/$credentialSet/$role.xml"
+  $body=@{username="dev_$role";password=$secret}|ConvertTo-Json -Compress
+  $response=Http '/api/auth/login' 'POST' $session @{'X-CSRF-TOKEN'=$token} $body
+  Check "$role-real-database-login" ($response.StatusCode -eq 200)
+  $token=((Http '/api/auth/csrf' 'GET' $session).Content|ConvertFrom-Json).token
+  $sessions[$role]=@{web=$session;token=$token;identity=($response.Content|ConvertFrom-Json)}
+  $body=$null;$secret=$null
+ }
+ $admin=$sessions['admin'];$manager=$sessions['manager'];$student=$sessions['student']
+ function AsAdmin([string]$path,[string]$method='GET',[object]$payload=$null){
+  $body='';if($null -ne $payload){$body=ConvertTo-Json -InputObject $payload -Compress}
+  Http $path $method $admin.web @{'X-CSRF-TOKEN'=$admin.token} $body
+ }
+ function Count([string]$sql){[int](Invoke-LocalSql $runtime 'club_dev' $appSecret "USE club_events; $sql")}
+ Check 'migration-v1-through-v6' ((Count 'SELECT COUNT(*) FROM flyway_schema_history WHERE success=1 AND version IN (1,2,3,4,5,6);') -eq 6)
+ function AsManager([string]$path,[string]$method='GET',[object]$payload=$null){
+  $body='';if($null -ne $payload){$body=ConvertTo-Json -InputObject $payload -Compress}
+  Http $path $method $manager.web @{'X-CSRF-TOKEN'=$manager.token} $body
+ }
+ $payload=@{title='  创建活动  ';content='<script>纯文本</script>';location='  地点  ';capacity=3;deadline='2090-01-02T08:12:13.456987654+08:00';startsAt='2090-01-03T01:23:45.789123456-05:00'}
+ Check 'anonymous-read-401' ((Http '/api/manager/events').StatusCode -eq 401)
+ foreach($role in @('student','admin')){
+  $actor=$sessions[$role]
+  Check "$role-cannot-create" ((Http '/api/manager/events' 'POST' $actor.web @{'X-CSRF-TOKEN'=$actor.token} ($payload|ConvertTo-Json -Compress)).StatusCode -eq 403)
+  Check "$role-cannot-read-list" ((Http '/api/manager/events' 'GET' $actor.web).StatusCode -eq 403)
+ }
+ Check 'unassigned-manager-hidden-404' ((AsManager '/api/manager/events' 'POST' $payload).StatusCode -eq 404)
+ $first=AsAdmin '/api/admin/clubs' 'POST' @{name='Event Club A';description=''};$clubId=($first.Content|ConvertFrom-Json).clubId
+ $second=AsAdmin '/api/admin/clubs' 'POST' @{name='Event Club B';description=''};$secondId=($second.Content|ConvertFrom-Json).clubId
+ $managerId=$manager.identity.userId
+ [void](AsAdmin "/api/admin/club-managers/$managerId/membership" 'PUT' @{clubId=$clubId})
+ $noCsrf=Http '/api/manager/events' 'POST' $manager.web @{} ($payload|ConvertTo-Json -Compress)
+ Check 'csrf-required-no-write' ($noCsrf.StatusCode -eq 403 -and (Count 'SELECT COUNT(*) FROM club_event;') -eq 0)
+ foreach($extra in @('clubId','userId','role','lifecycle','registrationClosed','publicCancellationReason')){
+  $forged=$payload.Clone();$forged[$extra]='forged'
+  Check "reject-forged-$extra" ((AsManager '/api/manager/events' 'POST' $forged).StatusCode -eq 400 -and (Count 'SELECT COUNT(*) FROM club_event;') -eq 0)
+ }
+ foreach($case in @(@{field='title';value=' '},@{field='title';value=('x'*101)},@{field='content';value=' '},@{field='content';value=('x'*5001)},@{field='location';value=('x'*201)},@{field='capacity';value=0},@{field='capacity';value=-1},@{field='capacity';value=1.5},@{field='capacity';value='2'},@{field='capacity';value=2147483648},@{field='deadline';value='invalid'},@{field='deadline';value='2030-01-01T00:00:00'},@{field='deadline';value=([DateTimeOffset]::UtcNow.AddDays(-1).ToString('o'))},@{field='deadline';value=$payload.startsAt})){
+  $invalid=$payload.Clone();$invalid[$case.field]=$case.value
+  $response=AsManager '/api/manager/events' 'POST' $invalid
+  Check "invalid-$($case.field)-$($checks.Count)-no-write" ($response.StatusCode -eq 400 -and ($response.Content|ConvertFrom-Json).fieldErrors -and (Count 'SELECT COUNT(*) FROM club_event;') -eq 0)
+ }
+ $created=AsManager '/api/manager/events' 'POST' $payload;$event=$created.Content|ConvertFrom-Json;$eventId=$event.eventId
+ Check 'created-pending-open-string-ids' ($created.StatusCode -eq 201 -and $eventId -is [string] -and $event.clubId -is [string] -and $event.clubId -eq $clubId -and $event.lifecycle -eq 'PENDING_REVIEW' -and -not $event.registrationClosed -and $null -eq $event.publicCancellationReason -and $event.title -eq '创建活动' -and $event.location -eq '地点')
+ Check 'database-real-pending-fields' ((Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND club_id=$clubId AND title='创建活动' AND content='<script>纯文本</script>' AND lifecycle='PENDING_REVIEW' AND registration_closed=0 AND public_cancellation_reason IS NULL AND starts_at IS NOT NULL AND created_at IS NOT NULL;") -eq 1)
+ $read=AsManager "/api/manager/events/$eventId";$readEvent=$read.Content|ConvertFrom-Json
+ Check 'refresh-read-consistent' ($read.StatusCode -eq 200 -and $readEvent.eventId -eq $eventId -and $readEvent.content -eq $event.content -and $readEvent.deadline -eq $event.deadline -and $readEvent.createdAt -eq $event.createdAt)
+ Check 'request-offset-fraction-exact-utc-response' (([DateTimeOffset]$event.deadline).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ') -eq '2090-01-02T00:12:13.456Z' -and ([DateTimeOffset]$event.startsAt).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ') -eq '2090-01-03T06:23:45.789Z')
+ Check 'request-offset-fraction-exact-utc-database' ((Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND deadline='2090-01-02 00:12:13.456' AND starts_at='2090-01-03 06:23:45.789';") -eq 1)
+ $maxima=$payload.Clone();$maxima.title='😀'*100;$maxima.location='😀'*200;$maxima.content='😀'*5000
+ $maximumResponse=AsManager '/api/manager/events' 'POST' $maxima;$maximum=$maximumResponse.Content|ConvertFrom-Json
+ $maximumRead=(AsManager "/api/manager/events/$($maximum.eventId)").Content|ConvertFrom-Json
+ Check 'unicode-maxima-response-roundtrip' ($maximumResponse.StatusCode -eq 201 -and $maximumRead.title -eq $maxima.title -and $maximumRead.location -eq $maxima.location -and $maximumRead.content -eq $maxima.content)
+ Check 'unicode-maxima-database-roundtrip' ((Count "SELECT COUNT(*) FROM club_event WHERE event_id=$($maximum.eventId) AND title=REPEAT(CONVERT(0xF09F9880 USING utf8mb4),100) AND location=REPEAT(CONVERT(0xF09F9880 USING utf8mb4),200) AND content=REPEAT(CONVERT(0xF09F9880 USING utf8mb4),5000);") -eq 1)
+
+ # Discard a successful POST response deliberately; the current-club list must recover its ID without replay.
+ $lost=$payload.Clone();$lost.title='response-discarded'
+ [void](AsManager '/api/manager/events' 'POST' $lost)
+ $list=AsManager '/api/manager/events';$rows=@($list.Content|ConvertFrom-Json)
+ Check 'lost-response-recovered-via-list-no-replay' ($list.StatusCode -eq 200 -and $rows.Count -eq 3 -and @($rows|Where-Object title -eq 'response-discarded').Count -eq 1)
+ [void](AsAdmin "/api/admin/club-managers/$managerId/membership" 'PUT' @{clubId=$secondId})
+ $hidden=AsManager "/api/manager/events/$eventId";$missing=AsManager '/api/manager/events/9223372036854775807'
+ Check 'moved-manager-hidden-404-identical' ($hidden.StatusCode -eq 404 -and $missing.StatusCode -eq 404 -and $hidden.Content -eq $missing.Content)
+ $rows=@((AsManager '/api/manager/events').Content|ConvertFrom-Json)
+ Check 'new-club-list-excludes-old-events' ($rows.Count -eq 0)
+ $moved=AsManager '/api/manager/events' 'POST' $payload;$newEvent=$moved.Content|ConvertFrom-Json
+ Check 'next-create-latest-membership-history-unchanged' ($moved.StatusCode -eq 201 -and $newEvent.clubId -eq $secondId -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND club_id=$clubId;") -eq 1)
+ [void](AsAdmin "/api/admin/clubs/$secondId/disable" 'POST')
+ Check 'disabled-club-reject-create' ((AsManager '/api/manager/events' 'POST' $payload).StatusCode -eq 409 -and (Count 'SELECT COUNT(*) FROM club_event;') -eq 4)
+ Check 'disabled-club-keeps-read' ((AsManager "/api/manager/events/$($newEvent.eventId)").StatusCode -eq 200 -and @((AsManager '/api/manager/events').Content|ConvertFrom-Json).Count -eq 1)
+ [void](Http '/api/auth/logout' 'POST' $manager.web @{'X-CSRF-TOKEN'=$manager.token})
+ Check 'expired-session-read-401' ((Http '/api/manager/events' 'GET' $manager.web).StatusCode -eq 401)
+ Check 'no-extra-write-after-session-expired' ((Count 'SELECT COUNT(*) FROM club_event;') -eq 4)
+ [pscustomobject]@{date=(Get-Date -Format o);scope='Story2.1真实Session/CSRF创建、读取、列表、伪造拒绝与归属/停用检查';checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;revision=$revision;sourceFiles=$sourceFiles;existingProjectDatabaseTouched=$false}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $proof 'http-summary.json') -Encoding utf8
+ Write-Host "活动创建HTTP验证完成：$($checks.Count)项；证据：$proof"
+} finally{
+ if($backend -and -not $backend.HasExited){$backend.Kill();[void]$backend.WaitForExit(10000)}
+ if($mysql -and -not $mysql.HasExited){try{$stop=Invoke-PrivateNative -Executable (Join-Path $mysqlHome 'bin/mysqladmin.exe') -Arguments @('--no-defaults','--protocol=TCP','--host=127.0.0.1',"--port=$dbPort",'--user=root','shutdown') -Password $rootSecret;if($stop.ExitCode -ne 0){throw 'shutdown failed'};[void]$mysql.WaitForExit(10000)}catch{if(-not $mysql.HasExited){$mysql.Kill();[void]$mysql.WaitForExit(10000)}}}
+ foreach($key in $prior.Keys){[Environment]::SetEnvironmentVariable($key,$prior[$key],'Process')};$rootSecret=$null;$appSecret=$null
+}
+
+if($backend -and -not $backend.HasExited){throw '本次测试后端未退出'}
+if($mysql -and -not $mysql.HasExited){throw '本次隔离MySQL未退出'}
+} finally { Pop-Location }
