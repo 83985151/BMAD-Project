@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-10T22:05:12.6116153+08:00",
+  "scope": "V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证",
+  "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "suites": [
+    {
+      "suite": "cn.edu.club.event.EventCreationInputTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationMvcTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "productionMigrationExecuted": false
+}
