@@ -1,6 +1,6 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-当前包含 Story 1.1 登录功能：Vue 登录页、Spring Boot 数据库认证、Session、CSRF、退出和三类开发账号初始化；同时保留 MySQL/Flyway 基线、21个故事和项目规则。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
+当前已合并 Story 1.1 登录功能和 Story 1.2 身份与权限基础设施。Story 1.4 管理员账号状态管理已提交至 [PR #18](https://github.com/83985151/BMAD-Project/pull/18)，目前仍为 Open、待评审，尚未合并到 main。工程同时保留 MySQL/Flyway 基线、21个故事和项目规则。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
 
 
 ## 从这里找文件
@@ -123,10 +123,24 @@ Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位�
 
 ## Story 1.2 身份与权限基础设施
 
+Story 1.2 已通过 [PR #13](https://github.com/83985151/BMAD-Project/pull/13) 合并到 main（2026-11-10）。当前能力如下：
+
 - 数据库认证 Principal 保留 `userId`、用户名、正式角色和账号状态；`GET /api/auth/me` 的 `userId` 以字符串输出且不包含密码摘要。
 - 正式角色仅为 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，后端通过统一授权组件执行单角色、多角色、本人资源和社团资源归属检查。
 - 未登录返回 `401/AUTH_REQUIRED`，角色不足返回 `403/ACCESS_DENIED`，对象不存在或不属于当前身份返回 `404/RESOURCE_NOT_FOUND`。
 - 当前没有社团归属表；本故事只提供通用校验能力，实际社团归属查询由 Story 1.3 接入，不能信任客户端传入的身份或 currentClubId。
+
+## Story 1.4 管理员账号状态管理（PR #18，待评审）
+
+Story 1.4 的实现已提交至 [PR #18](https://github.com/83985151/BMAD-Project/pull/18)，源分支为 `feat/A-story-1.4-account-status`，当前尚未合并。该 PR 包含：
+
+- `GET /api/admin/accounts`：仅 ADMIN 可查询三类账号，返回 userId、username、role 和 accountStatus，不返回密码或密码摘要。
+- `PATCH /api/admin/accounts/{userId}/status`：仅允许将账号状态设置为 `ACTIVE` 或 `DISABLED`；相同状态按幂等 no-op 处理。
+- 管理员保护：禁止管理员停用自己或停用最后一名 ACTIVE ADMIN。
+- 会话撤销：停用事务提交后，通过进程内 Spring Security `SessionRegistry` 使目标账号已登记 Session 过期；重新启用不恢复旧 Session。
+- 前端：ADMIN 可查看和维护账号状态；STUDENT、CLUB_MANAGER 不显示管理操作。
+
+PR #18 仍须经过 B 评审、必要修复和 Story 1.4 验收后才能合并并标记为 done。以上描述是该 PR 当前提交的实现范围，不表示 PR 已合并或所有验收项已获评审确认。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -155,7 +169,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成故事1.1并在本分支实现故事1.2身份与授权基础设施，等待 B 评审；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
+A 已完成 Story 1.1，Story 1.2 已通过 PR #13 合并。Story 1.4 的账号状态管理实现已提交 PR #18，当前 Open、待 B 评审，尚未合并；Story 1.3 的真实社团归属查询仍按 sprint-status.yaml 跟踪。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -163,7 +177,7 @@ AI使用：本轮由Codex协助规划、工程及运行检查；三位成员的�
 
 ## 冲刺计划与状态维护
 
-项目规则见 [project-context.md](project-context.md)，两个冲刺草案见 [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md)，实际状态唯一来源见 [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)，准备检查见 [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md)。本轮初始状态全部backlog，未将规划文件或基础工程计为登录功能完成；B随A/C的真实开发、测试、评审和修复维护证据与状态。
+项目规则见 [project-context.md](project-context.md)，两个冲刺草案见 [sprint-plan.md](_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md)，实际状态唯一来源见 [sprint-status.yaml](_bmad-output/implementation-artifacts/sprint-status.yaml)，准备检查见 [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md)。初始全部 backlog 仅是冲刺跟踪文件创建时的历史基线，不代表当前进度。截至 2026-11-10，Story 1.1 和 Story 1.2 已完成；Story 1.4 正在 PR #18 中等待评审；其他故事以 sprint-status.yaml 当前记录为准。团队应随真实开发、测试、评审和修复持续维护状态及证据。
 
 ## B 活动锁基础接口
 
