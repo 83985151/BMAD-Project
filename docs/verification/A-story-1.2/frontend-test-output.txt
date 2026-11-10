@@ -1,0 +1,13 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 C:/Users/lenovo/Desktop/BMAD-Project/frontend
+
+ ✓ src/auth-feedback.test.js (7 tests) 175ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  00:52:55
+   Duration  10.94s (transform 481ms, setup 0ms, import 1.27s, tests 175ms, environment 6.91s)

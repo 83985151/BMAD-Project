@@ -8,6 +8,8 @@ import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -28,10 +30,13 @@ public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final SecurityContextRepository contexts = new HttpSessionSecurityContextRepository();
     private final CsrfTokenRepository csrfTokens;
+    private final CurrentUserProvider currentUsers;
 
-    public AuthController(AuthenticationManager authenticationManager, CsrfTokenRepository csrfTokens) {
+    public AuthController(AuthenticationManager authenticationManager, CsrfTokenRepository csrfTokens,
+                          CurrentUserProvider currentUsers) {
         this.authenticationManager = authenticationManager;
         this.csrfTokens = csrfTokens;
+        this.currentUsers = currentUsers;
 }
     @GetMapping("/csrf")
     public CsrfResponse csrf(CsrfToken token) { return new CsrfResponse(token.getToken()); }
@@ -43,7 +48,10 @@ public class AuthController {
         try {
             authentication = authenticationManager.authenticate(
                     UsernamePasswordAuthenticationToken.unauthenticated(request.username(), request.password()));
-        } catch (Exception ex) {
+        } catch (InternalAuthenticationServiceException ex) {
+            SecurityContextHolder.clearContext();
+            throw ex;
+        } catch (AuthenticationException ex) {
             SecurityContextHolder.clearContext();
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS"));
         }
@@ -54,10 +62,10 @@ public class AuthController {
         httpRequest.changeSessionId();
         csrfTokens.saveToken(null, httpRequest, httpResponse);
         contexts.saveContext(context, httpRequest, httpResponse);
-        return ResponseEntity.ok(Identity.from(authentication));
+        return ResponseEntity.ok(currentUsers.requireCurrentUser());
 }
     @GetMapping("/me")
-    public Identity me(Authentication authentication) { return Identity.from(authentication); }
+    public CurrentUser me() { return currentUsers.requireCurrentUser(); }
 
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest request) {
@@ -71,10 +79,4 @@ public class AuthController {
     public record LoginRequest(@NotBlank String username, @NotBlank String password) {}
     public record CsrfResponse(String token) {}
     public record ErrorResponse(String code) {}
-    public record Identity(String username, String role) {
-        static Identity from(Authentication a) {
-            String role = a.getAuthorities().stream().findFirst().map(x -> x.getAuthority().substring(5)).orElse("");
-            return new Identity(a.getName(), role);
-        }
-    }
 }
