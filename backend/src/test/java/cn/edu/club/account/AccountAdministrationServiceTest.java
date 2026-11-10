@@ -12,6 +12,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.security.access.AccessDeniedException;
+import java.util.List;
 
 @ExtendWith(MockitoExtension.class)
 class AccountAdministrationServiceTest {
@@ -62,5 +64,23 @@ class AccountAdministrationServiceTest {
                     synchronization -> synchronization.afterCompletion(TransactionSynchronization.STATUS_ROLLED_BACK));
             verify(sessions,never()).revokeAll(3);
         } finally { TransactionSynchronizationManager.clearSynchronization(); }
+    }
+
+    @Test void listRequiresAdminAndReturnsSafeViews() {
+        admin();
+        when(accounts.findAll()).thenReturn(List.of(record(3,"STUDENT","ACTIVE")));
+
+        var result = service.list();
+
+        verify(access).requireRole(UserRole.ADMIN);
+        assertEquals(List.of(new AccountAdministrationService.AccountView("3","user3","STUDENT","ACTIVE")), result);
+    }
+
+    @Test void listPropagatesNonAdminDenialWithoutQueryingAccounts() {
+        when(access.requireRole(UserRole.ADMIN)).thenThrow(new AccessDeniedException("ACCESS_DENIED"));
+
+        assertThrows(AccessDeniedException.class, service::list);
+
+        verify(accounts, never()).findAll();
     }
 }

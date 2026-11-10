@@ -137,6 +137,31 @@ class AuthControllerTest {
     }
 
     @Test
+    void consecutiveLoginInSameBrowserRemovesPreviousRegistryId() throws Exception {
+        when(accounts.findByUsername("dev_student")).thenReturn(Optional.of(
+                new AccountRepository.AccountRecord(1, "dev_student", new BCryptPasswordEncoder().encode("correct-password"), "STUDENT", "ACTIVE")));
+        MockHttpSession session = new MockHttpSession();
+
+        mvc.perform(post("/api/auth/login").with(csrf()).session(session).contentType("application/json")
+                        .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
+                .andExpect(status().isOk());
+        String firstAuthenticatedId = session.getId();
+        assertNotNull(sessionRegistry.getSessionInformation(firstAuthenticatedId));
+
+        mvc.perform(post("/api/auth/login").with(csrf()).session(session).contentType("application/json")
+                        .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
+                .andExpect(status().isOk());
+
+        assertNotEquals(firstAuthenticatedId, session.getId());
+        assertNull(sessionRegistry.getSessionInformation(firstAuthenticatedId));
+        assertNotNull(sessionRegistry.getSessionInformation(session.getId()));
+        long registeredSessions = sessionRegistry.getAllPrincipals().stream()
+                .flatMap(principal -> sessionRegistry.getAllSessions(principal, true).stream())
+                .filter(info -> !info.isExpired()).count();
+        assertEquals(1, registeredSessions);
+    }
+
+    @Test
     void postAuthenticationDatabaseFailureInvalidatesNewSessionAndRegistryEntry() throws Exception {
         when(accounts.findByUsername("dev_student")).thenReturn(Optional.of(
                 new AccountRepository.AccountRecord(1, "dev_student", new BCryptPasswordEncoder().encode("correct-password"), "STUDENT", "ACTIVE")));
@@ -146,6 +171,22 @@ class AuthControllerTest {
         assertThrows(ServletException.class, () -> mvc.perform(post("/api/auth/login").with(csrf()).session(session)
                 .contentType("application/json")
                 .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}")));
+
+        assertTrue(session.isInvalid());
+        assertNull(sessionRegistry.getSessionInformation(session.getId()));
+    }
+
+    @Test
+    void disabledDuringPostAuthenticationRecheckRejectsLoginAndCleansSession() throws Exception {
+        when(accounts.findByUsername("dev_student")).thenReturn(Optional.of(
+                new AccountRepository.AccountRecord(1, "dev_student", new BCryptPasswordEncoder().encode("correct-password"), "STUDENT", "ACTIVE")));
+        when(accounts.isActive(1)).thenReturn(false);
+        MockHttpSession session = new MockHttpSession();
+
+        mvc.perform(post("/api/auth/login").with(csrf()).session(session).contentType("application/json")
+                        .content("{\"username\":\"dev_student\",\"password\":\"correct-password\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.code").value("INVALID_CREDENTIALS"));
 
         assertTrue(session.isInvalid());
         assertNull(sessionRegistry.getSessionInformation(session.getId()));

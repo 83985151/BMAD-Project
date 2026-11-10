@@ -14,5 +14,8 @@ public class SessionRevocationService {
         sessions.getAllPrincipals().stream().filter(AuthenticatedUser.class::isInstance).map(AuthenticatedUser.class::cast)
                 .filter(user -> user.userId() == userId).forEach(user -> sessions.getAllSessions(user, false).forEach(SessionInformation::expireNow));
     }
-    public boolean isExpired(String sessionId) { return sessions.getSessionInformation(sessionId) != null && sessions.getSessionInformation(sessionId).isExpired(); }
+    public boolean isExpired(String sessionId) {
+        SessionInformation information = sessions.getSessionInformation(sessionId);
+        return information != null && information.isExpired();
+    }
 }

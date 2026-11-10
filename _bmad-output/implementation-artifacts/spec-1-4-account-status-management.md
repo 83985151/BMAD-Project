@@ -2,7 +2,7 @@
 title: 'Story 1.4 管理员维护三类账号状态'
 type: 'feature'
 created: '2026-11-10'
-status: 'in-progress'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: 'b2bfbde43f389a2cdc1c91c3e4688323dac12c1b'
@@ -49,11 +49,11 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `AccountRepository`、账号管理 service/controller -- 定义 `GET /api/admin/accounts` 与 `PATCH /api/admin/accounts/{userId}/status`，实现锁内状态更新、幂等、管理员保护和安全 DTO。
-- [ ] `SecurityConfig`、认证/会话组件 -- 用 SessionRegistry 登记、撤销和清理会话，让过期 Session 在 CSRF 前统一 401。
-- [ ] `App.vue` -- 为 ADMIN 渲染列表、状态动作、刷新和错误提示；其他角色没有管理操作。
-- [ ] 后端/前端测试 -- 覆盖列表无凭据、越权、状态边界、Session 撤销和关键回归，不将不可用 MySQL 并发验证伪称通过。
-- [ ] `README.md`、`project-context.md`、Story/sprint/verification -- 固定接口契约、运行方式、真实证据和 review 状态。
+- [x] `AccountRepository`、账号管理 service/controller -- 定义 `GET /api/admin/accounts` 与 `PATCH /api/admin/accounts/{userId}/status`，实现锁内状态更新、幂等、管理员保护和安全 DTO。
+- [x] `SecurityConfig`、认证/会话组件 -- 用 SessionRegistry 登记、撤销和清理会话，让过期 Session 在 CSRF 前统一 401。
+- [x] `App.vue` -- 为 ADMIN 渲染列表、状态动作、刷新和错误提示；其他角色没有管理操作。
+- [x] 后端/前端测试 -- 覆盖列表无凭据、越权、状态边界、Session 撤销和关键回归，不将不可用 MySQL 并发验证伪称通过。
+- [x] `README.md`、`project-context.md`、Story/sprint/verification -- 固定接口契约、运行方式、真实证据和 review 状态。
 
 **Acceptance Criteria:**
 - Given ADMIN 已登录，when 查询或改变三角色账号状态，then 返回安全 DTO、持久化正确且 no-op 成功。
@@ -71,3 +71,28 @@ context:
 - `C:\Users\lenovo\Documents\Codex\apache-maven-3.9.9\bin\mvn.cmd -gs tools/maven-central-settings.xml -s tools/maven-central-settings.xml -f backend/pom.xml test` -- 关键与全量后端测试通过，跳过如实记录。
 - `npm --prefix frontend test` -- 前端组件测试通过。
 - `npm --prefix frontend run build` -- 生产构建通过。
+
+**2026-11-10 评审修订：** 同一浏览器连续登录会移除 Session ID 轮换前的 Registry 登记；补审后的登录、账号授权和 Session 清理针对性后端 18/18 通过。隔离 MySQL 8.4.13 的 `AccountDatabaseMySqlTest` 12/12 实际执行、0 跳过，覆盖真实事务回滚后账号与旧 Session 保持有效、停用提交夹在认证与新 Session 登记之间不遗留可用 Session，以及管理员并发至少一次停用成功且最终恰好保留一名 ACTIVE ADMIN。完整隔离运行 205 项、0 失败/错误，58 项其他模块的环境开关测试跳过。
+
+## Review Triage Log
+
+| verdict | finding | evidence / route |
+|---|---|---|
+| false | 进程重启会恢复已撤销 Session | HttpSession 本身同为进程内状态；重启后服务端不存在原 Session。首版进程内 Registry 是冻结约束。 |
+| false | 多实例无法跨节点撤销 | 规格明确首版单体、进程内 SessionRegistry，不承诺分布式会话。 |
+| false | afterCommit 撤销异常会留下会话 | 当前撤销仅操作 ConcurrentMap-backed SessionRegistry，审查未证明可达异常；分布式可靠投递被明确排除。 |
+| false | 未知 JSON 字段应拒绝 | 契约要求后端不信任伪造身份字段；忽略 `role` 不会改变身份或状态目标，并未要求未知字段 400。 |
+| low | 恢复 ADMIN Session 后不自动加载账号 | 真实但不影响授权或数据正确性，页面提供明确刷新动作；不在本轮复核要求内，拒绝扩大改动。 |
+| false | 停用按钮缺少确认或预禁用 | 规格未要求确认，且禁止自停用/最后管理员由后端权威执行。 |
+| false | V5 对既有活动的迁移路径 | 来自已合并 main 的 Story 1.3，不属于 PR #18 相对 main 的变更。 |
+| false | 可向停用社团新增负责人归属 | 来自已合并 main 的 Story 1.3，不属于本故事改动。 |
+| false | RegistrationWriteService 缺生产适配器 | 来自已合并 main 的报名工作，不属于本故事改动。 |
+| low | 验证文档仍写 23 项跳过 | 最新运行是 58 项，已直接修正文案。 |
+| false | Story 1.3 规格状态矛盾 | 来自已合并 main 的其他故事文件，不由本轮改写。 |
+| false | README 与 Epic 1 状态矛盾 | 审查引用的是 main 合并历史文本；PR #18 当前状态以 sprint-status 和 PR 为准。 |
+| false | PR #18 混入 Story 1.3/报名实现 | 它们来自合入的 origin/main；GitHub PR 相对 main 不包含这些既有提交。 |
+| medium | `isExpired` 两次查询存在清理竞态 | 两次读取之间条目可被移除；已改为单次读取局部变量。 |
+| false | afterCommit 需要重试/outbox | 同上，未证明当前进程内操作的可达失败，且 outbox/迁移超出冻结边界。 |
+| false | 额外 role 字段被接受 | 额外字段不会成为身份依据，服务端 Principal 和目标路径仍为唯一可信来源。 |
+| medium | 缺少 `isActive=false` 的登录后置复核测试 | 删除该分支原测试仍可通过；已补 401、Session 失效和 Registry 清理断言。 |
+| medium | 账号列表 ADMIN 授权缺执行级测试 | 已补服务层 ADMIN 调用、安全 DTO，以及非 ADMIN 拒绝且 Repository 不执行的测试。 |

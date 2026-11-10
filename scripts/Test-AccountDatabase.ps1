@@ -74,7 +74,7 @@ try {
   $mavenArgs += @('clean','package')
   # 只清理本次三套测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
   $expectedSuites = @{
-    'cn.edu.club.account.AccountDatabaseMySqlTest' = 10
+    'cn.edu.club.account.AccountDatabaseMySqlTest' = 12
     'cn.edu.club.system.SystemControllerTest' = 3
   }
   $reportsRoot = Join-Path $repoRoot 'backend/target/surefire-reports'

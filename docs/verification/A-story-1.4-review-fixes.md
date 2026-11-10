@@ -5,11 +5,12 @@
 - Frontend: `npm test -- --run --pool=threads` — 9 tests, 0 failures.
 - Frontend: `npm run build` — production build passed.
 - Backend: Maven 3.9.9 `test` — 161 tests, 0 failures/errors; 32 environment-gated MySQL tests skipped.
-- Isolated MySQL 8.4.13: `scripts/Test-AccountDatabase.ps1` — 162 tests, 0 failures/errors; 23 unrelated environment-gated MySQL tests skipped.
-- `AccountDatabaseMySqlTest` ran against the isolated MySQL instance — 10 tests, 0 skipped, including concurrent administrator protection.
+- Isolated MySQL 8.4.13 (latest review fix): `scripts/Test-AccountDatabase.ps1` — 205 tests, 0 failures/errors; 58 unrelated environment-gated MySQL tests skipped.
+- `AccountDatabaseMySqlTest` ran against the isolated MySQL instance — 12 tests, 0 skipped, including rollback/session preservation, login-disable concurrency, and strict concurrent-administrator protection.
 
 The isolated run evidence is retained in the ignored local directory
 `.local/account-database-tests/2dbd282c4620/`; it contains no production migration execution.
+The latest isolated evidence is retained at `.local/account-database-tests/78a2178d8895/`.
 
 ## Covered review boundaries
 
@@ -22,5 +23,5 @@ The isolated run evidence is retained in the ignored local directory
 
 ## Not claimed
 
-- The 23 skipped tests belong to the event-lock and registration-storage MySQL suites and were not represented as passing.
+- The latest run's 58 skipped tests belong to unrelated environment-gated MySQL suites and were not represented as passing.
 - No production database migration or PR merge was performed.

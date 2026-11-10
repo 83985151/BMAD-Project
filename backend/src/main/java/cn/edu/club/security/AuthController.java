@@ -65,12 +65,17 @@ public class AuthController {
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
         HttpSession session=httpRequest.getSession(true);
+        String previousSessionId = session.getId();
         httpRequest.changeSessionId();
         csrfTokens.saveToken(null, httpRequest, httpResponse);
         contexts.saveContext(context, httpRequest, httpResponse);
         AuthenticatedUser user=(AuthenticatedUser) authentication.getPrincipal();
         var sessionService = sessions.getIfAvailable();
-        if (sessionService != null) sessionService.register(httpRequest.getSession(false).getId(), user);
+        if (sessionService != null) {
+            String currentSessionId = httpRequest.getSession(false).getId();
+            if (!previousSessionId.equals(currentSessionId)) sessionService.remove(previousSessionId);
+            sessionService.register(currentSessionId, user);
+        }
         try {
             if (sessionService != null && !accounts.isActive(user.userId())) {
                 cleanupFailedLogin(httpRequest, httpResponse, sessionService);
