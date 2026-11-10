@@ -84,10 +84,10 @@ scope: 六项既有业务规则、两项重复请求响应契约及2026-11-10确
 - DISABLED 账号可以由另一名 ACTIVE ADMIN 重新启用。启用和停用只修改 account_status，不修改 user_id、username、role_code 或 password_hash，不物理删除账号。
 - 停用账号不删除或改写其历史数据、社团归属、活动、报名及审计记录；本故事不扩展这些业务数据的处置。
 - ACTIVE → DISABLED 的数据库事务提交成功后，撤销该账号全部已建立的 Session。沿用当前 Spring Security HttpSession 架构，以 SessionRegistry 跟踪登录会话；登录成功时登记会话，登出或 Session 销毁时移除登记，停用提交后将该账号所有会话标记为过期。
-- 已过期 Session 在下一次受保护请求时返回 401 AUTH_REQUIRED，并使该 Session 失效。停用提交前已经通过安全过滤器、正在执行的请求允许完成；本规则不承诺中断在途请求。
+- 已过期 Session 在下一次受保护请求时返回 401 AUTH_REQUIRED，并使该 Session 失效。旧 Session 的 GET 请求，以及携带停用前旧 CSRF token 的受保护写请求（至少覆盖 POST），均按未认证处理并返回 401 AUTH_REQUIRED，不得因旧 CSRF token 同时失效而先返回 403。停用提交前已经通过安全过滤器、正在执行的请求允许完成；本规则不承诺中断在途请求。
 - DISABLED → ACTIVE 不恢复旧 Session。即使账号在旧 Session 再次发起请求前已重新启用，旧 Session 仍保持过期；用户必须重新登录建立新 Session。
 - 新登录继续复用现有 AuthenticatedUser.isEnabled() 检查，DISABLED 账号不能建立新登录会话。
-- 会话撤销仅在账号状态事务成功提交后执行；事务回滚时不得提前撤销会话。首版使用与当前单体 HttpSession 部署一致的进程内 SessionRegistry，不增加数据库迁移、session_version 或分布式会话基础设施。
+- 会话撤销仅在账号状态事务成功提交后执行；事务回滚时不得提前撤销会话，回滚后原账号状态及既有 Session 均保持有效。登录与停用并发时，登录创建的 Session 必须先登记到 SessionRegistry，再复核账号仍为 ACTIVE；若复核时已为 DISABLED，立即使该 Session 失效并拒绝登录；若复核通过后停用才提交，提交后的撤销必须覆盖该 Session。两操作结束后不得残留可用 Session。首版使用与当前单体 HttpSession 部署一致的进程内 SessionRegistry，不增加数据库迁移、session_version 或分布式会话基础设施。
 
 ## 操作交叉检查表
 
