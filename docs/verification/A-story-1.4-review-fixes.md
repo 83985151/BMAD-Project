@@ -24,4 +24,13 @@ The latest isolated evidence is retained at `.local/account-database-tests/78a21
 ## Not claimed
 
 - The latest run's 58 skipped tests belong to unrelated environment-gated MySQL suites and were not represented as passing.
-- No production database migration or PR merge was performed.
+- At the time of these verification runs, no production database migration or PR merge had been performed; PR #18 was subsequently approved by reviewer B and merged into `main` on 2026-11-10.
+
+
+## Final review and merge record (2026-11-10)
+
+- PR [#18](https://github.com/83985151/BMAD-Project/pull/18) was merged into `main` at merge commit `d5cef34433deb34f61e0c7a88986976c1a495355`.
+- Reviewer B submitted the final **APPROVED** review after rechecking source commit `95b9284f62f210f59704ad82bd14f856d5c94d2d`.
+- B's independent final verification recorded 208 backend tests total: 150 passed, 58 environment-gated tests skipped, zero failures/errors; `AccountDatabaseMySqlTest` 12/12; targeted backend 18/18; real HTTP container probes 2/2.
+- The final review round did not change frontend files; the previously reviewed 22 frontend tests and production build remained applicable.
+- No production database migration was executed. This record closes Story 1.4 implementation/review tracking, not whole-project NFR acceptance.

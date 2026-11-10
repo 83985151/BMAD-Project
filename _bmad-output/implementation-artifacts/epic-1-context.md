@@ -26,7 +26,7 @@
 ## Technical Decisions
 
 - 延续已批准的 Vue 3、Spring Boot、MySQL 分层单体；MySQL 是唯一业务数据源，多步组织更新使用事务。只增加当前故事必需的组织结构。
-- 使用 Spring Security Session、CSRF 与 BCrypt；身份及授权统一由 A 提供。A 的 `CurrentUserProvider.requireCurrentUser` 及角色、本人、社团校验已从获准提交360531a本地接入；不声称远程main已合并。B 消费统一契约，不复制认证或另建身份解析。
+- 使用 Spring Security Session、CSRF 与 BCrypt；身份及授权统一由 A 提供。A 的 `CurrentUserProvider.requireCurrentUser` 及角色、本人、社团校验已通过 PR #13 合并到 main。B 消费统一契约，不复制认证或另建身份解析。
 - 登录创建 Session 后登记并重新检查账号 ACTIVE 状态；后置复核失败或异常时清除认证上下文、CSRF 和本次 Session 登记并使 Session 失效。Session 销毁或超时同步清理登记。
 - 角色契约为 STUDENT、CLUB_MANAGER、ADMIN。不新增ORGANIZER、不迁移角色，不修改V1–V4。C的V4已进入main，V5已核对编号并进入默认链。
 - 所有已执行 Flyway 迁移只追加、不回写；C 的 `origin/docs/C-registration-storage` 使用 V4，新增组织迁移编号需协调，不能复用并制造冲突。
@@ -42,4 +42,4 @@
 
 - 1.1 建立认证；1.2 在其上提供统一角色及资源边界；1.3、1.4 依赖二者，1.4 不依赖 1.3。Epic 2–4 引入真实对象后补测归属隔离，不能由基础授权测试推定全部安全验收通过。
 - A 负责认证、权限及账号管理，B 承接社团维护。本轮用户已转述 A 确认 Story 1.3/P1；C 评审仍待，不能写作已获完整团队评审或已完成。
-- A 的代码由 B 评审，B 由 C 评审，C 由 A 评审；修复后复核。当前先同步规则与可执行规格，在规格审批检查点及 A 当前身份能力落实前，不将依赖接口视为已经可实施联调。
+- A 的代码由 B 评审，B 由 C 评审，C 由 A 评审；修复后复核。Story 1.4 账号状态管理已完成并通过 PR #18 合入 main（B APPROVED，2026-11-10）；Story 1.3 仍按 sprint-status.yaml 等待 C 的正式评审与修复复核。后续故事按各自依赖及验收状态推进。
