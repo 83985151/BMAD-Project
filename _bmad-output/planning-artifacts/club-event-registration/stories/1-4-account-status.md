@@ -49,10 +49,12 @@ So that 无效或被停用的身份不能继续取得不应拥有的访问权限
 
 ### AC-3 停用对认证访问生效
 
-**Given** 测试账号拥有一个或多个已有 Session，
+**Given** 测试账号至少拥有两个有效 Session，
 **When** 管理员停用该账号且状态变更事务成功提交，
-**Then** 该账号所有已登记 Session 在提交后被标记为过期；每个旧 Session 的下一次受保护请求均返回 401 AUTH_REQUIRED 并使该 Session 失效，新登录也被拒绝，
-**And** 停用提交前已经通过安全过滤器的在途请求允许完成；账号重新启用后旧 Session 仍然失效，必须重新登录。测试覆盖多个 Session、停用后请求以及重新启用后的旧 Session。
+**Then** 该账号全部已登记 Session 均被标记为过期；每个旧 Session 的下一次受保护请求均返回 401 AUTH_REQUIRED 并使 Session 失效，新登录被拒绝，
+**And** 旧 Session 的 GET 请求，以及携带停用前旧 CSRF token 的受保护写请求（至少覆盖 POST），均返回 401 AUTH_REQUIRED，而不是 403 CSRF 错误，
+**And** 若停用事务回滚，账号仍为 ACTIVE，原有 Session 不得被撤销；若登录与停用并发，登录创建的 Session 必须被拒绝或在停用提交后撤销，两操作结束后不得残留可用 Session，
+**And** 停用提交前已经通过安全过滤器的在途请求允许完成；账号重新启用后旧 Session 仍然失效，必须重新登录。自动化测试分别覆盖多 Session 全部撤销、事务回滚、登录/停用并发、旧 Session GET、旧 CSRF 写请求和重新启用后的旧 Session。
 
 ### AC-4 管理入口防越权
 
@@ -70,14 +72,14 @@ So that 无效或被停用的身份不能继续取得不应拥有的访问权限
 
 ## 实现约束
 
-停用必须由后端授权并持久化，不能靠前端隐藏按钮生效。仅使用现有 ACTIVE/DISABLED 状态，不增加数据库迁移或 session_version。成功停用事务提交后，通过 Spring Security SessionRegistry 将目标账号全部 Session 标记过期；下一次受保护请求返回 401 AUTH_REQUIRED，重新启用不恢复旧 Session。登录成功时必须登记 Session，登出和 Session 销毁时清理登记；事务回滚不得撤销会话。最后一个 ACTIVE ADMIN 的保护须通过事务锁定和重读保证并发安全。保持现有 CSRF、HttpOnly Session Cookie 和 BCrypt 配置。
+停用必须由后端授权并持久化，不能靠前端隐藏按钮生效。仅使用现有 ACTIVE/DISABLED 状态，不增加数据库迁移或 session_version。成功停用事务提交后，通过 Spring Security SessionRegistry 将目标账号全部 Session 标记过期；下一次受保护请求返回 401 AUTH_REQUIRED，重新启用不恢复旧 Session。登录创建 Session 时先登记再复核账号状态；若已 DISABLED，立即使新 Session 失效并拒绝登录，避免登录/停用并发留下可用 Session。登出和 Session 销毁时清理登记；事务回滚不得撤销会话。旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均按未认证返回 401 AUTH_REQUIRED，不返回 403。最后一个 ACTIVE ADMIN 的保护须通过事务锁定和重读保证并发安全。保持现有 CSRF、HttpOnly Session Cookie 和 BCrypt 配置。
 
 ## 工作拆解
 
 - [x] A 已按 BR-09 确认 Q-12，并记录状态转换、管理员保护和 Session 撤销规则。
 - [ ] 实现管理员账号列表、状态动作及错误反馈。
-- [ ] 接入账号状态检查和已确认的会话失效策略。
-- [ ] 覆盖三类账号、越权、会话时间边界及管理员保护测试。
+- [ ] 接入账号状态检查和已确认的会话失效策略，并确保仅在停用事务提交后撤销 Session。
+- [ ] 覆盖至少两个 Session 全部撤销、事务回滚不撤销、登录/停用并发、旧 Session GET 与携带旧 CSRF token 的 POST 均返回 401、重新启用不恢复旧 Session，以及三类账号、越权和管理员保护测试。
 - [ ] B 评审，A 修复并同步开发账号说明。
 ## 交付与评审要求
 
