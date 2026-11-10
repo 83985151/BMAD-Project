@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-10T09:04:15.1891642+08:00",
+  "scope": "V5社团存储、事务与归属；未含A身份接入、HTTP和真实登录验收",
+  "mysqlVersion": "MySQL Community Server 8.4.13 (Win64)",
+  "suites": [
+    {
+      "suite": "cn.edu.club.account.AccountDatabaseMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9
+    },
+    {
+      "suite": "cn.edu.club.club.ClubManagementMySqlTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventLockMySqlTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 12
+    },
+    {
+      "suite": "cn.edu.club.registration.domain.RegistrationDecisionPolicyTest",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.security.AuthControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.system.SystemControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.time.BusinessTimeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "productionMigrationExecuted": false,
+  "migrationChainTested": "Isolated V1/V2/V3 -> pending V5, including refusal of unmapped legacy activity; V4 integration not tested",
+  "pendingMigrationDefaultScan": false,
+  "frontendBuild": "passed in previous implementation run; no frontend source changes",
+  "incomplete": [
+    "A CurrentUserProvider/authorization not delivered: admin API/page and authenticated HTTP acceptance incomplete",
+    "C V4 integration and V5 activation pending; nonempty legacy activity DB requires separately reviewed ownership migration",
+    "C formal review pending; Story 1.3 remains in-progress"
+  ]
+}

@@ -28,22 +28,24 @@ public final class DevelopmentAccounts {
             }
         }
         transaction.executeWithoutResult(status -> {
-            for (int i = 0; i < ROLES.length; i++) {
+            String[] roles = ROLES.clone();
+            if (jdbc.queryForObject("SELECT COUNT(*) FROM app_role WHERE role_code='ORGANIZER'", Integer.class) == 1) roles[1] = "ORGANIZER";
+            for (int i = 0; i < roles.length; i++) {
                 // 固定顺序锁角色行，串行化并发执行的三账号初始化。
-                jdbc.queryForObject("SELECT role_code FROM app_role WHERE role_code=? FOR UPDATE", String.class, ROLES[i]);
+                jdbc.queryForObject("SELECT role_code FROM app_role WHERE role_code=? FOR UPDATE", String.class, roles[i]);
                 List<String[]> existing = jdbc.query(
                     "SELECT role_code, account_status, password_hash FROM app_user WHERE username=? FOR UPDATE",
                     (rs, row) -> new String[] {rs.getString(1), rs.getString(2), rs.getString(3)}, USERS[i]);
                 if (!existing.isEmpty()) {
                     String[] account = existing.get(0);
-                    if (!ROLES[i].equals(account[0]) || !"ACTIVE".equals(account[1])
+                    if (!roles[i].equals(account[0]) || !"ACTIVE".equals(account[1])
                             || !encoder.matches(passwords[i], account[2])) {
                         throw new IllegalStateException("已有开发账号不匹配，拒绝覆盖密码、角色或停用状态");
                     }
                     continue;
                 }
                 jdbc.update("INSERT INTO app_user(username,password_hash,role_code) VALUES (?,?,?)",
-                    USERS[i], encoder.encode(passwords[i]), ROLES[i]);
+                    USERS[i], encoder.encode(passwords[i]), roles[i]);
             }
         });
     }

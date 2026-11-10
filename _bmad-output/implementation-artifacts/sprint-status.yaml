@@ -29,16 +29,16 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-09-2026 21:33
+last_updated: 11-10-2026 09:08
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/planning-artifacts/club-event-registration/stories
 development_status:
-  epic-1: backlog
+  epic-1: in-progress
   1-1-三类用户在可运行工程中完成登录: backlog
   1-2-按角色与资源归属限制访问: backlog
-  1-3-管理员维护社团及负责人归属: backlog
+  1-3-管理员维护社团及负责人归属: in-progress
   1-4-管理员维护三类账号状态: backlog
   epic-1-retrospective: optional
 
@@ -191,27 +191,28 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户转述A对PR11回复，已确认B负责，C评审
     reviewer: C
     proposed_priority: P1
-    priority_confirmed: false
+    priority_confirmed: true
     estimate:
     depends_on:
     - 1-1-三类用户在可运行工程中完成登录
     - 1-2-按角色与资源归属限制访问
-    open_questions:
-    - Q-05
-    - Q-11
+    open_questions: []
     blocking_items:
-    - Q-05
-    - Q-11
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: storage-verified-awaiting-integration
+    decision_record: docs/design/club-management-contract.md
+    pending_dependencies:
+    - A的Story1.2身份和授权实现
+    - C的V4合并及新增迁移顺序核对
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/club-management-storage-checks.json
       reviews: []
       fix_verification: []
   1-4-管理员维护三类账号状态:

@@ -119,7 +119,7 @@ Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_ro
 | `GET /api/auth/me` | 获取当前登录身份和数据库角色 |
 | `POST /api/auth/logout` | 失效当前 Session |
 
-Session Cookie 保持 HttpOnly；写操作要求 `X-XSRF-TOKEN`。登录页位于 `frontend/src/App.vue`，认证实现位于 `backend/src/main/java/cn/edu/club/security/`。
+Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位于 `frontend/src/App.vue`，认证实现位于 `backend/src/main/java/cn/edu/club/security/`。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -167,3 +167,25 @@ PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistratio
 ```
 
 此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。
+
+
+## Story 1.3：社团存储阶段（B）
+
+维护人：谭园园（角色B）。Q-11 及 B/P1 分工已按 A 对 PR #11 的明确回复记录在 [社团契约](docs/design/club-management-contract.md)。当前实现的是内部社团存储和事务服务，尚无管理员 HTTP API/页面，也尚未接入 A 的 CurrentUserProvider。Story 1.3 仍在进行中，不是全部完成。
+
+拟用 V5 位于 `backend/src/main/resources/db/pending/`，**不在默认 Flyway 扫描目录中，不会随普通启动升级开发库**。C 的 V4 合并、再次核对编号后，才将 V5 移入正式迁移目录并完成 V1→V4→V5 联测。当前隔离测试显式加载待启用目录，验证 V3→V5 存储变化；它不代表完整 V4 集成通过。V1/V2/V3 保持不变。
+
+V5 提供 club、club_organizer 及历史 CLUB_MANAGER→ORGANIZER 兼容，保留账号ID、密码摘要和状态。开发账号工具按数据库实际角色兼容迁移前后版本。社团服务不提供恢复/物理删除，停用名称不能通过改名释放；允许管理员保留名称更新说明。事务内实时查询、锁定归属和社团状态，未缓存到 Session。
+
+```powershell
+./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录'
+```
+
+脚本新建隔离MySQL并只清理生成的测试/迁移资源，不删除或重置开发库，不停止已运行的应用；脱敏汇总见 [社团存储检查](docs/verification/club-management-storage-checks.json)。调用 ClubService 的后续 HTTP/业务服务必须先经 A 的统一身份、角色及资源校验；内部服务本身不是已完成鉴权的公开接口。读取 userId 只能来自服务端身份，不能采信请求体。
+
+待 A 提供身份/权限实现后，继续管理员页面/API、真实登录越权和CSRF检查；待 C 的报名接口接入后，继续验证停用对新报名/重报与取消/递补的区别。既有活动可见和名单读/导出由各自故事实现，不把本阶段表结构测试当成这些功能已完成。
+
+
+待启用V5会先拒绝包含旧活动的数据库，防止把历史任意club_id误分配给新生成的同号社团。已有活动时不能直接启用本版本V5，应先另行设计并评审真实归属迁移；不可删除业务数据绕过检查。若隔离验证触发失败，MySQL会保留诊断guard及Flyway失败记录，须核实后处理；测试中的删除/repair仅针对本次全新隔离库，不是长期库修复步骤。
+
+2026-11-10 本轮隔离执行：14项社团MySQL测试通过，整轮112项中91项执行通过、21项其他数据库测试按配置跳过，无失败或错误。新业务使用社团共享状态锁，可并行处理不同活动；停用使用独占锁。归属变更锁定用户和归属行，提交后下一事务读取最新归属。仍未完成管理员HTTP/页面或完整V4集成。

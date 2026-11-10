@@ -1,58 +1,72 @@
 ---
-status: draft-for-review
+status: storage-implemented-integration-pending
 updated: '2026-11-09'
 maintainer: 谭园园（角色B）
 baseline: e504c5d578e9ce16fdf9b609b80e94a4e7ebb37f
 ---
-# Story 1.3 社团管理开工前对接草案
+# Story 1.3 社团管理对接契约
 
-我在 PR #9、#10 合并后的主分支核对了登录代码和 Story 1.3。本文件用于与 A/C 确认下一步；下列建议尚未成为业务决定，社团管理代码和测试尚未实现。
+## 决策来源与实际状态
 
-## 当前已经具备什么
+我根据用户在本聊天转述的 A 对 [PR #11](https://github.com/83985151/BMAD-Project/pull/11) 的明确回复更新本文件：A 认可对接方向，正式确认 Q-11，确认我负责 Story 1.3、优先级 P1，C 负责评审及报名侧集成核对，不重新发起业务规则确认。此处记录的是本次收到的决定，不声称 PR 已经合并或代码已经完成。
 
-- PR #8 的 V2 用户/角色表及安全开发账号初始化工具已在主分支，用户主键为 BIGINT / Java Long。
-- PR #10 的数据库登录、Session、CSRF 和退出已在主分支。
-- 当前 `DatabaseUserDetailsService` 创建的 Spring User 未保留数据库 userId；`AuthController.Identity` 仅含 username、role。因此登录完成不等于 Story 1.2 的统一 CurrentUser 和资源归属授权已经完成。
-- PR #9 已经评审合并，V3 最小活动表及加锁接口已在主分支；具体接入见 [活动加锁说明](../event-lock-integration.md)。
+主分支已有 PR #8/#9/#10 的 V1/V2/V3、账号数据库、登录和活动加锁能力。当前 `AuthController.Identity` 仅返回 username/role，`DatabaseUserDetailsService` 未保留 userId；A 承诺的 Story 1.2 身份/授权能力尚待接入。本文件确认业务规则，不把依赖接口当成已实现。
 
-## 我需要与 A/C 对齐的接口
+## Q-11 正式业务规则
 
-| 负责方 | 下一步 | 交付边界 |
-| --- | --- | --- |
-| A | 在 Story 1.2 提供统一服务端身份入口，包含稳定 userId、服务端角色和授权所需账号状态；告知类型、方法及提交 | B/C 调用该入口，不自己解析 Session，不用用户名或请求体身份作为外键；JSON 中 Long 主键按字符串传输 |
-| 我（B，拟领取，待团队确认） | 规则及领取确认后实现社团、负责人归属的持久化、管理员维护接口/页面及测试，向 A 提供归属查询能力 | 归属来自数据库；具体方法签名在表结构和 A 的身份接口明确后对齐，不在此虚构已可调用的方法 |
-| A 与我 | 明确角色校验、社团归属校验及归属变更后何时生效 | 页面隐藏不能代替服务端授权；A 提供通用身份/角色授权能力，我维护归属数据，并在社团及后续活动业务服务中调用相应能力、执行具体资源归属检查 |
-| C | 核对社团停用对报名、候补及历史的影响，并按分工评审我的实现 | 报名状态仍由 C 的服务维护，不能由社团模块直接改写 |
+| 事项 | 执行规则 |
+| --- | --- |
+| 负责人归属 | 一个 ORGANIZER 最多归属一个社团，一个社团可有多位负责人；允许未分配，但未分配者不得执行任何社团范围业务操作；归属从数据库读取 |
+| 字段与重名 | 名称保存前去除首尾空格，必填、1–100字符；全局不区分大小写唯一，停用名称仍占用；简介选填、最多1000字符 |
+| 软停用 | 只改社团状态，不删除社团、归属、账号、活动、报名和历史；不等同禁用账号或取消活动 |
+| 新业务 | 停用后禁止新建活动，以及已有活动的新报名和取消后重报 |
+| 已有活动与报名 | 已发布活动保持学生可见，有效/候补记录保留；学生仍可按既定截止规则取消；候补按既定规则继续递补，手动关闭或活动取消时按 BR-03/BR-06 禁止递补 |
+| 停用后的负责人权限 | 对已有活动保留查看、名单查看和导出；禁止新建/修改活动、调整容量及其他业务写操作；必要处置由管理员执行 |
+| 恢复 | 首版无恢复入口；停用记录和名称永久保留，后续恢复须另立需求 |
+| 归属变更 | 数据库事务提交后从下一请求生效，不依赖注销或重建 Session；原归属权限失效，新归属权限生效；历史活动所属社团不随负责人迁移 |
 
-## Q-11：请共同确认的最小业务规则
+“停用社团禁止负责人操作”的一般表述按上表区分读写：明确保留已有活动查看/名单导出，不把停用等同全部读权限撤销。并发操作的鉴权与写入必须在同一业务事务中再次核对归属及社团状态，不能依赖页面缓存。
 
-以下建议符合我的想法，作为我的对接提案提出，仍待 A 组织确认、C 核对报名影响；若已有正式决定，应以决定及来源替换本表。
+## 身份、权限及模块交接
 
-| 问题 | 我的建议 | 需要明确的结果 |
-| --- | --- | --- |
-| 负责人归属数量 | 一名负责人最多归属一个社团；一个社团可有多名负责人 | 是否接受该数量限制，以及是否允许暂未分配社团的负责人 |
-| 必填字段及重名 | 名称去除首尾空白后必填、最长100字符；简介选填、最长1000字符；名称不区分大小写唯一，停用名称仍保留 | 字段/长度及名称比较规则是否接受；确认后再固定数据库比较方式 |
-| 社团停用 | 保留社团、归属、账号、活动和报名历史；不把停用等同于取消活动或删除账号 | 是否禁止新建活动、新报名和重报；现有活动可做哪些操作；自动递补是否受影响；已有 Session/归属权限何时变化 |
-| 社团恢复及归属变更 | 首版暂不提供恢复入口；归属变更不改写历史活动所属社团 | 是否允许恢复；负责人调离后的活动访问范围及生效时机 |
+- A 提供 `CurrentUserProvider.requireCurrentUser()`；CurrentUser 包含 `long userId`、`String username`、`UserRole role`、`AccountStatus accountStatus`。内部主键来自数据库 BIGINT，对外 JSON 为字符串。
+- A 提供统一角色校验、`requireSameUser(long ownerUserId)` 与 `requireSameClub(long resourceClubId, long currentClubId)`。Session 不缓存社团归属，B/C 不自行解析 Session 或采信请求体身份。
+- 我负责社团/归属持久化和按当前 userId 查询 clubId、社团状态的服务；每次受保护操作从数据库读取，由业务服务调用统一范围校验。管理员社团维护页面/API、输入校验和真实 MySQL 测试也由我负责。
+- C 按正式停用规则实现报名侧准入及递补；社团模块不直接修改报名状态，也不在本故事提前实现活动创建或名单导出。
+- 角色统一 `STUDENT`、`ORGANIZER`、`ADMIN`。现有 V2/开发工具使用 CLUB_MANAGER 属于待迁移的历史实现，不修改 V2，不把仅改文档当成角色已统一；需追加迁移、更新初始化工具、回归测试，并与 A 的身份代码接续。
+- 未登录、失效会话或无效凭据：401 `AUTH_REQUIRED`；角色不足：403 `ACCESS_DENIED`；不存在和越权资源统一404 `RESOURCE_NOT_FOUND`；停用阻止动作返回明确业务状态错误。现有登录无效凭据响应仍为 `INVALID_CREDENTIALS`，由 A 在 Story 1.2 对齐，不宣称本次文档已修复。
 
-停用的业务影响尚未确定，不能据此自动取消报名、跳过候补或撤销已有 Session。上述方案确认前，我不把 Story 1.3 标为 ready-for-dev 或 done。
+## 迁移与实施安排
 
-## 迁移与实施顺序
+1. V1/V2/V3保持不变。已核对 `origin/docs/C-registration-storage` 有 V4__registration_storage.sql，不占用或改写 C 的 V4。
+2. 社团/角色兼容迁移拟为 V5，当前暂存 `backend/src/main/resources/db/pending/`，普通启动不扫描；上线前再次核对所有协作分支。只有 V4 先进入正式迁移链，才对长期开发库应用 V5，避免先执行 V5 后把 V4 变成乱序迁移；不以开启 outOfOrder 掩盖冲突。
+3. 可先完成 B 的表结构、事务服务、归属查询和隔离测试；待 A 提供身份/权限实现后接管理员 API/页面并完成真实登录联调。不构造虚假 CurrentUser，不抢写 A 的认证实现。
+4. 名称/归属限制、软停用、权限、事务回滚及并发变更需真实 MySQL 和接口检查；C 复核及修复闭环后再判断故事完成，不因 Q-11 关闭而直接标 done。
 
-1. 主分支已有 V1/V2/V3，PR #9 的 V3 已合并。
-2. 报名迁移按此前对接拟使用 V4、排在 V3 后；落文件前再次核对所有协作分支，由 C 确认实际编号。
-3. 本次不新增 SQL、不占用 V4，也不自行认定社团迁移必为 V5。社团结构明确后，我会与 C 核对并记录唯一的新迁移编号，不修改已经执行的迁移。
-4. 开工前由团队确认 Q-05 中的实际领取人、优先级与可用时间，并核对实验 A 的故事选择。A 交付 Story 1.2 中本故事所需的身份、权限表、管理员角色校验、统一拒绝语义和可复用归属检查，并有相应验证依据，Q-11 得到确认后，再判断 Story 1.3 是否就绪；满足后实现、真实 MySQL 验证、请 C 评审。Story 2.1 还需社团归属及活动生命周期规则就绪。
+## 追踪入口
 
-## 实现后要验证什么
+- [Story 1.3](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md)
+- [Story 1.2](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-2-access-control.md)
+- [实施规格](../../_bmad-output/implementation-artifacts/spec-1-3-club-management.md)
+- [活动锁接入](../event-lock-integration.md)、[报名契约](registration-contract.md)
 
-以下均为待执行检查，不是通过记录：管理员合法维护及刷新持久化；非管理员直接调用被拒绝；不存在账号/社团和错误角色不写入；重名及归属数量限制；停用保留关联；修改失败回滚；归属变化后的资源授权。停用、恢复和并发行为按最终确认规则补齐测试。
+Q-11 已按本次 A 的决定解决；其余故事的问题及账号停用 Q-12 不因此自动关闭。上游 PRD/架构由 A 同步，本文件不冒称已修改 A 的文档。
 
-## 依据与后续更新
 
-- [Story 1.2：身份与资源权限](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-2-access-control.md)
-- [Story 1.3：社团管理及 Q-11](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md)
-- [报名对接契约](registration-contract.md)
-- [当前身份构建代码](../../backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java)、[当前身份响应](../../backend/src/main/java/cn/edu/club/security/AuthController.java)
+## 本轮实际实现进度
 
-收到 A/C 的逐项答复后，我会记录确认来源，更新本草案及受影响的故事/冲刺准备条件；正式需求由 A 同步上游文档。本次仅完成对接准备，未代替 A/C 作决定，也未完成业务验收。
+我已实现内部 ClubService 的社团创建/修改/软停用、负责人分配/调离、实时归属查询及事务内归属/社团状态锁；V5目前待启用，隔离测试显式加载。A 的身份接口缺失，因此尚未开放HTTP入口或管理员页面，真实权限联调与C正式评审仍待完成。调用内部服务不能替代A的角色/资源校验，不把任意传入的userId当作已认证身份。
+
+
+### 供 A/C 接续的 B 内部接口
+
+`cn.edu.club.club.ClubService` 已提供：
+
+- `findMembership(long userId)`：返回 Optional<ClubRepository.Membership>，其中为服务端内部 userId、clubId、status；无归属为空，不缓存至Session。调用者先用A的CurrentUser取得可信userId并检查角色，不从请求体取身份。
+- `lockMembership(long userId, boolean write)`：必须位于调用方同一数据源的非只读业务事务中；如有关联活动，先取得活动锁，再锁用户/归属与社团，锁持有至外层提交/回滚。返回后还需执行A的same-club检查，不能只按“有归属”放行任意活动。write=true时停用返回409 CLUB_DISABLED，false时保留既有读权限；未分配返回404 RESOURCE_NOT_FOUND。
+- `requireActiveClub(long clubId)`：用于新建活动、新报名和重报的事务内准入，停用时拒绝。学生合法取消和既有队列递补不调用此新业务准入门禁，仍按活动关闭/取消及截止规则处理。
+- 管理员存储操作 `create/update/disable/assign` 是内部业务方法，未自带HTTP鉴权；将来由A统一授权后的管理员适配层调用。停用后不能改名释放原名称，但可保留原名称修改简介；无恢复或物理删除入口。
+
+内部记录不是HTTP DTO，未来对外clubId/userId需转换字符串。上述接口已做存储验证，尚未接入A的CurrentUserProvider、C报名HTTP事务或管理员页面；不能据此声称跨模块验收通过。
+
+待启用V5对已有旧活动的数据库直接拒绝，避免按同号新社团误认领；存量归属迁移需另行核实并评审，不能删除旧活动绕过。社团状态采用共享锁，停用/修改独占；锁定归属时先用户、再归属行、再社团状态，持有至业务事务结束。
