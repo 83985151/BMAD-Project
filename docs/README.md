@@ -1,7 +1,7 @@
 # 文档索引与上传范围
 
 维护人：谭园园（角色B）  
-更新日期：2026-11-01
+更新日期：2026-11-10
 
 ## 平时从哪里看
 
@@ -11,6 +11,7 @@
 | 阅读技术版本和实现约束 | [project-context.md](../project-context.md) |
 | 阅读A的需求/架构、B的史诗/故事与冲刺安排 | [规划目录](../_bmad-output/planning-artifacts/club-event-registration/) |
 | 更新实际开发进度 | [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| 确认社团管理开工条件 | [社团管理对接约定](design/club-management-contract.md)（Q-11 已确认，实施与验证另行跟踪） |
 | 查看B对A的审阅意见 | [B-review-A-documents.md](reviews/B-review-A-documents.md) |
 | 查看B如何处理C的意见 | [B-response-to-C-review.md](reviews/B-response-to-C-review.md) |
 | 复现基础工程联调 | [database-integration-report.md](database-integration-report.md)与[verification/](verification/) |
@@ -20,6 +21,7 @@
 ```text
 docs/
 ├─ README.md                         本索引
+├─ design/                          跨模块对接契约与待确认草案
 ├─ reviews/                          审查意见和处理记录
 ├─ verification/                     已执行检查的脱敏原始摘要
 ├─ database-integration-report.md     当前基础工程联调说明
