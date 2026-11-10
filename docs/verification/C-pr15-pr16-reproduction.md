@@ -9,9 +9,15 @@
 
 ## PR #15 待处理问题
 
-**环境恢复问题：待 B 修复/反馈、待 C 独立复核。** 原审查提交的 `Test-ClubManagement.ps1:147`、`Test-ClubManagementHttp.ps1:126` 会将原本不存在的环境变量恢复为空字符串。C 已用无秘密探针确认。建议显式保留null并在finally后检查恢复结果。本证据整理没有修改脚本、没有复核更新提交的修复，不将最新main基线或测试通过等同于问题关闭。
+**历史发现时状态：待 B 修复/反馈、待 C 独立复核（现已关闭，见下方修复跟进）。** 原审查提交的 `Test-ClubManagement.ps1:147`、`Test-ClubManagementHttp.ps1:126` 会将原本不存在的环境变量恢复为空字符串。C 已用无秘密探针确认。建议显式保留null并在finally后检查恢复结果。上述为最初证据整理时状态；原始业务证据和问题经过保留，不以main基线或业务测试通过推断问题关闭。
 
 真实HTTP中的归属即时更新用例是管理员下一次读取；负责人同身份旧/新社团范围由真实数据库＋统一授权器测试覆盖，不能扩大成负责人业务HTTP端到端。V5在被测版本拒绝有旧活动的库；本次没有升级长期开发库。
+
+## PR #15 环境恢复修复跟进（2026-11-10）
+
+**已修复并独立复核**，被复核修复提交 `55a1d7d3f6cb0724f675201b2d87848b90417887`。用户本轮明确提供：环境恢复专项已独立执行20项通过。本次仅追加实际结论及只读核对修订，未重新执行专项或全量业务测试。范围仅环境恢复辅助函数及两份脚本的finally路径；PR15原109项/HTTP28项/前端20项与PR16的99项仍是各自历史提交的记录，不移作55a1d7d上的全量复测结论。
+
+[专项结构化记录](C-pr15-review/environment-restoration-recheck.json)、[原报告及追加跟进](C-pr15-review/review.md)。本次未提供专项原始日志，未补造；原问题和已有原始业务日志均保留。
 
 ## 历史及原始记录
 
@@ -31,6 +37,7 @@
 - [npm-ci-online-output.txt](C-pr15-review/npm-ci-online-output.txt)
 - [npm-ci-output.txt](C-pr15-review/npm-ci-output.txt)
 - [package-output.txt](C-pr15-review/package-output.txt)
+- [environment-restoration-recheck.json](C-pr15-review/environment-restoration-recheck.json)
 - [review.md](C-pr15-review/review.md)
 - [storage-console-ascii.txt](C-pr15-review/storage-console-ascii.txt)
 - [storage-maven-output.txt](C-pr15-review/storage-maven-output.txt)
