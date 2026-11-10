@@ -9,6 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice(assignableTypes = ManagerEventController.class)
 public class EventCreationExceptionHandler {
+    @ExceptionHandler(PendingEventConflict.class)
+    public ResponseEntity<?> stale(PendingEventConflict failure) {
+        return ResponseEntity.status(409).body(Map.of("code", "EVENT_CONFLICT", "message", failure.getMessage()));
+    }
     @ExceptionHandler(EventInputFailure.class)
     public ResponseEntity<?> invalid(EventInputFailure failure) {
         return ResponseEntity.badRequest().body(Map.of("code", "INVALID_EVENT_INPUT", "message", failure.getMessage(), "fieldErrors", failure.fields()));
@@ -20,5 +24,5 @@ public class EventCreationExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<?> malformed() { return ResponseEntity.badRequest().body(Map.of("code", "INVALID_EVENT_INPUT", "message", "请求格式不正确", "fieldErrors", Map.of("request", "请求格式不正确"))); }
     @ExceptionHandler(ConcurrencyFailureException.class)
-    public ResponseEntity<?> conflict() { return ResponseEntity.status(409).body(Map.of("code", "EVENT_CONFLICT", "message", "数据正被更新，请先检查创建结果再重新填写提交")); }
+    public ResponseEntity<?> conflict() { return ResponseEntity.status(409).body(Map.of("code", "EVENT_CONFLICT", "message", "数据正被更新，请先核实活动最新结果后再提交")); }
 }

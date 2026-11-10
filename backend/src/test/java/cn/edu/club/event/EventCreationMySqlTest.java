@@ -25,13 +25,13 @@ import static org.junit.jupiter.api.Assertions.*;
 class EventCreationMySqlTest {
     static AnnotationConfigApplicationContext context;
     static JdbcTemplate jdbc, observer; static String schema; static ClubService clubs; static EventCreationService events;
-    static TransactionTemplate tx; static long userId, clubId; static ProbeClock clock;
+    static PendingEventEditService editor; static TransactionTemplate tx; static long userId, clubId; static ProbeClock clock;
     static final String HASH=new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(java.util.UUID.randomUUID().toString());
     static final Instant NOW=Instant.parse("2030-01-01T00:00:00.123999999Z");
     static class ProbeClock extends Clock {
-        volatile Runnable probe=()->{};
+        volatile Runnable probe=()->{}; volatile Instant value=NOW;
         public ZoneId getZone(){return ZoneOffset.UTC;} public Clock withZone(ZoneId zone){return this;}
-        public Instant instant(){probe.run();return NOW;}
+        public Instant instant(){probe.run();return value;}
     }
     @Configuration @EnableTransactionManagement static class Config {
         @Bean DriverManagerDataSource dataSource(){return new DriverManagerDataSource(System.getenv("CLUB_MANAGEMENT_TEST_URL"),System.getenv("CLUB_MANAGEMENT_TEST_USER"),System.getenv("CLUB_MANAGEMENT_TEST_PASSWORD"));}
@@ -44,6 +44,7 @@ class EventCreationMySqlTest {
         @Bean AccessAuthorizer access(CurrentUserProvider current){return new AccessAuthorizer(current);}
         @Bean ProbeClock clock(){return new ProbeClock();}
         @Bean BusinessTime time(ProbeClock clock){return new BusinessTime(clock);}
+        @Bean PendingEventEditService editor(EventCreationRepository repo,ClubService clubs,AccessAuthorizer access,BusinessTime time){return new PendingEventEditService(repo,clubs,access,time);}
         @Bean EventCreationService events(EventCreationRepository repo,ClubService clubs,AccessAuthorizer access,BusinessTime time){return new EventCreationService(repo,clubs,access,time);}
     }
     @BeforeAll static void setup(){
@@ -70,11 +71,12 @@ class EventCreationMySqlTest {
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM club_event WHERE title IS NULL AND content IS NULL AND location IS NULL AND starts_at IS NULL AND created_at IS NULL AND lifecycle='PENDING_REVIEW'",Integer.class));
         jdbc.update("DELETE FROM club_event");jdbc.update("DELETE FROM club");
         clubs=context.getBean(ClubService.class);events=context.getBean(EventCreationService.class);clock=context.getBean(ProbeClock.class);
+        editor=context.getBean(PendingEventEditService.class);
         tx=new TransactionTemplate(context.getBean(PlatformTransactionManager.class));tx.setIsolationLevel(java.sql.Connection.TRANSACTION_READ_COMMITTED);
     }
     @AfterAll static void close(){if(context!=null)context.close();}
     @BeforeEach void reset(){
-        clock.probe=()->{};jdbc.update("DELETE FROM club_organizer");jdbc.update("DELETE FROM club_event");jdbc.update("DELETE FROM club");jdbc.update("DELETE FROM app_user");
+        clock.probe=()->{};clock.value=NOW;jdbc.update("DELETE FROM club_organizer");jdbc.update("DELETE FROM club_event");jdbc.update("DELETE FROM club");jdbc.update("DELETE FROM app_user");
         jdbc.update("INSERT INTO app_user(username,password_hash,role_code) VALUES ('manager',?,'CLUB_MANAGER')",HASH);
         userId=jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='manager'",Long.class);
         clubId=clubs.create("Club","").clubId();clubs.assign(userId,clubId);
@@ -179,6 +181,121 @@ class EventCreationMySqlTest {
             pending[0].get(10,TimeUnit.SECONDS);assertEquals(created,asManager(()->events.read(created.eventId())));
             assertEquals("CLUB_DISABLED",assertThrows(ClubFailure.class,()->asManager(()->events.create(valid()))).code());
         } finally { stop(pool); }
+    }
+
+    @Test void pendingEditPersistenceStaleSnapshotAndRollback() {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);
+        var after=asManager(()->editor.edit(before.eventId(),valid().put("title","edited").put("deadline","2030-01-02T00:00:00.456999Z"),token));
+        assertEquals(before.eventId(),after.eventId());assertEquals(before.clubId(),after.clubId());assertEquals(before.createdAt(),after.createdAt());
+        assertEquals("PENDING_REVIEW",after.lifecycle());assertEquals("edited",after.title());assertEquals(Instant.parse("2030-01-02T00:00:00.456Z"),after.deadline());
+        assertThrows(PendingEventConflict.class,()->asManager(()->editor.edit(before.eventId(),valid(),token)));
+        assertEquals(after,asManager(()->events.read(before.eventId())));
+        assertThrows(IllegalStateException.class,()->asManager(()->tx.execute(status->{editor.edit(after.eventId(),valid().put("title","rollback"),PendingEventEditService.editToken(after));throw new IllegalStateException("forced rollback after update");})));
+        assertEquals(after,asManager(()->events.read(before.eventId())));
+    }
+    @Test void invalidAndExpiredPendingEditNeverChangesData() {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);
+        for(String field:List.of("title","content","location","capacity","deadline","startsAt","lifecycle")) {
+            var body=valid();if(field.equals("capacity"))body.put(field,0);else body.put(field,"");
+            assertThrows(EventInputFailure.class,()->asManager(()->editor.edit(before.eventId(),body,token)));
+            assertEquals(before,asManager(()->events.read(before.eventId())));
+        }
+        jdbc.update("UPDATE club_event SET deadline='2020-01-01' WHERE event_id=?",before.eventId());
+        var expired=asManager(()->events.read(before.eventId()));
+        var future=asManager(()->editor.edit(expired.eventId(),valid(),PendingEventEditService.editToken(expired)));
+        assertEquals(before.deadline(),future.deadline());
+    }
+    @Test void editAfterDisableOrReassignmentUsesLatestMembershipAndHidesForeignStatus() {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);clubs.disable(clubId);
+        assertEquals(before,asManager(()->events.read(before.eventId())));
+        assertEquals("CLUB_DISABLED",assertThrows(ClubFailure.class,()->asManager(()->editor.edit(before.eventId(),valid(),token))).code());
+        var other=clubs.create("Other","");clubs.assign(userId,other.clubId());
+        assertThrows(ResourceNotFoundException.class,()->asManager(()->editor.edit(before.eventId(),valid(),token)));
+        clubs.assign(userId,null);
+        assertEquals("RESOURCE_NOT_FOUND",assertThrows(ClubFailure.class,()->asManager(()->editor.edit(before.eventId(),valid(),token))).code());
+        assertEquals("X",jdbc.queryForObject("SELECT title FROM club_event WHERE event_id=?",String.class,before.eventId()));
+    }
+    @Test void reviewSqlFixtureBeforeEditRejectsWaitingEdit() throws Exception {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);
+        var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+        try {
+            tx.executeWithoutResult(status->{
+                // Explicit Story 2.3 SQL fixture, NOT an implemented review endpoint.
+                jdbc.update("UPDATE club_event SET lifecycle='PUBLISHED' WHERE event_id=?",before.eventId());
+                long owner=connectionId();pending[0]=submitWaiting(pool,connection,()->asManager(()->editor.edit(before.eventId(),valid().put("title","must reject"),token)));
+                confirmLockWait("review-sql-before-edit",owner,connection,pending[0],"club_event",before.eventId());
+            });
+            var failure=assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS));assertInstanceOf(PendingEventConflict.class,failure.getCause());
+            assertEquals("X",jdbc.queryForObject("SELECT title FROM club_event WHERE event_id=?",String.class,before.eventId()));
+            assertEquals("PUBLISHED",jdbc.queryForObject("SELECT lifecycle FROM club_event WHERE event_id=?",String.class,before.eventId()));
+        } finally {stop(pool);}
+    }
+    @Test void editBeforeReviewSqlFixtureMakesReviewReadLatestContent() throws Exception {
+        var before=asManager(()->events.create(valid()));var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+        try {
+            asManager(()->tx.execute(status->{
+                editor.edit(before.eventId(),valid().put("title","review sees edit"),PendingEventEditService.editToken(before));long owner=connectionId();
+                pending[0]=submitWaiting(pool,connection,()->{
+                    // Story 2.3 fixture locks and reads latest complete content before changing state.
+                    var latest=context.getBean(EventCreationRepository.class).lock(before.eventId()).orElseThrow();assertEquals("review sees edit",latest.title());
+                    jdbc.update("UPDATE club_event SET lifecycle='PUBLISHED' WHERE event_id=?",before.eventId());return latest;
+                });
+                confirmLockWait("edit-before-review-sql",owner,connection,pending[0],"club_event",before.eventId());return null;
+            }));pending[0].get(10,TimeUnit.SECONDS);
+            assertEquals("review sees edit",jdbc.queryForObject("SELECT title FROM club_event WHERE event_id=?",String.class,before.eventId()));
+            assertEquals("PUBLISHED",jdbc.queryForObject("SELECT lifecycle FROM club_event WHERE event_id=?",String.class,before.eventId()));
+        } finally {stop(pool);}
+    }
+    @Test void disableAndReassignBeforeEditBlockThenReject() throws Exception {
+        for(String scenario:List.of("disable-before-edit","reassign-before-edit")) {
+            // Each scenario gets an active club because disable is intentionally irreversible.
+            long activeClub=clubs.create(scenario,"").clubId();clubs.assign(userId,activeClub);
+            var before=asManager(()->events.create(valid()));var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+            try {
+                tx.executeWithoutResult(status->{
+                    if(scenario.startsWith("disable"))clubs.disable(activeClub);else clubs.assign(userId,clubId);
+                    long owner=connectionId();pending[0]=submitWaiting(pool,connection,()->asManager(()->editor.edit(before.eventId(),valid().put("title","must reject"),PendingEventEditService.editToken(before))));
+                    confirmLockWait(scenario,owner,connection,pending[0],scenario.startsWith("disable")?"club":"app_user",scenario.startsWith("disable")?activeClub:userId);
+                });
+                var failure=assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS));
+                if(scenario.startsWith("disable"))assertEquals("CLUB_DISABLED",assertInstanceOf(ClubFailure.class,failure.getCause()).code());else assertInstanceOf(ResourceNotFoundException.class,failure.getCause());
+                assertEquals("X",jdbc.queryForObject("SELECT title FROM club_event WHERE event_id=?",String.class,before.eventId()));
+            } finally {stop(pool);}
+        }
+    }
+
+    @Test void twoConcurrentEditorsUsingSameSnapshotHaveOneWinner() throws Exception {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);
+        var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+        try {
+            var winner=asManager(()->tx.execute(status->{
+                var saved=editor.edit(before.eventId(),valid().put("title","first editor").put("content","first content").put("capacity",5),token);
+                long owner=connectionId();
+                pending[0]=submitWaiting(pool,connection,()->asManager(()->editor.edit(before.eventId(),valid().put("title","second editor").put("content","second content").put("capacity",8),token)));
+                confirmLockWait("edit-before-edit",owner,connection,pending[0],"club_event",before.eventId());return saved;
+            }));
+            var failure=assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS));
+            assertInstanceOf(PendingEventConflict.class,failure.getCause());
+            assertEquals(winner,asManager(()->events.read(before.eventId())),"不能混合两次编辑的字段");
+            assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM club_event",Integer.class));
+        } finally {stop(pool);}
+    }
+    @Test void deadlineReachedDuringClubLockWaitRejectsWithoutWriting() throws Exception {
+        var before=asManager(()->events.create(valid()));String token=PendingEventEditService.editToken(before);
+        Instant deadline=BusinessTime.normalize(NOW).plusMillis(1);
+        var input=valid().put("title","must reject after waiting").put("deadline",deadline.toString());
+        var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+        try {
+            tx.executeWithoutResult(status->{
+                jdbc.queryForObject("SELECT club_id FROM club WHERE club_id=? FOR UPDATE",Long.class,clubId);
+                long owner=connectionId();pending[0]=submitWaiting(pool,connection,()->asManager(()->editor.edit(before.eventId(),input,token)));
+                confirmLockWait("deadline-during-edit-wait",owner,connection,pending[0],"club",clubId);
+                clock.value=deadline.plusNanos(999999);
+            });
+            var failure=assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS));
+            assertTrue(assertInstanceOf(EventInputFailure.class,failure.getCause()).fields().containsKey("deadline"));
+            assertEquals(before,asManager(()->events.read(before.eventId())));
+        } finally {clock.value=NOW;stop(pool);}
     }
 
     static long connectionId() { return jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class); }

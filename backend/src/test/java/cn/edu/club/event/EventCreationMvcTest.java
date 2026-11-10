@@ -20,7 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @WebMvcTest(ManagerEventController.class)
 @Import({SecurityConfig.class, DatabaseUserDetailsService.class, CurrentUserProvider.class, AccessAuthorizer.class,
-    SecurityExceptionHandler.class, EventCreationExceptionHandler.class, EventCreationService.class})
+    SecurityExceptionHandler.class, EventCreationExceptionHandler.class, EventCreationService.class, PendingEventEditService.class})
 class EventCreationMvcTest {
     @Autowired MockMvc mvc;
     @MockitoBean AccountRepository accounts;

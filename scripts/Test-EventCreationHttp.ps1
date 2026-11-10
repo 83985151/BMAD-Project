@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$MySqlHome)
+param([Parameter(Mandatory)][string]$MySqlHome,[switch]$PendingEdit)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Local-Dev.Common.ps1')
 $repoRoot=(Get-LocalDevPaths).Repo
@@ -67,7 +67,7 @@ try{
  for($i=0;$i -lt 90;$i++){try{if((Invoke-RestMethod "$base/api/system/health" -TimeoutSec 2).status -eq 'UP'){$ready=$true;break}}catch{};if($backend.HasExited){throw 'Review backend exited'};Start-Sleep -Milliseconds 250}
  Check 'real-database-backend-health' $ready
  function Http([string]$Path,[string]$Method='GET',[object]$Session=$null,[hashtable]$Headers=@{},[string]$Body=''){
-  if($Session){[void]$Session.Headers.Remove('X-CSRF-TOKEN')}
+  if($Session){[void]$Session.Headers.Remove('X-CSRF-TOKEN');[void]$Session.Headers.Remove('If-Match')}
   $args=@{Uri=$base+$Path;Method=$Method;SkipHttpErrorCheck=$true;TimeoutSec=10;Headers=$Headers};if($Session){$args.WebSession=$Session};if($Body){$args.Body=$Body;$args.ContentType='application/json'};Invoke-WebRequest @args
  }
  $sessions=@{}
@@ -123,6 +123,46 @@ try{
  Check 'refresh-read-consistent' ($read.StatusCode -eq 200 -and $readEvent.eventId -eq $eventId -and $readEvent.content -eq $event.content -and $readEvent.deadline -eq $event.deadline -and $readEvent.createdAt -eq $event.createdAt)
  Check 'request-offset-fraction-exact-utc-response' (([DateTimeOffset]$event.deadline).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ') -eq '2090-01-02T00:12:13.456Z' -and ([DateTimeOffset]$event.startsAt).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ss.fffZ') -eq '2090-01-03T06:23:45.789Z')
  Check 'request-offset-fraction-exact-utc-database' ((Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND deadline='2090-01-02 00:12:13.456' AND starts_at='2090-01-03 06:23:45.789';") -eq 1)
+ if($PendingEdit){
+  function EditManager([string]$id,[object]$inputBody,[string]$token=''){
+   $headers=@{'X-CSRF-TOKEN'=$manager.token};if($token){$headers['If-Match']=$token}
+   Http "/api/manager/events/$id" 'PUT' $manager.web $headers ($inputBody|ConvertTo-Json -Compress)
+  }
+  $oldToken=$readEvent.editToken
+  Check 'edit-detail-strong-fingerprint' ($oldToken -cmatch '^"[a-f0-9]{64}"$')
+  $editBody=@{title='  更新活动  ';content='<b>纯文本修改</b>';location='  新的地点  ';capacity=5;deadline='2090-01-04T08:00:00.123987654+08:00';startsAt='2090-01-05T08:00:00.789987654+08:00'}
+  $editJson=$editBody|ConvertTo-Json -Compress
+  $anonymous=[Microsoft.PowerShell.Commands.WebRequestSession]::new()
+  $anonymousToken=((Http '/api/auth/csrf' 'GET' $anonymous).Content|ConvertFrom-Json).token
+  Check 'edit-anonymous-401' ((Http "/api/manager/events/$eventId" 'PUT' $anonymous @{'If-Match'=$oldToken;'X-CSRF-TOKEN'=$anonymousToken} $editJson).StatusCode -eq 401)
+  foreach($role in @('student','admin')){
+   $actor=$sessions[$role]
+   Check "edit-$role-cannot-write" ((Http "/api/manager/events/$eventId" 'PUT' $actor.web @{'X-CSRF-TOKEN'=$actor.token;'If-Match'=$oldToken} $editJson).StatusCode -eq 403)
+  }
+  Check 'edit-missing-csrf-no-write' ((Http "/api/manager/events/$eventId" 'PUT' $manager.web @{'If-Match'=$oldToken} $editJson).StatusCode -eq 403 -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND title='创建活动';") -eq 1)
+  Check 'edit-missing-fingerprint-409' ((EditManager $eventId $editBody).StatusCode -eq 409)
+  Check 'edit-wildcard-fingerprint-409' ((EditManager $eventId $editBody '*').StatusCode -eq 409)
+  foreach($extra in @('clubId','userId','role','lifecycle','createdAt','registrationClosed')){
+   $invalid=$editBody.Clone();$invalid[$extra]='forged'
+   Check "edit-reject-forged-$extra" ((EditManager $eventId $invalid $oldToken).StatusCode -eq 400)
+  }
+  foreach($case in @(@{field='title';value=' '},@{field='content';value=('x'*5001)},@{field='capacity';value=0},@{field='deadline';value=([DateTimeOffset]::UtcNow.AddDays(-1).ToString('o'))},@{field='deadline';value=$editBody.startsAt})){
+   $invalid=$editBody.Clone();$invalid[$case.field]=$case.value;$bad=EditManager $eventId $invalid $oldToken
+   Check "edit-invalid-$($case.field)-$($checks.Count)-zero-write" ($bad.StatusCode -eq 400 -and ($bad.Content|ConvertFrom-Json).fieldErrors -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND title='创建活动' AND capacity=3;") -eq 1)
+  }
+  $editedResponse=EditManager $eventId $editBody $oldToken;$edited=$editedResponse.Content|ConvertFrom-Json
+  Check 'edit-success-preserves-id-club-created-state' ($editedResponse.StatusCode -eq 200 -and $edited.eventId -ceq $eventId -and $edited.clubId -ceq $clubId -and $edited.createdAt -eq $event.createdAt -and $edited.lifecycle -eq 'PENDING_REVIEW' -and -not $edited.registrationClosed -and $null -eq $edited.publicCancellationReason -and $edited.editToken -cne $oldToken)
+  Check 'edit-six-fields-utc-millis-real-storage' ((Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND title='更新活动' AND content='<b>纯文本修改</b>' AND location='新的地点' AND capacity=5 AND deadline='2090-01-04 00:00:00.123' AND starts_at='2090-01-05 00:00:00.789';") -eq 1)
+  $latest=(AsManager "/api/manager/events/$eventId").Content|ConvertFrom-Json
+  Check 'edit-refreshed-snapshot-matches-response' ($latest.title -eq '更新活动' -and $latest.editToken -ceq $edited.editToken)
+  Check 'edit-stale-fingerprint-rejects-preserves-new-data' ((EditManager $eventId $payload $oldToken).StatusCode -eq 409 -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND title='更新活动' AND capacity=5;") -eq 1)
+  # SQL fixtures exercise state gating; this is not an implemented Story2.3 review API.
+  foreach($state in @('PUBLISHED','REJECTED','CANCELLED','UNKNOWN')){
+   [void](Invoke-LocalSql $runtime 'club_dev' $appSecret "USE club_events; UPDATE club_event SET lifecycle='$state' WHERE event_id=$eventId;")
+   Check "edit-$state-state-rejects-no-overwrite" ((EditManager $eventId $editBody $edited.editToken).StatusCode -eq 409 -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND lifecycle='$state' AND title='更新活动';") -eq 1)
+  }
+  [void](Invoke-LocalSql $runtime 'club_dev' $appSecret "USE club_events; UPDATE club_event SET lifecycle='PENDING_REVIEW' WHERE event_id=$eventId;")
+ }
  $maxima=$payload.Clone();$maxima.title='😀'*100;$maxima.location='😀'*200;$maxima.content='😀'*5000
  $maximumResponse=AsManager '/api/manager/events' 'POST' $maxima;$maximum=$maximumResponse.Content|ConvertFrom-Json
  $maximumRead=(AsManager "/api/manager/events/$($maximum.eventId)").Content|ConvertFrom-Json
@@ -138,16 +178,29 @@ try{
  $hidden=AsManager "/api/manager/events/$eventId";$missing=AsManager '/api/manager/events/9223372036854775807'
  Check 'moved-manager-hidden-404-identical' ($hidden.StatusCode -eq 404 -and $missing.StatusCode -eq 404 -and $hidden.Content -eq $missing.Content)
  $rows=@((AsManager '/api/manager/events').Content|ConvertFrom-Json)
+ if($PendingEdit){
+  $foreignEdit=EditManager $eventId $editBody $edited.editToken;$missingEdit=EditManager '9223372036854775807' $editBody $edited.editToken
+  Check 'edit-cross-club-hidden-like-missing-404' ($foreignEdit.StatusCode -eq 404 -and $missingEdit.StatusCode -eq 404 -and $foreignEdit.Content -ceq $missingEdit.Content)
+ }
  Check 'new-club-list-excludes-old-events' ($rows.Count -eq 0)
  $moved=AsManager '/api/manager/events' 'POST' $payload;$newEvent=$moved.Content|ConvertFrom-Json
  Check 'next-create-latest-membership-history-unchanged' ($moved.StatusCode -eq 201 -and $newEvent.clubId -eq $secondId -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND club_id=$clubId;") -eq 1)
  [void](AsAdmin "/api/admin/clubs/$secondId/disable" 'POST')
  Check 'disabled-club-reject-create' ((AsManager '/api/manager/events' 'POST' $payload).StatusCode -eq 409 -and (Count 'SELECT COUNT(*) FROM club_event;') -eq 4)
  Check 'disabled-club-keeps-read' ((AsManager "/api/manager/events/$($newEvent.eventId)").StatusCode -eq 200 -and @((AsManager '/api/manager/events').Content|ConvertFrom-Json).Count -eq 1)
- [void](Http '/api/auth/logout' 'POST' $manager.web @{'X-CSRF-TOKEN'=$manager.token})
+ if($PendingEdit){
+  Check 'edit-disabled-club-denied-409-read-preserved' ((EditManager $newEvent.eventId $editBody $newEvent.editToken).StatusCode -eq 409 -and (AsManager "/api/manager/events/$($newEvent.eventId)").StatusCode -eq 200)
+  [void](AsAdmin "/api/admin/club-managers/$managerId/membership" 'PUT' @{clubId=$null})
+  Check 'edit-unassigned-manager-hidden-404' ((EditManager $newEvent.eventId $editBody $newEvent.editToken).StatusCode -eq 404)
+ }
+ if($PendingEdit){
+  $disabledAccount=AsAdmin "/api/admin/accounts/$managerId/status" 'PATCH' @{accountStatus='DISABLED'}
+  Check 'edit-account-disable-revokes-session' ($disabledAccount.StatusCode -eq 200)
+  Check 'edit-revoked-session-old-csrf-no-write' ((Http "/api/manager/events/$eventId" 'PUT' $manager.web @{'X-CSRF-TOKEN'=$manager.token;'If-Match'=$oldToken} $editJson).StatusCode -eq 401 -and (Count "SELECT COUNT(*) FROM club_event WHERE event_id=$eventId AND title='更新活动';") -eq 1)
+ } else { [void](Http '/api/auth/logout' 'POST' $manager.web @{'X-CSRF-TOKEN'=$manager.token}) }
  Check 'expired-session-read-401' ((Http '/api/manager/events' 'GET' $manager.web).StatusCode -eq 401)
  Check 'no-extra-write-after-session-expired' ((Count 'SELECT COUNT(*) FROM club_event;') -eq 4)
- [pscustomobject]@{date=(Get-Date -Format o);scope='Story2.1真实Session/CSRF创建、读取、列表、伪造拒绝与归属/停用检查';checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;revision=$revision;sourceFiles=$sourceFiles;existingProjectDatabaseTouched=$false}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $proof 'http-summary.json') -Encoding utf8
+ [pscustomobject]@{date=(Get-Date -Format o);scope=$(if($PendingEdit){'Story2.1/2.2真实Session/CSRF、编辑快照、状态SQL夹具、归属/停用检查'}else{'Story2.1真实Session/CSRF创建、读取、列表、伪造拒绝与归属/停用检查'});pendingEditEnabled=[bool]$PendingEdit;checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;revision=$revision;sourceFiles=$sourceFiles;existingProjectDatabaseTouched=$false}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $proof 'http-summary.json') -Encoding utf8
  Write-Host "活动创建HTTP验证完成：$($checks.Count)项；证据：$proof"
 } finally{
  try {

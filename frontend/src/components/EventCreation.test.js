@@ -110,3 +110,13 @@ test.each(['UTC','America/Los_Angeles'])('Beijing payload and visible time remai
   expect(w.get('article').text()).toContain('北京时间');expect(w.get('article').text()).toContain('2030/01/02 08:00:00');w.unmount()
  }finally{if(previous===undefined)delete process.env.TZ;else process.env.TZ=previous}
 })
+
+
+test('editor saved result updates parent list and selected detail',async()=>{
+ const before={eventId:'11',clubId:'9',title:'原活动标题',content:'正文',location:'地点',capacity:3,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',createdAt:'2030-01-01T00:00:00Z',lifecycle:'PENDING_REVIEW',editToken:'"old"'}
+ const after={...before,title:'保存后的新标题',capacity:5,editToken:'"new"'}
+ const request=vi.fn(async(url,o)=>o?.method==='PUT'?after:url.endsWith('/events')?[before]:before)
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.get('li button').trigger('click');await flushPromises()
+ const editor=w.get('[aria-label="编辑待审核活动"]');await editor.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises();await editor.get('[name="title"]').setValue(after.title)
+ await editor.get('form').trigger('submit');await flushPromises();expect(w.get('li button').text()).toContain(after.title);expect(w.get('[aria-label="活动结果"] h3').text()).toBe(after.title);expect(w.get('[aria-label="活动结果"]').text()).toContain('容量：5');w.unmount()
+})

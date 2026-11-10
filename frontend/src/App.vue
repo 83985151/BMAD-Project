@@ -18,7 +18,7 @@ async function login() { busy.value = true; error.value = ''; try { if (!csrf) a
 async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
   if (options.method && !csrf) await loadCsrf()
-  const r = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
+  const r = await fetch(url, { ...options, headers: { ...options.headers, 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
   if (!r.ok) {
     let body = {}; try { body = await r.json() } catch {}
     if (r.status === 401) {

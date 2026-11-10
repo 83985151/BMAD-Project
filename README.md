@@ -289,3 +289,12 @@ C报告曾在其Windows中文路径遇到MySQL初始化和Vitest加载问题，�
 
 已合入PR15修复55a1d7d及其main同步内容，活动创建脚本同样保留null/空串/已有环境值；四份脚本恢复检查26项通过。同步后数据库专项17项、真实HTTP47项通过；普通回归134通过、56跳过。前端未改，本轮未重跑。
 PR15等待负责人执行合并；Story2.1仍仅在本地准备，若先建草稿PR，以PR15分支为基线可避免重复审阅其代码，之后再切换到main。正式合并仍须等待PR15及C对本故事的评审。
+
+
+### Story 2.2：修改本社团待审核活动
+
+负责人登录后在活动结果中选择待审核活动，点击“编辑待审核活动”。保存时仍需社团启用且活动尚为待审核；过期活动须先将截止/开始改为合法未来时间。网络结果未知或内容已被他人更新时先核实最新活动，不自动重复保存。
+
+接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
+
+验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。本地实现待C正式评审，不能据此视为完整NFR通过。

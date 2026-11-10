@@ -16,7 +16,7 @@ architecture: ['ADR-001', 'ADR-002', 'ADR-004', 'ADR-005']
 open_questions: ['Q-06']
 resolved_questions: ['Q-02']
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-10-29
+updated: 2026-11-11
 ---
 # Story 2.2: 负责人修改本社团待审核活动
 
@@ -94,3 +94,10 @@ So that 发布前发现的信息错误可以得到修正。
 - 同步 README 中受影响的启动、初始化、测试说明。记录真实命令、环境、输入、结果及修复后复测，不预填成功证据。
 - 作者按分工修复评审问题：A 的代码由 B 评审，B 的由 C 评审。测试夹具和服务边界测试不能冒充真实报名模块集成证据。
 - 上游来源及待确认问题详见 [epics.md](../epics.md)。共享数据或接口变化先由 B 协调 A/C，活动模块不直接写报名状态。
+
+
+## 2026-11-11：本轮待审核编辑范围与本地实现
+
+我（谭园园，角色B）按用户确认实现当前PENDING_REVIEW活动的六字段编辑，不等待Q-06草稿/驳回重提等范围外条款。用户明确接受保存时锁后now < deadline < startsAt，过期须改为未来时间。社团软停用不可写、归属每请求读取，沿用Q-11；旧快照409，仍不能借编辑发布。
+
+已本地实现页面、PUT及真实MySQL/HTTP测试；矩阵与结果见../../../../docs/verification/pending-event-edit-checks.md。规格文档成熟度与实际开发状态分开，冲刺状态待C正式评审，不将本地测试等同团队批准或done。
