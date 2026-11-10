@@ -4,13 +4,13 @@ status: adopted
 updated: 2026-11-10
 repository: https://github.com/83985151/BMAD-Project
 repository_access: local-clone-verified
-scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接续
+scope: 项目实现规则、已合并能力与当前开发状态
 ---
 # 项目实现规则
 
 ## 1. 状态与来源
 
-本实现规则由用户于 2026-10-30 批准采用，适用于当前本地克隆。用户已确认的六项业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准，原始需求副本位于 `_bmad-output/planning-artifacts/club-event-registration/`，故事位于 `_bmad-output/planning-artifacts/club-event-registration/stories/`。已读取用户提供的本地克隆，基线提交为 fbd7eb7eda5e1f2d3d88d686a95a24c1a4c96c74，基础工程分支为 feat/B-project-foundation，用户已提交并推送 c94b37d，创建PR #2；本人此前反馈A/C看过无异议，并已关闭PR #2；这不表示PR获批或合并。当前规划接续分支为 docs/B-sprint-planning，其远程跟踪已存在，当前本地文档修改尚未形成新提交或推送。本分支不声称已包含远程main的最新合并。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
+本实现规则由用户于 2026-10-30 批准采用，适用于本仓库的持续开发。已确认业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准；产品需求、架构、史诗和故事以 `_bmad-output/planning-artifacts/club-event-registration/` 下的对应文件为准；故事实施状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为唯一实时来源。当前 main 已合并 PR #13（Story 1.2 身份与权限基础设施）、PR #14（Q-12 / BR-09 账号状态与会话撤销规则）和 PR #16（报名接入的活动状态映射）。Story 1.4 的代码实现已提交在 PR #18 的 `feat/A-story-1.4-account-status` 分支；PR #18 当前 Open、尚未合并，正在等待 B 评审。本文件的本次状态同步随 PR #18 提交，因此描述该 PR 分支的最新文档状态，不代表这些新增文档内容已进入 main。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
 
 ## 2. 已批准的基础工程选型
 
@@ -22,7 +22,7 @@ scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接
 | 前端 | Vue 3.5.44，Vite 8.3.5，plugin-vue 6.0.10 | 固定在 package.json，package-lock.json 已生成，生产构建通过 |
 | Node | ^20.19.0 或 >=22.12.0 | package.json 声明；本机 24.18.0 |
 | 数据库 | MySQL 8.4 系列、InnoDB、utf8mb4 | 用户批准 MySQL 8.4 系列开发基线，本机8.4.13独立实例3307及真实联调已验证；不代表业务验收 |
-| 认证 | Spring Security Session，同源代理，CSRF 开启，BCrypt | 已批准；基础认证/CSRF边界已测试，账号登录由故事 1.1 补齐 |
+| 认证 | Spring Security Session，同源代理，CSRF 开启，BCrypt | 已批准；Story 1.1 登录与 Story 1.2 身份/权限基础设施已实现并合并；Story 1.4 账号状态管理与 Session 撤销实现已提交 PR #18，待评审 |
 | 数据访问与迁移 | Spring JDBC、Flyway；版本随 Boot BOM | 基础依赖已声明，领域表按故事新增 |
 | Excel | 后端生成真实 xlsx | 生成库在故事 3.6 前确定，本包不虚构已选版本 |
 
@@ -49,7 +49,7 @@ scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接
 10. 下架即活动取消，有效/已转正/候补统一失效，与学生主动取消区分；不再让学生逐个取消，不再恢复参与；保留历史及本人可见公开原因。
 11. Excel 后端每次重新鉴权后导出完整授权数据，不受当前分页截断；取消活动导出保留历史失效，不误标当前有效。
 12. Flyway 已执行迁移不回写，新变化追加新版本；只在对应故事需要时新增表，数据库规则与自动化测试一起维护。
-13. Session Cookie 保持 HttpOnly；CSRF 保持开启。登录、登出与 csrf token 获取流程由 A 在 1.1/1.2 实现后联测，前端不能自行声明身份。禁止把本包当前的健康页当成登录功能已完成。
+13. Session Cookie 保持 HttpOnly；CSRF 保持开启。Story 1.1 已实现数据库登录、登出和 CSRF 流程，Story 1.2 已实现服务端 Principal、角色授权及本人/社团资源归属校验，相关实现已合并。Story 1.4 按 BR-09 扩展账号状态管理和 SessionRegistry 撤销；该实现当前位于 PR #18，尚待 B 评审和合并。前端不能自行声明身份。
 14. 密码和数据库连接凭据只使用本地环境配置，不写仓库；`.env.example` 是说明文件，Spring 不自动读取 `.env`。
 
 15. 按BR-07，当前有效或候补重复报名返回已有结果，按幂等成功处理；不重复占额或重置队列，跨轮次/恢复协议等仍需确定。
@@ -64,13 +64,13 @@ scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接
 
 ## 6. 测试与完成标准
 
-后端基础测试只验证健康接口语义与认证/CSRF边界，数据库健康结果在 MVC 测试中模拟，不是 MySQL 联调。真正的事务、并发、队列、取消失效必须在 MySQL 上测试，不能用 H2 或 mock 替代证据。前端构建已通过；另已完成真实MySQL/Flyway/前端代理11项检查与完整停启，证据见docs/verification/local-runtime-checks.json，仍不替代业务验收。P95≤2秒与三分钟流程测试条件仍由 C 按 Q-07/Q-14 明确。
+基础工程测试覆盖健康接口、认证/CSRF边界及本机 MySQL/Flyway/前端代理检查；这些证据不替代各业务故事的验收。真正的事务、并发、队列和取消失效必须在 MySQL 上测试，不能用 H2 或 mock 替代数据库证据。Story 1.4 的实现和测试记录随 PR #18 提交，当前仍待 B 评审；只有逐项验证故事验收标准、完成评审及修复复核后才能标记 done。前端构建和真实 MySQL/Flyway/前端代理检查证据见 `docs/verification/local-runtime-checks.json`。P95≤2秒与三分钟流程测试条件仍由 C 按 Q-07/Q-14 明确。
 
-A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评审人复核。未实施/未测试/未评审的故事不标完成，所有真实决策和原始测试结果随开发保存。
+A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评审人复核。未实施、未测试或未完成交叉评审与修复复核的故事不标记为 done，所有真实决策和原始测试结果随开发保存。当前 PR #18 是 A 提交的 Story 1.4 实现，按 A→B 约定由 B 评审。
 
 ## 7. 仍需补齐
 
-MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后续PR评审/合并与组员同步、Q-06生命周期、Q-11社团停用、Q-13排序、Q-15导出、Q-16异常动作、NFR测试条件仍需补齐；Q-12账号状态规则已由BR-09确认，待Story 1.4实现和验证。六项业务规则不重复询问。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`，基础工程已有提交 c94b37d及已关闭的PR #2；Q-12文档同步已提交至PR #14分支，等待B复核。
+MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证。Q-12 已由 PR #14 合并并记录为 BR-09，不再处于待确认或待评审状态。Story 1.4 的账号状态管理实现已提交 PR #18，目前 Open、等待 B 评审；在评审、验收和合并完成前，Story 1.4 不标记为 done。其他仍需推进的事项包括 Q-06 剩余生命周期口径、Q-13 排序、Q-15 名单/导出字段、Q-16 异常处置动作及 NFR 测试条件；Q-11 社团软停用规则已有确认记录，不应再列为待决规则。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`。
 
 ## 8. Git 协作入口
 
@@ -84,7 +84,7 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 
 当前测试证据仅覆盖工程层。开始业务测试前，C需明确独立测试数据库、测试数据准备/清理、并发请求同步与时间边界控制；这些未确定细节留在实施准备报告中，不声称已经采用或执行。已确认的六项业务规则无需重问。
 
-冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`（已生成；初始21故事全部backlog）；计划与准备检查放在规划目录。完成标准中的持续更新与多次Git提交只能随真实开发形成，本轮不能一次补造历史或把全部故事标done。
+冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`，计划与准备检查放在规划目录。该状态文件创建时的“21个故事全部 backlog”仅是历史初始基线，不是当前状态。截至 2026-11-10，Story 1.1 和 Story 1.2 已完成；Story 1.4 实现已提交 PR #18、当前 in-progress 且待 B 评审；其他故事以状态文件中的当前记录为准。持续更新、多次 Git 提交和评审证据只能随真实开发形成，不补造历史或把未完成故事标记为 done。
 
 两个冲刺建议及阻塞项推进方式见 `_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md`。状态文件由已安装BMAD6.12.4生成，负责人/优先级/工期仍需团队逐项核对，不用初始跟踪文件替代持续更新与真实多次提交。
 
@@ -94,17 +94,17 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 
 ## 登录数据库准备（2026-11-08）
 
-维护人：谭园园（角色B）。按A本次请求新增V2，不改V1；app_user稳定BIGINT主键、唯一用户名、BCrypt摘要、单角色外键、ACTIVE/DISABLED状态和UTC毫秒时间。用户名大小写不敏感、重音敏感的具体数据库口径交A/C评审；未来修改已执行结构必须追加迁移。账号停用的旧Session撤销时机仍不在本轮决定。
+维护人：谭园园（角色B）。按A当时请求新增V2，不改V1；app_user稳定BIGINT主键、唯一用户名、BCrypt摘要、单角色外键、ACTIVE/DISABLED状态和UTC毫秒时间。用户名大小写不敏感、重音敏感的具体数据库口径交A/C评审；未来修改已执行结构必须追加迁移。此段记录 2026-11-08 的数据库准备决定；账号停用后的 Session 撤销规则随后由 Q-12/BR-09（PR #14）确定。
 
-开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。A继续实现认证、Principal及Session/CSRF；C评审本轮B代码，不把数据库准备写成Story1.1全部完成。
+开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。后续 Story 1.1/1.2 认证与授权实现已随 PR #13 合并；Story 1.4 的账号状态及 Session 撤销实现见当前 PR #18。
 
 ## Story 1.2 身份与授权基础设施（2026-11-09）
 
-维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 当时未决定旧 Session 撤销时机；该问题已由 2026-11-10 的 BR-09 收敛，具体撤销策略由 Story 1.4 实现，不回写 Story 1.2 的历史实现范围。
+维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 已通过 PR #13 合并（2026-11-10）；该故事当时未决定旧 Session 撤销时机，后续由 Q-12/BR-09（PR #14）收敛，具体账号状态管理与会话撤销由 Story 1.4 接续。
 
 ## Story 1.4 账号状态管理规则（2026-11-10）
 
-维护人：A。Q-12 已由用户授权一次性收敛，并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；事务回滚不得撤销会话；旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均返回 401；登录与停用并发不得留下可用 Session；重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。上述为已确定的验收约束，代码和测试仍由 Story 1.4 完成。
+维护人：A。Q-12 已由 PR #14 合并并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；事务回滚不得撤销会话；旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均返回 401；登录与停用并发不得留下可用 Session；重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。Story 1.4 的代码实现已提交 PR #18，当前 Open、待 B 评审，尚未合并；必须完成验收标准、评审和修复复核后才能标记为 done。
 
 ## 活动锁接口接续（2026-11-08）
 
@@ -113,15 +113,9 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 EventRegistrationAccess只加入调用方非只读READ_COMMITTED事务；同时校验实际数据源连接非自动提交、隔离级别和绑定关系。先活动行锁，再取得BusinessTime UTC毫秒时间，再由C统计和操作；关联异常整体回滚。deadline使用UTC DATETIME(3)，显式LocalDateTime转Instant，后续写入先截断毫秒。适配层内部快照不直接用于HTTP响应，不替代鉴权及业务生命周期。C现有纯判断策略保持原样；本轮不把活动或报名故事整体标完成。
 
 
-## 2026-11-09：社团管理 Q-11 与实施接续
-
-维护人：谭园园（角色B）。A已明确确认我负责Story1.3/P1，具体业务规则见 [社团契约](docs/design/club-management-contract.md)。Q-11不再是待决业务项，其他故事及Q-12不自动关闭。负责人角色沿用CLUB_MANAGER，不新增ORGANIZER，不迁移角色，保留用户ID/密码/状态。
-
-C的V4已进入main；V5已核对无编号冲突并移入默认迁移链，不开启乱序。旧活动非空库先拒绝，长期开发库本轮不升级。归属每次从数据库读取，不写Session。管理员内部存储方法不能代替A的统一授权；对活动操作必须结合A的资源范围校验、活动锁及社团状态锁。停用只禁新业务/负责人写，保留既有读、合规学生取消及符合活动规则的递补，不用社团停用直接改写报名/活动状态。页面/API已沿用A本地接入的统一身份与授权组件；真实验证和C评审以本轮记录为准，不能据此声称A已远程合并。
-
 ## 2026-11-10：报名生命周期最小识别
 
 维护人：谭园园（角色B）。我在本轮采用PENDING_REVIEW、REJECTED、PUBLISHED、CANCELLED四个代码，A/C本轮核对仍待。报名提交/重试构造C事实前使用EventLifecycle.cancelledForRegistration()：仅PUBLISHED为false、CANCELLED为true；其余状态抛内部异常停止该入口处理，不默认开放。false不能替代关闭、服务器截止、社团状态及请求前置条件判断；合法同轮只读重试与新增/重报分开。学生取消/递补及名单不套用新增门禁。完整草稿/结束/重提仍属Q-06剩余项。详见 [生命周期接入说明](docs/design/event-lifecycle-contract.md)，不修改C生产逻辑、不回写迁移。
 
 
-Q-11来源补记：PR11中A已明确社团软停用规则，C随后核对B的0b3875f82045cb8af918e4fa5a2d05bd05658e0d并同意文档合并。因此旧章节的Q-11待确认描述仅作历史记录；以生命周期接入说明的确认溯源及报名契约末尾补充为准。Q-06剩余问题仍未关闭；Q-12账号会话已由PR14的BR-09确认，Story1.4仍待实现验证。
+Q-11来源补记：PR #11 中 A 已明确社团软停用规则，C 随后核对 B 的 0b3875f82045cb8af918e4fa5a2d05bd05658e0d 并同意文档合并。因此旧章节的 Q-11 待确认描述仅作历史记录；以生命周期接入说明的确认溯源及报名契约末尾补充为准。Q-12 已由 PR #14 / BR-09 关闭；Q-06 尚有剩余生命周期问题需要继续处理。

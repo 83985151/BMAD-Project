@@ -7,23 +7,28 @@ const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
 const roleLabels = { STUDENT:'学生', CLUB_MANAGER:'社团负责人', ADMIN:'系统管理员' }
 const roleLabel = role => roleLabels[role] || '未知角色'
+const accounts = ref([]); const accountBusy = ref(false)
+function clearClientSession() { identity.value = null; accounts.value = []; csrf = '' }
+function requireAdminResponse(response, fallback) { if (response.status === 401) { clearClientSession(); throw new Error(authFailureMessage(401)) } if (!response.ok) throw new Error(fallback) }
+async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
+async function changeAccountStatus(account) { try { if(!csrf) await loadCsrf(); const target=account.accountStatus==='ACTIVE'?'DISABLED':'ACTIVE'; const r=await fetch(`/api/admin/accounts/${account.userId}/status`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({accountStatus:target})}); if(r.status===401){clearClientSession();throw new Error(authFailureMessage(401))} if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.code||'账号状态更新失败。')} await loadAccounts() } catch(e) { error.value=e.message } }
 async function loadCsrf() { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); csrf = token }
-async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { identity.value = await r.json(); return } if (shouldClearIdentity(r.status)) identity.value = null; throw new Error(authFailureMessage(r.status)) }
-async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf() } catch(e) { error.value = e.message } finally { busy.value = false } }
-async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); identity.value = null; csrf = ''; await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
+async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { identity.value = await r.json(); return } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
+async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf(); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
+async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
   if (options.method && !csrf) await loadCsrf()
   const r = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
   if (!r.ok) {
     let body = {}; try { body = await r.json() } catch {}
     if (r.status === 401) {
-      identity.value = null; csrf = ''; error.value = authFailureMessage(401)
+      clearClientSession(); error.value = authFailureMessage(401)
       throw Object.assign(new Error(error.value), { status: 401 })
     }
     if (r.status === 403) {
       const me = await fetch('/api/auth/me')
       if (me.status === 401) {
-        identity.value = null; csrf = ''; error.value = authFailureMessage(401)
+        clearClientSession(); error.value = authFailureMessage(401)
         throw Object.assign(new Error(error.value), { status: 401 })
       }
       if (me.ok) { csrf = ''; await loadCsrf() }
@@ -33,7 +38,7 @@ async function clubRequest(url, options = {}) {
   }
   return r.status === 204 ? null : r.json()
 }
-defineExpose({ loadMe })
+defineExpose({ loadMe, loadAccounts, changeAccountStatus, identity, accounts })
 onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { error.value = e.message || '暂未连接后端，请按 README 启动服务后重试。' } })
 </script>
 
@@ -54,6 +59,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
       <h2 id="welcome-title">登录成功</h2>
       <p id="account-status" role="status">{{ identity.username }}（{{ roleLabel(identity.role) }}）</p>
       <nav aria-label="当前角色菜单"><a href="#account-status">账号与身份</a><span>当前权限：{{ roleLabel(identity.role) }}</span></nav>
+      <section v-if="identity.role === 'ADMIN'" aria-labelledby="accounts-title"><h2 id="accounts-title">账号管理</h2><button type="button" @click="loadAccounts" :disabled="accountBusy">{{ accountBusy ? '刷新中…' : '刷新账号' }}</button><table v-if="accounts.length"><thead><tr><th>用户名</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody><tr v-for="account in accounts" :key="account.userId"><td>{{ account.username }}</td><td>{{ roleLabel(account.role) }}</td><td>{{ account.accountStatus }}</td><td><button type="button" @click="changeAccountStatus(account)">{{ account.accountStatus === 'ACTIVE' ? '停用' : '启用' }}</button></td></tr></tbody></table></section>
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />

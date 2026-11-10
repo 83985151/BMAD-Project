@@ -5,11 +5,16 @@ import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.*;
+import java.util.concurrent.*;
+import cn.edu.club.security.*;
+import static org.mockito.Mockito.*;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.DataAccessException;
+import org.springframework.dao.CannotAcquireLockException;
+import org.springframework.dao.DeadlockLoserDataAccessException;
 import org.springframework.jdbc.core.ConnectionCallback;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.*;
@@ -21,6 +26,8 @@ class AccountDatabaseMySqlTest {
     static JdbcTemplate jdbc;
     static Flyway flyway;
     static DevelopmentAccounts accounts;
+    static DriverManagerDataSource dataSource;
+    static DataSourceTransactionManager transactionManager;
     static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     String student, manager, admin;
 
@@ -29,15 +36,16 @@ class AccountDatabaseMySqlTest {
         if (url == null || !url.matches("jdbc:mysql://127\\.0\\.0\\.1:[0-9]+/b_login_db_[0-9a-f]{12}\\?.*")) {
             throw new IllegalArgumentException("仅允许本机隔离账号测试库");
         }
-        DriverManagerDataSource ds = new DriverManagerDataSource(url,
+        dataSource = new DriverManagerDataSource(url,
             System.getenv("ACCOUNT_DATABASE_TEST_USER"),System.getenv("ACCOUNT_DATABASE_TEST_PASSWORD"));
-        jdbc = new JdbcTemplate(ds);
+        transactionManager = new DataSourceTransactionManager(dataSource);
+        jdbc = new JdbcTemplate(dataSource);
         assertTrue(jdbc.queryForObject("SELECT VERSION()", String.class).startsWith("8.4."));
-        Flyway.configure().dataSource(ds).target("1").load().migrate();
+        Flyway.configure().dataSource(dataSource).target("1").load().migrate();
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='app_user'", Integer.class));
-        flyway = Flyway.configure().dataSource(ds).target("3").load();
+        flyway = Flyway.configure().dataSource(dataSource).target("3").load();
         flyway.migrate();
-        accounts = new DevelopmentAccounts(jdbc, new TransactionTemplate(new DataSourceTransactionManager(ds)));
+        accounts = new DevelopmentAccounts(jdbc, new TransactionTemplate(transactionManager));
     }
 
     @BeforeEach void clearAndChoosePrivatePasswords() {
@@ -144,4 +152,131 @@ class AccountDatabaseMySqlTest {
             return null;
         });
     }
+
+    @Test void concurrentAdministratorsCannotDisableEveryAdministrator() throws Exception {
+        seed();
+        jdbc.update("INSERT INTO app_user(username,password_hash,role_code) VALUES ('second_admin',?,'ADMIN')", encoder.encode(password()));
+        long first = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='dev_admin'", Long.class);
+        long second = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='second_admin'", Long.class);
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            Future<Boolean> firstAttempt = executor.submit(() -> disableAsOtherAdministrator(first, second, barrier));
+            Future<Boolean> secondAttempt = executor.submit(() -> disableAsOtherAdministrator(second, first, barrier));
+            int successfulDisables = (awaitAttempt(firstAttempt) ? 1 : 0) + (awaitAttempt(secondAttempt) ? 1 : 0);
+            assertTrue(successfulDisables >= 1, "至少一次停用必须提交成功");
+        } finally {
+            executor.shutdownNow();
+        }
+        assertEquals(1, jdbc.queryForObject(
+                "SELECT COUNT(*) FROM app_user WHERE role_code='ADMIN' AND account_status='ACTIVE'", Integer.class));
+    }
+
+    @Test void rollbackPreservesAccountAndRegisteredSession() {
+        seed();
+        long studentId = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='dev_student'", Long.class);
+        var registry = new org.springframework.security.core.session.SessionRegistryImpl();
+        var sessionService = new SessionRevocationService(registry);
+        sessionService.register("rollback-session", authenticatedStudent(studentId));
+        AccessAuthorizer access = adminAccess();
+
+        assertThrows(RollbackProbe.class, () -> new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            new AccountAdministrationService(new AccountRepository(new JdbcTemplate(dataSource)), access, sessionService)
+                    .changeStatus(studentId, "DISABLED");
+            throw new RollbackProbe();
+        }));
+
+        assertEquals("ACTIVE", jdbc.queryForObject(
+                "SELECT account_status FROM app_user WHERE user_id=?", String.class, studentId));
+        assertNotNull(registry.getSessionInformation("rollback-session"));
+        assertFalse(registry.getSessionInformation("rollback-session").isExpired());
+    }
+
+    @Test void disableCommitBetweenAuthenticationAndRegistrationLeavesNoUsableSession() throws Exception {
+        seed();
+        long studentId = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='dev_student'", Long.class);
+        var registry = new org.springframework.security.core.session.SessionRegistryImpl();
+        var sessionService = new SessionRevocationService(registry);
+        sessionService.register("old-session", authenticatedStudent(studentId));
+        CountDownLatch credentialsAccepted = new CountDownLatch(1);
+        CountDownLatch disableCommitted = new CountDownLatch(1);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> login = executor.submit(() -> {
+                AccountRepository repository = new AccountRepository(new JdbcTemplate(dataSource));
+                assertEquals("ACTIVE", repository.findByUsername("dev_student").orElseThrow().accountStatus());
+                credentialsAccepted.countDown();
+                await(disableCommitted);
+                sessionService.register("concurrent-login", authenticatedStudent(studentId));
+                if (!repository.isActive(studentId)) sessionService.remove("concurrent-login");
+            });
+            Future<?> disable = executor.submit(() -> {
+                await(credentialsAccepted);
+                new TransactionTemplate(transactionManager).executeWithoutResult(status ->
+                        new AccountAdministrationService(new AccountRepository(new JdbcTemplate(dataSource)), adminAccess(), sessionService)
+                                .changeStatus(studentId, "DISABLED"));
+                disableCommitted.countDown();
+            });
+            disable.get(20, TimeUnit.SECONDS);
+            login.get(20, TimeUnit.SECONDS);
+        } finally {
+            executor.shutdownNow();
+        }
+
+        assertEquals("DISABLED", jdbc.queryForObject(
+                "SELECT account_status FROM app_user WHERE user_id=?", String.class, studentId));
+        assertTrue(registry.getSessionInformation("old-session").isExpired());
+        assertNull(registry.getSessionInformation("concurrent-login"));
+    }
+
+    private static boolean disableAsOtherAdministrator(long targetId, long actorId, CyclicBarrier barrier) {
+        new TransactionTemplate(transactionManager).executeWithoutResult(status -> {
+            try { barrier.await(10, TimeUnit.SECONDS); }
+            catch (Exception ex) { throw new IllegalStateException(ex); }
+            AccessAuthorizer access = mock(AccessAuthorizer.class);
+            when(access.requireRole(UserRole.ADMIN)).thenReturn(new CurrentUser(actorId, "admin", UserRole.ADMIN, AccountStatus.ACTIVE));
+            new AccountAdministrationService(new AccountRepository(new JdbcTemplate(dataSource)), access,
+                    mock(SessionRevocationService.class)).changeStatus(targetId, "DISABLED");
+        });
+        return true;
+    }
+
+    private static boolean awaitAttempt(Future<Boolean> attempt) throws Exception {
+        try { return attempt.get(20, TimeUnit.SECONDS); }
+        catch (ExecutionException expectedConflictOrDeadlock) {
+            Throwable failure = expectedConflictOrDeadlock.getCause();
+            assertTrue(isAllowedConcurrentAdminFailure(failure),
+                    () -> "不允许的并发管理员异常: " + failure.getClass().getName());
+            return false;
+        }
+    }
+
+    private static boolean isAllowedConcurrentAdminFailure(Throwable failure) {
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (cause instanceof AccountStatusException status && "LAST_ACTIVE_ADMIN".equals(status.getMessage())) return true;
+            if (cause instanceof CannotAcquireLockException || cause instanceof DeadlockLoserDataAccessException) return true;
+        }
+        return false;
+    }
+
+    private static AccessAuthorizer adminAccess() {
+        AccessAuthorizer access = mock(AccessAuthorizer.class);
+        when(access.requireRole(UserRole.ADMIN)).thenReturn(new CurrentUser(999, "admin", UserRole.ADMIN, AccountStatus.ACTIVE));
+        return access;
+    }
+
+    private static AuthenticatedUser authenticatedStudent(long userId) {
+        return new AuthenticatedUser(userId, "dev_student", "secret", UserRole.STUDENT, AccountStatus.ACTIVE);
+    }
+
+    private static void await(CountDownLatch latch) {
+        try {
+            if (!latch.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("并发测试等待超时");
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    private static final class RollbackProbe extends RuntimeException {}
 }
