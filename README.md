@@ -119,7 +119,14 @@ Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_ro
 | `GET /api/auth/me` | 获取当前登录身份和数据库角色 |
 | `POST /api/auth/logout` | 失效当前 Session |
 
-Session Cookie 保持 HttpOnly；写操作要求 `X-XSRF-TOKEN`。登录页位于 `frontend/src/App.vue`，认证实现位于 `backend/src/main/java/cn/edu/club/security/`。
+Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位于 `frontend/src/App.vue`，认证实现位于 `backend/src/main/java/cn/edu/club/security/`。
+
+## Story 1.2 身份与权限基础设施
+
+- 数据库认证 Principal 保留 `userId`、用户名、正式角色和账号状态；`GET /api/auth/me` 的 `userId` 以字符串输出且不包含密码摘要。
+- 正式角色仅为 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，后端通过统一授权组件执行单角色、多角色、本人资源和社团资源归属检查。
+- 未登录返回 `401/AUTH_REQUIRED`，角色不足返回 `403/ACCESS_DENIED`，对象不存在或不属于当前身份返回 `404/RESOURCE_NOT_FOUND`。
+- 当前没有社团归属表；本故事只提供通用校验能力，实际社团归属查询由 Story 1.3 接入，不能信任客户端传入的身份或 currentClubId。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -148,7 +155,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 使用本轮用户/角色结构接续故事1.1/1.2的数据库认证、页面、CSRF令牌和会话；B 维护故事依赖及冲刺状态并评审A的代码；C 按分工评审B的数据库准备。三类开发账号须由各成员本机初始化，没有仓库默认密码，也不代表登录已可用。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将草稿或未测试的故事标完成。
+A 已完成故事1.1并在本分支实现故事1.2身份与授权基础设施，等待 B 评审；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
