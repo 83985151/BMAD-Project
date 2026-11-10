@@ -16,8 +16,8 @@ import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.ObjectProvider;
-import org.springframework.beans.factory.support.StaticListableBeanFactory;
+import cn.edu.club.club.*;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.context.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.*;
@@ -26,7 +26,7 @@ import org.springframework.transaction.annotation.*;
 import org.springframework.transaction.support.TransactionTemplate;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** 真 V1→V4、B 活动锁和 Spring 事务；不启动 HTTP 或真实身份认证。 */
+/** 真 V1→V5、B 活动锁和 Spring 事务；不启动 HTTP 或真实身份认证。 */
 @EnabledIfEnvironmentVariable(named="REGISTRATION_WRITE_MYSQL_TEST", matches="true")
 class RegistrationWriteMySqlTest {
     static AnnotationConfigApplicationContext context;
@@ -64,10 +64,10 @@ class RegistrationWriteMySqlTest {
             @Override public Instant instant(){return clock.get();}
         });}
         @Bean FaultRepository repository(JdbcTemplate jdbc){return new FaultRepository(jdbc);}
-        // 社团服务尚未就绪；仅测试夹具，不是生产默认启用。
-        @Bean ClubEligibility eligibility(){return clubId -> true;}
-        @Bean RegistrationWriteService service(EventRegistrationAccess events,BusinessTime time,FaultRepository repository,ObjectProvider<ClubEligibility> eligibility){
-            return new RegistrationWriteService(events,time,repository,eligibility);
+        @Bean ClubRepository clubsRepository(JdbcTemplate jdbc){return new ClubRepository(jdbc);}
+        @Bean ClubService clubs(ClubRepository repository){return new ClubService(repository);}
+        @Bean RegistrationWriteService service(EventRegistrationAccess events,BusinessTime time,FaultRepository repository,ClubService clubs){
+            return new RegistrationWriteService(events,time,repository,clubs);
         }
     }
     static class InjectedFailure extends RuntimeException {}
@@ -88,7 +88,7 @@ class RegistrationWriteMySqlTest {
         assertTrue(jdbc.queryForObject("SELECT VERSION()",String.class).startsWith("8.4."));
         assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE()",Integer.class));
         var ds=context.getBean(DriverManagerDataSource.class);
-        Flyway f=Flyway.configure().dataSource(ds).target("4").load();assertEquals(4,f.migrate().migrationsExecuted);f.validate();
+        Flyway f=Flyway.configure().dataSource(ds).target("5").load();assertEquals(5,f.migrate().migrationsExecuted);f.validate();
         service=context.getBean(RegistrationWriteService.class);repository=context.getBean(FaultRepository.class);
         String schema=jdbc.queryForObject("SELECT DATABASE()",String.class);
         observer=new JdbcTemplate(new DriverManagerDataSource(ds.getUrl().replace("/"+schema+"?","/performance_schema?"),
@@ -98,9 +98,11 @@ class RegistrationWriteMySqlTest {
     @AfterAll static void close(){if(context!=null)context.close();}
     @BeforeEach void seed(){
         faultStage="";clock.set(NOW.plusNanos(999999));capture=false;entrants.clear();lockConnection.remove();
-        for(String table:List.of("registration_request","registration_history","registration_current","registration_queue","club_event","app_user"))jdbc.update("DELETE FROM "+table);
+        for(String table:List.of("registration_request","registration_history","registration_current","registration_queue","club_event","club_organizer","club","app_user"))jdbc.update("DELETE FROM "+table);
         String hash=new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(UUID.randomUUID().toString());
         for(int i=1;i<=3;i++)jdbc.update("INSERT INTO app_user(user_id,username,password_hash,role_code) VALUES (?,?,?,'STUDENT')",i,"test"+i,hash);
+        jdbc.update("INSERT INTO club(club_id,name) VALUES (7,'真实启用社团'),(8,'其他停用社团')");
+        jdbc.update("UPDATE club SET status='DISABLED' WHERE club_id=8");
         jdbc.update("INSERT INTO club_event(event_id,club_id,lifecycle,deadline,capacity) VALUES (1,7,'PUBLISHED','2026-11-10 00:00:00.000',1)");
     }
     static Command command(long user,String id){return new Command(user,1,new Request(id,Preconditions.absent()));}
@@ -186,19 +188,43 @@ class RegistrationWriteMySqlTest {
         jdbc.update("UPDATE club_event SET lifecycle=?",lifecycle);
         assertThrows(EventRegistrationStateException.class,()->service.register(command(1,"unsupported")));assertTrue(snapshot().isEmpty());
     }
-    @Test void missingClubDependencyStopsCreationButNotLegalRepeat(){
-        var provider=new StaticListableBeanFactory().getBeanProvider(ClubEligibility.class);
-        var unmapped=new RegistrationWriteService(context.getBean(EventRegistrationAccess.class),context.getBean(BusinessTime.class),repository,provider);
-        var tx=new TransactionTemplate(context.getBean(PlatformTransactionManager.class));tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
-        assertEquals(Outcome.CLUB_UNRESOLVED,tx.execute(s->unmapped.register(command(1,"unmapped"))).outcome());assertTrue(snapshot().isEmpty());
-        service.register(command(1,"existing"));var before=snapshot();
-        assertEquals(RegistrationDecision.Kind.EXISTING,tx.execute(status->unmapped.register(command(1,"existing"))).decision().orElseThrow().kind());assertEquals(before,snapshot());
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void disabledClubNeverWrites(boolean full){
+        if(full)service.register(command(1,"occupier"));
+        context.getBean(ClubService.class).disable(7);
+        var before=snapshot();
+        var failure=assertThrows(ClubFailure.class,()->service.register(command(2,"disabled")));
+        assertEquals("CLUB_DISABLED",failure.code());assertEquals(409,failure.status());
+        assertEquals(before,snapshot());
+        System.out.println("DISABLED_CLUB full="+full+" code="+failure.code()+" unchanged="+snapshot());
     }
-    @Test void unavailableClubNeverWrites(){
-        var beans=new StaticListableBeanFactory();beans.addBean("club",(ClubEligibility)id->false);
-        var stopped=new RegistrationWriteService(context.getBean(EventRegistrationAccess.class),context.getBean(BusinessTime.class),repository,beans.getBeanProvider(ClubEligibility.class));
-        var tx=new TransactionTemplate(context.getBean(PlatformTransactionManager.class));tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
-        assertEquals(Outcome.CLUB_DISABLED,tx.execute(status->stopped.register(command(1,"disabled"))).outcome());assertTrue(snapshot().isEmpty());
+    @ParameterizedTest @CsvSource({"false,false","false,true","true,false","true,true"})
+    void disabledClubLegalSameRoundRepeatIsReadOnly(boolean waiting,boolean different){
+        if(waiting)service.register(command(1,"occupier"));
+        var original=service.register(command(2,"original"));
+        context.getBean(ClubService.class).disable(7);var before=snapshot();
+        var repeated=service.register(command(2,different?"another":"original"));
+        assertEquals(Outcome.DECISION_ONLY,repeated.outcome());
+        assertEquals(RegistrationDecision.Kind.EXISTING,repeated.decision().orElseThrow().kind());
+        assertEquals(original.current(),repeated.current());assertEquals(before,snapshot());
+        System.out.println("DISABLED_CLUB_REPEAT waiting="+waiting+" differentRequest="+different+" result="+repeated+" unchanged="+snapshot());
+    }
+    static TransactionTemplate transaction(){
+        var tx=new TransactionTemplate(context.getBean(PlatformTransactionManager.class));
+        tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);return tx;
+    }
+    @Test void missingClubFailsAtRealServiceAndForeignKeyRejectsDanglingActivity(){
+        assertEquals(1,jdbc.queryForObject("SELECT @@foreign_key_checks",Integer.class));
+        var before=snapshot();
+        var failure=assertThrows(ClubFailure.class,()->transaction().execute(s->{context.getBean(ClubService.class).requireActiveClub(999);return null;}));
+        assertEquals("RESOURCE_NOT_FOUND",failure.code());assertEquals(404,failure.status());
+        assertThrows(DataIntegrityViolationException.class,()->jdbc.update("INSERT INTO club_event(event_id,club_id,lifecycle,deadline,capacity) VALUES (2,999,'PUBLISHED','2026-11-10',1)"));
+        assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM club_event WHERE event_id=2",Integer.class));
+        assertEquals(before,snapshot());
+        System.out.println("MISSING_CLUB realService="+failure.code()+" foreignKeyChecks=1 danglingActivityRejected=true unchanged="+snapshot());
+    }
+    @Test void realClubServiceRequiresOwningTransaction(){
+        assertThrows(IllegalTransactionStateException.class,()->context.getBean(ClubService.class).requireActiveClub(7));
     }
     @Test void cancelledActivityReturnsCurrentInvalidationWithoutWrites(){
         service.register(command(1,"original"));jdbc.update("UPDATE club_event SET lifecycle='CANCELLED'");var before=snapshot();
@@ -233,8 +259,153 @@ class RegistrationWriteMySqlTest {
     @Test void lastPlaceCompetitionUsesRealActivityLock()throws Exception{compete(false);}
     @Test void simultaneousDuplicateCreatesOnlyOnce()throws Exception{compete(true);}
     @Test void lockWaitCrossesDeadlineAndDoesNotWrite()throws Exception{compete(false,true);}
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void sameStudentSameRequestConcurrentRetryCreatesOnlyOnce(boolean waiting)throws Exception{
+        if(waiting)assertEquals(Outcome.CREATED,service.register(command(3,"occupier")).outcome());
+        compete(true,false,true,waiting);
+    }
+    void awaitClubLock(long waiter,long owner,String requestedMode,String heldMode)throws Exception{
+        long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);List<Map<String,Object>> rows=List.of();
+        while(System.nanoTime()<end){
+            rows=observer.queryForList("""
+                SELECT t.PROCESSLIST_ID waiter,b.PROCESSLIST_ID owner,l.OBJECT_NAME table_name,
+                       l.INDEX_NAME index_name,l.LOCK_DATA lock_key,l.LOCK_MODE requested_mode,h.LOCK_MODE held_mode
+                FROM performance_schema.data_lock_waits w
+                JOIN performance_schema.threads t ON t.THREAD_ID=w.REQUESTING_THREAD_ID
+                JOIN performance_schema.threads b ON b.THREAD_ID=w.BLOCKING_THREAD_ID
+                JOIN performance_schema.data_locks l ON l.ENGINE=w.ENGINE AND l.ENGINE_LOCK_ID=w.REQUESTING_ENGINE_LOCK_ID
+                JOIN performance_schema.data_locks h ON h.ENGINE=w.ENGINE AND h.ENGINE_LOCK_ID=w.BLOCKING_ENGINE_LOCK_ID
+                WHERE t.PROCESSLIST_ID=? AND b.PROCESSLIST_ID=? AND l.OBJECT_SCHEMA=?
+                  AND l.OBJECT_NAME='club' AND l.INDEX_NAME='PRIMARY' AND l.LOCK_DATA='7'
+                  AND l.LOCK_TYPE='RECORD' AND l.LOCK_STATUS='WAITING' AND l.LOCK_MODE LIKE ?
+                  AND h.OBJECT_SCHEMA=l.OBJECT_SCHEMA AND h.OBJECT_NAME=l.OBJECT_NAME
+                  AND h.INDEX_NAME='PRIMARY' AND h.LOCK_DATA=l.LOCK_DATA
+                  AND h.LOCK_STATUS='GRANTED' AND h.LOCK_MODE LIKE ?
+                """,waiter,owner,jdbc.queryForObject("SELECT DATABASE()",String.class),requestedMode+"%",heldMode+"%");
+            if(!rows.isEmpty())break;Thread.sleep(20);
+        }
+        assertFalse(rows.isEmpty(),"必须观测社团主键7真实行锁的等待/持有连接及模式");
+        System.out.println("CLUB_INTEGRATION_LOCK_WAIT="+rows);
+    }
+    void assertActivityLockHeld(long connection){
+        assertTrue(observer.queryForObject("""
+            SELECT COUNT(*) FROM performance_schema.data_locks l
+            JOIN performance_schema.threads t ON t.THREAD_ID=l.THREAD_ID
+            WHERE t.PROCESSLIST_ID=? AND l.OBJECT_SCHEMA=? AND l.OBJECT_NAME='club_event'
+              AND l.INDEX_NAME='PRIMARY' AND l.LOCK_DATA='1' AND l.LOCK_STATUS='GRANTED'
+              AND l.LOCK_MODE LIKE 'X%'
+            """,Integer.class,connection,jdbc.queryForObject("SELECT DATABASE()",String.class))>0);
+    }
+    static void recordCommit(Queue<String> order,String label){
+        org.springframework.transaction.support.TransactionSynchronizationManager.registerSynchronization(
+            new org.springframework.transaction.support.TransactionSynchronization(){
+                @Override public void afterCommit(){order.add(label);}
+            });
+    }
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void disableCommitsFirstRegistrationWaitsThenRejectsWithoutWrites(boolean full)throws Exception{
+        if(full)service.register(command(3,"occupier"));
+        var before=snapshot();
+        var clubs=context.getBean(ClubService.class);var manager=context.getBean(PlatformTransactionManager.class);
+        var definition=new org.springframework.transaction.support.DefaultTransactionDefinition();definition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+        var owner=manager.getTransaction(definition);var pool=Executors.newSingleThreadExecutor();var order=new ConcurrentLinkedQueue<String>();
+        try{
+            clubs.disable(7);recordCommit(order,"disable");
+            long ownerId=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);capture=true;
+            var future=pool.submit(()->assertThrows(ClubFailure.class,()->transaction().execute(s->{recordCommit(order,"register");return service.register(command(1,"after-disable"));})));
+            long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+            while(entrants.isEmpty() && System.nanoTime()<end)Thread.sleep(20);
+            assertEquals(1,entrants.size());long waiter=entrants.iterator().next();
+            awaitClubLock(waiter,ownerId,"S","X");assertActivityLockHeld(waiter);assertFalse(future.isDone());
+            manager.commit(owner);
+            var failure=future.get(10,TimeUnit.SECONDS);assertEquals("CLUB_DISABLED",failure.code());
+            assertEquals(List.of("disable"),new ArrayList<>(order));assertEquals(before,snapshot());
+            System.out.println("CLUB_DISABLE_FIRST full="+full+" commitOrder="+order+" registrationRolledBack="+failure.code()+" committedSnapshot="+snapshot());
+        }finally{capture=false;if(!owner.isCompleted())manager.rollback(owner);pool.shutdownNow();assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS));}
+    }
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void clubLockWaitCrossesDeadlineAndDoesNotWrite(boolean full)throws Exception{
+        if(full)service.register(command(3,"occupier"));
+        var before=snapshot();
+        Instant deadline=NOW.plusMillis(1);
+        jdbc.update("UPDATE club_event SET deadline=?",LocalDateTime.ofInstant(deadline,ZoneOffset.UTC));
+        var manager=context.getBean(PlatformTransactionManager.class);
+        var definition=new org.springframework.transaction.support.DefaultTransactionDefinition();definition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+        var owner=manager.getTransaction(definition);var pool=Executors.newSingleThreadExecutor();
+        try{
+            context.getBean(ClubService.class).update(7,"真实启用社团","持有真实社团更新锁");
+            long ownerId=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);capture=true;
+            var future=pool.submit(()->service.register(command(1,"club-wait-deadline")));
+            long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+            while(entrants.isEmpty() && System.nanoTime()<end)Thread.sleep(20);
+            assertEquals(1,entrants.size());long waiter=entrants.iterator().next();
+            awaitClubLock(waiter,ownerId,"S","X");assertActivityLockHeld(waiter);assertFalse(future.isDone());
+            clock.set(deadline.plusNanos(999999));manager.commit(owner);
+            var result=future.get(10,TimeUnit.SECONDS);
+            assertEquals(Outcome.DECISION_ONLY,result.outcome());assertEquals(RegistrationDecision.Kind.REJECTED,result.decision().orElseThrow().kind());
+            assertEquals(Set.of(RegistrationDecision.Reason.DEADLINE_REACHED),result.decision().orElseThrow().reasons());
+            assertEquals(before,snapshot());
+            System.out.println("CLUB_LOCK_CROSSES_DEADLINE full="+full+" result="+result+" committedSnapshot="+snapshot());
+        }finally{capture=false;if(!owner.isCompleted())manager.rollback(owner);pool.shutdownNow();assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS));}
+    }
+    @ParameterizedTest @ValueSource(booleans={false,true})
+    void registrationCommitsFirstDisableWaitsAndPreservesRegistration(boolean full)throws Exception{
+        if(full)service.register(command(3,"occupier"));
+        var clubs=context.getBean(ClubService.class);var manager=context.getBean(PlatformTransactionManager.class);
+        var definition=new org.springframework.transaction.support.DefaultTransactionDefinition();definition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+        var owner=manager.getTransaction(definition);var pool=Executors.newSingleThreadExecutor();var order=new ConcurrentLinkedQueue<String>();
+        var connections=new ArrayBlockingQueue<Long>(1);
+        try{
+            var created=service.register(command(1,"before-disable"));assertEquals(Outcome.CREATED,created.outcome());recordCommit(order,"register");
+            long ownerId=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);assertActivityLockHeld(ownerId);
+            var future=pool.submit(()->transaction().execute(s->{connections.add(jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class));recordCommit(order,"disable");return clubs.disable(7);}));
+            Long waiter=connections.poll(5,TimeUnit.SECONDS);assertNotNull(waiter);
+            awaitClubLock(waiter,ownerId,"X","S");assertFalse(future.isDone());assertTrue(order.isEmpty());
+            manager.commit(owner);
+            assertEquals("DISABLED",future.get(10,TimeUnit.SECONDS).status());
+            assertEquals(List.of("register","disable"),new ArrayList<>(order));
+            assertFirstFields(created.current().orElseThrow(),1,"before-disable");
+            assertEquals(full?ParticipationState.WAITLISTED:ParticipationState.EFFECTIVE,created.current().orElseThrow().state());
+            for(String table:List.of("registration_current","registration_history","registration_request"))assertEquals(full?2:1,count(table));
+            assertEquals(full?1:0,count("registration_queue"));
+            if(full)assertEquals(1L,jdbc.queryForObject("SELECT last_seq FROM registration_queue WHERE event_id=1",Long.class));
+            var before=snapshot();var repeat=service.register(command(1,"before-disable"));
+            assertEquals(Outcome.DECISION_ONLY,repeat.outcome());assertEquals(RegistrationDecision.Kind.EXISTING,repeat.decision().orElseThrow().kind());
+            assertEquals(created.current(),repeat.current());assertEquals(before,snapshot());
+            System.out.println("CLUB_REGISTER_FIRST full="+full+" commitOrder="+order+" repeat="+repeat+" committedSnapshot="+snapshot());
+        }finally{if(!owner.isCompleted())manager.rollback(owner);pool.shutdownNow();assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS));}
+    }
+    @Test void clubLockTimeoutRollsBackWithoutAdvancingExistingQueue()throws Exception{
+        service.register(command(1,"occupier"));service.register(command(2,"existing-waiter"));
+        var before=snapshot();
+        var manager=context.getBean(PlatformTransactionManager.class);
+        var definition=new org.springframework.transaction.support.DefaultTransactionDefinition();definition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
+        var owner=manager.getTransaction(definition);var pool=Executors.newSingleThreadExecutor();
+        try{
+            context.getBean(ClubService.class).update(7,"真实启用社团","超时测试持锁");
+            long ownerId=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);capture=true;
+            var future=pool.submit(()->assertThrows(org.springframework.dao.CannotAcquireLockException.class,()->transaction().execute(s->{
+                jdbc.execute("SET SESSION innodb_lock_wait_timeout=2");
+                return service.register(command(3,"club-timeout"));
+            })));
+            long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+            while(entrants.isEmpty() && System.nanoTime()<end)Thread.sleep(20);
+            assertEquals(1,entrants.size());long waiter=entrants.iterator().next();
+            awaitClubLock(waiter,ownerId,"S","X");assertActivityLockHeld(waiter);
+            var failure=future.get(10,TimeUnit.SECONDS);
+            var sql=(java.sql.SQLException)failure.getMostSpecificCause();assertEquals(1205,sql.getErrorCode());
+            manager.rollback(owner);
+            assertEquals(before,snapshot());assertEquals(1L,jdbc.queryForObject("SELECT last_seq FROM registration_queue WHERE event_id=1",Long.class));
+            var recovery=service.register(command(3,"after-timeout"));assertEquals(Outcome.CREATED,recovery.outcome());assertEquals(2L,recovery.current().orElseThrow().waitOrder());
+            assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM registration_request WHERE request_id=?",Integer.class,JdbcRegistrationRepository.requestBytes("club-timeout")));
+            System.out.println("CLUB_LOCK_TIMEOUT mysqlError="+sql.getErrorCode()+" beforeUnchanged=true recovery="+recovery+" committedSnapshot="+snapshot());
+        }finally{capture=false;if(!owner.isCompleted())manager.rollback(owner);pool.shutdownNow();assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS));}
+    }
     void compete(boolean sameUser)throws Exception{compete(sameUser,false);}
     void compete(boolean sameUser,boolean crossesDeadline)throws Exception{
+        compete(sameUser,crossesDeadline,false,false);
+    }
+    void compete(boolean sameUser,boolean crossesDeadline,boolean sameRequest,boolean waitingSeat)throws Exception{
         Instant deadline=NOW.plusMillis(1);
         if(crossesDeadline)jdbc.update("UPDATE club_event SET deadline=?",LocalDateTime.ofInstant(deadline,ZoneOffset.UTC));
         var manager=context.getBean(PlatformTransactionManager.class);var definition=new org.springframework.transaction.support.DefaultTransactionDefinition();definition.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
@@ -242,7 +413,7 @@ class RegistrationWriteMySqlTest {
         try{
             context.getBean(EventRegistrationAccess.class).lockForRegistration(1L);long ownerId=jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class);
             capture=true;var gate=new CountDownLatch(1);
-            for(int i=1;i<=2;i++){final int n=i;futures.add(pool.submit(()->{assertTrue(gate.await(5,TimeUnit.SECONDS));return service.register(command(sameUser?1:n,"concurrent-"+n));}));}
+            for(int i=1;i<=2;i++){final int n=i;futures.add(pool.submit(()->{assertTrue(gate.await(5,TimeUnit.SECONDS));return service.register(command(sameUser?1:n,sameRequest?"same-request":"concurrent-"+n));}));}
             gate.countDown();long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);boolean waiting=false;
             while(System.nanoTime()<end){
                 if(entrants.size()==2){
@@ -271,7 +442,8 @@ class RegistrationWriteMySqlTest {
                 assertTrue(snapshot().isEmpty());System.out.println("WRITE_LOCK_CROSSES_DEADLINE results="+results+" committedSnapshot="+snapshot());return;
             }
             assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM registration_current WHERE state='EFFECTIVE'",Integer.class));
-            assertEquals(sameUser?1:2,count("registration_current"));assertEquals(sameUser?1:2,count("registration_history"));assertEquals(sameUser?1:2,count("registration_request"));
+            int total=sameUser?(waitingSeat?2:1):2;
+            assertEquals(total,count("registration_current"));assertEquals(total,count("registration_history"));assertEquals(total,count("registration_request"));
             for(int index=0;index<results.size();index++){
                 long userId=sameUser?1:index+1;
                 var returned=results.get(index).current().orElseThrow();
@@ -285,9 +457,15 @@ class RegistrationWriteMySqlTest {
                 assertEquals(1,results.stream().filter(r->r.outcome()==Outcome.CREATED).count());
                 assertEquals(1,results.stream().filter(r->r.outcome()==Outcome.DECISION_ONLY && r.decision().orElseThrow().kind()==RegistrationDecision.Kind.EXISTING).count());
                 var created=results.stream().filter(r->r.outcome()==Outcome.CREATED).findFirst().orElseThrow();
-                assertEquals(RegistrationDecision.Kind.CREATE_EFFECTIVE,created.decision().orElseThrow().kind());
+                assertEquals(waitingSeat?RegistrationDecision.Kind.CREATE_WAITLISTED:RegistrationDecision.Kind.CREATE_EFFECTIVE,created.decision().orElseThrow().kind());
                 assertEquals(results.get(0).current(),results.get(1).current(),"创建和重复响应必须返回同一完整报名记录");
-                assertEquals(0,count("registration_queue"));
+                assertEquals(waitingSeat?1:0,count("registration_queue"));
+                if(sameRequest){
+                    assertFirstFields(created.current().orElseThrow(),1,"same-request");
+                    assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM registration_request WHERE user_id=1 AND request_id=?",Integer.class,JdbcRegistrationRepository.requestBytes("same-request")));
+                    assertEquals(waitingSeat?Long.valueOf(1):null,created.current().orElseThrow().waitOrder());
+                    if(waitingSeat)assertEquals(1L,jdbc.queryForObject("SELECT last_seq FROM registration_queue WHERE event_id=1",Long.class));
+                }
             }else {
                 for(var r:results){
                     assertEquals(Outcome.CREATED,r.outcome());
@@ -295,7 +473,7 @@ class RegistrationWriteMySqlTest {
                 }
                 assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM registration_current WHERE state='WAITLISTED'",Integer.class));assertEquals(1L,jdbc.queryForObject("SELECT last_seq FROM registration_queue",Long.class));
             }
-            System.out.println("WRITE_CONCURRENT sameUser="+sameUser+" inputs="+(sameUser?"1,1":"1,2")+" results="+results+" committedSnapshot="+snapshot());
+            System.out.println("WRITE_CONCURRENT sameUser="+sameUser+" sameRequest="+sameRequest+" waitingSeat="+waitingSeat+" inputs="+(sameUser?"1,1":"1,2")+" results="+results+" committedSnapshot="+snapshot());
         }finally{capture=false;if(!owner.isCompleted())manager.rollback(owner);pool.shutdownNow();assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS));lockConnection.remove();}
     }
 }
