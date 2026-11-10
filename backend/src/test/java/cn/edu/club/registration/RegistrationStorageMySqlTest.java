@@ -21,7 +21,7 @@ class RegistrationStorageMySqlTest {
     Connection c;
     static Flyway flyway(String target) {
         var config=Flyway.configure().dataSource(url,user,password).locations("classpath:db/migration");
-        if(target!=null) config.target(target);
+        config.target(target == null ? "4" : target);
         return config.load();
     }
     @BeforeAll static void migrate() throws Exception {

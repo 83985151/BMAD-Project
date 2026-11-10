@@ -126,7 +126,7 @@ Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位�
 - 数据库认证 Principal 保留 `userId`、用户名、正式角色和账号状态；`GET /api/auth/me` 的 `userId` 以字符串输出且不包含密码摘要。
 - 正式角色仅为 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，后端通过统一授权组件执行单角色、多角色、本人资源和社团资源归属检查。
 - 未登录返回 `401/AUTH_REQUIRED`，角色不足返回 `403/ACCESS_DENIED`，对象不存在或不属于当前身份返回 `404/RESOURCE_NOT_FOUND`。
-- 当前没有社团归属表；本故事只提供通用校验能力，实际社团归属查询由 Story 1.3 接入，不能信任客户端传入的身份或 currentClubId。
+- Story 1.3 已提供社团归属表及按userId实时查询；统一范围校验消费服务端数据库查询，不能信任客户端传入的身份或 currentClubId。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -155,7 +155,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成故事1.1并在本分支实现故事1.2身份与授权基础设施，等待 B 评审；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
+A 已完成故事1.1，故事1.2身份与授权基础设施已获B同意，本功能分支已接入其审核提交；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -176,6 +176,52 @@ PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistratio
 此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。
 
 
+## Story 1.3：社团管理（B）
+
+管理员登录后可维护社团、停用社团，按负责人userId分配或解除归属。列表从数据库刷新，BIGINT ID统一以字符串收发。接口为GET/POST `/api/admin/clubs`、PUT `/api/admin/clubs/{clubId}`、POST `/api/admin/clubs/{clubId}/disable`、GET `/api/admin/club-managers`、PUT `/api/admin/club-managers/{userId}/membership`；分配请求为 `{"clubId":"目标ID"}`，解除传 `{"clubId":null}`。写操作沿用Session及CSRF；服务端调用A的统一角色授权，学生和负责人不得维护。
+
+正式角色保持 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，不新增或迁移ORGANIZER。V1–V4不改；C的V4已进入main，本分支V5已核对编号并进入默认迁移链。A的身份/授权提交360531abb85a2d987c065b02ff1a6779b527e512已通过PR13合入main；本分支现已同步包含PR11与PR13的main提交90f3f735f7eca5538bc3bc08650853902b90c003。
+
+V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；已有活动库必须先评审真实归属迁移方案，不可删除数据绕过检查。本轮只运行全新隔离测试库，不升级长期开发数据库。普通启动现在会扫描V5，启动前务必确认目标数据库符合迁移条件。失败后MySQL可能保留guard和Flyway失败记录，需核实后处理；测试中的repair仅对新建隔离库使用。
+
+社团名称去除首尾Unicode空白，1–100字符且大小写不敏感全局唯一；简介最多1000字符。停用保留名称、负责人关联、活动与报名，不提供恢复或物理删除。管理员可保持停用名称更新简介。后续业务通过ClubService实时查询归属及事务锁，结合A的范围校验；停用保留负责人读权限，阻止其业务写入及新业务，不代写活动/报名状态。
+
+```powershell
+./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录' -Offline
+```
+
+脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证进度见docs/verification/club-management-storage-checks.json及故事记录。C正式交叉评审尚待，Story1.3处于review等待评审。
+
+
+真实登录HTTP验证（先按README打包后端，再运行；使用随机端口和独立数据库/凭据组，不改日常数据库）：
+
+```powershell
+./scripts/Test-ClubManagementHttp.ps1 -MySqlHome '本机MySQL8.4程序目录'
+```
+
+本轮28项HTTP检查通过，包含社团停用后账号、活动、报名及历史保留；证据见 `docs/verification/club-management-http-checks.json`。前端20项交互/身份测试全部通过，生产构建通过。完整活动、报名功能及NFR不在本故事验收范围，C正式评审仍待。
+
 ## 活动状态与报名接入补充
 
 四个最小状态代码及报名门禁见 [生命周期接入说明](docs/design/event-lifecycle-contract.md)。仅已发布和活动取消可进入现有报名事实识别，其他状态明确拒绝；已发布仍须独立校验关闭、截止、社团状态和前置条件，合法同轮重试沿用既有规则。本补充不代表活动写入口或真实报名集成已实现，不改变数据库。
+
+
+## PR15 评审修订与验证范围（2026-11-10）
+
+我按C反馈修复两份社团验证脚本：原本不存在的环境变量使用显式NullString删除，原空字符串/已有值分别保留；恢复后逐项比较，失败报错但不输出变量值。清理后端或MySQL发生异常时仍执行恢复。
+
+快速回归不启动数据库：
+
+```powershell
+./scripts/Test-ProcessEnvironmentRestore.ps1
+```
+
+该三状态专项使用PowerShell7.5及以上（本机7.6.9），覆盖20项，包含两份原脚本真实finally中的进程清理异常。已接入scripts/verify.ps1；旧运行时会明确跳过该专项，不算通过。空字符串环境变量的版本差异见[微软说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.5)。
+
+另在同一测试PowerShell进程实际执行两份原脚本的正常和受控失败路径，四条路径分别恢复10/10/4/4个变量，区分null、空串和非空值。隔离MySQL回归141通过、32跳过（已合并PR16带来32项新增通过）；真实Session/CSRF HTTP28项通过。原109通过/32跳过和C独立复现记录不覆盖，新证据追加在docs/verification/club-management-storage-checks.json的pr15ReviewFollowUp。
+
+**证据边界：** 归属变更HTTP用例仅证明管理员在原Session中查询到新归属；负责人原身份对旧/新范围的授权由真实数据库结合A统一授权器测试覆盖。本轮不声称已有负责人活动/报名业务HTTP端到端验证，不为此补造业务接口。
+
+C报告曾在其Windows中文路径遇到MySQL初始化和Vitest加载问题，使用实际ASCII独立副本后通过。若遇相同错误，可在不覆盖原项目的前提下使用ASCII路径独立副本复现；不据此断言所有电脑均有该问题，不删除原数据库或凭据。C独立材料见[PR17](https://github.com/83985151/BMAD-Project/pull/17)，不覆盖B的历史报告。
+
+本分支已同步合并PR14/PR16后的main，保留BR-09和社团/活动状态约定；Story1.3仍待C复核，不标done。Story2.1和V6不在本PR。

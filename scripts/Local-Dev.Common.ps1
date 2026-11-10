@@ -78,3 +78,27 @@ function Wait-ProjectProcessExit([int]$ProcessId, [string]$ExpectedFragment) {
     }
   }
 }
+
+
+# 恢复脚本入口保存的进程环境；不将不存在的变量转换成空字符串。
+function Restore-ProcessEnvironmentSnapshot {
+  param([Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot)
+  $mismatches = [System.Collections.Generic.List[string]]::new()
+  foreach ($key in $Snapshot.Keys) {
+    $original = $Snapshot[$key]
+    if ($null -eq $original) {
+      [Environment]::SetEnvironmentVariable($key, [NullString]::Value, 'Process')
+    } else {
+      [Environment]::SetEnvironmentVariable($key, $original, 'Process')
+    }
+    $restored = [Environment]::GetEnvironmentVariable($key, 'Process')
+    if (($null -eq $original) -ne ($null -eq $restored) -or
+        ($null -ne $original -and -not [StringComparer]::Ordinal.Equals($original, $restored))) {
+      $mismatches.Add([string]$key)
+    }
+  }
+  if ($mismatches.Count -gt 0) {
+    # 只记录变量名，不输出可能含密码的原值或恢复值。
+    throw ('进程环境恢复校验失败：' + ($mismatches -join ', '))
+  }
+}
