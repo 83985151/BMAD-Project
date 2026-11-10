@@ -1122,16 +1122,20 @@ event_creation_review_fixes:
   updated: 2026-11-10
   owner: B
   review_fixes_implemented: true
-  full_regression_pending_after_fixes: true
+  full_regression_pending_after_fixes: false
   formal_member_review_approved: false
   evidence: docs/verification/event-creation-checks.md
 
-# 用户告知PR15可合并，当前仅等待维护者操作；不据此提前标Story1.3或2.1为done。
+# PR15已合并并同步；Story2.1仍待C正式评审，不记done。
 event_creation_pr15_sync:
   updated: 2026-11-10
   dependency_commit: 55a1d7d3f6cb0724f675201b2d87848b90417887
-  dependency_merge_pending_maintainer: true
+  dependency_merge_pending_maintainer: false
   local_sync_verified: true
   story_status_unchanged: review
   pushed_during_sync: false
   evidence: docs/verification/event-creation-checks.md
+
+  merged_main_commit: 58a44cc8e7912a8c0c712f57c1bb23f1789f3390
+  main_sync_commit: 39632bdd66bcbf12d472fb08436540deed0437d0
+  main_sync_content_changed: false

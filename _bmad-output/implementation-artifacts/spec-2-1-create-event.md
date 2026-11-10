@@ -123,3 +123,8 @@ Given 停用或调离已提交，When 下一次创建，Then 使用最新状态/
 原始输出分别在.local/event-creation-tests/c1bcf1ded5f8、.local/event-http-tests/ecb02798346d4264b6d067bd79decf2f，以及.local/event-creation-pr15-sync-package.log。脱敏摘要、源摘要追加在JSON的pr15SyncVerification。日常开发数据库未改变。
 
 PR15尚待负责人执行合并，Story2.1不能先于它进入main。提交准备已完成，是否推送及创建草稿PR仍待用户明确；可先以PR15分支为草稿PR目标，待PR15合并后改为main。C正式评审和A/C对新增限制的核对仍待，不将故事标done。
+
+
+## PR15合并后的提交准备（2026-11-10）
+
+已将包含PR15的main（58a44cc）同步到本分支，同步提交39632bd。与55480f3相比文件树无差异，沿用该版本的数据库17项、HTTP47项、环境恢复26项及普通后端134通过/56跳过的验证记录，本次未重复执行。PR直接以main为目标，Story2.1保留review，待C正式评审。
