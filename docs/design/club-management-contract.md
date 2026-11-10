@@ -1,72 +1,83 @@
 ---
-status: storage-implemented-integration-pending
-updated: '2026-11-09'
+status: confirmed-rules-implementation-tracked-separately
+updated: '2026-11-10'
 maintainer: 谭园园（角色B）
 baseline: e504c5d578e9ce16fdf9b609b80e94a4e7ebb37f
 ---
-# Story 1.3 社团管理对接契约
+# Story 1.3 社团管理对接约定
 
-## 决策来源与实际状态
+## 本轮确认来源与范围
 
-我根据用户在本聊天转述的 A 对 [PR #11](https://github.com/83985151/BMAD-Project/pull/11) 的明确回复更新本文件：A 认可对接方向，正式确认 Q-11，确认我负责 Story 1.3、优先级 P1，C 负责评审及报名侧集成核对，不重新发起业务规则确认。此处记录的是本次收到的决定，不声称 PR 已经合并或代码已经完成。
+我已根据 A 对 PR #11 的业务确认、C 的报名侧回复，以及 A 后续注明“请以本条为准”的实现约束更新本文。A 最新补充覆盖此前关于 ORGANIZER 数据库角色编码的表述；其余 Q-11 业务规则和分工不变。
 
-主分支已有 PR #8/#9/#10 的 V1/V2/V3、账号数据库、登录和活动加锁能力。当前 `AuthController.Identity` 仅返回 username/role，`DatabaseUserDetailsService` 未保留 userId；A 承诺的 Story 1.2 身份/授权能力尚待接入。本文件确认业务规则，不把依赖接口当成已实现。
+A 已确认由我（谭园园，角色B）负责 Story 1.3，优先级 P1；C 按原分工评审我的实现并验证报名侧集成，不需要重新发起一轮 Q-11 业务确认。最初PR #11的文档提交仅更新对接文档，不包含功能代码、迁移或新测试结果，也不代表 Story 1.3 已完成。
 
-## Q-11 正式业务规则
+## 1. 正式角色编码：沿用 CLUB_MANAGER
+
+数据库、登录接口和 UserRole 统一沿用已合并 PR #10 的正式代码：
+
+| 正式代码 | 页面名称 |
+| --- | --- |
+| STUDENT | 学生 |
+| CLUB_MANAGER | 社团负责人 |
+| ADMIN | 系统管理员 |
+
+ORGANIZER 仅可作为架构文档中的概念称呼，不能新增为数据库角色，也不替换 CLUB_MANAGER。后续实现不得执行 CLUB_MANAGER→ORGANIZER 的角色重命名迁移，不回写已执行的 V2；开发账号初始化、登录、角色枚举及 B/C 的校验均按上述正式代码兼容。
+
+## 2. Q-11 已确认业务规则
 
 | 事项 | 执行规则 |
 | --- | --- |
-| 负责人归属 | 一个 ORGANIZER 最多归属一个社团，一个社团可有多位负责人；允许未分配，但未分配者不得执行任何社团范围业务操作；归属从数据库读取 |
-| 字段与重名 | 名称保存前去除首尾空格，必填、1–100字符；全局不区分大小写唯一，停用名称仍占用；简介选填、最多1000字符 |
-| 软停用 | 只改社团状态，不删除社团、归属、账号、活动、报名和历史；不等同禁用账号或取消活动 |
-| 新业务 | 停用后禁止新建活动，以及已有活动的新报名和取消后重报 |
-| 已有活动与报名 | 已发布活动保持学生可见，有效/候补记录保留；学生仍可按既定截止规则取消；候补按既定规则继续递补，手动关闭或活动取消时按 BR-03/BR-06 禁止递补 |
-| 停用后的负责人权限 | 对已有活动保留查看、名单查看和导出；禁止新建/修改活动、调整容量及其他业务写操作；必要处置由管理员执行 |
-| 恢复 | 首版无恢复入口；停用记录和名称永久保留，后续恢复须另立需求 |
-| 归属变更 | 数据库事务提交后从下一请求生效，不依赖注销或重建 Session；原归属权限失效，新归属权限生效；历史活动所属社团不随负责人迁移 |
+| 负责人归属 | 一个 CLUB_MANAGER 最多归属一个社团，一个社团可有多位负责人；允许暂未分配，未分配期间不得执行任何社团范围业务操作；归属以数据库关系为准 |
+| 名称与简介 | 名称必填，保存前去除首尾空格，长度1–100；全局不区分大小写唯一，停用社团仍占用名称；简介选填，最多1000字符 |
+| 社团停用 | 仅软停用，不物理删除社团、归属、账号、活动、报名或历史；不等于禁用负责人账号，也不等于取消已有活动 |
+| 新业务限制 | 停用后禁止新建活动；已有活动禁止新增报名和取消后重报 |
+| 已有活动与报名 | 已发布活动继续对学生可见，已有有效及候补保留；不自动下架或取消 |
+| 学生取消与递补 | 截止前仍可按既定规则取消；符合既有条件时继续递补；活动手动关闭或下架取消时分别按 BR-03、BR-06 禁止递补 |
+| 停用后的负责人权限 | 保留已有活动查看、名单查看和导出；禁止新建/修改活动、调整容量和其他业务写操作；必要处置由管理员执行 |
+| 恢复 | 首版无恢复入口；停用记录及名称永久保留，后续恢复另立需求 |
+| 归属变更 | 数据库事务提交后从下一次请求生效：原归属权限失效、新归属权限生效；不需要注销或重建 Session；历史活动仍属于原社团 |
 
-“停用社团禁止负责人操作”的一般表述按上表区分读写：明确保留已有活动查看/名单导出，不把停用等同全部读权限撤销。并发操作的鉴权与写入必须在同一业务事务中再次核对归属及社团状态，不能依赖页面缓存。
+停用后的读写权限按上表区分，不能把“社团停用”解释为全部读权限撤销。社团归属变更的下一请求生效，与账号停用后的旧 Session 失效时机是不同问题。
 
-## 身份、权限及模块交接
+## 3. CurrentUser、Session 快照与归属来源
 
-- A 提供 `CurrentUserProvider.requireCurrentUser()`；CurrentUser 包含 `long userId`、`String username`、`UserRole role`、`AccountStatus accountStatus`。内部主键来自数据库 BIGINT，对外 JSON 为字符串。
-- A 提供统一角色校验、`requireSameUser(long ownerUserId)` 与 `requireSameClub(long resourceClubId, long currentClubId)`。Session 不缓存社团归属，B/C 不自行解析 Session 或采信请求体身份。
-- 我负责社团/归属持久化和按当前 userId 查询 clubId、社团状态的服务；每次受保护操作从数据库读取，由业务服务调用统一范围校验。管理员社团维护页面/API、输入校验和真实 MySQL 测试也由我负责。
-- C 按正式停用规则实现报名侧准入及递补；社团模块不直接修改报名状态，也不在本故事提前实现活动创建或名单导出。
-- 角色统一 `STUDENT`、`ORGANIZER`、`ADMIN`。现有 V2/开发工具使用 CLUB_MANAGER 属于待迁移的历史实现，不修改 V2，不把仅改文档当成角色已统一；需追加迁移、更新初始化工具、回归测试，并与 A 的身份代码接续。
-- 未登录、失效会话或无效凭据：401 `AUTH_REQUIRED`；角色不足：403 `ACCESS_DENIED`；不存在和越权资源统一404 `RESOURCE_NOT_FOUND`；停用阻止动作返回明确业务状态错误。现有登录无效凭据响应仍为 `INVALID_CREDENTIALS`，由 A 在 Story 1.2 对齐，不宣称本次文档已修复。
+- A 提供 `CurrentUserProvider.requireCurrentUser()`，CurrentUser 包含 `long userId`、`String username`、`UserRole role`、`AccountStatus accountStatus`；userId 来自数据库 BIGINT 主键，对外 JSON 中使用字符串。
+- 角色和账号状态来自已认证的服务端 Principal，accountStatus 是本次认证时的可信快照。Q-12 对账号停用后已有 Session 何时失效尚未确认；不承诺即时撤销旧 Session，不新增会话版本或动态撤权机制。
+- 我根据可信的 `CurrentUser.userId` 从数据库查询负责人的当前 clubId 和社团状态，受保护业务每次请求使用该查询结果，不把 clubId 缓存到 Session。
+- clubId 不由客户端声明为“当前归属”。传给通用范围校验的当前社团 ID 必须是服务端查询结果，不能取自路径、请求体或查询参数。管理员指定的分配目标/活动资源标识，也不能替代当前用户的实际归属。
+- B/C 不自行实现另一套 Principal/Session 解析，不把用户名、学号或客户端 studentId 当作内部身份主键；我不要求 A 依赖尚未建成的社团表。
 
-## 迁移与实施安排
+## 4. A/B/C 的交付边界
 
-1. V1/V2/V3保持不变。已核对 `origin/docs/C-registration-storage` 有 V4__registration_storage.sql，不占用或改写 C 的 V4。
-2. 社团/角色兼容迁移拟为 V5，当前暂存 `backend/src/main/resources/db/pending/`，普通启动不扫描；上线前再次核对所有协作分支。只有 V4 先进入正式迁移链，才对长期开发库应用 V5，避免先执行 V5 后把 V4 变成乱序迁移；不以开启 outOfOrder 掩盖冲突。
-3. 可先完成 B 的表结构、事务服务、归属查询和隔离测试；待 A 提供身份/权限实现后接管理员 API/页面并完成真实登录联调。不构造虚假 CurrentUser，不抢写 A 的认证实现。
-4. 名称/归属限制、软停用、权限、事务回滚及并发变更需真实 MySQL 和接口检查；C 复核及修复闭环后再判断故事完成，不因 Q-11 关闭而直接标 done。
+| 负责方 | 交付与责任 |
+| --- | --- |
+| A | Story 1.2 的 CurrentUser、统一角色/本人/社团范围校验及拒绝语义；UserRole 兼容现有 CLUB_MANAGER，不擅自决定 Q-12 |
+| 我（B） | 社团、负责人归属的持久化和按 userId 查询能力；管理员维护页面/API、业务事务及 MySQL 测试；业务服务使用 A 的身份和授权能力，并执行实际资源归属和社团状态检查 |
+| C | 根据 Q-11 更新报名侧契约和测试，区分新增/重报与合规取消/递补；评审 B 的实现和验证跨模块集成，不直接改写社团状态 |
 
-## 追踪入口
+A 的通用范围校验接收当前社团 ID 或服务端归属查询适配器时，实际值均必须来自 B 的数据库查询，具体调用以 Story 1.2 提交的真实方法签名对接。资源不存在和不属于当前用户对外统一404 RESOURCE_NOT_FOUND；未登录/失效会话401 AUTH_REQUIRED，角色不足403 ACCESS_DENIED；停用阻止业务动作时返回明确业务状态错误，不能静默放行。
 
-- [Story 1.3](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md)
+当前收到的进度是 A 的 Story 1.2 已提交 PR、尚未合并；接口契约已明确，不把“已提交 PR”写成“已合并或联调通过”。后续接入以核对过的分支/提交为依据。
+
+## 5. 迁移、实施与验证
+
+1. 已执行的 V1/V2/V3 不回写。V4 由 C 的报名存储使用；已核对 main 的 PR #12 合并记录。新增社团迁移落文件前继续核对 main 和协作分支的编号，不抢占 V4，不包含角色重命名。
+2. Q-11 业务规则、B/P1 及 C 评审安排已明确，可以据此推进；不再逐项等待 A 重复确认。具体实施和实验 A 故事选择仍按课程约定跟踪。
+3. 在独立功能分支实现社团存储、事务、归属查询和管理员页面/API，接 A 的真实身份与授权实现；文档 PR 不夹带业务源码或数据库升级。
+4. 后续验证包括管理员合法持久化及刷新、非管理员直接调用拒绝、错误账号/角色/社团不写入、名称及归属唯一性、软停用保留关联、事务回滚，以及归属变更下一请求生效。报名侧继续核对停用后的新增、取消、递补差异。
+5. 最初PR #11的文档更新未运行应用测试，不将文档确认或合并当作业务/NFR验收。Story 1.3 的实际进度及 C 评审、修复结果在功能分支中持续更新。
+
+## 依据
+
+- [PR #11 讨论](https://github.com/83985151/BMAD-Project/pull/11)
 - [Story 1.2](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-2-access-control.md)
-- [实施规格](../../_bmad-output/implementation-artifacts/spec-1-3-club-management.md)
-- [活动锁接入](../event-lock-integration.md)、[报名契约](registration-contract.md)
+- [Story 1.3](../../_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md)
+- [已确认规则与 BR-03/BR-06](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md)
+- [报名对接契约](registration-contract.md)
 
-Q-11 已按本次 A 的决定解决；其余故事的问题及账号停用 Q-12 不因此自动关闭。上游 PRD/架构由 A 同步，本文件不冒称已修改 A 的文档。
+若上述原故事仍保留历史“待确认”句，以本轮 A/C 回复及本文的最新约定识别已解决部分；功能分支另行同步故事和准备记录。原始 PRD/架构由 A 维护，本次不冒称已经修改上游文件。
 
+## 功能分支续接状态（2026-11-10）
 
-## 本轮实际实现进度
-
-我已实现内部 ClubService 的社团创建/修改/软停用、负责人分配/调离、实时归属查询及事务内归属/社团状态锁；V5目前待启用，隔离测试显式加载。A 的身份接口缺失，因此尚未开放HTTP入口或管理员页面，真实权限联调与C正式评审仍待完成。调用内部服务不能替代A的角色/资源校验，不把任意传入的userId当作已认证身份。
-
-
-### 供 A/C 接续的 B 内部接口
-
-`cn.edu.club.club.ClubService` 已提供：
-
-- `findMembership(long userId)`：返回 Optional<ClubRepository.Membership>，其中为服务端内部 userId、clubId、status；无归属为空，不缓存至Session。调用者先用A的CurrentUser取得可信userId并检查角色，不从请求体取身份。
-- `lockMembership(long userId, boolean write)`：必须位于调用方同一数据源的非只读业务事务中；如有关联活动，先取得活动锁，再锁用户/归属与社团，锁持有至外层提交/回滚。返回后还需执行A的same-club检查，不能只按“有归属”放行任意活动。write=true时停用返回409 CLUB_DISABLED，false时保留既有读权限；未分配返回404 RESOURCE_NOT_FOUND。
-- `requireActiveClub(long clubId)`：用于新建活动、新报名和重报的事务内准入，停用时拒绝。学生合法取消和既有队列递补不调用此新业务准入门禁，仍按活动关闭/取消及截止规则处理。
-- 管理员存储操作 `create/update/disable/assign` 是内部业务方法，未自带HTTP鉴权；将来由A统一授权后的管理员适配层调用。停用后不能改名释放原名称，但可保留原名称修改简介；无恢复或物理删除入口。
-
-内部记录不是HTTP DTO，未来对外clubId/userId需转换字符串。上述接口已做存储验证，尚未接入A的CurrentUserProvider、C报名HTTP事务或管理员页面；不能据此声称跨模块验收通过。
-
-待启用V5对已有旧活动的数据库直接拒绝，避免按同号新社团误认领；存量归属迁移需另行核实并评审，不能删除旧活动绕过。社团状态采用共享锁，停用/修改独占；锁定归属时先用户、再归属行、再社团状态，持有至业务事务结束。
+上述“仅文档”和“未运行测试”限定最初PR #11文档提交。本功能分支已实现管理员API、页面及V5，接入A获准的本地身份授权提交，角色仍为CLUB_MANAGER；实际隔离MySQL、MVC、组件及真实登录HTTP证据见docs/verification/club-management-storage-checks.json及本轮故事记录。PR #11仍等待团队反馈，C尚未正式评审，不将实现或本地验证视为团队批准或done。

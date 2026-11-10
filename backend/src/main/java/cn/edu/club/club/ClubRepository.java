@@ -13,6 +13,13 @@ public class ClubRepository {
     public ClubRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     public record Club(long clubId, String name, String description, String status) {}
+    public record Manager(long userId, String username, String accountStatus, Long clubId) {}
+
+    public List<Manager> managers() {
+        return jdbc.query("SELECT u.user_id,u.username,u.account_status,o.club_id FROM app_user u LEFT JOIN club_organizer o ON o.user_id=u.user_id WHERE u.role_code='CLUB_MANAGER' ORDER BY u.user_id",
+                (rs, row) -> new Manager(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getObject(4, Long.class)));
+    }
+
     public record Membership(long userId, long clubId, String status) {}
 
     public List<Club> list() {

@@ -43,7 +43,7 @@ $ownsConnectedServer = $false
 $rootSecret = ''
 $testSecret = $null
 $observerSecret = $null
-$envNames = @('CLUB_MANAGEMENT_MYSQL_TEST','CLUB_MANAGEMENT_TEST_URL','CLUB_MANAGEMENT_TEST_USER','CLUB_MANAGEMENT_TEST_PASSWORD','CLUB_MANAGEMENT_OBSERVER_USER','CLUB_MANAGEMENT_OBSERVER_PASSWORD','ACCOUNT_DATABASE_MYSQL_TEST','EVENT_LOCK_MYSQL_TEST','MYSQL_PWD')
+$envNames = @('CLUB_MANAGEMENT_MYSQL_TEST','CLUB_MANAGEMENT_TEST_URL','CLUB_MANAGEMENT_TEST_USER','CLUB_MANAGEMENT_TEST_PASSWORD','CLUB_MANAGEMENT_OBSERVER_USER','CLUB_MANAGEMENT_OBSERVER_PASSWORD','ACCOUNT_DATABASE_MYSQL_TEST','EVENT_LOCK_MYSQL_TEST','REGISTRATION_STORAGE_MYSQL_TEST','MYSQL_PWD')
 $previous = @{}
 foreach($key in $envNames) { $previous[$key] = [Environment]::GetEnvironmentVariable($key,'Process') }
 try {
@@ -51,6 +51,7 @@ try {
   $env:MYSQL_PWD = $null
   $env:ACCOUNT_DATABASE_MYSQL_TEST = $null
   $env:EVENT_LOCK_MYSQL_TEST = $null
+  $env:REGISTRATION_STORAGE_MYSQL_TEST = $null
   # 全新独立目录初始化，不读取或重置原开发数据库。临时无密码实例只监听本机，随后立即设随机密码。
   $init = Invoke-PrivateNative -Executable $mysqld -Arguments @("--defaults-file=$config",'--initialize-insecure')
   if ($init.ExitCode -ne 0) { throw '隔离 MySQL 初始化失败；日志保留在忽略目录。' }
@@ -87,7 +88,11 @@ try {
   $mavenArgs += @('test')
   # 只清理本次必查测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
   $expectedSuites = @{
-    'cn.edu.club.club.ClubManagementMySqlTest' = 14
+    'cn.edu.club.club.ClubManagementMySqlTest' = 15
+    'cn.edu.club.club.ClubAdminMvcTest' = 5
+    'cn.edu.club.security.SecurityAccessMvcTest' = 5
+    'cn.edu.club.security.SecurityFoundationTest' = 7
+    'cn.edu.club.registration.RegistrationStorageMySqlTest' = 11
     'cn.edu.club.security.AuthControllerTest' = 6
     'cn.edu.club.account.AccountDatabaseMySqlTest' = 9
     'cn.edu.club.event.EventLockMySqlTest' = 12
@@ -116,13 +121,13 @@ try {
   })
   foreach($suite in $expectedSuites.Keys) {
     $actual = @($summaries | Where-Object suite -eq $suite)
-    $expectedSkipped = if($suite -in @('cn.edu.club.account.AccountDatabaseMySqlTest','cn.edu.club.event.EventLockMySqlTest')) { $expectedSuites[$suite] } else { 0 }
+    $expectedSkipped = if($suite -in @('cn.edu.club.account.AccountDatabaseMySqlTest','cn.edu.club.event.EventLockMySqlTest','cn.edu.club.registration.RegistrationStorageMySqlTest')) { $expectedSuites[$suite] } else { 0 }
     if($actual.Count -ne 1 -or $actual[0].tests -ne $expectedSuites[$suite] -or
        $actual[0].skipped -ne $expectedSkipped -or $actual[0].failures -ne 0 -or $actual[0].errors -ne 0) {
       throw "本次测试未完整执行：$suite"
     }
   }
-  [pscustomobject]@{ date=(Get-Date -Format o); scope='V5社团存储、事务与归属；未含A身份接入、HTTP和真实登录验收'; mysqlVersion=$version.Out.Trim(); suites=$summaries; productionMigrationExecuted=$false } |
+  [pscustomobject]@{ date=(Get-Date -Format o); scope='V1-V5社团存储、事务与归属；包含管理员MVC授权检查；真实登录HTTP另存证据'; mysqlVersion=$version.Out.Trim(); suites=$summaries; productionMigrationExecuted=$false } |
     ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
   Write-Host "验证完成，隔离证据：$runRoot"
 } finally {

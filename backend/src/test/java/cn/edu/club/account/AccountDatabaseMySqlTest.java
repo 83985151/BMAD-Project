@@ -35,7 +35,7 @@ class AccountDatabaseMySqlTest {
         assertTrue(jdbc.queryForObject("SELECT VERSION()", String.class).startsWith("8.4."));
         Flyway.configure().dataSource(ds).target("1").load().migrate();
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='app_user'", Integer.class));
-        flyway = Flyway.configure().dataSource(ds).load();
+        flyway = Flyway.configure().dataSource(ds).target("3").load();
         flyway.migrate();
         accounts = new DevelopmentAccounts(jdbc, new TransactionTemplate(new DataSourceTransactionManager(ds)));
     }

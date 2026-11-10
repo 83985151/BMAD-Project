@@ -14,6 +14,8 @@ public class ClubService {
     private final ClubRepository repository;
     public ClubService(ClubRepository repository) { this.repository = repository; }
 
+    public List<ClubRepository.Manager> managers() { return repository.managers(); }
+
     public List<ClubRepository.Club> list() { return repository.list(); }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -82,7 +84,7 @@ public class ClubService {
 
     private void requireOrganizer(long userId, boolean assignmentTarget) {
         String role = repository.lockRole(userId).orElseThrow(ClubFailure::missing);
-        if (!"ORGANIZER".equals(role)) {
+        if (!"CLUB_MANAGER".equals(role)) {
             if (assignmentTarget) throw new ClubFailure(400, "INVALID_ORGANIZER_ROLE", "账号必须为社团负责人");
             throw new ClubFailure(403, "ACCESS_DENIED", "角色不足");
         }

@@ -28,8 +28,7 @@ public final class DevelopmentAccounts {
             }
         }
         transaction.executeWithoutResult(status -> {
-            String[] roles = ROLES.clone();
-            if (jdbc.queryForObject("SELECT COUNT(*) FROM app_role WHERE role_code='ORGANIZER'", Integer.class) == 1) roles[1] = "ORGANIZER";
+            String[] roles = ROLES;
             for (int i = 0; i < roles.length; i++) {
                 // 固定顺序锁角色行，串行化并发执行的三账号初始化。
                 jdbc.queryForObject("SELECT role_code FROM app_role WHERE role_code=? FOR UPDATE", String.class, roles[i]);

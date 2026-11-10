@@ -49,7 +49,7 @@ class ClubManagementMySqlTest {
         Flyway.configure().dataSource(ds).target("3").load().migrate();
         legacyPassword = java.util.UUID.randomUUID().toString();
         legacyHash = new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(legacyPassword);
-        // 验证初始化器在旧正式迁移链上的兼容分支。
+        // 验证初始化器在V1–V3正式链上的账号不变。
         new cn.edu.club.account.DevelopmentAccounts(jdbc,
                 new TransactionTemplate(context.getBean(PlatformTransactionManager.class)))
                 .initialize(java.util.UUID.randomUUID().toString(),java.util.UUID.randomUUID().toString(),java.util.UUID.randomUUID().toString());
@@ -58,7 +58,7 @@ class ClubManagementMySqlTest {
         legacyId = jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='legacy'", Long.class);
         jdbc.update("INSERT INTO app_user(username,password_hash,role_code,account_status) VALUES ('legacy_disabled',?,'CLUB_MANAGER','DISABLED')",legacyHash);
         disabledId=jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='legacy_disabled'",Long.class);
-        var pending=Flyway.configure().dataSource(ds).locations("classpath:db/migration", "classpath:db/pending").load();
+        var pending=Flyway.configure().dataSource(ds).load();
         // 旧活动归属未映射时必须先拒绝，不静默领用同号社团，且不修改账号。
         jdbc.update("INSERT INTO club_event(club_id,lifecycle,deadline,capacity) VALUES (42,'PUBLISHED','2030-01-01',10)");
         assertThrows(org.flywaydb.core.api.FlywayException.class,pending::migrate);
@@ -67,7 +67,7 @@ class ClubManagementMySqlTest {
         jdbc.update("DELETE FROM club_event");
         jdbc.execute("DROP TABLE club_migration_guard");
         pending.repair();
-        // 仅此全新隔离库显式加载待启用V5，不触及长期开发库。
+        // 仅此全新隔离库验证默认V1–V5完整迁移链，不触及长期开发库。
         pending.migrate();
         service = context.getBean(ClubService.class);
         transaction = new TransactionTemplate(context.getBean(PlatformTransactionManager.class));
@@ -94,17 +94,17 @@ class ClubManagementMySqlTest {
     @Test void migrationPreservesLegacyIdentityAndPassword() {
         assertEquals(legacyId, jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='legacy'", Long.class));
         assertEquals(legacyHash, jdbc.queryForObject("SELECT password_hash FROM app_user WHERE username='legacy'", String.class));
-        assertEquals("ORGANIZER", jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='legacy'", String.class));
+        assertEquals("CLUB_MANAGER", jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='legacy'", String.class));
         assertEquals("ACTIVE",jdbc.queryForObject("SELECT account_status FROM app_user WHERE username='legacy'",String.class));
         assertEquals(disabledId,jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='legacy_disabled'",Long.class));
         assertEquals(legacyHash,jdbc.queryForObject("SELECT password_hash FROM app_user WHERE username='legacy_disabled'",String.class));
-        assertEquals("ORGANIZER",jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='legacy_disabled'",String.class));
+        assertEquals("CLUB_MANAGER",jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='legacy_disabled'",String.class));
         assertEquals("DISABLED",jdbc.queryForObject("SELECT account_status FROM app_user WHERE username='legacy_disabled'",String.class));
         var identities=new cn.edu.club.security.DatabaseUserDetailsService(new cn.edu.club.account.AccountRepository(jdbc));
         assertTrue(identities.loadUserByUsername("legacy").isEnabled());
         assertFalse(identities.loadUserByUsername("legacy_disabled").isEnabled());
         assertTrue(new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().matches(legacyPassword,identities.loadUserByUsername("legacy").getPassword()));
-        assertEquals(List.of("ADMIN","ORGANIZER","STUDENT"), jdbc.queryForList("SELECT role_code FROM app_role ORDER BY role_code", String.class));
+        assertEquals(List.of("ADMIN","CLUB_MANAGER","STUDENT"), jdbc.queryForList("SELECT role_code FROM app_role ORDER BY role_code", String.class));
     }
 
     @Test void savesNormalizedFieldsAndRetainsDisabledName() {
@@ -127,14 +127,14 @@ class ClubManagementMySqlTest {
         assertEquals("DISABLED",service.list().get(0).status());
     }
 
-    @Test void developmentInitializerUsesNewRoleAndPreservesIdsAndHashes() {
+    @Test void developmentInitializerKeepsOfficialRoleAndPreservesIdsAndHashes() {
         var initializer=new cn.edu.club.account.DevelopmentAccounts(jdbc, transaction);
         String a=java.util.UUID.randomUUID().toString(), b=java.util.UUID.randomUUID().toString(), c=java.util.UUID.randomUUID().toString();
         initializer.initialize(a,b,c);
         var before=jdbc.queryForList("SELECT user_id,password_hash FROM app_user WHERE username LIKE 'dev_%' ORDER BY user_id");
         initializer.initialize(a,b,c);
         assertEquals(before,jdbc.queryForList("SELECT user_id,password_hash FROM app_user WHERE username LIKE 'dev_%' ORDER BY user_id"));
-        assertEquals("ORGANIZER",jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='dev_manager'",String.class));
+        assertEquals("CLUB_MANAGER",jdbc.queryForObject("SELECT role_code FROM app_user WHERE username='dev_manager'",String.class));
     }
 
     @Test void validatesBeforeWritingIncludingUnicodeLimits() {
@@ -152,7 +152,7 @@ class ClubManagementMySqlTest {
     }
 
     @Test void assignmentMovesAndUnassignsOnNextReadWithoutSession() {
-        long a=club("A"), b=club("B"), user=user("organizer", "ORGANIZER");
+        long a=club("A"), b=club("B"), user=user("organizer", "CLUB_MANAGER");
         service.assign(user,a);
         assertEquals(a,service.findMembership(user).orElseThrow().clubId());
         service.assign(user,b);
@@ -160,6 +160,28 @@ class ClubManagementMySqlTest {
         assertEquals(1,jdbc.queryForObject("SELECT COUNT(*) FROM club_organizer WHERE user_id=?",Integer.class,user));
         service.assign(user,null);
         assertTrue(service.findMembership(user).isEmpty());
+    }
+
+    @Test void samePrincipalUsesLatestDatabaseMembershipWithUnifiedAuthorization() {
+        long a=club("A"), b=club("B");
+        var principal=new cn.edu.club.security.AuthenticatedUser(legacyId,"legacy",legacyHash,
+                cn.edu.club.security.UserRole.CLUB_MANAGER,cn.edu.club.security.AccountStatus.ACTIVE);
+        var authentication=new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(principal,null,principal.getAuthorities());
+        org.springframework.security.core.context.SecurityContextHolder.getContext().setAuthentication(authentication);
+        try {
+            var access=new cn.edu.club.security.AccessAuthorizer(new cn.edu.club.security.CurrentUserProvider());
+            cn.edu.club.security.ClubMembershipResolver resolver=id -> service.findMembership(id).map(ClubRepository.Membership::clubId).orElse(null);
+            service.assign(legacyId,a); access.requireSameClub(a,resolver);
+            service.assign(legacyId,b);
+            assertThrows(cn.edu.club.security.ResourceNotFoundException.class,()->access.requireSameClub(a,resolver));
+            access.requireSameClub(b,resolver);
+            service.disable(b); access.requireSameClub(b,resolver);
+            transaction.executeWithoutResult(tx->assertEquals("DISABLED",service.lockMembership(legacyId,false).status()));
+            code("CLUB_DISABLED",()->transaction.executeWithoutResult(tx->service.lockMembership(legacyId,true)));
+            service.assign(legacyId,null);
+            assertThrows(cn.edu.club.security.ResourceNotFoundException.class,()->access.requireSameClub(b,resolver));
+            assertSame(authentication,org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication());
+        } finally { org.springframework.security.core.context.SecurityContextHolder.clearContext(); }
     }
 
     @Test void invalidAssignmentLeavesOriginalRelationship() {
@@ -174,7 +196,7 @@ class ClubManagementMySqlTest {
 
     @Test void databaseFailureRollsBackEarlierClubAndAssignmentChanges() {
         long a=club("A"), b=club("B"); service.assign(legacyId,a);
-        long other=user("unassigned","ORGANIZER");
+        long other=user("unassigned","CLUB_MANAGER");
         var failure=assertThrows(DataAccessException.class, () -> transaction.executeWithoutResult(status -> {
             service.update(a,"Changed", ""); service.assign(legacyId,b);
             jdbc.update("INSERT INTO club_organizer(user_id,club_id) VALUES (?,?)", other,Long.MAX_VALUE);
@@ -230,7 +252,7 @@ class ClubManagementMySqlTest {
     }
 
     @Test void roleRecheckUsesAuthorizationErrorWhileAssignmentValidatesTarget() {
-        long a=club("A"),actor=user("demoted","ORGANIZER"); service.assign(actor,a);
+        long a=club("A"),actor=user("demoted","CLUB_MANAGER"); service.assign(actor,a);
         jdbc.update("UPDATE app_user SET role_code='STUDENT' WHERE user_id=?",actor);
         var failure=assertThrows(ClubFailure.class,()->transaction.executeWithoutResult(tx->service.lockMembership(actor,true)));
         assertEquals(403,failure.status()); assertEquals("ACCESS_DENIED",failure.code());

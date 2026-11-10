@@ -126,7 +126,7 @@ Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位�
 - 数据库认证 Principal 保留 `userId`、用户名、正式角色和账号状态；`GET /api/auth/me` 的 `userId` 以字符串输出且不包含密码摘要。
 - 正式角色仅为 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，后端通过统一授权组件执行单角色、多角色、本人资源和社团资源归属检查。
 - 未登录返回 `401/AUTH_REQUIRED`，角色不足返回 `403/ACCESS_DENIED`，对象不存在或不属于当前身份返回 `404/RESOURCE_NOT_FOUND`。
-- 当前没有社团归属表；本故事只提供通用校验能力，实际社团归属查询由 Story 1.3 接入，不能信任客户端传入的身份或 currentClubId。
+- Story 1.3 已提供社团归属表及按userId实时查询；统一范围校验消费服务端数据库查询，不能信任客户端传入的身份或 currentClubId。
 
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
@@ -155,7 +155,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成故事1.1并在本分支实现故事1.2身份与授权基础设施，等待 B 评审；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
+A 已完成故事1.1，故事1.2身份与授权基础设施已获B同意，本功能分支已接入其审核提交；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -176,23 +176,27 @@ PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistratio
 此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。
 
 
-## Story 1.3：社团存储阶段（B）
+## Story 1.3：社团管理（B）
 
-维护人：谭园园（角色B）。Q-11 及 B/P1 分工已按 A 对 PR #11 的明确回复记录在 [社团契约](docs/design/club-management-contract.md)。当前实现的是内部社团存储和事务服务，尚无管理员 HTTP API/页面，也尚未接入 A 的 CurrentUserProvider。Story 1.3 仍在进行中，不是全部完成。
+管理员登录后可维护社团、停用社团，按负责人userId分配或解除归属。列表从数据库刷新，BIGINT ID统一以字符串收发。接口为GET/POST `/api/admin/clubs`、PUT `/api/admin/clubs/{clubId}`、POST `/api/admin/clubs/{clubId}/disable`、GET `/api/admin/club-managers`、PUT `/api/admin/club-managers/{userId}/membership`；分配请求为 `{"clubId":"目标ID"}`，解除传 `{"clubId":null}`。写操作沿用Session及CSRF；服务端调用A的统一角色授权，学生和负责人不得维护。
 
-拟用 V5 位于 `backend/src/main/resources/db/pending/`，**不在默认 Flyway 扫描目录中，不会随普通启动升级开发库**。C 的 V4 合并、再次核对编号后，才将 V5 移入正式迁移目录并完成 V1→V4→V5 联测。当前隔离测试显式加载待启用目录，验证 V3→V5 存储变化；它不代表完整 V4 集成通过。V1/V2/V3 保持不变。
+正式角色保持 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，不新增或迁移ORGANIZER。V1–V4不改；C的V4已进入main，本分支V5已核对编号并进入默认迁移链。A的身份/授权提交360531abb85a2d987c065b02ff1a6779b527e512已在本地接入，不将其写成已远程合并。
 
-V5 提供 club、club_organizer 及历史 CLUB_MANAGER→ORGANIZER 兼容，保留账号ID、密码摘要和状态。开发账号工具按数据库实际角色兼容迁移前后版本。社团服务不提供恢复/物理删除，停用名称不能通过改名释放；允许管理员保留名称更新说明。事务内实时查询、锁定归属和社团状态，未缓存到 Session。
+V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；已有活动库必须先评审真实归属迁移方案，不可删除数据绕过检查。本轮只运行全新隔离测试库，不升级长期开发数据库。普通启动现在会扫描V5，启动前务必确认目标数据库符合迁移条件。失败后MySQL可能保留guard和Flyway失败记录，需核实后处理；测试中的repair仅对新建隔离库使用。
+
+社团名称去除首尾Unicode空白，1–100字符且大小写不敏感全局唯一；简介最多1000字符。停用保留名称、负责人关联、活动与报名，不提供恢复或物理删除。管理员可保持停用名称更新简介。后续业务通过ClubService实时查询归属及事务锁，结合A的范围校验；停用保留负责人读权限，阻止其业务写入及新业务，不代写活动/报名状态。
 
 ```powershell
-./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录'
+./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录' -Offline
 ```
 
-脚本新建隔离MySQL并只清理生成的测试/迁移资源，不删除或重置开发库，不停止已运行的应用；脱敏汇总见 [社团存储检查](docs/verification/club-management-storage-checks.json)。调用 ClubService 的后续 HTTP/业务服务必须先经 A 的统一身份、角色及资源校验；内部服务本身不是已完成鉴权的公开接口。读取 userId 只能来自服务端身份，不能采信请求体。
-
-待 A 提供身份/权限实现后，继续管理员页面/API、真实登录越权和CSRF检查；待 C 的报名接口接入后，继续验证停用对新报名/重报与取消/递补的区别。既有活动可见和名单读/导出由各自故事实现，不把本阶段表结构测试当成这些功能已完成。
+脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证进度见docs/verification/club-management-storage-checks.json及故事记录。C正式交叉评审尚待，Story1.3处于review等待评审。
 
 
-待启用V5会先拒绝包含旧活动的数据库，防止把历史任意club_id误分配给新生成的同号社团。已有活动时不能直接启用本版本V5，应先另行设计并评审真实归属迁移；不可删除业务数据绕过检查。若隔离验证触发失败，MySQL会保留诊断guard及Flyway失败记录，须核实后处理；测试中的删除/repair仅针对本次全新隔离库，不是长期库修复步骤。
+真实登录HTTP验证（先按README打包后端，再运行；使用随机端口和独立数据库/凭据组，不改日常数据库）：
 
-2026-11-10 本轮隔离执行：14项社团MySQL测试通过，整轮112项中91项执行通过、21项其他数据库测试按配置跳过，无失败或错误。新业务使用社团共享状态锁，可并行处理不同活动；停用使用独占锁。归属变更锁定用户和归属行，提交后下一事务读取最新归属。仍未完成管理员HTTP/页面或完整V4集成。
+```powershell
+./scripts/Test-ClubManagementHttp.ps1 -MySqlHome '本机MySQL8.4程序目录'
+```
+
+本轮28项HTTP检查通过，包含社团停用后账号、活动、报名及历史保留；证据见 `docs/verification/club-management-http-checks.json`。前端20项交互/身份测试全部通过，生产构建通过。完整活动、报名功能及NFR不在本故事验收范围，C正式评审仍待。
