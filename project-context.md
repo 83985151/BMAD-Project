@@ -10,7 +10,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 
 ## 1. 状态与来源
 
-本实现规则由用户于 2026-10-30 批准采用，适用于本仓库的持续开发。已确认业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准；产品需求、架构、史诗和故事以 `_bmad-output/planning-artifacts/club-event-registration/` 下的对应文件为准；故事实施状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为唯一实时来源。当前 main 已合并 PR #13（Story 1.2 身份与权限基础设施）、PR #14（Q-12 / BR-09 账号状态与会话撤销规则）和 PR #16（报名接入的活动状态映射）。Story 1.4 的代码实现已提交在 PR #18 的 `feat/A-story-1.4-account-status` 分支；PR #18 当前 Open、尚未合并，正在等待 B 评审。本文件的本次状态同步随 PR #18 提交，因此描述该 PR 分支的最新文档状态，不代表这些新增文档内容已进入 main。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
+本实现规则由用户于 2026-10-30 批准采用，适用于本仓库的持续开发。已确认业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准；产品需求、架构、史诗和故事以 `_bmad-output/planning-artifacts/club-event-registration/` 下的对应文件为准；故事实施状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为唯一实时来源。当前 main 已合并 PR #13（Story 1.2 身份与权限基础设施）、PR #14（Q-12 / BR-09 账号状态与会话撤销规则）、PR #16（报名接入的活动状态映射）和 PR #18（Story 1.4 管理员账号状态管理）。PR #18 于 2026-11-10 合并，merge commit 为 `d5cef34433deb34f61e0c7a88986976c1a495355`，B 已完成最终 APPROVED 评审。本文件反映当前 main 的实际状态。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
 
 ## 2. 已批准的基础工程选型
 
@@ -22,7 +22,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 | 前端 | Vue 3.5.44，Vite 8.3.5，plugin-vue 6.0.10 | 固定在 package.json，package-lock.json 已生成，生产构建通过 |
 | Node | ^20.19.0 或 >=22.12.0 | package.json 声明；本机 24.18.0 |
 | 数据库 | MySQL 8.4 系列、InnoDB、utf8mb4 | 用户批准 MySQL 8.4 系列开发基线，本机8.4.13独立实例3307及真实联调已验证；不代表业务验收 |
-| 认证 | Spring Security Session，同源代理，CSRF 开启，BCrypt | 已批准；Story 1.1 登录与 Story 1.2 身份/权限基础设施已实现并合并；Story 1.4 账号状态管理与 Session 撤销实现已提交 PR #18，待评审 |
+| 认证 | Spring Security Session，同源代理，CSRF 开启，BCrypt | 已批准；Story 1.1 登录、Story 1.2 身份/权限基础设施及 Story 1.4 账号状态管理与 Session 撤销均已实现并合并（PR #18 已获 B APPROVED） |
 | 数据访问与迁移 | Spring JDBC、Flyway；版本随 Boot BOM | 基础依赖已声明，领域表按故事新增 |
 | Excel | 后端生成真实 xlsx | 生成库在故事 3.6 前确定，本包不虚构已选版本 |
 
@@ -49,7 +49,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 10. 下架即活动取消，有效/已转正/候补统一失效，与学生主动取消区分；不再让学生逐个取消，不再恢复参与；保留历史及本人可见公开原因。
 11. Excel 后端每次重新鉴权后导出完整授权数据，不受当前分页截断；取消活动导出保留历史失效，不误标当前有效。
 12. Flyway 已执行迁移不回写，新变化追加新版本；只在对应故事需要时新增表，数据库规则与自动化测试一起维护。
-13. Session Cookie 保持 HttpOnly；CSRF 保持开启。Story 1.1 已实现数据库登录、登出和 CSRF 流程，Story 1.2 已实现服务端 Principal、角色授权及本人/社团资源归属校验，相关实现已合并。Story 1.4 按 BR-09 扩展账号状态管理和 SessionRegistry 撤销；该实现当前位于 PR #18，尚待 B 评审和合并。前端不能自行声明身份。
+13. Session Cookie 保持 HttpOnly；CSRF 保持开启。Story 1.1 已实现数据库登录、登出和 CSRF 流程，Story 1.2 已实现服务端 Principal、角色授权及本人/社团资源归属校验，相关实现已合并。Story 1.4 按 BR-09 扩展账号状态管理和 SessionRegistry 撤销；该实现已通过 B 评审并随 PR #18 合并到 main。前端不能自行声明身份。
 14. 密码和数据库连接凭据只使用本地环境配置，不写仓库；`.env.example` 是说明文件，Spring 不自动读取 `.env`。
 
 15. 按BR-07，当前有效或候补重复报名返回已有结果，按幂等成功处理；不重复占额或重置队列，跨轮次/恢复协议等仍需确定。
@@ -64,13 +64,13 @@ scope: 项目实现规则、已合并能力与当前开发状态
 
 ## 6. 测试与完成标准
 
-基础工程测试覆盖健康接口、认证/CSRF边界及本机 MySQL/Flyway/前端代理检查；这些证据不替代各业务故事的验收。真正的事务、并发、队列和取消失效必须在 MySQL 上测试，不能用 H2 或 mock 替代数据库证据。Story 1.4 的实现和测试记录随 PR #18 提交，当前仍待 B 评审；只有逐项验证故事验收标准、完成评审及修复复核后才能标记 done。前端构建和真实 MySQL/Flyway/前端代理检查证据见 `docs/verification/local-runtime-checks.json`。P95≤2秒与三分钟流程测试条件仍由 C 按 Q-07/Q-14 明确。
+基础工程测试覆盖健康接口、认证/CSRF边界及本机 MySQL/Flyway/前端代理检查；这些证据不替代各业务故事的验收。真正的事务、并发、队列和取消失效必须在 MySQL 上测试，不能用 H2 或 mock 替代数据库证据。Story 1.4 的实现和测试记录已随 PR #18 合并；B 已完成最终评审，修复复核通过，故事按验收范围标记为 done。该状态不替代整个项目的 NFR 验收。前端构建和真实 MySQL/Flyway/前端代理检查证据见 `docs/verification/local-runtime-checks.json`。P95≤2秒与三分钟流程测试条件仍由 C 按 Q-07/Q-14 明确。
 
-A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评审人复核。未实施、未测试或未完成交叉评审与修复复核的故事不标记为 done，所有真实决策和原始测试结果随开发保存。当前 PR #18 是 A 提交的 Story 1.4 实现，按 A→B 约定由 B 评审。
+A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评审人复核。未实施、未测试或未完成交叉评审与修复复核的故事不标记为 done，所有真实决策和原始测试结果随开发保存。Story 1.4 的 PR #18 已由 B 完成 APPROVED 评审并合并；后续 A 的新代码仍按 A→B 流程评审。
 
 ## 7. 仍需补齐
 
-MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证。Q-12 已由 PR #14 合并并记录为 BR-09，不再处于待确认或待评审状态。Story 1.4 的账号状态管理实现已提交 PR #18，目前 Open、等待 B 评审；在评审、验收和合并完成前，Story 1.4 不标记为 done。其他仍需推进的事项包括 Q-06 剩余生命周期口径、Q-13 排序、Q-15 名单/导出字段、Q-16 异常处置动作及 NFR 测试条件；Q-11 社团软停用规则已有确认记录，不应再列为待决规则。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`。
+MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证。Q-12 已由 PR #14 合并并记录为 BR-09，不再处于待确认或待评审状态。Story 1.4 的账号状态管理实现已通过 PR #18 合并，B 已完成 APPROVED 评审，Story 1.4 已标记为 done。其他仍需推进的事项包括 Q-06 剩余生命周期口径、Q-13 排序、Q-15 名单/导出字段、Q-16 异常处置动作及 NFR 测试条件；Q-11 社团软停用规则已有确认记录，不应再列为待决规则。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`。
 
 ## 8. Git 协作入口
 
@@ -84,7 +84,7 @@ MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证�
 
 当前测试证据仅覆盖工程层。开始业务测试前，C需明确独立测试数据库、测试数据准备/清理、并发请求同步与时间边界控制；这些未确定细节留在实施准备报告中，不声称已经采用或执行。已确认的六项业务规则无需重问。
 
-冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`，计划与准备检查放在规划目录。该状态文件创建时的“21个故事全部 backlog”仅是历史初始基线，不是当前状态。截至 2026-11-10，Story 1.1 和 Story 1.2 已完成；Story 1.4 实现已提交 PR #18、当前 in-progress 且待 B 评审；其他故事以状态文件中的当前记录为准。持续更新、多次 Git 提交和评审证据只能随真实开发形成，不补造历史或把未完成故事标记为 done。
+冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`，计划与准备检查放在规划目录。该状态文件创建时的“21个故事全部 backlog”仅是历史初始基线，不是当前状态。截至 2026-11-11，Story 1.1、Story 1.2 和 Story 1.4 已完成；Story 1.4 经 PR #18 合并且 B 已 APPROVED；其他故事以状态文件中的当前记录为准。持续更新、多次 Git 提交和评审证据只能随真实开发形成，不补造历史或把未完成故事标记为 done。
 
 两个冲刺建议及阻塞项推进方式见 `_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md`。状态文件由已安装BMAD6.12.4生成，负责人/优先级/工期仍需团队逐项核对，不用初始跟踪文件替代持续更新与真实多次提交。
 
@@ -96,15 +96,15 @@ MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证�
 
 维护人：谭园园（角色B）。按A当时请求新增V2，不改V1；app_user稳定BIGINT主键、唯一用户名、BCrypt摘要、单角色外键、ACTIVE/DISABLED状态和UTC毫秒时间。用户名大小写不敏感、重音敏感的具体数据库口径交A/C评审；未来修改已执行结构必须追加迁移。此段记录 2026-11-08 的数据库准备决定；账号停用后的 Session 撤销规则随后由 Q-12/BR-09（PR #14）确定。
 
-开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。后续 Story 1.1/1.2 认证与授权实现已随 PR #13 合并；Story 1.4 的账号状态及 Session 撤销实现见当前 PR #18。
+开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。后续 Story 1.1/1.2 认证与授权实现已随 PR #13 合并；Story 1.4 的账号状态及 Session 撤销实现已通过 PR #18 合并到 main。
 
 ## Story 1.2 身份与授权基础设施（2026-11-09）
 
-维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 已通过 PR #13 合并（2026-11-10）；该故事当时未决定旧 Session 撤销时机，后续由 Q-12/BR-09（PR #14）收敛，具体账号状态管理与会话撤销由 Story 1.4 接续。
+维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 已通过 PR #13 合并（2026-11-10）；该故事当时未决定旧 Session 撤销时机，后续由 Q-12/BR-09（PR #14）收敛，具体账号状态管理与会话撤销已由 Story 1.4 完成，并通过 PR #18 合并到 main。
 
 ## Story 1.4 账号状态管理规则（2026-11-10）
 
-维护人：A。Q-12 已由 PR #14 合并并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；事务回滚不得撤销会话；旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均返回 401；登录与停用并发不得留下可用 Session；重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。Story 1.4 的代码实现已提交 PR #18，当前 Open、待 B 评审，尚未合并；必须完成验收标准、评审和修复复核后才能标记为 done。
+维护人：A。Q-12 已由 PR #14 合并并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；事务回滚不得撤销会话；旧 Session 的 GET 和携带旧 CSRF token 的受保护 POST 均返回 401；登录与停用并发不得留下可用 Session；重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。Story 1.4 的代码实现已通过 PR #18 合并到 main；B 已最终 APPROVED，相关验收、测试及修复复核证据见 `docs/verification/A-story-1.4-review-fixes.md`。Story 1.4 已完成；该结论不代表整个项目的 NFR 已验收。
 
 ## 活动锁接口接续（2026-11-08）
 
