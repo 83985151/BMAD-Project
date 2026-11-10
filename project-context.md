@@ -1,7 +1,7 @@
 ---
 title: 社团活动系统项目实现规则
 status: adopted
-updated: 2026-11-08
+updated: 2026-11-10
 repository: https://github.com/83985151/BMAD-Project
 repository_access: local-clone-verified
 scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接续
@@ -54,6 +54,7 @@ scope: 项目实现规则及本轮登录数据库准备；身份认证仍由A接
 
 15. 按BR-07，当前有效或候补重复报名返回已有结果，按幂等成功处理；不重复占额或重置队列，跨轮次/恢复协议等仍需确定。
 16. 按BR-08，已手动关闭且未取消活动的合法重复关闭返回“已关闭”，按幂等成功处理；不重新开放，不擅定其他状态转换资格。
+17. 按BR-09，账号只使用ACTIVE/DISABLED；仅ADMIN可管理，禁止自停用及停用最后一名有效ADMIN；停用事务提交后撤销目标账号全部Session，旧Session下一次受保护请求返回401，重新启用不恢复旧Session。首版使用进程内SessionRegistry，不增加数据库迁移或session_version。
 
 ## 5. 接口与时间提案
 
@@ -69,7 +70,7 @@ A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评�
 
 ## 7. 仍需补齐
 
-MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后续PR评审/合并与组员同步、登录实现与账号、Q-06生命周期、Q-11/12停用、Q-13排序、Q-15导出、Q-16异常动作、NFR测试条件仍需补齐。六项业务规则不重复询问。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`，基础工程已有提交 c94b37d及已关闭的PR #2；本轮文档接续未执行commit或push。
+MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后续PR评审/合并与组员同步、Q-06生命周期、Q-11社团停用、Q-13排序、Q-15导出、Q-16异常动作、NFR测试条件仍需补齐；Q-12账号状态规则已由BR-09确认，待Story 1.4实现和验证。六项业务规则不重复询问。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`，基础工程已有提交 c94b37d及已关闭的PR #2；本轮文档接续未执行commit或push。
 
 ## 8. Git 协作入口
 
@@ -99,7 +100,11 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 
 ## Story 1.2 身份与授权基础设施（2026-11-09）
 
-维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Q-12 旧 Session 撤销时机仍未决定，因此既有 Session 中的账号状态不会在本故事中即时复查。
+维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Story 1.2 当时未决定旧 Session 撤销时机；该问题已由 2026-11-10 的 BR-09 收敛，具体撤销策略由 Story 1.4 实现，不回写 Story 1.2 的历史实现范围。
+
+## Story 1.4 账号状态管理规则（2026-11-10）
+
+维护人：A。Q-12 已由用户授权一次性收敛，并记录为 [BR-09](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销)。账号状态仅为 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效管理员；允许由其他有效管理员重新启用。停用事务提交后，通过进程内 SessionRegistry 将目标账号全部既有 Session 标记过期；旧 Session 下一次受保护请求返回 401，重新启用不恢复旧 Session。首版不新增数据库迁移或 session_version。
 
 ## 活动锁接口接续（2026-11-08）
 
