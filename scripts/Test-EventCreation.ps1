@@ -141,7 +141,7 @@ try {
       }
     }
   } finally {
-    foreach($key in $envNames) { [Environment]::SetEnvironmentVariable($key,$previous[$key],'Process') }
-    $rootSecret=$null; $testSecret=$null; $observerSecret=$null
+    try { Restore-ProcessEnvironmentSnapshot -Snapshot $previous }
+    finally { $rootSecret=$null; $testSecret=$null; $observerSecret=$null }
   }
 }

@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$MySqlHome)
+param([Parameter(Mandatory)][string]$MySqlHome)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Local-Dev.Common.ps1')
 $repoRoot=(Get-LocalDevPaths).Repo
@@ -150,9 +150,13 @@ try{
  [pscustomobject]@{date=(Get-Date -Format o);scope='Story2.1真实Session/CSRF创建、读取、列表、伪造拒绝与归属/停用检查';checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;revision=$revision;sourceFiles=$sourceFiles;existingProjectDatabaseTouched=$false}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $proof 'http-summary.json') -Encoding utf8
  Write-Host "活动创建HTTP验证完成：$($checks.Count)项；证据：$proof"
 } finally{
+ try {
  if($backend -and -not $backend.HasExited){$backend.Kill();[void]$backend.WaitForExit(10000)}
  if($mysql -and -not $mysql.HasExited){try{$stop=Invoke-PrivateNative -Executable (Join-Path $mysqlHome 'bin/mysqladmin.exe') -Arguments @('--no-defaults','--protocol=TCP','--host=127.0.0.1',"--port=$dbPort",'--user=root','shutdown') -Password $rootSecret;if($stop.ExitCode -ne 0){throw 'shutdown failed'};[void]$mysql.WaitForExit(10000)}catch{if(-not $mysql.HasExited){$mysql.Kill();[void]$mysql.WaitForExit(10000)}}}
- foreach($key in $prior.Keys){[Environment]::SetEnvironmentVariable($key,$prior[$key],'Process')};$rootSecret=$null;$appSecret=$null
+ } finally {
+  try { Restore-ProcessEnvironmentSnapshot -Snapshot $prior }
+  finally { $rootSecret=$null;$appSecret=$null }
+ }
 }
 
 if($backend -and -not $backend.HasExited){throw '本次测试后端未退出'}

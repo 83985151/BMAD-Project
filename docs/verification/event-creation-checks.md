@@ -118,3 +118,15 @@ C正式评审、A/C限制核对、PR15依赖与修复后完整回归复核仍待
 矩阵覆盖：持久化/刷新由MySQL与HTTP及页面测试覆盖；非法输入及零写入由输入/MVC/MySQL/HTTP覆盖；伪造字段由MVC/HTTP覆盖；401/403/404与CSRF由真实Session HTTP覆盖；停用/调离实际锁等待和回滚由MySQL覆盖；详情范围由MySQL/MVC/HTTP覆盖。全部覆盖用例实际运行通过。
 
 我未修改V1–V5或前端依赖锁，未升级日常数据库。规格done仅指本地实施与内审结束，Story2.1仍为review，C正式评审、A/C新增限制核对与PR15合并依赖仍待。列表大数据量性能未在本轮验证，不声称完整NFR达标。
+
+
+## PR15待合并期间的同步复测（2026-11-10，B）
+
+我将PR15修复55a1d7d3f6cb0724f675201b2d87848b90417887及其已同步的main合入活动创建本地分支，保留两方README和冲刺记录；main为b2bfbde43f389a2cdc1c91c3e4688323dac12c1b。本任务不合并远程PR15。
+活动创建两份验证脚本也改为调用PR15同一环境恢复函数，清理进程异常时仍恢复；快速回归扩展至四份脚本，共26项通过，不覆盖原PR15的20项历史结果。
+
+同步后新隔离MySQL专项17/17通过，当前源码重新构建后的真实Session HTTP47/47通过；普通后端190项中134实际通过、56环境条件项跳过，0失败/错误。前端源码与原231edae4d7f0d0fb2c381e3257601a331a28bc29相比无差异，本轮未重跑前端，不把此前39项与跨时区19项当本轮新执行。
+
+原始输出分别在.local/event-creation-tests/c1bcf1ded5f8、.local/event-http-tests/ecb02798346d4264b6d067bd79decf2f，以及.local/event-creation-pr15-sync-package.log。脱敏摘要、源摘要追加在JSON的pr15SyncVerification。日常开发数据库未改变。
+
+PR15尚待负责人执行合并，Story2.1不能先于它进入main。提交准备已完成，是否推送及创建草稿PR仍待用户明确；可先以PR15分支为草稿PR目标，待PR15合并后改为main。C正式评审和A/C对新增限制的核对仍待，不将故事标done。

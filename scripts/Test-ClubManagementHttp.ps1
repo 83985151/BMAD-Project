@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory)][string]$MySqlHome)
+param([Parameter(Mandatory)][string]$MySqlHome)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Local-Dev.Common.ps1')
 $repoRoot=(Get-LocalDevPaths).Repo
@@ -50,6 +50,7 @@ try{
  for($i=0;$i -lt 90;$i++){try{if((Invoke-RestMethod "$base/api/system/health" -TimeoutSec 2).status -eq 'UP'){$ready=$true;break}}catch{};if($backend.HasExited){throw 'Review backend exited'};Start-Sleep -Milliseconds 250}
  Check 'real-database-backend-health' $ready
  function Http([string]$Path,[string]$Method='GET',[object]$Session=$null,[hashtable]$Headers=@{},[string]$Body=''){
+  if($Session){[void]$Session.Headers.Remove('X-CSRF-TOKEN')}
   $args=@{Uri=$base+$Path;Method=$Method;SkipHttpErrorCheck=$true;TimeoutSec=10;Headers=$Headers};if($Session){$args.WebSession=$Session};if($Body){$args.Body=$Body;$args.ContentType='application/json'};Invoke-WebRequest @args
  }
  $sessions=@{}
@@ -121,9 +122,13 @@ try{
  [pscustomobject]@{date=(Get-Date -Format o);scope='Story1.3真实Session/CSRF和独立MySQL端到端检查';checks=$checks;existingProjectDatabaseTouched=$false}|ConvertTo-Json -Depth 6|Set-Content (Join-Path $proof 'http-summary.json') -Encoding utf8
  Write-Host "社团HTTP验证完成：$($checks.Count)项；证据：$proof"
 } finally{
+ try {
  if($backend -and -not $backend.HasExited){$backend.Kill();[void]$backend.WaitForExit(10000)}
  if($mysql -and -not $mysql.HasExited){try{$stop=Invoke-PrivateNative -Executable (Join-Path $mysqlHome 'bin/mysqladmin.exe') -Arguments @('--no-defaults','--protocol=TCP','--host=127.0.0.1',"--port=$dbPort",'--user=root','shutdown') -Password $rootSecret;if($stop.ExitCode -ne 0){throw 'shutdown failed'};[void]$mysql.WaitForExit(10000)}catch{if(-not $mysql.HasExited){$mysql.Kill();[void]$mysql.WaitForExit(10000)}}}
- foreach($key in $prior.Keys){[Environment]::SetEnvironmentVariable($key,$prior[$key],'Process')};$rootSecret=$null;$appSecret=$null
+ } finally {
+  try { Restore-ProcessEnvironmentSnapshot -Snapshot $prior }
+  finally { $rootSecret=$null;$appSecret=$null }
+ }
 }
 
 if($backend -and -not $backend.HasExited){throw '本次测试后端未退出'}

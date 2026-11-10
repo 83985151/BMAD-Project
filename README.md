@@ -246,3 +246,34 @@ mvn.cmd --batch-mode --no-transfer-progress -gs tools/maven-central-settings.xml
 先重新检查创建结果，绝不重放POST。等待提交超过15秒会中止客户端等待并提示结果未知，不能据此认定服务端未保存。
 较早返回的列表/详情不覆盖新选择，归属读取失败清除旧结果；字段错误关联输入并聚焦首个错误。
 修复后的针对性验证及与首轮记录的差别见验证文档末尾；完整回归由后续复核单独执行。
+
+## 活动状态与报名接入补充
+
+四个最小状态代码及报名门禁见 [生命周期接入说明](docs/design/event-lifecycle-contract.md)。仅已发布和活动取消可进入现有报名事实识别，其他状态明确拒绝；已发布仍须独立校验关闭、截止、社团状态和前置条件，合法同轮重试沿用既有规则。本补充不代表活动写入口或真实报名集成已实现，不改变数据库。
+
+
+## PR15 评审修订与验证范围（2026-11-10）
+
+我按C反馈修复两份社团验证脚本：原本不存在的环境变量使用显式NullString删除，原空字符串/已有值分别保留；恢复后逐项比较，失败报错但不输出变量值。清理后端或MySQL发生异常时仍执行恢复。
+
+快速回归不启动数据库：
+
+```powershell
+./scripts/Test-ProcessEnvironmentRestore.ps1
+```
+
+该三状态专项使用PowerShell7.5及以上（本机7.6.9），覆盖20项，包含两份原脚本真实finally中的进程清理异常。已接入scripts/verify.ps1；旧运行时会明确跳过该专项，不算通过。空字符串环境变量的版本差异见[微软说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables?view=powershell-7.5)。
+
+另在同一测试PowerShell进程实际执行两份原脚本的正常和受控失败路径，四条路径分别恢复10/10/4/4个变量，区分null、空串和非空值。隔离MySQL回归141通过、32跳过（已合并PR16带来32项新增通过）；真实Session/CSRF HTTP28项通过。原109通过/32跳过和C独立复现记录不覆盖，新证据追加在docs/verification/club-management-storage-checks.json的pr15ReviewFollowUp。
+
+**证据边界：** 归属变更HTTP用例仅证明管理员在原Session中查询到新归属；负责人原身份对旧/新范围的授权由真实数据库结合A统一授权器测试覆盖。本轮不声称已有负责人活动/报名业务HTTP端到端验证，不为此补造业务接口。
+
+C报告曾在其Windows中文路径遇到MySQL初始化和Vitest加载问题，使用实际ASCII独立副本后通过。若遇相同错误，可在不覆盖原项目的前提下使用ASCII路径独立副本复现；不据此断言所有电脑均有该问题，不删除原数据库或凭据。C独立材料见[PR17](https://github.com/83985151/BMAD-Project/pull/17)，不覆盖B的历史报告。
+
+本分支已同步合并PR14/PR16后的main，保留BR-09和社团/活动状态约定；Story1.3仍待C复核，不标done。上述范围仅指PR15；当前活动创建分支在其上增加Story2.1与V6，仍依赖PR15先合并。
+
+
+### Story2.1 同步准备
+
+已合入PR15修复55a1d7d及其main同步内容，活动创建脚本同样保留null/空串/已有环境值；四份脚本恢复检查26项通过。同步后数据库专项17项、真实HTTP47项通过；普通回归134通过、56跳过。前端未改，本轮未重跑。
+PR15等待负责人执行合并；Story2.1仍仅在本地准备，若先建草稿PR，以PR15分支为基线可避免重复审阅其代码，之后再切换到main。正式合并仍须等待PR15及C对本故事的评审。
