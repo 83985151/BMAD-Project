@@ -76,7 +76,12 @@ try {
   $rootSecret = $nextRootSecret
   $nextRootSecret = $null
   $testSecret = New-LocalPassword
-  [void](Invoke-LocalSql $runtime 'root' $rootSecret "CREATE DATABASE $database; CREATE USER 'club_management_test'@'127.0.0.1' IDENTIFIED BY '$testSecret'; GRANT ALL PRIVILEGES ON $database.* TO 'club_management_test'@'127.0.0.1'; GRANT SELECT ON performance_schema.* TO 'club_management_test'@'127.0.0.1';")
+  [void](Invoke-LocalSql $runtime 'root' $rootSecret "CREATE DATABASE $database; CREATE USER 'club_management_test'@'127.0.0.1' IDENTIFIED BY '$testSecret'; GRANT ALL PRIVILEGES ON $database.* TO 'club_management_test'@'127.0.0.1'; ")
+  # 仅观测账号可读锁依赖元数据，不给业务账号全局观测权限。
+  $observerSecret = New-LocalPassword
+  [void](Invoke-LocalSql $runtime 'root' $rootSecret "CREATE USER 'event_creation_observer'@'127.0.0.1' IDENTIFIED BY '$observerSecret'; GRANT SELECT ON performance_schema.data_lock_waits TO 'event_creation_observer'@'127.0.0.1'; GRANT SELECT ON performance_schema.data_locks TO 'event_creation_observer'@'127.0.0.1'; GRANT SELECT ON performance_schema.threads TO 'event_creation_observer'@'127.0.0.1';")
+  $env:CLUB_MANAGEMENT_OBSERVER_USER = 'event_creation_observer'
+  $env:CLUB_MANAGEMENT_OBSERVER_PASSWORD = $observerSecret
   $env:CLUB_MANAGEMENT_MYSQL_TEST = $null
   $env:EVENT_CREATION_MYSQL_TEST = 'true'
   $env:CLUB_MANAGEMENT_TEST_URL = "jdbc:mysql://127.0.0.1:$Port/${database}?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true"
@@ -124,8 +129,26 @@ try {
       throw "本次测试未完整执行：$suite"
     }
   }
-  [pscustomobject]@{ date=(Get-Date -Format o); scope='V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证'; mysqlVersion=$version.Out.Trim(); suites=$summaries; productionMigrationExecuted=$false } |
-    ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
+  $evidenceLines = @(Select-String -LiteralPath (Join-Path $runRoot 'maven.log') -Pattern '^EVENT_CREATION_LOCK_WAIT_EVIDENCE=' | ForEach-Object Line)
+  if($evidenceLines.Count -ne 3) { throw '必须存在三个并发场景的精确锁等待观测记录' }
+  $lockWaitEvidence = @($evidenceLines | ForEach-Object { ($_ -replace '^EVENT_CREATION_LOCK_WAIT_EVIDENCE=','') | ConvertFrom-Json })
+  $expectedWaits = @{ 'disable-before-create'='club'; 'reassign-before-create'='app_user'; 'create-before-disable'='club' }
+  foreach($scenario in $expectedWaits.Keys) {
+    $matching = @($lockWaitEvidence | Where-Object scenario -eq $scenario)
+    if($matching.Count -ne 1) { throw "本次等待记录缺失或重复：$scenario" }
+    $row=$matching[0]
+    if($row.object_schema -ne $database -or $row.object_name -ne $expectedWaits[$scenario] -or
+       $row.index_name -ne 'PRIMARY' -or $row.lock_type -ne 'RECORD' -or
+       [long]$row.expected_key -le 0 -or $row.record_key -cne [string]$row.expected_key -or
+       $row.blocking_record_key -cne [string]$row.expected_key -or
+       $row.waiting_status -ne 'WAITING' -or $row.blocking_status -ne 'GRANTED' -or
+       [long]$row.waiting_connection -le 0 -or [long]$row.blocking_connection -le 0 -or
+       [long]$row.waiting_connection -eq [long]$row.blocking_connection -or
+       $row.confirmed_before_owner_commit -ne $true -or $row.waiter_incomplete_when_observed -ne $true -or
+       $row.mismatched_connection_and_key_rejected -ne $true) { throw "精确锁等待证据与本次场景不匹配：$scenario" }
+  }
+  [pscustomobject]@{ date=(Get-Date -Format o); scope='V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证'; mysqlVersion=$version.Out.Trim(); lockWaitEvidence=$lockWaitEvidence; suites=$summaries; productionMigrationExecuted=$false } |
+    ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
   Write-Host "验证完成，隔离证据：$runRoot"
 } finally {
   try {

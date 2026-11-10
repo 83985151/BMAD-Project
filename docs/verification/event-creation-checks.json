@@ -1813,5 +1813,110 @@
       "scripts/Test-RegistrationStorage.ps1": "6a5cd53e2bf1c85a275f7f31d5883d0660b8cf101fd0f8c5c4ca875eff1e23e8",
       "scripts/verify.ps1": "a1bdcb0fd2970fd5560004b586aa4a38af0c96c3d2af38e1bcca25f65b19ee2e"
     }
+  },
+  "pr20ExactLockWaitFollowUp": {
+    "recordedDate": "2026-11-10",
+    "reviewerRequest": "C在PR20对f47ec583059a6a2d991bf33d1494d0762757b236的锁等待证据反馈",
+    "baseCommit": "f47ec583059a6a2d991bf33d1494d0762757b236",
+    "command": "scripts/Test-EventCreation.ps1 -MySqlHome <MySQL8.4.13> -Offline",
+    "isolatedRun": {
+      "date": "2026-11-10T23:09:47.3229375+08:00",
+      "scope": "V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 78,
+          "blocking_connection": 77,
+          "object_schema": "b_club_management_5494da45a9f1",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "6",
+          "blocking_record_key": "6",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "disable-before-create",
+          "expected_key": 6,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 90,
+          "blocking_connection": 89,
+          "object_schema": "b_club_management_5494da45a9f1",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "7",
+          "blocking_record_key": "7",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "S,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "create-before-disable",
+          "expected_key": 7,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 104,
+          "blocking_connection": 103,
+          "object_schema": "b_club_management_5494da45a9f1",
+          "object_name": "app_user",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "6",
+          "blocking_record_key": "6",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "reassign-before-create",
+          "expected_key": 6,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventCreationMvcTest",
+          "tests": 5,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCreationInputTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCreationMySqlTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "environmentRestoreChecks": {
+      "passed": 26,
+      "failed": 0
+    },
+    "rawOutput": "docs/verification/event-creation-lock-wait-output.txt",
+    "scope": "只改活动创建MySQL测试及验证脚本；三个精确锁等待记录先确认后放锁，未改业务、前端或迁移",
+    "httpRerun": false,
+    "frontendRerun": false,
+    "fullBackendRerun": false,
+    "productionMigrationExecuted": false,
+    "formalReviewerRecheckPending": true
   }
 }

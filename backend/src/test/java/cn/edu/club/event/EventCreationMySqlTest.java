@@ -6,6 +6,8 @@ import cn.edu.club.time.BusinessTime;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.time.*;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.*;
 import java.util.function.Supplier;
 import org.flywaydb.core.Flyway;
@@ -22,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @EnabledIfEnvironmentVariable(named="EVENT_CREATION_MYSQL_TEST",matches="true")
 class EventCreationMySqlTest {
     static AnnotationConfigApplicationContext context;
-    static JdbcTemplate jdbc; static ClubService clubs; static EventCreationService events;
+    static JdbcTemplate jdbc, observer; static String schema; static ClubService clubs; static EventCreationService events;
     static TransactionTemplate tx; static long userId, clubId; static ProbeClock clock;
     static final String HASH=new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(java.util.UUID.randomUUID().toString());
     static final Instant NOW=Instant.parse("2030-01-01T00:00:00.123999999Z");
@@ -50,6 +52,15 @@ class EventCreationMySqlTest {
         context=new AnnotationConfigApplicationContext(Config.class);jdbc=context.getBean(JdbcTemplate.class);
         assertTrue(jdbc.queryForObject("SELECT VERSION()",String.class).startsWith("8.4."));
         var ds=context.getBean(DriverManagerDataSource.class);
+        schema=jdbc.queryForObject("SELECT DATABASE()",String.class);
+        String observerUser=System.getenv("CLUB_MANAGEMENT_OBSERVER_USER");
+        String observerPassword=System.getenv("CLUB_MANAGEMENT_OBSERVER_PASSWORD");
+        if(observerUser==null || observerPassword==null)throw new IllegalArgumentException("需要独立只读锁观测账号");
+        observer=new JdbcTemplate(new DriverManagerDataSource(
+            ds.getUrl().replace("/"+schema+"?","/performance_schema?")+"&connectTimeout=2000&socketTimeout=2000",
+            observerUser,observerPassword));
+        observer.setQueryTimeout(2);
+        assertEquals("performance_schema",observer.queryForObject("SELECT DATABASE()",String.class));
         // This suite has its own fresh database; migrate 1-5 then add an intentionally minimal legacy row.
         Flyway.configure().dataSource(ds).target("5").load().migrate();
         jdbc.update("INSERT INTO club(name) VALUES ('legacy-migration')");
@@ -127,50 +138,134 @@ class EventCreationMySqlTest {
         }finally{clock.probe=()->{};pool.shutdownNow();}
     }
     @Test void disableBeforeSubmissionCommitsMakesWaitingCreateReject() throws Exception {
-        var pool=Executors.newSingleThreadExecutor();var started=new CountDownLatch(1);
-        try{
+        var pool=Executors.newSingleThreadExecutor();var waitingConnection=new CompletableFuture<Long>();
+        try {
             Future<?>[] work=new Future<?>[1];
             tx.executeWithoutResult(t->{
                 clubs.disable(clubId);
-                work[0]=pool.submit(()->{started.countDown();return asManager(()->events.create(valid()));});
-                try{assertTrue(started.await(5,TimeUnit.SECONDS));awaitLockWait();assertFalse(work[0].isDone());}catch(InterruptedException e){throw new AssertionError(e);}
+                long owner=connectionId();
+                work[0]=submitWaiting(pool,waitingConnection,()->asManager(()->events.create(valid())));
+                confirmLockWait("disable-before-create",owner,waitingConnection,work[0],"club",clubId);
             });
-            var ex=assertThrows(ExecutionException.class,()->work[0].get(5,TimeUnit.SECONDS));assertEquals("CLUB_DISABLED",((ClubFailure)ex.getCause()).code());
+            var ex=assertThrows(ExecutionException.class,()->work[0].get(10,TimeUnit.SECONDS));
+            assertEquals("CLUB_DISABLED",assertInstanceOf(ClubFailure.class,ex.getCause()).code());
             assertEquals(0,jdbc.queryForObject("SELECT COUNT(*) FROM club_event",Integer.class));
-        }finally{pool.shutdownNow();}
+        } finally { stop(pool); }
     }
     @Test void reassignmentBeforeSubmissionCommitsUsesNewClub() throws Exception {
-        long other=clubs.create("Other","").clubId();var pool=Executors.newSingleThreadExecutor();var started=new CountDownLatch(1);
-        try{
-            java.util.concurrent.atomic.AtomicReference<Future<EventCreationRepository.Event>> pending=new java.util.concurrent.atomic.AtomicReference<>();
+        long other=clubs.create("Other","").clubId();var pool=Executors.newSingleThreadExecutor();
+        var waitingConnection=new CompletableFuture<Long>();
+        try {
+            var pending=new java.util.concurrent.atomic.AtomicReference<Future<EventCreationRepository.Event>>();
             tx.executeWithoutResult(t->{
                 clubs.assign(userId,other);
-                pending.set(pool.submit(()->{started.countDown();return asManager(()->events.create(valid()));}));
-                try{assertTrue(started.await(5,TimeUnit.SECONDS));awaitLockWait();assertFalse(pending.get().isDone());}catch(InterruptedException e){throw new AssertionError(e);}
+                long owner=connectionId();
+                pending.set(submitWaiting(pool,waitingConnection,()->asManager(()->events.create(valid()))));
+                confirmLockWait("reassign-before-create",owner,waitingConnection,pending.get(),"app_user",userId);
             });
-            assertEquals(other,pending.get().get(5,TimeUnit.SECONDS).clubId());
-        }finally{pool.shutdownNow();}
+            assertEquals(other,pending.get().get(10,TimeUnit.SECONDS).clubId());
+        } finally { stop(pool); }
     }
     @Test void creationBeforeDisableCommitsKeepsPendingHistory() throws Exception {
-        var pool=Executors.newSingleThreadExecutor();var started=new CountDownLatch(1);
-        try{
+        var pool=Executors.newSingleThreadExecutor();var waitingConnection=new CompletableFuture<Long>();
+        try {
             Future<?>[] pending=new Future<?>[1];
             var created=asManager(()->tx.execute(t->{
-                var event=events.create(valid());pending[0]=pool.submit(()->{started.countDown();clubs.disable(clubId);return null;});
-                try{assertTrue(started.await(5,TimeUnit.SECONDS));awaitLockWait();assertFalse(pending[0].isDone());}catch(InterruptedException e){throw new AssertionError(e);}return event;
+                var event=events.create(valid());long owner=connectionId();
+                pending[0]=submitWaiting(pool,waitingConnection,()->clubs.disable(clubId));
+                confirmLockWait("create-before-disable",owner,waitingConnection,pending[0],"club",clubId);
+                return event;
             }));
-            pending[0].get(5,TimeUnit.SECONDS);assertEquals(created,asManager(()->events.read(created.eventId())));
+            pending[0].get(10,TimeUnit.SECONDS);assertEquals(created,asManager(()->events.read(created.eventId())));
             assertEquals("CLUB_DISABLED",assertThrows(ClubFailure.class,()->asManager(()->events.create(valid()))).code());
-        }finally{pool.shutdownNow();}
-    }
-    static void awaitLockWait() throws InterruptedException {
-        long limit=System.nanoTime()+TimeUnit.SECONDS.toNanos(5);
-        while(System.nanoTime()<limit){
-            int waits=jdbc.queryForObject("SELECT COUNT(*) FROM performance_schema.data_lock_waits w JOIN performance_schema.data_locks l ON l.ENGINE_LOCK_ID=w.REQUESTING_ENGINE_LOCK_ID AND l.ENGINE=w.ENGINE WHERE l.OBJECT_SCHEMA=DATABASE() AND l.OBJECT_NAME IN ('app_user','club')",Integer.class);
-            if(waits>0)return;
-            Thread.sleep(20);
-        }
-        fail("No actual InnoDB lock wait observed for isolated event creation transaction");
+        } finally { stop(pool); }
     }
 
+    static long connectionId() { return jdbc.queryForObject("SELECT CONNECTION_ID()",Long.class); }
+
+    static <T> Future<T> submitWaiting(ExecutorService pool,CompletableFuture<Long> connection,Supplier<T> action) {
+        return pool.submit(()->{
+            try {
+                return tx.execute(status->{
+                    connection.complete(connectionId());
+                    return action.get();
+                });
+            } catch(RuntimeException | Error failure) {
+                connection.completeExceptionally(failure);
+                throw failure;
+            }
+        });
+    }
+
+    static void confirmLockWait(String scenario,long owner,CompletableFuture<Long> connection,
+                                Future<?> waiter,String table,long key) {
+        try {
+            long waiting=connection.get(10,TimeUnit.SECONDS);
+            assertNotEquals(owner,waiting,"观测连接必须来自另一事务");
+            long limit=System.nanoTime()+TimeUnit.SECONDS.toNanos(10);
+            while(System.nanoTime()<limit) {
+                var rows=lockWaitRows(owner,waiting,table,key);
+                if(!rows.isEmpty()) {
+                    assertEquals(1,rows.size(),"必须精确匹配本次主键锁依赖");
+                    assertFalse(waiter.isDone(),"放锁前等待事务必须仍未结束");
+                    // 反向连接和其他主键不能被同一观测查询误认为本次等待。
+                    assertTrue(lockWaitRows(waiting,owner,table,key).isEmpty());
+                    assertTrue(lockWaitRows(owner,waiting,table,key+1).isEmpty());
+                    var evidence=rows.get(0);
+                    evidence.put("scenario",scenario);
+                    evidence.put("expected_key",key);
+                    evidence.put("confirmed_before_owner_commit",true);
+                    evidence.put("waiter_incomplete_when_observed",true);
+                    evidence.put("mismatched_connection_and_key_rejected",true);
+                    System.out.println("EVENT_CREATION_LOCK_WAIT_EVIDENCE="+new ObjectMapper().writeValueAsString(evidence));
+                    return;
+                }
+                if(waiter.isDone()) {
+                    waiter.get();
+                    fail("等待者已结束但没有观测到本次主键锁等待");
+                }
+                // 只为观测轮询让出时间，不以固定睡眠证明锁已发生。
+                Thread.sleep(20);
+            }
+            fail("未观测到指定等待连接被指定持锁连接阻塞在指定主键；本用例失败");
+        } catch(InterruptedException failure) {
+            Thread.currentThread().interrupt();throw new AssertionError("锁等待观测被中断",failure);
+        } catch(Exception failure) { throw new AssertionError("锁等待观测失败",failure); }
+    }
+
+    static List<Map<String,Object>> lockWaitRows(long owner,long waiting,String table,long key) {
+        return observer.queryForList("""
+            SELECT requester.PROCESSLIST_ID AS waiting_connection,
+                   blocker.PROCESSLIST_ID AS blocking_connection,
+                   requested.OBJECT_SCHEMA AS object_schema,
+                   requested.OBJECT_NAME AS object_name,
+                   requested.INDEX_NAME AS index_name,
+                   requested.LOCK_TYPE AS lock_type,
+                   requested.LOCK_DATA AS record_key,
+                   held.LOCK_DATA AS blocking_record_key,
+                   requested.LOCK_MODE AS waiting_mode,
+                   held.LOCK_MODE AS blocking_mode,
+                   requested.LOCK_STATUS AS waiting_status,
+                   held.LOCK_STATUS AS blocking_status
+            FROM performance_schema.data_lock_waits waits
+            JOIN performance_schema.threads requester ON requester.THREAD_ID=waits.REQUESTING_THREAD_ID
+            JOIN performance_schema.threads blocker ON blocker.THREAD_ID=waits.BLOCKING_THREAD_ID
+            JOIN performance_schema.data_locks requested
+              ON requested.ENGINE=waits.ENGINE AND requested.ENGINE_LOCK_ID=waits.REQUESTING_ENGINE_LOCK_ID
+            JOIN performance_schema.data_locks held
+              ON held.ENGINE=waits.ENGINE AND held.ENGINE_LOCK_ID=waits.BLOCKING_ENGINE_LOCK_ID
+            WHERE requester.PROCESSLIST_ID=? AND blocker.PROCESSLIST_ID=?
+              AND requested.OBJECT_SCHEMA=? AND held.OBJECT_SCHEMA=?
+              AND requested.OBJECT_NAME=? AND held.OBJECT_NAME=?
+              AND requested.INDEX_NAME='PRIMARY' AND held.INDEX_NAME='PRIMARY'
+              AND requested.LOCK_TYPE='RECORD' AND held.LOCK_TYPE='RECORD'
+              AND requested.LOCK_DATA=? AND held.LOCK_DATA=?
+              AND requested.LOCK_STATUS='WAITING' AND held.LOCK_STATUS='GRANTED'
+            """,waiting,owner,schema,schema,table,table,Long.toString(key),Long.toString(key));
+    }
+
+    static void stop(ExecutorService pool) throws InterruptedException {
+        pool.shutdownNow();
+        assertTrue(pool.awaitTermination(10,TimeUnit.SECONDS),"等待线程应已结束，不遗留后台事务");
+    }
 }

@@ -135,3 +135,18 @@ PR15尚待负责人执行合并，Story2.1不能先于它进入main。提交准�
 ## PR15合并后的提交准备（2026-11-10）
 
 已将包含PR15的main（58a44cc）同步到本分支，同步提交39632bd。与55480f3相比文件树无差异，沿用该版本的数据库17项、HTTP47项、环境恢复26项及普通后端134通过/56跳过的验证记录，本次未重复执行。PR直接以main为目标，Story2.1保留review，待C正式评审。
+
+
+## PR20：C评审后的精确锁等待补强（2026-11-10，B）
+
+我按C对f47ec58的意见，替换三个并发用例的表级等待计数。外层持锁事务及等待事务分别在本次绑定连接读取CONNECTION_ID；独立只读观测账号关联performance_schema.data_lock_waits、data_locks和threads，同时匹配双方连接、测试库、表、PRIMARY、RECORD、等待/持有两侧的主键及WAITING/GRANTED。等待事务仍未结束且观测成功后，持锁事务才提交；无证据则断言失败并回滚清理，不以线程启动或固定时长证明阻塞。
+
+| 场景 | 等待连接 | 持锁连接 | 目标 | 已观测模式（等待/持有） |
+| --- | --- | --- | --- | --- |
+| 停用先于创建提交 | 78 | 77 | club.PRIMARY=6 | S,REC_NOT_GAP / X,REC_NOT_GAP |
+| 创建先于停用提交 | 90 | 89 | club.PRIMARY=7 | X,REC_NOT_GAP / S,REC_NOT_GAP |
+| 调离先于创建提交 | 104 | 103 | app_user.PRIMARY=6 | X,REC_NOT_GAP / X,REC_NOT_GAP |
+
+真实隔离MySQL运行5494da45a9f1：17项通过（输入3、MVC5、MySQL9），零失败/错误/跳过。每个观测均拒绝反向连接及其他主键条件；脚本校验三条记录唯一、预期场景及证据字段后保存摘要。环境恢复26项另行运行通过。只在临时实例创建只读观测账号，无日常数据库变更。
+
+原始输出见[event-creation-lock-wait-output.txt](event-creation-lock-wait-output.txt)，三条结构化记录及实际套件结果追加到JSON的pr20ExactLockWaitFollowUp，保留前期证据。业务源码、前端及V1–V6均未修改，本次未重跑HTTP、前端或完整后端，C此前的独立复测不计为B本轮执行。Story2.1仍为review，待C针对性复核。
