@@ -1,0 +1,256 @@
+{
+  "date": "2026-11-10T12:09:21.5080759+08:00",
+  "scope": "Story1.3真实Session/CSRF和独立MySQL端到端检查",
+  "checks": [
+    {
+      "name": "real-database-backend-health",
+      "passed": true
+    },
+    {
+      "name": "student-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "manager-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "admin-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "migration-v1-through-v5",
+      "passed": true
+    },
+    {
+      "name": "formal-roles-preserved",
+      "passed": true
+    },
+    {
+      "name": "anonymous-admin-list-401",
+      "passed": true
+    },
+    {
+      "name": "student-admin-read-forbidden",
+      "passed": true
+    },
+    {
+      "name": "student-direct-create-forbidden-without-write",
+      "passed": true
+    },
+    {
+      "name": "manager-admin-read-forbidden",
+      "passed": true
+    },
+    {
+      "name": "manager-direct-create-forbidden-without-write",
+      "passed": true
+    },
+    {
+      "name": "admin-missing-csrf-rejected",
+      "passed": true
+    },
+    {
+      "name": "invalid-name-no-persistence",
+      "passed": true
+    },
+    {
+      "name": "admin-create-and-normalize-string-id",
+      "passed": true
+    },
+    {
+      "name": "database-persistence-after-create",
+      "passed": true
+    },
+    {
+      "name": "admin-edit-persisted",
+      "passed": true
+    },
+    {
+      "name": "case-insensitive-name-conflict",
+      "passed": true
+    },
+    {
+      "name": "manager-assignment-persisted",
+      "passed": true
+    },
+    {
+      "name": "manager-list-no-hash-string-ids",
+      "passed": true
+    },
+    {
+      "name": "membership-change-next-read-without-relogin",
+      "passed": true
+    },
+    {
+      "name": "wrong-role-target-no-membership",
+      "passed": true
+    },
+    {
+      "name": "missing-target-retains-membership",
+      "passed": true
+    },
+    {
+      "name": "soft-disable-persisted",
+      "passed": true
+    },
+    {
+      "name": "disable-preserves-membership-account-event-registration-history",
+      "passed": true
+    },
+    {
+      "name": "disabled-name-still-reserved",
+      "passed": true
+    },
+    {
+      "name": "disabled-name-cannot-be-released",
+      "passed": true
+    },
+    {
+      "name": "unassignment-next-read",
+      "passed": true
+    },
+    {
+      "name": "reload-retains-edits-and-status",
+      "passed": true
+    }
+  ],
+  "existingProjectDatabaseTouched": false,
+  "isolatedInstanceStopped": true,
+  "maintainer": "谭园园（角色B）",
+  "frontend": {
+    "testsCovered": 20,
+    "executions": [
+      "修复后全套20项一次运行全部通过（身份反馈7、App集成5、社团组件8）"
+    ],
+    "productionBuild": "修复后重新构建通过",
+    "dependencyMethod": "同锁版本已安装依赖副本，正式package-lock未改",
+    "browserVisualCheck": "未单独执行浏览器视觉检查，页面交互使用Vue组件测试",
+    "sourceSnapshotMatches": true
+  },
+  "pr15ReviewFollowUp": {
+    "date": "2026-11-10T10:05:45.715363+00:00",
+    "rerun": {
+      "date": "2026-11-10T17:59:22.3662036+08:00",
+      "scope": "Story1.3真实Session/CSRF和独立MySQL端到端检查",
+      "checks": [
+        {
+          "name": "real-database-backend-health",
+          "passed": true
+        },
+        {
+          "name": "student-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "manager-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "admin-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "migration-v1-through-v5",
+          "passed": true
+        },
+        {
+          "name": "formal-roles-preserved",
+          "passed": true
+        },
+        {
+          "name": "anonymous-admin-list-401",
+          "passed": true
+        },
+        {
+          "name": "student-admin-read-forbidden",
+          "passed": true
+        },
+        {
+          "name": "student-direct-create-forbidden-without-write",
+          "passed": true
+        },
+        {
+          "name": "manager-admin-read-forbidden",
+          "passed": true
+        },
+        {
+          "name": "manager-direct-create-forbidden-without-write",
+          "passed": true
+        },
+        {
+          "name": "admin-missing-csrf-rejected",
+          "passed": true
+        },
+        {
+          "name": "invalid-name-no-persistence",
+          "passed": true
+        },
+        {
+          "name": "admin-create-and-normalize-string-id",
+          "passed": true
+        },
+        {
+          "name": "database-persistence-after-create",
+          "passed": true
+        },
+        {
+          "name": "admin-edit-persisted",
+          "passed": true
+        },
+        {
+          "name": "case-insensitive-name-conflict",
+          "passed": true
+        },
+        {
+          "name": "manager-assignment-persisted",
+          "passed": true
+        },
+        {
+          "name": "manager-list-no-hash-string-ids",
+          "passed": true
+        },
+        {
+          "name": "membership-change-next-read-without-relogin",
+          "passed": true
+        },
+        {
+          "name": "wrong-role-target-no-membership",
+          "passed": true
+        },
+        {
+          "name": "missing-target-retains-membership",
+          "passed": true
+        },
+        {
+          "name": "soft-disable-persisted",
+          "passed": true
+        },
+        {
+          "name": "disable-preserves-membership-account-event-registration-history",
+          "passed": true
+        },
+        {
+          "name": "disabled-name-still-reserved",
+          "passed": true
+        },
+        {
+          "name": "disabled-name-cannot-be-released",
+          "passed": true
+        },
+        {
+          "name": "unassignment-next-read",
+          "passed": true
+        },
+        {
+          "name": "reload-retains-edits-and-status",
+          "passed": true
+        }
+      ],
+      "existingProjectDatabaseTouched": false
+    },
+    "environmentSuccessAndFailureVerified": true,
+    "membershipHttpScope": "归属变更HTTP只证明管理员同Session查询更新；负责人旧/新范围授权由真实数据库和统一授权器测试覆盖，不冒称负责人业务HTTP端到端验收。",
+    "detailedEvidence": "club-management-storage-checks.json#pr15ReviewFollowUp"
+  }
+}

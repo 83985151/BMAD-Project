@@ -169,7 +169,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成 Story 1.1，Story 1.2 已通过 PR #13 合并。Story 1.4 的账号状态管理实现已提交 PR #18，当前 Open、待 B 评审，尚未合并；Story 1.3 的真实社团归属查询仍按 sprint-status.yaml 跟踪。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
+A 已完成 Story 1.1，Story 1.2 已通过 PR #13 合并。Story 1.3 的实现已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 1.4 的账号状态管理实现已提交 PR #18，当前 Open、待 B 复核，尚未合并。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 

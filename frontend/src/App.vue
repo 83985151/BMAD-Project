@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import ClubManagement from './components/ClubManagement.vue'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
@@ -14,6 +15,28 @@ async function loadCsrf() { const r = await fetch('/api/auth/csrf'); if (!r.ok) 
 async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { identity.value = await r.json(); return } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
 async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf(); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
 async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
+async function clubRequest(url, options = {}) {
+  if (options.method && !csrf) await loadCsrf()
+  const r = await fetch(url, { ...options, headers: { 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
+  if (!r.ok) {
+    let body = {}; try { body = await r.json() } catch {}
+    if (r.status === 401) {
+      clearClientSession(); error.value = authFailureMessage(401)
+      throw new Error(error.value)
+    }
+    if (r.status === 403) {
+      const me = await fetch('/api/auth/me')
+      if (me.status === 401) {
+        clearClientSession(); error.value = authFailureMessage(401)
+        throw new Error(error.value)
+      }
+      if (me.ok) { csrf = ''; await loadCsrf() }
+      throw new Error(body.message || authFailureMessage(403))
+    }
+    throw new Error(body.message || '社团操作失败，请稍后重试。')
+  }
+  return r.status === 204 ? null : r.json()
+}
 defineExpose({ loadMe, loadAccounts, changeAccountStatus, identity, accounts })
 onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { error.value = e.message || '暂未连接后端，请按 README 启动服务后重试。' } })
 </script>
@@ -21,7 +44,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
 <template>
   <main>
     <p class="eyebrow">社团活动报名与名额管理</p>
-    <h1>登录</h1>
+    <h1>{{ identity ? '社团活动系统' : '登录' }}</h1>
     <p v-if="error" role="alert" class="unavailable">{{ error }}</p>
     <section v-if="!identity" aria-labelledby="login-title">
       <h2 id="login-title">使用项目账号登录</h2>
@@ -38,6 +61,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
       <section v-if="identity.role === 'ADMIN'" aria-labelledby="accounts-title"><h2 id="accounts-title">账号管理</h2><button type="button" @click="loadAccounts" :disabled="accountBusy">{{ accountBusy ? '刷新中…' : '刷新账号' }}</button><table v-if="accounts.length"><thead><tr><th>用户名</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody><tr v-for="account in accounts" :key="account.userId"><td>{{ account.username }}</td><td>{{ roleLabel(account.role) }}</td><td>{{ account.accountStatus }}</td><td><button type="button" @click="changeAccountStatus(account)">{{ account.accountStatus === 'ACTIVE' ? '停用' : '启用' }}</button></td></tr></tbody></table></section>
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
+    <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>
 </template>
