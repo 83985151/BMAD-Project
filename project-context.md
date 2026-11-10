@@ -97,6 +97,10 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 
 开发账号只由显式工具创建，不加入应用自动启动流程或公开HTTP入口；本机密码通过隐藏输入/随机生成并DPAPI加密保存，数据库仅存摘要。重复初始化不静默改密码、提权或启用账号。详见 [登录数据库接入说明](docs/login-database-contract.md)。A继续实现认证、Principal及Session/CSRF；C评审本轮B代码，不把数据库准备写成Story1.1全部完成。
 
+## Story 1.2 身份与授权基础设施（2026-11-09）
+
+维护人：A。数据库 Principal 统一保留 BIGINT userId、用户名、`STUDENT`/`CLUB_MANAGER`/`ADMIN` 角色和登录时账号状态快照；对外 CurrentUser 的 userId 序列化为字符串且不返回密码摘要。角色校验与本人/社团资源归属校验集中在 security 组件，资源越权按 `RESOURCE_NOT_FOUND` 隐藏存在性。当前无社团表，社团校验通过服务端 `ClubMembershipResolver` 按当前 userId 解析归属，不写 Session、不信任请求参数。Q-12 旧 Session 撤销时机仍未决定，因此既有 Session 中的账号状态不会在本故事中即时复查。
+
 ## 活动锁接口接续（2026-11-08）
 
 维护人：谭园园（角色B）。PR6目标接口按 [活动锁接入说明](docs/event-lock-integration.md) 落地，本次独立分支基于已合并PR6/7/8的main；历史章节的分支及未合并描述仅是当时记录。V3是最小活动锁结构，不改V1/V2，不预建C报名表或虚构社团表。生命周期暂保存非空代码，未知状态不默认放行；club_id正数不能替代归属授权，正式外键及完整字段留到相应故事。

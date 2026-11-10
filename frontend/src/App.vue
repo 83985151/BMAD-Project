@@ -1,12 +1,16 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
+const roleLabels = { STUDENT:'学生', CLUB_MANAGER:'社团负责人', ADMIN:'系统管理员' }
+const roleLabel = role => roleLabels[role] || '未知角色'
 async function loadCsrf() { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); csrf = token }
-async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) identity.value = await r.json() }
+async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { identity.value = await r.json(); return } if (shouldClearIdentity(r.status)) identity.value = null; throw new Error(authFailureMessage(r.status)) }
 async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf() } catch(e) { error.value = e.message } finally { busy.value = false } }
 async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); identity.value = null; csrf = ''; await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
-onMounted(async () => { try { await loadCsrf(); await loadMe() } catch { error.value = '暂未连接后端，请按 README 启动服务后重试。' } })
+defineExpose({ loadMe })
+onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { error.value = e.message || '暂未连接后端，请按 README 启动服务后重试。' } })
 </script>
 
 <template>
@@ -24,7 +28,8 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch { error.v
     </section>
     <section v-else aria-labelledby="welcome-title">
       <h2 id="welcome-title">登录成功</h2>
-      <p role="status">{{ identity.username }}（{{ identity.role }}）</p>
+      <p id="account-status" role="status">{{ identity.username }}（{{ roleLabel(identity.role) }}）</p>
+      <nav aria-label="当前角色菜单"><a href="#account-status">账号与身份</a><span>当前权限：{{ roleLabel(identity.role) }}</span></nav>
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
