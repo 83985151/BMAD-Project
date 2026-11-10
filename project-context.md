@@ -102,3 +102,11 @@ MySQL8.4.13独立开发实例、实际连接和Flyway基线迁移已验证。后
 维护人：谭园园（角色B）。PR6目标接口按 [活动锁接入说明](docs/event-lock-integration.md) 落地，本次独立分支基于已合并PR6/7/8的main；历史章节的分支及未合并描述仅是当时记录。V3是最小活动锁结构，不改V1/V2，不预建C报名表或虚构社团表。生命周期暂保存非空代码，未知状态不默认放行；club_id正数不能替代归属授权，正式外键及完整字段留到相应故事。
 
 EventRegistrationAccess只加入调用方非只读READ_COMMITTED事务；同时校验实际数据源连接非自动提交、隔离级别和绑定关系。先活动行锁，再取得BusinessTime UTC毫秒时间，再由C统计和操作；关联异常整体回滚。deadline使用UTC DATETIME(3)，显式LocalDateTime转Instant，后续写入先截断毫秒。适配层内部快照不直接用于HTTP响应，不替代鉴权及业务生命周期。C现有纯判断策略保持原样；本轮不把活动或报名故事整体标完成。
+
+
+## 2026-11-10：报名生命周期最小识别
+
+维护人：谭园园（角色B）。我在本轮采用PENDING_REVIEW、REJECTED、PUBLISHED、CANCELLED四个代码，A/C本轮核对仍待。报名提交/重试构造C事实前使用EventLifecycle.cancelledForRegistration()：仅PUBLISHED为false、CANCELLED为true；其余状态抛内部异常停止该入口处理，不默认开放。false不能替代关闭、服务器截止、社团状态及请求前置条件判断；合法同轮只读重试与新增/重报分开。学生取消/递补及名单不套用新增门禁。完整草稿/结束/重提仍属Q-06剩余项。详见 [生命周期接入说明](docs/design/event-lifecycle-contract.md)，不修改C生产逻辑、不回写迁移。
+
+
+Q-11来源补记：PR11中A已明确社团软停用规则，C随后核对B的0b3875f82045cb8af918e4fa5a2d05bd05658e0d并同意文档合并。因此旧章节的Q-11待确认描述仅作历史记录；以生命周期接入说明的确认溯源及报名契约末尾补充为准。Q-12账号会话及Q-06剩余问题仍未关闭。
