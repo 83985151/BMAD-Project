@@ -62,4 +62,45 @@ describe('App session feedback', () => {
     await flushPromises()
     expect(wrapper.text()).toContain('active-user')
   })
+
+  test('account list 401 clears admin identity and stale rows', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce(response(200, { token: 'csrf' }))
+      .mockResolvedValueOnce(response(200, { userId: '1', username: 'admin', role: 'ADMIN', accountStatus: 'ACTIVE' }))
+      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(200, [{ userId: '2', username: 'student', role: 'STUDENT', accountStatus: 'ACTIVE' }]))
+      .mockResolvedValueOnce(response(401)))
+    const wrapper = mount(App)
+    await flushPromises()
+    await wrapper.vm.loadAccounts()
+    await flushPromises()
+    expect(wrapper.text()).toContain('student')
+
+    await wrapper.vm.loadAccounts()
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('使用项目账号登录')
+    expect(wrapper.text()).not.toContain('student')
+  })
+
+  test('status update 401 clears admin state without replaying the write', async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(response(200, { token: 'csrf' }))
+      .mockResolvedValueOnce(response(200, { userId: '1', username: 'admin', role: 'ADMIN', accountStatus: 'ACTIVE' }))
+      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(401))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = mount(App)
+    await flushPromises()
+
+    await wrapper.vm.changeAccountStatus({ userId: '2', accountStatus: 'ACTIVE' })
+    await flushPromises()
+
+    expect(fetchMock).toHaveBeenCalledTimes(5)
+    expect(wrapper.text()).toContain('使用项目账号登录')
+    expect(wrapper.text()).not.toContain('student')
+  })
+
 })

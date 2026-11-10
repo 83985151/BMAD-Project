@@ -23,6 +23,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import cn.edu.club.account.AccountRepository;
+import org.springframework.beans.factory.ObjectProvider;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -31,12 +33,16 @@ public class AuthController {
     private final SecurityContextRepository contexts = new HttpSessionSecurityContextRepository();
     private final CsrfTokenRepository csrfTokens;
     private final CurrentUserProvider currentUsers;
+    private final ObjectProvider<SessionRevocationService> sessions;
+    private final AccountRepository accounts;
 
     public AuthController(AuthenticationManager authenticationManager, CsrfTokenRepository csrfTokens,
-                          CurrentUserProvider currentUsers) {
+                          CurrentUserProvider currentUsers, ObjectProvider<SessionRevocationService> sessions, AccountRepository accounts) {
         this.authenticationManager = authenticationManager;
         this.csrfTokens = csrfTokens;
         this.currentUsers = currentUsers;
+        this.sessions = sessions;
+        this.accounts = accounts;
 }
     @GetMapping("/csrf")
     public CsrfResponse csrf(CsrfToken token) { return new CsrfResponse(token.getToken()); }
@@ -58,12 +64,40 @@ public class AuthController {
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
-        httpRequest.getSession(true);
+        HttpSession session=httpRequest.getSession(true);
+        String previousSessionId = session.getId();
         httpRequest.changeSessionId();
         csrfTokens.saveToken(null, httpRequest, httpResponse);
         contexts.saveContext(context, httpRequest, httpResponse);
+        AuthenticatedUser user=(AuthenticatedUser) authentication.getPrincipal();
+        var sessionService = sessions.getIfAvailable();
+        if (sessionService != null) {
+            String currentSessionId = httpRequest.getSession(false).getId();
+            if (!previousSessionId.equals(currentSessionId)) sessionService.remove(previousSessionId);
+            sessionService.register(currentSessionId, user);
+        }
+        try {
+            if (sessionService != null && !accounts.isActive(user.userId())) {
+                cleanupFailedLogin(httpRequest, httpResponse, sessionService);
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS"));
+            }
+        } catch (RuntimeException ex) {
+            cleanupFailedLogin(httpRequest, httpResponse, sessionService);
+            throw ex;
+        }
         return ResponseEntity.ok(currentUsers.requireCurrentUser());
 }
+
+    private void cleanupFailedLogin(HttpServletRequest request, HttpServletResponse response,
+                                    SessionRevocationService sessionService) {
+        SecurityContextHolder.clearContext();
+        csrfTokens.saveToken(null, request, response);
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            sessionService.remove(session.getId());
+            session.invalidate();
+        }
+    }
     @GetMapping("/me")
     public CurrentUser me() { return currentUsers.requireCurrentUser(); }
 
@@ -72,7 +106,7 @@ public class AuthController {
         SecurityContextHolder.clearContext();
         csrfTokens.saveToken(null, request, null);
         HttpSession session = request.getSession(false);
-        if (session != null) session.invalidate();
+        if (session != null) { var sessionService=sessions.getIfAvailable(); if (sessionService != null) sessionService.remove(session.getId()); session.invalidate(); }
         return ResponseEntity.noContent().build();
     }
 

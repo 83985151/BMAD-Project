@@ -6,6 +6,7 @@ import org.springframework.security.authentication.AuthenticationCredentialsNotF
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import cn.edu.club.account.AccountStatusException;
 
 @RestControllerAdvice
 public class SecurityExceptionHandler {
@@ -22,6 +23,11 @@ public class SecurityExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     ResponseEntity<ErrorResponse> accessDenied() {
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(new ErrorResponse("ACCESS_DENIED"));
+    }
+
+    @ExceptionHandler(AccountStatusException.class)
+    ResponseEntity<ErrorResponse> accountStatus(AccountStatusException ex) {
+        return ResponseEntity.status(ex.getMessage().equals("LAST_ACTIVE_ADMIN") || ex.getMessage().equals("CANNOT_DISABLE_SELF") ? HttpStatus.CONFLICT : HttpStatus.BAD_REQUEST).body(new ErrorResponse(ex.getMessage()));
     }
 
     public record ErrorResponse(String code) {}

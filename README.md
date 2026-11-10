@@ -1,7 +1,6 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-当前包含 Story 1.1 登录功能：Vue 登录页、Spring Boot 数据库认证、Session、CSRF、退出和三类开发账号初始化；同时保留 MySQL/Flyway 基线、21个故事和项目规则。字段和唯一性约定见 [登录数据库接入说明](docs/login-database-contract.md)。
-
+当前已合并 Story 1.1 登录功能和 Story 1.2 身份与权限基础设施。Story 1.4 管理员账号状态管理已提交至 [PR #18](https://github.com/83985151/BMAD-Project/pull/18)，目前仍为 Open、待评审，尚未合并到 main。Story 2.1 活动创建已通过 [PR #20](https://github.com/83985151/BMAD-Project/pull/20) 合并到 main，仍按 sprint-status.yaml 跟踪评审状态。工程同时保留 MySQL/Flyway 基线、21 个故事和项目规则。
 
 ## 从这里找文件
 
@@ -128,6 +127,19 @@ Session Cookie 保持 HttpOnly；写操作要求 `X-CSRF-TOKEN`。登录页位�
 - 未登录返回 `401/AUTH_REQUIRED`，角色不足返回 `403/ACCESS_DENIED`，对象不存在或不属于当前身份返回 `404/RESOURCE_NOT_FOUND`。
 - Story 1.3 已提供社团归属表及按userId实时查询；统一范围校验消费服务端数据库查询，不能信任客户端传入的身份或 currentClubId。
 
+
+## Story 1.4 管理员账号状态管理（PR #18，待评审）
+
+Story 1.4 的实现已提交至 [PR #18](https://github.com/83985151/BMAD-Project/pull/18)，源分支为 `feat/A-story-1.4-account-status`，当前尚未合并。该 PR 包含：
+
+- `GET /api/admin/accounts`：仅 ADMIN 可查询三类账号，返回 userId、username、role 和 accountStatus，不返回密码或密码摘要。
+- `PATCH /api/admin/accounts/{userId}/status`：仅允许将账号状态设置为 `ACTIVE` 或 `DISABLED`；相同状态按幂等 no-op 处理。
+- 管理员保护：禁止管理员停用自己或停用最后一名 ACTIVE ADMIN。
+- 会话撤销：停用事务提交后，通过进程内 Spring Security `SessionRegistry` 使目标账号已登记 Session 过期；重新启用不恢复旧 Session。
+- 前端：ADMIN 可查看和维护账号状态；STUDENT、CLUB_MANAGER 不显示管理操作。
+
+PR #18 仍须经过 B 评审、必要修复和 Story 1.4 验收后才能合并并标记为 done。以上描述是该 PR 当前提交的实现范围，不表示 PR 已合并或所有验收项已获评审确认。
+
 ```powershell
 # 在全新隔离库验证 V1→V2、账号约束、BCrypt、幂等/回滚以及打包CLI
 ./scripts/Test-AccountDatabase.ps1 -MySqlHome '你的MySQL8.4程序目录'
@@ -155,7 +167,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成故事1.1，故事1.2身份与授权基础设施已获B同意，本功能分支已接入其审核提交；B 维护故事依赖并在 Story 1.3 接入真实社团归属查询。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel库、剩余业务口径及NFR测试条件按规划文件继续落实，不将未评审故事标完成。
+A 已完成 Story 1.1，Story 1.2 已通过 PR #13 合并。Story 1.3 已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 1.4 账号状态管理已提交 PR #18，当前 Open、待 B 复核，尚未合并。Story 2.1 活动创建已通过 PR #20 合并到 main，当前仍按 sprint-status.yaml 保持 review，不标记为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
