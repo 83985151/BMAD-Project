@@ -1,0 +1,16 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/C-pr15-frontend-6aee984/frontend
+
+ ✓ src/auth-feedback.test.js (7 tests) 81ms
+ ✓ src/club-app.test.js (5 tests) 137ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 178ms
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  17:00:30
+   Duration  1.51s (transform 380ms, setup 0ms, import 875ms, tests 396ms, environment 2.42s)
+

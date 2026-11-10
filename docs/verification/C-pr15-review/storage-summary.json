@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-10T16:56:18.5312870+08:00",
+  "scope": "V1-V5社团存储、事务与归属；包含管理员MVC授权检查；真实登录HTTP另存证据",
+  "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "suites": [
+    {
+      "suite": "cn.edu.club.account.AccountDatabaseMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 9
+    },
+    {
+      "suite": "cn.edu.club.club.ClubAdminMvcTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.club.ClubManagementMySqlTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventLockMySqlTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 12
+    },
+    {
+      "suite": "cn.edu.club.registration.domain.RegistrationDecisionPolicyTest",
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.registration.RegistrationStorageMySqlTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11
+    },
+    {
+      "suite": "cn.edu.club.security.AuthControllerTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.security.SecurityAccessMvcTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.security.SecurityFoundationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.system.SystemControllerTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.time.BusinessTimeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "productionMigrationExecuted": false
+}

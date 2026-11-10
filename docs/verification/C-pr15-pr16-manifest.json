@@ -1,0 +1,98 @@
+{
+  "preparedDate": "2026-11-10",
+  "branch": "docs/C-pr15-pr16-reproduction",
+  "preparationBase": "59e7b54b4a7b1ea64982285c89ad5b3dc72ec14c",
+  "testsRerunDuringPreparation": false,
+  "reviewedCommits": {
+    "PR15": "6aee9849ecb431628c15fa611381dca4c12d15ae",
+    "PR16": "49b2460a4b71632113e1d4ee1788883254c1eb71"
+  },
+  "pr15EnvironmentRestoreIssue": "待 B 修复/反馈、待 C 独立复核；不以整理分支基线替代修复验证",
+  "files": [
+    {
+      "file": "docs/verification/C-pr15-review/frontend-ascii-build-output.txt",
+      "sha256": "87878a5b6ecaedb0f747867ef6fa6628585fcd2293e475a198c09142a56446e8",
+      "bytes": 403
+    },
+    {
+      "file": "docs/verification/C-pr15-review/frontend-ascii-test-output.txt",
+      "sha256": "4aa724dd9b32ad7fb931e46e49a39b8d2a018e3b2e14c971b46c877335405fd2",
+      "bytes": 430
+    },
+    {
+      "file": "docs/verification/C-pr15-review/frontend-test-output.txt",
+      "sha256": "8452fdbe6976c310f97bea901dc74213a74c486d2387e825a05823f9aa20eddb",
+      "bytes": 1326
+    },
+    {
+      "file": "docs/verification/C-pr15-review/http-console.txt",
+      "sha256": "b4839e8cae7b68cc963bcc947a91e239d671b1bc53d134437424b3c34f93be5c",
+      "bytes": 1202
+    },
+    {
+      "file": "docs/verification/C-pr15-review/http-summary.json",
+      "sha256": "8ef2462ba4abcc892e7b1f58762f8e01a08b825403f884b956589d0f8e759d3c",
+      "bytes": 2615
+    },
+    {
+      "file": "docs/verification/C-pr15-review/independent-summary.json",
+      "sha256": "936d8e0403df0d76e4636781fd2ec1b8436b9e15a0cee40ebb2a761d6b0d31ab",
+      "bytes": 13019
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-ascii-output.txt",
+      "sha256": "73d1203e942f0346a3da4bebf31330a2e2dfbca4c2fce9c0d5f0be710df4d50f",
+      "bytes": 459
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-online-output.txt",
+      "sha256": "80a4d87f8bb2c4400e242d909520e330e80873c0e47b2af1db6f33a8f4de0b41",
+      "bytes": 406
+    },
+    {
+      "file": "docs/verification/C-pr15-review/npm-ci-output.txt",
+      "sha256": "b9ac8bdcb00c40c59e19f789d66896a761d63880c2df26d3fdcfe2cb0062df46",
+      "bytes": 297
+    },
+    {
+      "file": "docs/verification/C-pr15-review/package-output.txt",
+      "sha256": "07ed6eec5fd4da0d2cc12e65bff7f0b5b0e6847643a5a6f67d4fe775663e5b39",
+      "bytes": 1958
+    },
+    {
+      "file": "docs/verification/C-pr15-review/review.md",
+      "sha256": "4493d352fb0d40df0aa4698caba7ced884259a30e48c7d642c2eecf21e83c70c",
+      "bytes": 7320
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-console-ascii.txt",
+      "sha256": "bb87fb16096c6fb309feac939da48dc22cb98cdc70682a32c540086e14a784e5",
+      "bytes": 20278
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-maven-output.txt",
+      "sha256": "b7e74463085e9e40062d0581b15c4af716e67671dc006b28a8af5f9d44730a5e",
+      "bytes": 20185
+    },
+    {
+      "file": "docs/verification/C-pr15-review/storage-summary.json",
+      "sha256": "d4818330a480df24e6be1a6024aabe023a5f04ae1f0aa1e6ad0f99cd8decb647",
+      "bytes": 2120
+    },
+    {
+      "file": "docs/verification/C-pr16-review/maven-output.txt",
+      "sha256": "829f2881ea2b88bf23ee64b8f9c163ce388fa4f00d3b1787c54bf6a4828fbf0a",
+      "bytes": 3243
+    },
+    {
+      "file": "docs/verification/C-pr16-review/review.md",
+      "sha256": "ff317682d5b77a7fe1a0df524b84fe552b65689c1a3f4fb1f2d1ba96805c9bd4",
+      "bytes": 1884
+    },
+    {
+      "file": "docs/verification/C-pr16-review/summary.json",
+      "sha256": "05676e49b960ea70da22ea56aa22d31dac589255ef42d9f90bb81086d8f787ad",
+      "bytes": 791
+    }
+  ]
+}
