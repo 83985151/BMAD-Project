@@ -180,7 +180,7 @@ PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistratio
 
 管理员登录后可维护社团、停用社团，按负责人userId分配或解除归属。列表从数据库刷新，BIGINT ID统一以字符串收发。接口为GET/POST `/api/admin/clubs`、PUT `/api/admin/clubs/{clubId}`、POST `/api/admin/clubs/{clubId}/disable`、GET `/api/admin/club-managers`、PUT `/api/admin/club-managers/{userId}/membership`；分配请求为 `{"clubId":"目标ID"}`，解除传 `{"clubId":null}`。写操作沿用Session及CSRF；服务端调用A的统一角色授权，学生和负责人不得维护。
 
-正式角色保持 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，不新增或迁移ORGANIZER。V1–V4不改；C的V4已进入main，本分支V5已核对编号并进入默认迁移链。A的身份/授权提交360531abb85a2d987c065b02ff1a6779b527e512已在本地接入，不将其写成已远程合并。
+正式角色保持 `STUDENT`、`CLUB_MANAGER`、`ADMIN`，不新增或迁移ORGANIZER。V1–V4不改；C的V4已进入main，本分支V5已核对编号并进入默认迁移链。A的身份/授权提交360531abb85a2d987c065b02ff1a6779b527e512已通过PR13合入main；本分支现已同步包含PR11与PR13的main提交90f3f735f7eca5538bc3bc08650853902b90c003。
 
 V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；已有活动库必须先评审真实归属迁移方案，不可删除数据绕过检查。本轮只运行全新隔离测试库，不升级长期开发数据库。普通启动现在会扫描V5，启动前务必确认目标数据库符合迁移条件。失败后MySQL可能保留guard和Flyway失败记录，需核实后处理；测试中的repair仅对新建隔离库使用。
 
