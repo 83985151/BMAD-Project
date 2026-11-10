@@ -39,7 +39,7 @@ HTTP状态和业务错误码由未来业务入口另行对齐；当前没有新�
 | --- | --- |
 | event_id | BIGINT自增主键；应用入口拒绝非正ID，Java Long，未来JSON字符串 |
 | club_id | BIGINT正数，保留服务端社团关联位置 |
-| lifecycle | 非空、无首尾普通空格的ASCII代码，最长40；暂不定义完整状态枚举 |
+| lifecycle | 非空、无首尾普通空格的ASCII代码，最长40；报名最小代码及门禁见下方接续说明，完整状态机仍未定 |
 | registration_closed | BOOLEAN，默认false，数据库约束仅0/1 |
 | deadline | UTC DATETIME(3)，非空 |
 | capacity | INT正数；不低于有效人数的跨表校验由持锁业务服务完成 |
@@ -99,3 +99,8 @@ C已报告本人电脑复现83项通过、9项账号测试跳过，尚未Approve
 本次修订实测：2026-11-09，在MySQL8.4.13新隔离实例中83项通过（活动MySQL12、C纯判断67、MVC3、时钟1），9项账号测试明确跳过。实际观测到等待连接53被持锁连接52阻塞，当前库club_event/PRIMARY/记录1的请求状态WAITING，持有状态GRANTED；观测发生在持锁事务提交前，之后最新容量及截止判断断言通过。原始记录和锁等待证据已更新到上述event-maven-output.txt/event-summary.json。连接ID只对应这一运行，复现时以新记录为准。未重跑账号专项、不把旧账号证据误记为本轮新执行。
 
 独立代码复核建议已落实：观测账号不再读取业务库，只有三张Performance Schema表的SELECT权限；实测断言其不能读取app_user。等待线程若在返回连接ID前失败，原始异常会传回主线程，不再只留下超时。最终隔离复测仍为83项通过、9项账号测试跳过，无失败或错误。
+
+
+## 2026-11-10：C报名接入的生命周期补充
+
+我在本轮采用四个最小代码PENDING_REVIEW、REJECTED、PUBLISHED、CANCELLED，供A/C核对。当前EventLifecycle新增cancelledForRegistration()：仅PUBLISHED返回false、CANCELLED返回true，其他代码抛出内部EventRegistrationStateException；false不代表允许新增，关闭/截止/社团停用及既有重试规则仍分别检查。原先“过渡值对象/未定义枚举”描述是本补充前的边界，完整Q-06状态机仍未完成。详细映射、调用方式和真实验证范围见 [生命周期接入说明](design/event-lifecycle-contract.md)。本次不改活动锁签名、数据库迁移或C生产报名服务。
