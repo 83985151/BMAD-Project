@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-10-2026 00:54
+last_updated: 11-10-2026
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -37,7 +37,7 @@ story_location: _bmad-output/planning-artifacts/club-event-registration/stories
 development_status:
   epic-1: in-progress
   1-1-三类用户在可运行工程中完成登录: done
-  1-2-按角色与资源归属限制访问: review
+  1-2-按角色与资源归属限制访问: done
   1-3-管理员维护社团及负责人归属: backlog
   1-4-管理员维护三类账号状态: backlog
   epic-1-retrospective: optional
@@ -230,10 +230,8 @@ story_metadata:
     - 1-2-按角色与资源归属限制访问
     open_questions:
     - Q-05
-    - Q-12
     blocking_items:
     - Q-05
-    - Q-12
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
@@ -847,7 +845,7 @@ blocking_items:
   evidence: []
 - id: Q-12
   title: 账号停用影响
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
@@ -857,8 +855,10 @@ blocking_items:
   - '1.4'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确三类账号停用、既有会话与历史数据策略，形成确定预期。
-  resolution:
-  evidence: []
+  resolution: '2026-11-10：按用户授权确认 BR-09。账号仅 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效 ADMIN；停用提交后通过 SessionRegistry 标记全部旧 Session 过期，下一次受保护请求返回 401；重新启用不恢复旧 Session；保留历史数据，不新增迁移或 session_version。'
+  evidence:
+  - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销
+  - _bmad-output/planning-artifacts/club-event-registration/stories/1-4-account-status.md
 - id: Q-13
   title: 候补稳定顺序和显示
   status: open
@@ -1055,7 +1055,7 @@ review_follow_up:
   - 'BR-07: 当前有效/候补重复报名返回已有结果，幂等成功'
   - 'BR-08: 已关闭未取消活动重复关闭返回已关闭，幂等成功'
   progress_changed: false
-  remaining: 生命周期、排序、动态撤权、名单快照、幂等恢复和NFR条件仍未全部确定
+  remaining: 活动生命周期、排序、名单快照、幂等恢复和NFR条件仍未全部确定；账号停用会话撤销已由Q-12/BR-09确认，待Story 1.4实现验证
 
 # B 在故事1.1内完成的数据库准备子任务；不替代A的登录故事状态。
 login_database_preparation:
