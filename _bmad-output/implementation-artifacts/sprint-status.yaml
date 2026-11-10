@@ -855,7 +855,7 @@ blocking_items:
   - '1.4'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确三类账号停用、既有会话与历史数据策略，形成确定预期。
-  resolution: '2026-11-10：按用户授权确认 BR-09。账号仅 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效 ADMIN；停用提交后通过 SessionRegistry 标记全部旧 Session 过期，下一次受保护请求返回 401；重新启用不恢复旧 Session；保留历史数据，不新增迁移或 session_version。'
+  resolution: '2026-11-10：按用户授权确认 BR-09。账号仅 ACTIVE/DISABLED；仅 ADMIN 管理；禁止自停用和停用最后一名有效 ADMIN；停用提交后通过 SessionRegistry 撤销全部旧 Session；事务回滚不撤销；登录/停用并发不得留下可用 Session；旧 Session GET 和携带旧 CSRF token 的受保护 POST 返回 401；重新启用不恢复旧 Session；保留历史数据，不新增迁移或 session_version。'
   evidence:
   - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md#br-09-账号状态管理员保护与会话撤销
   - _bmad-output/planning-artifacts/club-event-registration/stories/1-4-account-status.md
