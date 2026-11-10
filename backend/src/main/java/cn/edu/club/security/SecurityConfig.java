@@ -2,6 +2,7 @@ package cn.edu.club.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.MediaType;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -9,17 +10,24 @@ import org.springframework.security.config.annotation.authentication.configurati
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CsrfFilter;
+import org.springframework.security.core.session.SessionRegistry;
+import org.springframework.security.core.session.SessionRegistryImpl;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
+    private final ObjectProvider<ExpiredSessionFilter> expiredSessions;
+    public SecurityConfig(ObjectProvider<ExpiredSessionFilter> expiredSessions) { this.expiredSessions = expiredSessions; }
     @Bean
     SecurityFilterChain security(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/api/system/health", "/api/auth/csrf", "/api/auth/login").permitAll()
                 .anyRequest().authenticated());
         http.csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository()));
+        ExpiredSessionFilter expired = expiredSessions.getIfAvailable();
+        if (expired != null) http.addFilterBefore(expired, CsrfFilter.class);
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint((request, response, exception) -> {
                     response.setStatus(401);
@@ -43,5 +51,8 @@ public class SecurityConfig {
 
     @Bean
     CsrfTokenRepository csrfTokenRepository() { return new HttpSessionCsrfTokenRepository(); }
+
+    @Bean
+    SessionRegistry sessionRegistry() { return new SessionRegistryImpl(); }
 
 }

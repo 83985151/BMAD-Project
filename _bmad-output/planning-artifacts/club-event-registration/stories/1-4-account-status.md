@@ -2,12 +2,12 @@
 story_id: '1.4'
 epic: 1
 title: 管理员维护三类账号状态
-status: draft
+status: in-progress
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
 owner: A
-owner_confirmed: false
+owner_confirmed: true
 reviewer: B
 priority: P1
 priority_confirmed: false
