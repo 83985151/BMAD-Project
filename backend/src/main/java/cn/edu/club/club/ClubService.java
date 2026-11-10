@@ -61,7 +61,8 @@ public class ClubService {
     }
 
     /**
-     * Called by a business service inside its write transaction, after its event lock.
+     * Called inside the owning business transaction, after any existing event lock.
+     * New event creation has no existing event row and starts with these membership locks.
      * The caller applies A's same-club check to the returned clubId. User then club
      * locks serialize reassignment/disable until the business transaction commits.
      * No event or registration state is changed here.

@@ -54,6 +54,7 @@ describe('App session feedback', () => {
     vi.stubGlobal('fetch', vi.fn()
       .mockResolvedValueOnce(response(200, { token: 'csrf' }))
       .mockResolvedValueOnce(response(200, { userId: '7', username: 'active-user', role: 'CLUB_MANAGER', accountStatus: 'ACTIVE' }))
+      .mockResolvedValueOnce(response(200, [])) // manager creation results load
       .mockResolvedValueOnce(response(403)))
     const wrapper = mount(App)
     await flushPromises()

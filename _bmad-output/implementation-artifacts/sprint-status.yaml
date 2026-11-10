@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-10-2026 17:53
+last_updated: 11-10-2026 21:32
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -42,8 +42,8 @@ development_status:
   1-4-管理员维护三类账号状态: backlog
   epic-1-retrospective: optional
 
-  epic-2: backlog
-  2-1-负责人创建活动并提交待审核: backlog
+  epic-2: in-progress
+  2-1-负责人创建活动并提交待审核: review
   2-2-负责人修改本社团待审核活动: backlog
   2-3-管理员审核通过或驳回活动: backlog
   2-4-学生浏览和搜索已发布活动: backlog
@@ -1101,3 +1101,41 @@ event_access_review_follow_up:
   evidence: docs/verification/B-event-access/event-summary.json
   migration_coordination: V4安排给C报名存储，排在V3之后；A及未推送分支仍需知悉并避免冲突
   deletion_contract: 报名引用club_event.event_id并使用ON DELETE RESTRICT，不通过删除实现活动取消
+
+
+# B本地活动创建实现；C正式评审与A/C限制核对尚待，不记done。
+event_creation_implementation:
+  updated: 2026-11-10
+  owner: B
+  reviewer: C
+  branch: feat/B-event-creation
+  spec: _bmad-output/implementation-artifacts/spec-2-1-create-event.md
+  depends_on_pr: 15
+  merge_before_dependency: false
+  v6_implemented: true
+  current_club_create_list_read_implemented: true
+  existing_development_database_migrated: false
+  formal_review_approved: false
+  evidence: docs/verification/event-creation-checks.md
+
+event_creation_review_fixes:
+  updated: 2026-11-10
+  owner: B
+  review_fixes_implemented: true
+  full_regression_pending_after_fixes: false
+  formal_member_review_approved: false
+  evidence: docs/verification/event-creation-checks.md
+
+# PR15已合并并同步；Story2.1仍待C正式评审，不记done。
+event_creation_pr15_sync:
+  updated: 2026-11-10
+  dependency_commit: 55a1d7d3f6cb0724f675201b2d87848b90417887
+  dependency_merge_pending_maintainer: false
+  local_sync_verified: true
+  story_status_unchanged: review
+  pushed_during_sync: false
+  evidence: docs/verification/event-creation-checks.md
+
+  merged_main_commit: 58a44cc8e7912a8c0c712f57c1bb23f1789f3390
+  main_sync_commit: 39632bdd66bcbf12d472fb08436540deed0437d0
+  main_sync_content_changed: false

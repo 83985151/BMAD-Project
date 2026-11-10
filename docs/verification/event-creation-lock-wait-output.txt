@@ -1,0 +1,100 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory E:\Users\Administrator\Documents\GitHub\BMAD-Project\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 16 source files to E:\Users\Administrator\Documents\GitHub\BMAD-Project\backend\target\test-classes
+[INFO] /E:/Users/Administrator/Documents/GitHub/BMAD-Project/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: E:\Users\Administrator\Documents\GitHub\BMAD-Project\backend\src\test\java\cn\edu\club\system\SystemControllerTest.javaʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /E:/Users/Administrator/Documents/GitHub/BMAD-Project/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.event.EventCreationInputTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.216 s -- in cn.edu.club.event.EventCreationInputTest
+[INFO] Running cn.edu.club.event.EventCreationMvcTest
+23:09:39.367 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cn.edu.club.event.EventCreationMvcTest]: EventCreationMvcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:09:39.593 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.event.EventCreationMvcTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-10T23:09:40.100+08:00  INFO 6536 --- [club-event-api] [           main] cn.edu.club.event.EventCreationMvcTest   : Starting EventCreationMvcTest using Java 17.0.18 with PID 6536 (started by Administrator in E:\Users\Administrator\Documents\GitHub\BMAD-Project\backend)
+2026-11-10T23:09:40.102+08:00  INFO 6536 --- [club-event-api] [           main] cn.edu.club.event.EventCreationMvcTest   : No active profile set, falling back to 1 default profile: "default"
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-10T23:09:43.381+08:00  INFO 6536 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name cn.edu.club.security.DatabaseUserDetailsService
+2026-11-10T23:09:44.424+08:00  INFO 6536 --- [club-event-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-10T23:09:44.424+08:00  INFO 6536 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-10T23:09:44.426+08:00  INFO 6536 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-10T23:09:44.476+08:00  INFO 6536 --- [club-event-api] [           main] cn.edu.club.event.EventCreationMvcTest   : Started EventCreationMvcTest in 4.82 seconds (process running for 7.998)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.794 s -- in cn.edu.club.event.EventCreationMvcTest
+[INFO] Running cn.edu.club.event.EventCreationMySqlTest
+2026-11-10T23:09:45.871+08:00  INFO 6536 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:60140/b_club_management_5494da45a9f1?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+2026-11-10T23:09:45.921+08:00  WARN 6536 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-10T23:09:45.962+08:00  INFO 6536 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `b_club_management_5494da45a9f1`.`flyway_schema_history` does not exist yet
+2026-11-10T23:09:45.965+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.026s)
+2026-11-10T23:09:45.978+08:00  INFO 6536 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `b_club_management_5494da45a9f1`.`flyway_schema_history` ...
+2026-11-10T23:09:46.037+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `b_club_management_5494da45a9f1`: << Empty Schema >>
+2026-11-10T23:09:46.051+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "1 - baseline"
+2026-11-10T23:09:46.054+08:00  INFO 6536 --- [club-event-api] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-11-10T23:09:46.087+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "2 - accounts and roles"
+2026-11-10T23:09:46.140+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "3 - event registration access"
+2026-11-10T23:09:46.173+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "4 - registration storage"
+2026-11-10T23:09:46.254+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "5 - club management"
+2026-11-10T23:09:46.370+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `b_club_management_5494da45a9f1`, now at version v5 (execution time 00:00.224s)
+2026-11-10T23:09:46.405+08:00  INFO 6536 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:60140/b_club_management_5494da45a9f1?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+2026-11-10T23:09:46.408+08:00  WARN 6536 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-10T23:09:46.411+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 6 migrations (execution time 00:00.008s)
+2026-11-10T23:09:46.411+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `b_club_management_5494da45a9f1`: 5
+2026-11-10T23:09:46.411+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `b_club_management_5494da45a9f1` to version "6 - event creation"
+2026-11-10T23:09:46.495+08:00  INFO 6536 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema `b_club_management_5494da45a9f1`, now at version v6 (execution time 00:00.062s)
+EVENT_CREATION_LOCK_WAIT_EVIDENCE={"waiting_connection":78,"blocking_connection":77,"object_schema":"b_club_management_5494da45a9f1","object_name":"club","index_name":"PRIMARY","lock_type":"RECORD","record_key":"6","blocking_record_key":"6","waiting_mode":"S,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"disable-before-create","expected_key":6,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CREATION_LOCK_WAIT_EVIDENCE={"waiting_connection":90,"blocking_connection":89,"object_schema":"b_club_management_5494da45a9f1","object_name":"club","index_name":"PRIMARY","lock_type":"RECORD","record_key":"7","blocking_record_key":"7","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"S,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"create-before-disable","expected_key":7,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CREATION_LOCK_WAIT_EVIDENCE={"waiting_connection":104,"blocking_connection":103,"object_schema":"b_club_management_5494da45a9f1","object_name":"app_user","index_name":"PRIMARY","lock_type":"RECORD","record_key":"6","blocking_record_key":"6","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"reassign-before-create","expected_key":6,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.100 s -- in cn.edu.club.event.EventCreationMySqlTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.419 s
+[INFO] Finished at: 2026-11-10T23:09:47+08:00
+[INFO] ------------------------------------------------------------------------
+[WARNING] 
+[WARNING] Plugin validation issues were detected in 1 plugin(s)
+[WARNING] 
+[WARNING]  * org.apache.maven.plugins:maven-compiler-plugin:3.8.1
+[WARNING] 
+[WARNING] For more or less details, use 'maven.plugin.validation' property with one of the values (case insensitive): [BRIEF, DEFAULT, VERBOSE]
+[WARNING] 
