@@ -60,7 +60,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 
 - 路径前缀 `/api`；健康检查 `GET /api/system/health`，200/503、仅返回 UP/DOWN，不公开数据库错误和配置。
 - 当前安全层返回未认证 401 `AUTH_REQUIRED`、禁止操作 403 `ACCESS_DENIED`；业务错误建议统一 `{code,message,fieldErrors}`，需要接口实现时固定具体码，不把待定字段写成既有事实。
-- 输入用DTO并在后端校验；页面校验仅改善体验。通用业务错误仍按各故事评审确定具体码。时间接口统一使用UTC ISO-8601、毫秒精度；数据库DATETIME(3)按UTC显式转换，BusinessTime.now()返回截断到毫秒的Instant。Story 2.4/2.5的学生查询路径、参数、DTO、可见性和状态映射已冻结，详见`docs/design/student-event-query-contract.md`：GET /api/student/events（keyword/page/size）和GET /api/student/events/{eventId}；ID按字符串传输。
+- 输入用DTO并在后端校验；页面校验仅改善体验。通用业务错误仍按各故事评审确定具体码。时间输入使用带偏移ISO-8601并由服务端归一化到UTC毫秒；时间输出统一使用UTC ISO-8601（Z）和毫秒精度。数据库DATETIME(3)按UTC显式转换，BusinessTime.now()返回截断到毫秒的Instant。Story 2.4/2.5的学生查询路径、参数、DTO、可见性和状态映射已冻结，详见`docs/design/student-event-query-contract.md`：GET /api/student/events（keyword/page/size）和GET /api/student/events/{eventId}；ID按字符串传输。
 
 ## 6. 测试与完成标准
 
