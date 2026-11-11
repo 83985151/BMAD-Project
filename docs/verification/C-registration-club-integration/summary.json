@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-10T23:41:51.1287698+08:00",
+  "date": "2026-11-11T16:00:40.9883608+08:00",
   "scope": "首次报名接入真实ClubService、停用并发及同requestId重试；本地隔离验证，非CI或完整故事/NFR验收",
-  "baseline": "6f856491d8cc50a61c272a2ee73ccaf948c3708e",
+  "baseline": "2036e54aa90ca1d2b2267c564b307dc5cf6ca996",
   "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
-  "database": "c_registration_write_d99bc50c3d6a",
+  "database": "c_registration_write_3c6c501d6391",
   "freshIsolatedInstance": true,
   "existingDevelopmentDatabaseTouched": false,
   "suite": "cn.edu.club.registration.RegistrationWriteMySqlTest",
@@ -31,6 +31,10 @@
     {
       "file": "V5__club_management.sql",
       "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+    },
+    {
+      "file": "V6__event_creation.sql",
+      "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
     }
   ],
   "verificationSources": [
@@ -100,7 +104,7 @@
     },
     {
       "file": "backend/src/main/java/cn/edu/club/club/ClubService.java",
-      "sha256": "947BF669346C20023516454CFC2B86AD0E4B1181043595DA2F6F799B4EDBFB6B"
+      "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
     },
     {
       "file": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
@@ -129,6 +133,10 @@
     {
       "file": "backend/src/main/resources/db/migration/V5__club_management.sql",
       "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+      "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
     }
   ],
   "isolatedInstanceStopped": true,
