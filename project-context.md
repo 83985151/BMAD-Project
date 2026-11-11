@@ -56,21 +56,21 @@ scope: 项目实现规则、已合并能力与当前开发状态
 16. 按BR-08，已手动关闭且未取消活动的合法重复关闭返回“已关闭”，按幂等成功处理；不重新开放，不擅定其他状态转换资格。
 17. 按BR-09，账号只使用ACTIVE/DISABLED；仅ADMIN可管理，禁止自停用及停用最后一名有效ADMIN；停用事务提交后撤销目标账号全部Session，事务回滚不得撤销；旧Session的GET和携带旧CSRF token的受保护POST均返回401，重新启用不恢复旧Session；登录/停用并发不得留下可用Session。首版使用进程内SessionRegistry，不增加数据库迁移或session_version。
 
-## 5. 接口与时间提案
+## 5. 接口与时间约定及提案
 
 - 路径前缀 `/api`；健康检查 `GET /api/system/health`，200/503、仅返回 UP/DOWN，不公开数据库错误和配置。
 - 当前安全层返回未认证 401 `AUTH_REQUIRED`、禁止操作 403 `ACCESS_DENIED`；业务错误建议统一 `{code,message,fieldErrors}`，需要接口实现时固定具体码，不把待定字段写成既有事实。
-- 输入用 DTO 并在后端校验；页面校验仅改善体验。时间接口拟采用带偏移 ISO-8601，数据库存储/比较口径在状态表和迁移首次落地时统一；`Asia/Shanghai` 是本地开发配置，不是已完成全部时间序列化设计。
+- 输入用DTO并在后端校验；页面校验仅改善体验。通用业务错误仍按各故事评审确定具体码。时间接口统一使用UTC ISO-8601、毫秒精度；数据库DATETIME(3)按UTC显式转换，BusinessTime.now()返回截断到毫秒的Instant。Story 2.4/2.5的学生查询路径、参数、DTO、可见性和状态映射已冻结，详见`docs/design/student-event-query-contract.md`：GET /api/student/events（keyword/page/size）和GET /api/student/events/{eventId}；ID按字符串传输。
 
 ## 6. 测试与完成标准
 
-基础工程测试覆盖健康接口、认证/CSRF边界及本机 MySQL/Flyway/前端代理检查；这些证据不替代各业务故事的验收。真正的事务、并发、队列和取消失效必须在 MySQL 上测试，不能用 H2 或 mock 替代数据库证据。Story 1.4 的实现和测试记录已随 PR #18 合并；B 已完成最终评审，修复复核通过，故事按验收范围标记为 done。该状态不替代整个项目的 NFR 验收。前端构建和真实 MySQL/Flyway/前端代理检查证据见 `docs/verification/local-runtime-checks.json`。P95≤2秒与三分钟流程测试条件仍由 C 按 Q-07/Q-14 明确。
+基础工程测试覆盖健康接口、认证/CSRF边界及本机MySQL/Flyway/前端代理检查；这些证据不替代各业务故事的验收。真正的事务、并发、队列和取消失效必须在MySQL上测试，不能用H2或mock替代数据库证据。Story 1.4已随PR #18合并并完成B评审。Story 2.3已随PR #26合并，C在最终提交上APPROVED。Q-07/Q-08已由PR #28及A确认的学生查询契约解决；C仍须按已确定方案执行三组P95实测。Q-14三分钟学生流程仍待C明确。
 
 A 代码由 B 评审，B 由 C 评审，C 由 A 评审。作者修复后由评审人复核。未实施、未测试或未完成交叉评审与修复复核的故事不标记为 done，所有真实决策和原始测试结果随开发保存。Story 1.4 的 PR #18 已由 B 完成 APPROVED 评审并合并；后续 A 的新代码仍按 A→B 流程评审。
 
 ## 7. 仍需补齐
 
-MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证。Q-12 已由 PR #14 合并并记录为 BR-09，不再处于待确认或待评审状态。Story 1.4 的账号状态管理实现已通过 PR #18 合并，B 已完成 APPROVED 评审，Story 1.4 已标记为 done。其他仍需推进的事项包括 Q-06 剩余生命周期口径、Q-13 排序、Q-15 名单/导出字段、Q-16 异常处置动作及 NFR 测试条件；Q-11 社团软停用规则已有确认记录，不应再列为待决规则。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`。
+MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证。Q-12 已由 PR #14 合并并记录为 BR-09，不再处于待确认或待评审状态。Story 1.4 的账号状态管理实现已通过 PR #18 合并，B 已完成 APPROVED 评审，Story 1.4 已标记为 done。其他仍需推进的事项包括Q-06剩余生命周期口径、Q-13排序、Q-14三分钟学生流程、Q-15名单/导出字段、Q-16异常处置动作；Q-07/Q-08性能测试条件已解决，等待C执行实测。Q-11社团软停用规则已有确认记录，不应再列为待决规则。精简规则已按用户批准安装为根目录 `AGENTS.md`；团队提交和评审遵循 `GIT_WORKFLOW.md`。
 
 ## 8. Git 协作入口
 
