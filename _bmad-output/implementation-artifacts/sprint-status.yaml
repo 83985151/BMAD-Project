@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-11-2026
+last_updated: 11-11-2026 22:30
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -49,7 +49,7 @@ development_status:
   2-4-学生浏览和搜索已发布活动: backlog
   2-5-学生查看活动详情与权威状态: backlog
   2-6-负责人按规则修改已发布活动与容量: backlog
-  2-7-负责人手动关闭本社团活动报名: backlog
+  2-7-负责人手动关闭本社团活动报名: in-progress # B侧本地准备；2.5及取消/递补集成未完成
   2-8-管理员填写原因下架已发布活动: backlog
   epic-2-retrospective: optional
 
@@ -417,7 +417,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户授权B本地准备，C正式评审待完成
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -428,14 +428,18 @@ story_metadata:
     open_questions:
     - 'Q-06'
     blocking_items:
-    - 'Q-06'
+    - C-review
+    - Story-2.5
+    - C-cancellation-promotion-integration
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: manager-local-verified-integration-pending
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-registration-closure.md
+      - docs/verification/event-registration-closure.json
       reviews: []
       fix_verification: []
   2-8-管理员填写原因下架已发布活动:

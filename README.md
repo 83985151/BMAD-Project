@@ -325,3 +325,12 @@ npm.cmd run build
 ```
 
 结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
+
+
+### Story 2.7：负责人手动关闭报名（本地准备）
+
+负责人选择本社团活动，先“核实／刷新关闭结果”，再确认关闭。首次要求已发布、社团启用及服务器锁后 now < deadline；关闭后保留活动、报名、候补和历史，禁止新增及自动转正，首版不提供重新开放。合法重复关闭只读返回已关闭，截止后仍成功；取消/未知状态不能绕过资格。
+
+GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
+
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码，基于已合并PR26，未夹带2.6、未推送或创建PR。C评审、2.5及真实取消/递补集成仍待完成，Story2.7保持in-progress。
