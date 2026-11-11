@@ -1,0 +1,1819 @@
+{
+  "date": "2026-11-11T12:21:49.9473314+08:00",
+  "status": "review-awaiting-C",
+  "branch": "feat/B-review-event",
+  "baselineCommit": "9490830a7b01a58266fcd927edad132a8e5759b4",
+  "remoteMainMigrationCheck": {
+    "commit": "f3c135b312ecf85d6ec782a03502ab0b3547fdae",
+    "highestVersion": 6,
+    "V7AvailableBeforeCreation": true
+  },
+  "mysqlVersion": "8.4.13",
+  "reviewSuites": [
+    {
+      "suite": "cn.edu.club.event.EventReviewMySqlTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventReviewMvcTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventReviewRepositoryTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "preciseLockWaits": [
+    {
+      "waiting_connection": 41,
+      "blocking_connection": 40,
+      "object_schema": "isolated-task-database",
+      "object_name": "club",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "2",
+      "blocking_record_key": "2",
+      "waiting_mode": "S,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "deadline-before-review",
+      "expected_key": 2,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 49,
+      "blocking_connection": 48,
+      "object_schema": "isolated-task-database",
+      "object_name": "club",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "2",
+      "blocking_record_key": "2",
+      "waiting_mode": "S,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "disable-before-review",
+      "expected_key": 2,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 210,
+      "blocking_connection": 209,
+      "object_schema": "isolated-task-database",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "107",
+      "blocking_record_key": "107",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "review-before-review",
+      "expected_key": 107,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 432,
+      "blocking_connection": 431,
+      "object_schema": "isolated-task-database",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "213",
+      "blocking_record_key": "213",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "edit-before-review",
+      "expected_key": 213,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 438,
+      "blocking_connection": 437,
+      "object_schema": "isolated-task-database",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "214",
+      "blocking_record_key": "214",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "review-before-edit",
+      "expected_key": 214,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    }
+  ],
+  "http": {
+    "checks": [
+      {
+        "name": "real-database-backend-health",
+        "passed": true
+      },
+      {
+        "name": "student-real-database-login",
+        "passed": true
+      },
+      {
+        "name": "manager-real-database-login",
+        "passed": true
+      },
+      {
+        "name": "admin-real-database-login",
+        "passed": true
+      },
+      {
+        "name": "migration-v1-through-v6",
+        "passed": true
+      },
+      {
+        "name": "anonymous-read-401",
+        "passed": true
+      },
+      {
+        "name": "student-cannot-create",
+        "passed": true
+      },
+      {
+        "name": "student-cannot-read-list",
+        "passed": true
+      },
+      {
+        "name": "admin-cannot-create",
+        "passed": true
+      },
+      {
+        "name": "admin-cannot-read-list",
+        "passed": true
+      },
+      {
+        "name": "unassigned-manager-hidden-404",
+        "passed": true
+      },
+      {
+        "name": "csrf-required-no-write",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-clubId",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-userId",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-role",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-lifecycle",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-registrationClosed",
+        "passed": true
+      },
+      {
+        "name": "reject-forged-publicCancellationReason",
+        "passed": true
+      },
+      {
+        "name": "invalid-title-18-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-title-19-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-content-20-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-content-21-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-location-22-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-capacity-23-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-capacity-24-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-capacity-25-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-capacity-26-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-capacity-27-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-deadline-28-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-deadline-29-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-deadline-30-no-write",
+        "passed": true
+      },
+      {
+        "name": "invalid-deadline-31-no-write",
+        "passed": true
+      },
+      {
+        "name": "created-pending-open-string-ids",
+        "passed": true
+      },
+      {
+        "name": "database-real-pending-fields",
+        "passed": true
+      },
+      {
+        "name": "refresh-read-consistent",
+        "passed": true
+      },
+      {
+        "name": "request-offset-fraction-exact-utc-response",
+        "passed": true
+      },
+      {
+        "name": "request-offset-fraction-exact-utc-database",
+        "passed": true
+      },
+      {
+        "name": "edit-detail-strong-fingerprint",
+        "passed": true
+      },
+      {
+        "name": "edit-anonymous-401",
+        "passed": true
+      },
+      {
+        "name": "edit-student-cannot-write",
+        "passed": true
+      },
+      {
+        "name": "edit-admin-cannot-write",
+        "passed": true
+      },
+      {
+        "name": "edit-missing-csrf-no-write",
+        "passed": true
+      },
+      {
+        "name": "edit-missing-fingerprint-409",
+        "passed": true
+      },
+      {
+        "name": "edit-wildcard-fingerprint-409",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-clubId",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-userId",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-role",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-lifecycle",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-createdAt",
+        "passed": true
+      },
+      {
+        "name": "edit-reject-forged-registrationClosed",
+        "passed": true
+      },
+      {
+        "name": "edit-invalid-title-50-zero-write",
+        "passed": true
+      },
+      {
+        "name": "edit-invalid-content-51-zero-write",
+        "passed": true
+      },
+      {
+        "name": "edit-invalid-capacity-52-zero-write",
+        "passed": true
+      },
+      {
+        "name": "edit-invalid-deadline-53-zero-write",
+        "passed": true
+      },
+      {
+        "name": "edit-invalid-deadline-54-zero-write",
+        "passed": true
+      },
+      {
+        "name": "edit-success-preserves-id-club-created-state",
+        "passed": true
+      },
+      {
+        "name": "edit-six-fields-utc-millis-real-storage",
+        "passed": true
+      },
+      {
+        "name": "edit-refreshed-snapshot-matches-response",
+        "passed": true
+      },
+      {
+        "name": "edit-stale-fingerprint-rejects-preserves-new-data",
+        "passed": true
+      },
+      {
+        "name": "edit-PUBLISHED-state-rejects-no-overwrite",
+        "passed": true
+      },
+      {
+        "name": "edit-REJECTED-state-rejects-no-overwrite",
+        "passed": true
+      },
+      {
+        "name": "edit-CANCELLED-state-rejects-no-overwrite",
+        "passed": true
+      },
+      {
+        "name": "edit-UNKNOWN-state-rejects-no-overwrite",
+        "passed": true
+      },
+      {
+        "name": "migration-v7-present",
+        "passed": true
+      },
+      {
+        "name": "review-strong-snapshot",
+        "passed": true
+      },
+      {
+        "name": "review-queue-pending-only",
+        "passed": true
+      },
+      {
+        "name": "review-student-forbidden",
+        "passed": true
+      },
+      {
+        "name": "review-manager-forbidden",
+        "passed": true
+      },
+      {
+        "name": "review-anonymous-401",
+        "passed": true
+      },
+      {
+        "name": "review-csrf-required",
+        "passed": true
+      },
+      {
+        "name": "review-if-match-required",
+        "passed": true
+      },
+      {
+        "name": "review-rejection-trim-required",
+        "passed": true
+      },
+      {
+        "name": "review-extra-identity-rejected",
+        "passed": true
+      },
+      {
+        "name": "review-audit-error-http-500",
+        "passed": true
+      },
+      {
+        "name": "review-audit-error-atomic-rollback",
+        "passed": true
+      },
+      {
+        "name": "review-real-reject-and-history",
+        "passed": true
+      },
+      {
+        "name": "review-manager-authorized-opinion-no-audit",
+        "passed": true
+      },
+      {
+        "name": "review-manager-no-admin-audit-entry",
+        "passed": true
+      },
+      {
+        "name": "review-real-resubmit-retains-id-created-history",
+        "passed": true
+      },
+      {
+        "name": "review-old-same-content-snapshot-rejected",
+        "passed": true
+      },
+      {
+        "name": "review-real-approve-empty-opinion-atomic-history",
+        "passed": true
+      },
+      {
+        "name": "review-repeat-is-conflict-no-third-history",
+        "passed": true
+      },
+      {
+        "name": "review-queue-excludes-published",
+        "passed": true
+      },
+      {
+        "name": "review-no-resubmit-published",
+        "passed": true
+      },
+      {
+        "name": "unicode-maxima-response-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "unicode-maxima-database-roundtrip",
+        "passed": true
+      },
+      {
+        "name": "lost-response-recovered-via-list-no-replay",
+        "passed": true
+      },
+      {
+        "name": "moved-manager-hidden-404-identical",
+        "passed": true
+      },
+      {
+        "name": "edit-cross-club-hidden-like-missing-404",
+        "passed": true
+      },
+      {
+        "name": "new-club-list-excludes-old-events",
+        "passed": true
+      },
+      {
+        "name": "next-create-latest-membership-history-unchanged",
+        "passed": true
+      },
+      {
+        "name": "disabled-club-reject-create",
+        "passed": true
+      },
+      {
+        "name": "disabled-club-keeps-read",
+        "passed": true
+      },
+      {
+        "name": "edit-disabled-club-denied-409-read-preserved",
+        "passed": true
+      },
+      {
+        "name": "edit-unassigned-manager-hidden-404",
+        "passed": true
+      },
+      {
+        "name": "edit-account-disable-revokes-session",
+        "passed": true
+      },
+      {
+        "name": "edit-revoked-session-old-csrf-no-write",
+        "passed": true
+      },
+      {
+        "name": "expired-session-read-401",
+        "passed": true
+      },
+      {
+        "name": "no-extra-write-after-session-expired",
+        "passed": true
+      }
+    ],
+    "artifactSha256": "6BB7E0AA99669F758CA2876B3C3223D3C1DC5D74950465492DE4480ECA5E6EC2",
+    "sourceSha256": "B49DE2FB29D942D88A37A3BC749DD69A351B17E4C77D2DE995441837372C146E",
+    "sourceFiles": [
+      {
+        "path": "backend/pom.xml",
+        "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java",
+        "sha256": "4CB6D845C34E6B4BBE900F3BA28B00CEF612C427704D3FD3050547573443C997"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java",
+        "sha256": "8EF9F70ED0865F9C0859BD43B5F68CE788017C8DCD7091E88B01833FBA7B3A80"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+        "sha256": "F7D5A89C48C5EE85283EFEFBC3F0C80E738DF1FC3DD3C8F0B4615C1CA63A97A3"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+        "sha256": "A78D802571B84BE3940277256267CBFCD5D9BAC4D4C5A36F3369E4ABF36CC390"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java",
+        "sha256": "79E04973257CD3A1B25277B3B4327171693D7AB02BC99CBAC41F666B25ACB20A"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java",
+        "sha256": "EDB8B9E1A669FCB247B1A805874C3827A1BFE4E71F91B683A5D409A98DAA3351"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java",
+        "sha256": "A392C0267EEF3C86727D8BC66EE885CABE454E22AAF3E914DBB4ADC343C18255"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java",
+        "sha256": "8219BAB519D65885B58491F118457E33156F553B7DFA9C5CD7C9F710770C6EC1"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java",
+        "sha256": "3B4CEF756CE5C0D0196551F6CD358079FB65CCF529350536A7CBCF1E3B6BAA9F"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
+        "sha256": "6C82EB2B49EA309C80C3B6B0F5C5BB350859A695C426829763297BF9A7AFE06B"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/club/ClubService.java",
+        "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+        "sha256": "0DA0495E4B8633626822B4A51F32083340165373C6D8C4E3B396FBF1E2488212"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java",
+        "sha256": "8BFA0F392E7EC4EBB3358785AB09B92D6BB2E8E058445FDDDD6F50E8711904BA"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java",
+        "sha256": "BEFD2D7916184F614956ECD447FA4258CB578EB5A3BFD25630AC620A4BDAC97E"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java",
+        "sha256": "41F6004295DAC57AC6A6EBF4310EE699A7CCE4484A4F83D46EB876B59D25636F"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java",
+        "sha256": "18FBB19315C359CA69CAC404C0F2D75F3F8D3E9F326A72C1A700410D71FAAFC6"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java",
+        "sha256": "2DB103114F3781410DAB18CD5AB2D47B3C14057E57267C1AA4632522C8C72DFB"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java",
+        "sha256": "4B97282ED4DA521453A0DB2FA9F9A88016A4162B95AA92F1EB47F1B17AF9BE5C"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java",
+        "sha256": "724678F39431C1DCFB62A5CECCCDB49957FCC0719ADB83096F9E475FE8D58BCF"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java",
+        "sha256": "7C10C64669D4633E96D54F0FFD827B6C514A2F143E0F0979FE82F155CC69AEBA"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java",
+        "sha256": "8C0AA4168C3FCCCCBD4686568329ED664E366570E98E2D4C4BBDA98A284D9639"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java",
+        "sha256": "4225B5C70E3965C09F66031683A7A861A59057282621F1E9320ADE6B3C047E1F"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java",
+        "sha256": "59F4F290CA0DB504E60DFA4B01DEE97C08A38E3B1C74F1CD4391EA58AEC6406D"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java",
+        "sha256": "CFE6F97BEFBEDD7193AB2189D64CA95125DE9872DE11270E7BF71390FDBFC179"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java",
+        "sha256": "76F4C79E19551E7B939C87B2129AE7E0573E0F9DC8AC9E6215E957D655894526"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java",
+        "sha256": "C130818B50A5A80C0C245FB38E93868F7521AF8B098750E9488BAB5555675EB7"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java",
+        "sha256": "890789332D5A68BFE3E90294C93ED63138D16946AF40B5A103A40215C2625F42"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java",
+        "sha256": "4258AE83040C7200B1904FF9C07262AA694DA7C6BFA7DE783C15B09CC98490FF"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java",
+        "sha256": "A90395C6D92C0F01249956B6D4004E2B8F7FD74C3DE0E84BC2E09406C06D2523"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java",
+        "sha256": "A5B7E7402C2E0D5D1032D2E6FEA4C0BA941BFE9BB852F6C9A1DA9F501555EDD9"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java",
+        "sha256": "C11F788522D2B3E30E02790363538F6A5F36C8E5F113EAFBDEA11B0E4C506148"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java",
+        "sha256": "5AD2C29716EAE2233B1DA0E713EC47BB204AE68987A0B8A859D1024C6F532957"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java",
+        "sha256": "4CD6F21B8AC51FA02B8E9A1E180AF6B0565526263B564DA302022CDB1F4042B6"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java",
+        "sha256": "2CBDFA56A6293637EF410FB5457ABD38525E321EB489EC5F6EDF4664DABE48B3"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java",
+        "sha256": "318766C1476F1A951D34F6FEEF7771378FD66781DD7E44D1B14652A2E9DF7892"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+        "sha256": "54396DB6B8161DBB73338DBFB80BD1DA263D6EAC732B0D5961799DED34D1C739"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+        "sha256": "32B20380C2A12924FA3AD4517BD1AC1269453FDCD065BCABE27823610316EE8B"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+        "sha256": "0560148350EF9500875A71CFDF680EE00EE7E50390E335240B8597229C1C1435"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+        "sha256": "C1EEF1DDCDDE80D1E76511A61AB63A4397BE7ABDB22DA67F0808F63431936DBD"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+        "sha256": "04ECE05AEF11E52C273AF9440472FE1E360327D29DCD480A48A95788DEE39335"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+        "sha256": "FE554026B3B91E6945EB5D197D8C9A6A68DEA4470C0AE1DB3D4DDB418CBC0054"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+        "sha256": "CE2D2914E5496667F6D98EE622CAAD5E3CFAEC2245739B55B6E9C2CD05711201"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+        "sha256": "1B1DCC1D480C7B11C69F248459C2244CD8F64D3033E5FCDA5E411B2D598CDEAC"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+        "sha256": "7F85FF257FD9CAFB468B3F560884A1CE627B057CFFB3E44F2109FE587AA86913"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+        "sha256": "F1922D57989E8861A261DFB4D5D6A30ABC4D3928EDF5BA96D04870E0F1F30655"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+        "sha256": "58F80D44068B3FE4D83D53F3FB7E6836DFD5880BDA96042BE6E1C0072D9C6948"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+        "sha256": "F63DE581D752CF0FF5100D4EDF47346CCF32EDBBD6780499DB7D1633DB33A1B9"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+        "sha256": "17ADEB2ACF8E2261C6D712238EDA35591306F269C5C31E534C565F60BD186902"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+        "sha256": "8522E87C635F7074070D7130E3708C178A28F04870C9005631F8D80B38434ED5"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+        "sha256": "292C97C3A7357AB20B3A28075332E79C98C1BEBFA8924E4017B376CDB53DC0D7"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+        "sha256": "0ACCE7A96EA730C8F5DC27B1A8B5FCFB5499973CE406829D6C4F082418E4FD3C"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+        "sha256": "8E9688C9738D5B042805A3D5095E1E14E1BEAE860AE60CB0BE0B4412A7E0A72A"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+        "sha256": "F18AF2BE0BE0AE9C28FC85F22B94F545CFDA92287D3ADBF09361CF181F0B737F"
+      },
+      {
+        "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+        "sha256": "D7DCA590A29F26EAED897E202242F5D4ADF38A0D56DDEAE308FC3EC4D04B26C0"
+      },
+      {
+        "path": "backend/src/main/resources/application.yml",
+        "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+        "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+        "sha256": "470050BD5EEBF4E4425D40647EFB8B018A2F21C14060EF3CF89B6EFD3D3FCB5E"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+        "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+        "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+        "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+        "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+        "sha256": "1244BE35646356221B6559675FE12F7B195EAED3971293DB61A1EF2082D3FBB3"
+      }
+    ],
+    "passed": 99,
+    "sourceManifestRecheckedAtDelivery": true,
+    "hashSemantics": "working-copy bytes, not Git blob bytes"
+  },
+  "creationEditRegression": [
+    {
+      "suite": "cn.edu.club.event.EventCreationMvcTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.PendingEventEditMvcTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationMySqlTest",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationInputTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "backendRegression": {
+    "discovered": 267,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 104,
+    "passed": 163
+  },
+  "frontend": {
+    "testFiles": 8,
+    "tests": 103,
+    "failures": 0,
+    "build": "passed",
+    "sourceBytesMatchSnapshot": true,
+    "packageLockSha256": "899fd3a90137ff3f388c2d4f793a867885f94b5fd6dd7cb333ca9465e1bed4ce",
+    "timezone": {
+      "device": "America/Los_Angeles",
+      "passed": 81,
+      "failures": 0
+    },
+    "workingCopyHashes": [
+      {
+        "path": "frontend/src/App.vue",
+        "sha256": "0b25ed666a1e47ec611e4d958c293ad67c545664c1b8859cc197813f10677d18"
+      },
+      {
+        "path": "frontend/src/auth-feedback.js",
+        "sha256": "83315b88e0c9ea47ef6d03b8bf7cfd72acc198486bc3a10e97ce24cbb7b3b87f"
+      },
+      {
+        "path": "frontend/src/auth-feedback.test.js",
+        "sha256": "576bfaaa874d1c18db3b11747b031a2e3c2816d44b84e4398a852f58b76809c4"
+      },
+      {
+        "path": "frontend/src/club-app.test.js",
+        "sha256": "c2ed270cc3a25130a33c2da818e0385ce6c7902dd1f368267a54cda3444d57a3"
+      },
+      {
+        "path": "frontend/src/event-app.test.js",
+        "sha256": "6dc3b62daea0ecc7a48f0e97b47d8e76c30235767aed371ef7026865f3b198cf"
+      },
+      {
+        "path": "frontend/src/main.js",
+        "sha256": "a95e1fa692b69edc3c9bb1d4a684f6fbe30617d56bc1f4ad221394cafa92ac23"
+      },
+      {
+        "path": "frontend/src/style.css",
+        "sha256": "205ba90027dcf707bf9c171454573a4efd4e0e697115a507c73c0ff8b440922b"
+      },
+      {
+        "path": "frontend/src/components/ClubManagement.test.js",
+        "sha256": "5d9dff28008d69765e7060858d85b70160d8b17b1bd09b56f7280bedb8a5e288"
+      },
+      {
+        "path": "frontend/src/components/ClubManagement.vue",
+        "sha256": "3b08d0fbf6dd64f2bebbae690cbf4b4a729546e01e8dacfc1d489f6acf79dea2"
+      },
+      {
+        "path": "frontend/src/components/EventCreation.test.js",
+        "sha256": "4a861c1a2b384fd4d7a7f15346d96a35c796f4117cb81c6cc75c1c262f07bac1"
+      },
+      {
+        "path": "frontend/src/components/EventCreation.vue",
+        "sha256": "4e5bca022169a8dd28dead68af2cc630e37501a348a5b48eaeef51bbabb0be6f"
+      },
+      {
+        "path": "frontend/src/components/EventEditor.test.js",
+        "sha256": "cbd989afd5a905b50393e3d4d8951703b726bed76a9da5a9364b907c4246091c"
+      },
+      {
+        "path": "frontend/src/components/EventEditor.vue",
+        "sha256": "a03d953dfb02c7c59de96dd2a40acbf3e47189e5f5cbcf6dec3117fa487b604b"
+      },
+      {
+        "path": "frontend/src/components/EventResubmit.test.js",
+        "sha256": "69ba9893d0ad75d5618afb47bbfb038ba67d091d394c88a53a2baa4046e50310"
+      },
+      {
+        "path": "frontend/src/components/EventResubmit.vue",
+        "sha256": "da80db7e69a78baa75b63d4acb56324c2d61ede1425fe6987ada088489b65e8f"
+      },
+      {
+        "path": "frontend/src/components/EventReview.test.js",
+        "sha256": "425b031597332c47098863f61aec4ad20b6d357d798ac1a60af9f17c3973d21c"
+      },
+      {
+        "path": "frontend/src/components/EventReview.vue",
+        "sha256": "bf558834f8cc83454d52ff75709373a0062d9fdd2f1b0ca17d5f29eb44de1f4a"
+      }
+    ]
+  },
+  "existingProjectDatabaseTouched": false,
+  "productionMigrationExecuted": false,
+  "pushed": false,
+  "committed": true,
+  "formalCReviewCompleted": false,
+  "limitations": [
+    "Q-06 remaining lifecycle decisions unchanged",
+    "No NFR/performance certification",
+    "Environment-gated historical MySQL suites skipped in ordinary backend run",
+    "PR23 follow-up changes must be synchronized before merge"
+  ],
+  "initialVerification": {
+    "reviewSuites": [
+      {
+        "suite": "cn.edu.club.event.EventReviewMvcTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.edu.club.event.EventReviewMySqlTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "preciseLockWaits": [
+      {
+        "waiting_connection": 41,
+        "blocking_connection": 40,
+        "object_schema": "<task-isolated-schema>",
+        "object_name": "club",
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "record_key": "2",
+        "blocking_record_key": "2",
+        "waiting_mode": "S,REC_NOT_GAP",
+        "blocking_mode": "X,REC_NOT_GAP",
+        "waiting_status": "WAITING",
+        "blocking_status": "GRANTED",
+        "scenario": "deadline-before-review",
+        "expected_key": 2,
+        "confirmed_before_owner_commit": true,
+        "waiter_incomplete_when_observed": true,
+        "mismatched_connection_and_key_rejected": true
+      },
+      {
+        "waiting_connection": 49,
+        "blocking_connection": 48,
+        "object_schema": "<task-isolated-schema>",
+        "object_name": "club",
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "record_key": "2",
+        "blocking_record_key": "2",
+        "waiting_mode": "S,REC_NOT_GAP",
+        "blocking_mode": "X,REC_NOT_GAP",
+        "waiting_status": "WAITING",
+        "blocking_status": "GRANTED",
+        "scenario": "disable-before-review",
+        "expected_key": 2,
+        "confirmed_before_owner_commit": true,
+        "waiter_incomplete_when_observed": true,
+        "mismatched_connection_and_key_rejected": true
+      },
+      {
+        "waiting_connection": 210,
+        "blocking_connection": 209,
+        "object_schema": "<task-isolated-schema>",
+        "object_name": "club_event",
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "record_key": "107",
+        "blocking_record_key": "107",
+        "waiting_mode": "X,REC_NOT_GAP",
+        "blocking_mode": "X,REC_NOT_GAP",
+        "waiting_status": "WAITING",
+        "blocking_status": "GRANTED",
+        "scenario": "review-before-review",
+        "expected_key": 107,
+        "confirmed_before_owner_commit": true,
+        "waiter_incomplete_when_observed": true,
+        "mismatched_connection_and_key_rejected": true
+      },
+      {
+        "waiting_connection": 313,
+        "blocking_connection": 312,
+        "object_schema": "<task-isolated-schema>",
+        "object_name": "club_event",
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "record_key": "112",
+        "blocking_record_key": "112",
+        "waiting_mode": "X,REC_NOT_GAP",
+        "blocking_mode": "X,REC_NOT_GAP",
+        "waiting_status": "WAITING",
+        "blocking_status": "GRANTED",
+        "scenario": "edit-before-review",
+        "expected_key": 112,
+        "confirmed_before_owner_commit": true,
+        "waiter_incomplete_when_observed": true,
+        "mismatched_connection_and_key_rejected": true
+      },
+      {
+        "waiting_connection": 319,
+        "blocking_connection": 318,
+        "object_schema": "<task-isolated-schema>",
+        "object_name": "club_event",
+        "index_name": "PRIMARY",
+        "lock_type": "RECORD",
+        "record_key": "113",
+        "blocking_record_key": "113",
+        "waiting_mode": "X,REC_NOT_GAP",
+        "blocking_mode": "X,REC_NOT_GAP",
+        "waiting_status": "WAITING",
+        "blocking_status": "GRANTED",
+        "scenario": "review-before-edit",
+        "expected_key": 113,
+        "confirmed_before_owner_commit": true,
+        "waiter_incomplete_when_observed": true,
+        "mismatched_connection_and_key_rejected": true
+      }
+    ],
+    "http": {
+      "checks": [
+        {
+          "name": "real-database-backend-health",
+          "passed": true
+        },
+        {
+          "name": "student-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "manager-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "admin-real-database-login",
+          "passed": true
+        },
+        {
+          "name": "migration-v1-through-v6",
+          "passed": true
+        },
+        {
+          "name": "anonymous-read-401",
+          "passed": true
+        },
+        {
+          "name": "student-cannot-create",
+          "passed": true
+        },
+        {
+          "name": "student-cannot-read-list",
+          "passed": true
+        },
+        {
+          "name": "admin-cannot-create",
+          "passed": true
+        },
+        {
+          "name": "admin-cannot-read-list",
+          "passed": true
+        },
+        {
+          "name": "unassigned-manager-hidden-404",
+          "passed": true
+        },
+        {
+          "name": "csrf-required-no-write",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-clubId",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-userId",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-role",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-lifecycle",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-registrationClosed",
+          "passed": true
+        },
+        {
+          "name": "reject-forged-publicCancellationReason",
+          "passed": true
+        },
+        {
+          "name": "invalid-title-18-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-title-19-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-content-20-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-content-21-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-location-22-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-capacity-23-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-capacity-24-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-capacity-25-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-capacity-26-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-capacity-27-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-deadline-28-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-deadline-29-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-deadline-30-no-write",
+          "passed": true
+        },
+        {
+          "name": "invalid-deadline-31-no-write",
+          "passed": true
+        },
+        {
+          "name": "created-pending-open-string-ids",
+          "passed": true
+        },
+        {
+          "name": "database-real-pending-fields",
+          "passed": true
+        },
+        {
+          "name": "refresh-read-consistent",
+          "passed": true
+        },
+        {
+          "name": "request-offset-fraction-exact-utc-response",
+          "passed": true
+        },
+        {
+          "name": "request-offset-fraction-exact-utc-database",
+          "passed": true
+        },
+        {
+          "name": "edit-detail-strong-fingerprint",
+          "passed": true
+        },
+        {
+          "name": "edit-anonymous-401",
+          "passed": true
+        },
+        {
+          "name": "edit-student-cannot-write",
+          "passed": true
+        },
+        {
+          "name": "edit-admin-cannot-write",
+          "passed": true
+        },
+        {
+          "name": "edit-missing-csrf-no-write",
+          "passed": true
+        },
+        {
+          "name": "edit-missing-fingerprint-409",
+          "passed": true
+        },
+        {
+          "name": "edit-wildcard-fingerprint-409",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-clubId",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-userId",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-role",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-lifecycle",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-createdAt",
+          "passed": true
+        },
+        {
+          "name": "edit-reject-forged-registrationClosed",
+          "passed": true
+        },
+        {
+          "name": "edit-invalid-title-50-zero-write",
+          "passed": true
+        },
+        {
+          "name": "edit-invalid-content-51-zero-write",
+          "passed": true
+        },
+        {
+          "name": "edit-invalid-capacity-52-zero-write",
+          "passed": true
+        },
+        {
+          "name": "edit-invalid-deadline-53-zero-write",
+          "passed": true
+        },
+        {
+          "name": "edit-invalid-deadline-54-zero-write",
+          "passed": true
+        },
+        {
+          "name": "edit-success-preserves-id-club-created-state",
+          "passed": true
+        },
+        {
+          "name": "edit-six-fields-utc-millis-real-storage",
+          "passed": true
+        },
+        {
+          "name": "edit-refreshed-snapshot-matches-response",
+          "passed": true
+        },
+        {
+          "name": "edit-stale-fingerprint-rejects-preserves-new-data",
+          "passed": true
+        },
+        {
+          "name": "edit-PUBLISHED-state-rejects-no-overwrite",
+          "passed": true
+        },
+        {
+          "name": "edit-REJECTED-state-rejects-no-overwrite",
+          "passed": true
+        },
+        {
+          "name": "edit-CANCELLED-state-rejects-no-overwrite",
+          "passed": true
+        },
+        {
+          "name": "edit-UNKNOWN-state-rejects-no-overwrite",
+          "passed": true
+        },
+        {
+          "name": "migration-v7-present",
+          "passed": true
+        },
+        {
+          "name": "review-strong-snapshot",
+          "passed": true
+        },
+        {
+          "name": "review-queue-pending-only",
+          "passed": true
+        },
+        {
+          "name": "review-student-forbidden",
+          "passed": true
+        },
+        {
+          "name": "review-manager-forbidden",
+          "passed": true
+        },
+        {
+          "name": "review-anonymous-401",
+          "passed": true
+        },
+        {
+          "name": "review-csrf-required",
+          "passed": true
+        },
+        {
+          "name": "review-if-match-required",
+          "passed": true
+        },
+        {
+          "name": "review-rejection-trim-required",
+          "passed": true
+        },
+        {
+          "name": "review-extra-identity-rejected",
+          "passed": true
+        },
+        {
+          "name": "review-audit-error-http-500",
+          "passed": true
+        },
+        {
+          "name": "review-audit-error-atomic-rollback",
+          "passed": true
+        },
+        {
+          "name": "review-real-reject-and-history",
+          "passed": true
+        },
+        {
+          "name": "review-manager-authorized-opinion-no-audit",
+          "passed": true
+        },
+        {
+          "name": "review-manager-no-admin-audit-entry",
+          "passed": true
+        },
+        {
+          "name": "review-real-resubmit-retains-id-created-history",
+          "passed": true
+        },
+        {
+          "name": "review-old-same-content-snapshot-rejected",
+          "passed": true
+        },
+        {
+          "name": "review-real-approve-empty-opinion-atomic-history",
+          "passed": true
+        },
+        {
+          "name": "review-repeat-is-conflict-no-third-history",
+          "passed": true
+        },
+        {
+          "name": "review-queue-excludes-published",
+          "passed": true
+        },
+        {
+          "name": "review-no-resubmit-published",
+          "passed": true
+        },
+        {
+          "name": "unicode-maxima-response-roundtrip",
+          "passed": true
+        },
+        {
+          "name": "unicode-maxima-database-roundtrip",
+          "passed": true
+        },
+        {
+          "name": "lost-response-recovered-via-list-no-replay",
+          "passed": true
+        },
+        {
+          "name": "moved-manager-hidden-404-identical",
+          "passed": true
+        },
+        {
+          "name": "edit-cross-club-hidden-like-missing-404",
+          "passed": true
+        },
+        {
+          "name": "new-club-list-excludes-old-events",
+          "passed": true
+        },
+        {
+          "name": "next-create-latest-membership-history-unchanged",
+          "passed": true
+        },
+        {
+          "name": "disabled-club-reject-create",
+          "passed": true
+        },
+        {
+          "name": "disabled-club-keeps-read",
+          "passed": true
+        },
+        {
+          "name": "edit-disabled-club-denied-409-read-preserved",
+          "passed": true
+        },
+        {
+          "name": "edit-unassigned-manager-hidden-404",
+          "passed": true
+        },
+        {
+          "name": "edit-account-disable-revokes-session",
+          "passed": true
+        },
+        {
+          "name": "edit-revoked-session-old-csrf-no-write",
+          "passed": true
+        },
+        {
+          "name": "expired-session-read-401",
+          "passed": true
+        },
+        {
+          "name": "no-extra-write-after-session-expired",
+          "passed": true
+        }
+      ],
+      "passed": 99,
+      "artifactSha256": "A8723DBA7025875CD480CCFEA1767CD85945DF6E8AFF020A17C1B8B640BE6A7D",
+      "sourceSha256": "82C9AD8925FA57E19944F036F4030D79CC8851F2A9617BC09809E72AD59F7295",
+      "sourceFiles": [
+        {
+          "path": "backend/pom.xml",
+          "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java",
+          "sha256": "4CB6D845C34E6B4BBE900F3BA28B00CEF612C427704D3FD3050547573443C997"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java",
+          "sha256": "8EF9F70ED0865F9C0859BD43B5F68CE788017C8DCD7091E88B01833FBA7B3A80"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+          "sha256": "F7D5A89C48C5EE85283EFEFBC3F0C80E738DF1FC3DD3C8F0B4615C1CA63A97A3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+          "sha256": "A78D802571B84BE3940277256267CBFCD5D9BAC4D4C5A36F3369E4ABF36CC390"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java",
+          "sha256": "79E04973257CD3A1B25277B3B4327171693D7AB02BC99CBAC41F666B25ACB20A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java",
+          "sha256": "EDB8B9E1A669FCB247B1A805874C3827A1BFE4E71F91B683A5D409A98DAA3351"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java",
+          "sha256": "A392C0267EEF3C86727D8BC66EE885CABE454E22AAF3E914DBB4ADC343C18255"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java",
+          "sha256": "8219BAB519D65885B58491F118457E33156F553B7DFA9C5CD7C9F710770C6EC1"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java",
+          "sha256": "3B4CEF756CE5C0D0196551F6CD358079FB65CCF529350536A7CBCF1E3B6BAA9F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
+          "sha256": "6C82EB2B49EA309C80C3B6B0F5C5BB350859A695C426829763297BF9A7AFE06B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubService.java",
+          "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+          "sha256": "0DA0495E4B8633626822B4A51F32083340165373C6D8C4E3B396FBF1E2488212"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java",
+          "sha256": "8BFA0F392E7EC4EBB3358785AB09B92D6BB2E8E058445FDDDD6F50E8711904BA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java",
+          "sha256": "BEFD2D7916184F614956ECD447FA4258CB578EB5A3BFD25630AC620A4BDAC97E"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java",
+          "sha256": "41F6004295DAC57AC6A6EBF4310EE699A7CCE4484A4F83D46EB876B59D25636F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java",
+          "sha256": "91214F36D93ED25E0558718FD0047B77B27B29C2B0BA85ECF83F0453DF6DBC35"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java",
+          "sha256": "2DB103114F3781410DAB18CD5AB2D47B3C14057E57267C1AA4632522C8C72DFB"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java",
+          "sha256": "4B97282ED4DA521453A0DB2FA9F9A88016A4162B95AA92F1EB47F1B17AF9BE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java",
+          "sha256": "724678F39431C1DCFB62A5CECCCDB49957FCC0719ADB83096F9E475FE8D58BCF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java",
+          "sha256": "7C10C64669D4633E96D54F0FFD827B6C514A2F143E0F0979FE82F155CC69AEBA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java",
+          "sha256": "8C0AA4168C3FCCCCBD4686568329ED664E366570E98E2D4C4BBDA98A284D9639"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java",
+          "sha256": "4225B5C70E3965C09F66031683A7A861A59057282621F1E9320ADE6B3C047E1F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java",
+          "sha256": "AA04F9B3508750CE01134BF2D25DBD80C284C5AD074F6B1F9FB5F85344E8724F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java",
+          "sha256": "C542BC48D986D109422CA55DE0EDAA2B5F7E5F013442BC92A80EF0F8129955B2"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java",
+          "sha256": "76F4C79E19551E7B939C87B2129AE7E0573E0F9DC8AC9E6215E957D655894526"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java",
+          "sha256": "C130818B50A5A80C0C245FB38E93868F7521AF8B098750E9488BAB5555675EB7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java",
+          "sha256": "890789332D5A68BFE3E90294C93ED63138D16946AF40B5A103A40215C2625F42"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java",
+          "sha256": "4258AE83040C7200B1904FF9C07262AA694DA7C6BFA7DE783C15B09CC98490FF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java",
+          "sha256": "A90395C6D92C0F01249956B6D4004E2B8F7FD74C3DE0E84BC2E09406C06D2523"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java",
+          "sha256": "33128483CA11AC2A1A9FDEDA374B81660B388B42C1429B6446839D29648654CD"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java",
+          "sha256": "C11F788522D2B3E30E02790363538F6A5F36C8E5F113EAFBDEA11B0E4C506148"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java",
+          "sha256": "5AD2C29716EAE2233B1DA0E713EC47BB204AE68987A0B8A859D1024C6F532957"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java",
+          "sha256": "4CD6F21B8AC51FA02B8E9A1E180AF6B0565526263B564DA302022CDB1F4042B6"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java",
+          "sha256": "2CBDFA56A6293637EF410FB5457ABD38525E321EB489EC5F6EDF4664DABE48B3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java",
+          "sha256": "318766C1476F1A951D34F6FEEF7771378FD66781DD7E44D1B14652A2E9DF7892"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+          "sha256": "54396DB6B8161DBB73338DBFB80BD1DA263D6EAC732B0D5961799DED34D1C739"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+          "sha256": "32B20380C2A12924FA3AD4517BD1AC1269453FDCD065BCABE27823610316EE8B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+          "sha256": "0560148350EF9500875A71CFDF680EE00EE7E50390E335240B8597229C1C1435"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+          "sha256": "C1EEF1DDCDDE80D1E76511A61AB63A4397BE7ABDB22DA67F0808F63431936DBD"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+          "sha256": "04ECE05AEF11E52C273AF9440472FE1E360327D29DCD480A48A95788DEE39335"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+          "sha256": "FE554026B3B91E6945EB5D197D8C9A6A68DEA4470C0AE1DB3D4DDB418CBC0054"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+          "sha256": "CE2D2914E5496667F6D98EE622CAAD5E3CFAEC2245739B55B6E9C2CD05711201"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+          "sha256": "1B1DCC1D480C7B11C69F248459C2244CD8F64D3033E5FCDA5E411B2D598CDEAC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+          "sha256": "7F85FF257FD9CAFB468B3F560884A1CE627B057CFFB3E44F2109FE587AA86913"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+          "sha256": "F1922D57989E8861A261DFB4D5D6A30ABC4D3928EDF5BA96D04870E0F1F30655"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+          "sha256": "58F80D44068B3FE4D83D53F3FB7E6836DFD5880BDA96042BE6E1C0072D9C6948"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+          "sha256": "F63DE581D752CF0FF5100D4EDF47346CCF32EDBBD6780499DB7D1633DB33A1B9"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+          "sha256": "17ADEB2ACF8E2261C6D712238EDA35591306F269C5C31E534C565F60BD186902"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+          "sha256": "8522E87C635F7074070D7130E3708C178A28F04870C9005631F8D80B38434ED5"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+          "sha256": "292C97C3A7357AB20B3A28075332E79C98C1BEBFA8924E4017B376CDB53DC0D7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+          "sha256": "0ACCE7A96EA730C8F5DC27B1A8B5FCFB5499973CE406829D6C4F082418E4FD3C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+          "sha256": "8E9688C9738D5B042805A3D5095E1E14E1BEAE860AE60CB0BE0B4412A7E0A72A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+          "sha256": "F18AF2BE0BE0AE9C28FC85F22B94F545CFDA92287D3ADBF09361CF181F0B737F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+          "sha256": "D7DCA590A29F26EAED897E202242F5D4ADF38A0D56DDEAE308FC3EC4D04B26C0"
+        },
+        {
+          "path": "backend/src/main/resources/application.yml",
+          "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+          "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+          "sha256": "470050BD5EEBF4E4425D40647EFB8B018A2F21C14060EF3CF89B6EFD3D3FCB5E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+          "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+          "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+          "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+          "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+          "sha256": "FBE406EB43EFC3085D6B49C4DAB537FC8CCB2C59A280E29C9B24BA1150247EEB"
+        }
+      ],
+      "sourceManifestRecheckedAtDelivery": true
+    },
+    "creationEditRegression": [
+      {
+        "suite": "cn.edu.club.event.PendingEventEditMvcTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.edu.club.event.EventCreationMySqlTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.edu.club.event.EventCreationMvcTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "cn.edu.club.event.EventCreationInputTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "backendRegression": {
+      "discovered": 264,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 103
+    },
+    "frontend": {
+      "testFiles": 8,
+      "tests": 103,
+      "failures": 0,
+      "build": "passed",
+      "sourceBytesMatchSnapshot": true,
+      "packageLockSha256": "899fd3a90137ff3f388c2d4f793a867885f94b5fd6dd7cb333ca9465e1bed4ce",
+      "timezone": {
+        "device": "America/Los_Angeles",
+        "passed": 81,
+        "failures": 0
+      },
+      "workingCopyHashes": [
+        {
+          "path": "frontend/src/App.vue",
+          "sha256": "0b25ed666a1e47ec611e4d958c293ad67c545664c1b8859cc197813f10677d18"
+        },
+        {
+          "path": "frontend/src/auth-feedback.js",
+          "sha256": "83315b88e0c9ea47ef6d03b8bf7cfd72acc198486bc3a10e97ce24cbb7b3b87f"
+        },
+        {
+          "path": "frontend/src/auth-feedback.test.js",
+          "sha256": "576bfaaa874d1c18db3b11747b031a2e3c2816d44b84e4398a852f58b76809c4"
+        },
+        {
+          "path": "frontend/src/club-app.test.js",
+          "sha256": "c2ed270cc3a25130a33c2da818e0385ce6c7902dd1f368267a54cda3444d57a3"
+        },
+        {
+          "path": "frontend/src/event-app.test.js",
+          "sha256": "6dc3b62daea0ecc7a48f0e97b47d8e76c30235767aed371ef7026865f3b198cf"
+        },
+        {
+          "path": "frontend/src/main.js",
+          "sha256": "a95e1fa692b69edc3c9bb1d4a684f6fbe30617d56bc1f4ad221394cafa92ac23"
+        },
+        {
+          "path": "frontend/src/style.css",
+          "sha256": "205ba90027dcf707bf9c171454573a4efd4e0e697115a507c73c0ff8b440922b"
+        },
+        {
+          "path": "frontend/src/components/ClubManagement.test.js",
+          "sha256": "5d9dff28008d69765e7060858d85b70160d8b17b1bd09b56f7280bedb8a5e288"
+        },
+        {
+          "path": "frontend/src/components/ClubManagement.vue",
+          "sha256": "3b08d0fbf6dd64f2bebbae690cbf4b4a729546e01e8dacfc1d489f6acf79dea2"
+        },
+        {
+          "path": "frontend/src/components/EventCreation.test.js",
+          "sha256": "4a861c1a2b384fd4d7a7f15346d96a35c796f4117cb81c6cc75c1c262f07bac1"
+        },
+        {
+          "path": "frontend/src/components/EventCreation.vue",
+          "sha256": "4e5bca022169a8dd28dead68af2cc630e37501a348a5b48eaeef51bbabb0be6f"
+        },
+        {
+          "path": "frontend/src/components/EventEditor.test.js",
+          "sha256": "cbd989afd5a905b50393e3d4d8951703b726bed76a9da5a9364b907c4246091c"
+        },
+        {
+          "path": "frontend/src/components/EventEditor.vue",
+          "sha256": "a03d953dfb02c7c59de96dd2a40acbf3e47189e5f5cbcf6dec3117fa487b604b"
+        },
+        {
+          "path": "frontend/src/components/EventResubmit.test.js",
+          "sha256": "69ba9893d0ad75d5618afb47bbfb038ba67d091d394c88a53a2baa4046e50310"
+        },
+        {
+          "path": "frontend/src/components/EventResubmit.vue",
+          "sha256": "da80db7e69a78baa75b63d4acb56324c2d61ede1425fe6987ada088489b65e8f"
+        },
+        {
+          "path": "frontend/src/components/EventReview.test.js",
+          "sha256": "425b031597332c47098863f61aec4ad20b6d357d798ac1a60af9f17c3973d21c"
+        },
+        {
+          "path": "frontend/src/components/EventReview.vue",
+          "sha256": "bf558834f8cc83454d52ff75709373a0062d9fdd2f1b0ca17d5f29eb44de1f4a"
+        }
+      ]
+    }
+  },
+  "environmentRestore": {
+    "checksPassed": 26,
+    "scope": "existing helper and four established verification scripts; not presented as a separate fault-injection test of the new review scripts"
+  },
+  "independentReview": "completed; all 16 findings triaged and patched in spec; formal C review pending"
+}

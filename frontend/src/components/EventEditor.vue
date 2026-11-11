@@ -23,7 +23,7 @@ function reset() {
   try { unknown.value = sessionStorage.getItem(marker()) !== null } catch { unknown.value = true }
   if (unknown.value) message.value = unknownMessage
 }
-watch(() => [props.userId, props.event.eventId, props.event.clubId], reset, { immediate: true })
+watch([() => props.userId, () => props.event.eventId, () => props.event.clubId], reset, { immediate: true })
 function useSnapshot(event) {
   if (event.lifecycle !== 'PENDING_REVIEW') {
     snapshot.value = null; editing.value = false; verified.value = event

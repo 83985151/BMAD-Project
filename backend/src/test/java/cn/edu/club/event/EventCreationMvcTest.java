@@ -27,6 +27,8 @@ class EventCreationMvcTest {
     @MockitoBean ClubService clubs;
     @MockitoBean EventCreationRepository events;
     @MockitoBean BusinessTime time;
+    @MockitoBean EventReviewService reviewer;
+    @MockitoBean RejectedEventResubmitService resubmitter;
     AuthenticatedUser principal(UserRole role) { return new AuthenticatedUser(7,"manager","",role,AccountStatus.ACTIVE); }
     static final String BODY = """
         {"title":" X ","content":"text","location":" L ","capacity":3,"deadline":"2030-01-02T00:00:00Z","startsAt":"2030-01-03T00:00:00Z"}

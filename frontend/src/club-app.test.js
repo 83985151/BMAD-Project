@@ -8,10 +8,10 @@ function setup(failure) {
  let token='first-token', expired=false, rows=[]
  const fetch=vi.fn(async(url,options={})=>{
    if(url==='/api/auth/csrf') return response(200,{token})
-   if(url==='/api/auth/me') return response(expired?401:200,{userId:'1',username:'admin',role:'ADMIN'})
+   if(url==='/api/auth/me') return response(expired?401:200,{userId:'1',username:'admin',role:'ADMIN',userId:'7'})
    if(url==='/api/auth/login') {
      expect(options.headers['X-CSRF-TOKEN']).toBe('new-token')
-     expired=false; token='post-login-token'; return response(200,{userId:'1',username:'admin',role:'ADMIN'})
+     expired=false; token='post-login-token'; return response(200,{userId:'1',username:'admin',role:'ADMIN',userId:'7'})
    }
    if(options.method==='POST') {
      expect(options.headers['X-CSRF-TOKEN']).toBe(token)
@@ -41,7 +41,7 @@ test('authenticated 403 refreshes token without replaying the write',async()=>{
  let current='old',writes=0
  vi.stubGlobal('fetch',vi.fn(async(url,options={})=>{
   if(url==='/api/auth/csrf') return response(200,{token:current})
-  if(url==='/api/auth/me') return response(200,{username:'admin',role:'ADMIN'})
+  if(url==='/api/auth/me') return response(200,{username:'admin',role:'ADMIN',userId:'7'})
   if(options.method) { writes++; if(writes===1){current='fresh';return response(403)} expect(options.headers['X-CSRF-TOKEN']).toBe('fresh'); return response(201,{}) }
   return response(200,[])
  }))
@@ -53,7 +53,7 @@ test('authenticated 403 refreshes token without replaying the write',async()=>{
 test('non-authentication errors without a server message use club feedback',async()=>{
  vi.stubGlobal('fetch',vi.fn(async(url,options={})=>{
   if(url==='/api/auth/csrf') return response(200,{token:'token'})
-  if(url==='/api/auth/me') return response(200,{username:'admin',role:'ADMIN'})
+  if(url==='/api/auth/me') return response(200,{username:'admin',role:'ADMIN',userId:'7'})
   return options.method ? response(500) : response(200,[])
  }))
  const wrapper=mount(App); await flushPromises(); await wrapper.get('input').setValue('社团'); await wrapper.get('form').trigger('submit'); await flushPromises()

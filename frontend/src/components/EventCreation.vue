@@ -1,5 +1,6 @@
 <script setup>
 import EventEditor from './EventEditor.vue'
+import EventResubmit from './EventResubmit.vue'
 import { reactive, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true } })
 const empty = () => ({ title: '', content: '', location: '', capacity: '', deadline: '', startsAt: '' })
@@ -13,7 +14,7 @@ const unknown = ref(savedMarker); const checked = ref(false)
 const unknownMessage = '提交结果未知，可能已保存。请先检查本社团创建结果，必要时请管理员核实，勿重复提交相同活动。'
 if (savedMarker) message.value = unknownMessage
 let listGeneration = 0; let detailGeneration = 0; let submissionGeneration = 0; let active = true; let controller
-const labels = { PENDING_REVIEW: '待审核', PUBLISHED: '已发布', CANCELLED: '已取消' }
+const labels = { PENDING_REVIEW: '待审核', REJECTED: '已驳回', PUBLISHED: '已发布', CANCELLED: '已取消' }
 const status = value => labels[value] || value
 const length = value => [...value].length
 const unicodeTrim = value => value.replace(/^\p{White_Space}+|\p{White_Space}+$/gu, '')
@@ -40,7 +41,7 @@ async function read(eventId) {
   const generation = ++detailGeneration; const list = listGeneration; const submission = submissionGeneration
   selected.value = null; listError.value = ''
   try {
-    const result = await props.request(`/api/manager/events/${eventId}`)
+    const result = await props.request(`/api/manager/events/${eventId}/review-result`).then(result => ({ ...result.event, latestOutcome: result.latestOutcome }))
     if (active && generation === detailGeneration && list === listGeneration && submission === submissionGeneration) selected.value = result
   } catch (e) {
     if (active && generation === detailGeneration && list === listGeneration && submission === submissionGeneration) listError.value = e.message || '无法读取活动，归属可能已变更。'
@@ -134,6 +135,8 @@ onBeforeUnmount(() => { active = false; ++listGeneration; ++detailGeneration; co
       <p style="white-space: pre-wrap">{{ selected.content }}</p>
       <p>地点：{{ selected.location }}；容量：{{ selected.capacity }}</p>
       <p>北京时间 — 截止：{{ beijingTime(selected.deadline) }}；开始：{{ beijingTime(selected.startsAt) }}；创建：{{ beijingTime(selected.createdAt) }}</p>
+      <p v-if="selected.latestOutcome" style="white-space: pre-wrap">处理结果：{{ selected.latestOutcome.action }}；意见：{{ selected.latestOutcome.opinion }}</p>
+      <EventResubmit v-if="selected.lifecycle === 'REJECTED'" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
       <EventEditor :key="selected.eventId" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
     </article>
   </section>

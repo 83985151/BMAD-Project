@@ -298,3 +298,31 @@ PR15等待负责人执行合并；Story2.1仍仅在本地准备，若先建草�
 接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
 
 验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。本地实现待C正式评审，不能据此视为完整NFR通过。
+
+
+### Story 2.3：管理员审核与负责人驳回重提
+
+管理员登录后进入“活动审核”，队列按活动 ID 升序每页最多100项，查看详情后填写意见并确认通过/驳回。
+通过意见可以省略或为空文本；驳回意见去 Unicode 首尾空白后必填，最多1000个 Unicode 字符。
+通过要求启用社团及锁后 now < deadline < startsAt；不符合发布条件仍可驳回。
+负责人选择本社团活动查看最近意见；驳回后可修改原六字段重新提交，保留原 ID、创建时间与审核历史，再次进入待审核。
+
+审核 API：GET `/api/admin/event-reviews?afterId=0`、GET `/api/admin/event-reviews/{eventId}`，
+POST `/api/admin/event-reviews/{eventId}/approve` 或 `/reject`，请求仅包含 `opinion`。
+负责人 GET `/api/manager/events/{eventId}/review-result` 读取授权结果和 reviewToken，
+POST `/api/manager/events/{eventId}/resubmit` 仅接受原六字段。
+上述写操作均保持 Session/CSRF 并以 If-Match 原样带回最新 reviewToken；缺失/过期返回409。
+原 PUT 继续仅允许待审核编辑。超时/网络中断提示结果未知，先核实最新内容与历史，不自动重放请求。
+
+V7 只在任务新建的隔离 MySQL 执行，未升级日常数据库；V1–V6不改。
+复现（Maven 离线依赖须已缓存；临时目录按本机环境设置）：
+
+```powershell
+./scripts/Test-EventReview.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline
+./scripts/Test-EventReviewHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'
+# frontend 或同锁文件且源码校验一致的依赖快照目录
+npm.cmd test
+npm.cmd run build
+```
+
+结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
