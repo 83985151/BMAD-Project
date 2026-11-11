@@ -43,7 +43,7 @@ development_status:
   epic-1-retrospective: optional
 
   epic-2: in-progress
-  2-1-负责人创建活动并提交待审核: review
+  2-1-负责人创建活动并提交待审核: done
   2-2-负责人修改本社团待审核活动: backlog
   2-3-管理员审核通过或驳回活动: backlog
   2-4-学生浏览和搜索已发布活动: backlog
@@ -248,7 +248,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-1-create-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: "B 已完成实现；PR #20 于 2026-11-10 合并，C 已在最终提交 3ecc88a 上 APPROVED"
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -256,21 +256,21 @@ story_metadata:
     depends_on:
     - 1-2-按角色与资源归属限制访问
     - 1-3-管理员维护社团及负责人归属
-    open_questions:
-    - 'Q-06'
-    - 'Q-11'
-    blocking_items:
-    - 'Q-06'
-    - 'Q-11'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    open_questions: []
+    blocking_items: []
+    readiness: done
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - "3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8 (PR #20 final reviewed source commit)"
+      - "e87aa68d974adb3c25a679ce277376adcf45eaa0 (PR #20 merge commit)"
+      tests:
+      - "C final independent review: activity-creation suite 17/17 passed; environment restoration 26/26 passed; 0 failures, errors, or skips."
+      - "PR #20 implementation evidence: isolated MySQL 17/17; real Session/CSRF HTTP 47/47; backend 134 passed and 56 environment-gated skipped; previously verified frontend 39/39 and production build. See docs/verification/event-creation-checks.md."
+      reviews:
+      - "PR #20: reviewer C submitted APPROVED on final commit 3ecc88a at 2026-11-10T15:48:21Z."
+      fix_verification:
+      - "C verified exact waiting/holding connection, target table, PRIMARY index and key lock dependencies in all three concurrency scenarios; re-ran activity suite 17/17 and environment restoration 26/26."
+
   2-2-负责人修改本社团待审核活动:
     story_id: '2.2'
     title: 负责人修改本社团待审核活动
@@ -1104,9 +1104,9 @@ event_access_review_follow_up:
   deletion_contract: 报名引用club_event.event_id并使用ON DELETE RESTRICT，不通过删除实现活动取消
 
 
-# B本地活动创建实现；C正式评审与A/C限制核对尚待，不记done。
+# B已完成Story 2.1活动创建；PR #20经C正式批准并合并。
 event_creation_implementation:
-  updated: 2026-11-10
+  updated: 2026-11-11
   owner: B
   reviewer: C
   branch: feat/B-event-creation
@@ -1116,18 +1116,25 @@ event_creation_implementation:
   v6_implemented: true
   current_club_create_list_read_implemented: true
   existing_development_database_migrated: false
-  formal_review_approved: false
+  formal_review_approved: true
+  final_reviewed_commit: 3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8
+  merged_pr: 20
+  merge_commit: e87aa68d974adb3c25a679ce277376adcf45eaa0
+  merged_at: 2026-11-10T15:49:06Z
   evidence: docs/verification/event-creation-checks.md
 
 event_creation_review_fixes:
-  updated: 2026-11-10
+  updated: 2026-11-11
   owner: B
   review_fixes_implemented: true
   full_regression_pending_after_fixes: false
-  formal_member_review_approved: false
+  formal_member_review_approved: true
+  reviewer: C
+  final_reviewed_commit: 3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8
+  merged_pr: 20
   evidence: docs/verification/event-creation-checks.md
 
-# PR15已合并并同步；Story2.1仍待C正式评审，不记done。
+# PR15合并后的同步快照（当时Story2.1仍为review）；最终完成状态见event_creation_pr20_merge。
 event_creation_pr15_sync:
   updated: 2026-11-10
   dependency_commit: 55a1d7d3f6cb0724f675201b2d87848b90417887
@@ -1140,3 +1147,24 @@ event_creation_pr15_sync:
   merged_main_commit: 58a44cc8e7912a8c0c712f57c1bb23f1789f3390
   main_sync_commit: 39632bdd66bcbf12d472fb08436540deed0437d0
   main_sync_content_changed: false
+
+
+# Story 2.1 PR20最终评审与合并记录
+event_creation_pr20_merge:
+  updated: 2026-11-11
+  pr: 20
+  state: merged
+  base: main
+  final_reviewed_commit: 3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8
+  merge_commit: e87aa68d974adb3c25a679ce277376adcf45eaa0
+  merged_at: 2026-11-10T15:49:06Z
+  reviewer: C
+  review_state: APPROVED
+  reviewer_note: "三个并发场景的精确锁依赖证据已核实；未发现阻止合并的问题。"
+  verification:
+    activity_creation_suite: "17/17 passed"
+    environment_restoration: "26/26 passed"
+    failures: 0
+    errors: 0
+    skipped: 0
+  scope_note: "Story 2.1按本故事创建范围完成；日常开发数据库未由PR20升级，完整报名流程及项目级NFR不因此宣称完成。"
