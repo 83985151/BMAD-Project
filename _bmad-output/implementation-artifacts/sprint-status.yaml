@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-11-2026 15:00
+last_updated: 11-11-2026
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -45,7 +45,7 @@ development_status:
   epic-2: in-progress
   2-1-负责人创建活动并提交待审核: done
   2-2-负责人修改本社团待审核活动: review
-  2-3-管理员审核通过或驳回活动: backlog
+  2-3-管理员审核通过或驳回活动: review
   2-4-学生浏览和搜索已发布活动: backlog
   2-5-学生查看活动详情与权威状态: backlog
   2-6-负责人按规则修改已发布活动与容量: backlog
@@ -303,7 +303,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-3-review-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 2026-11-11 用户确认 B 实施、C 评审
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -314,14 +314,14 @@ story_metadata:
     open_questions:
     - 'Q-06'
     blocking_items:
-    - 'Q-06'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    - PR23-follow-up-sync
+    - C-review
+    readiness: local-implementation-verified-awaiting-C-review
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-review-checks.md
+      - docs/verification/event-review-checks.json
       reviews: []
       fix_verification: []
   2-4-学生浏览和搜索已发布活动:

@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
 
-@RestControllerAdvice(assignableTypes = ManagerEventController.class)
+@RestControllerAdvice(assignableTypes = {ManagerEventController.class, AdminEventReviewController.class})
 public class EventCreationExceptionHandler {
     @ExceptionHandler(PendingEventConflict.class)
     public ResponseEntity<?> stale(PendingEventConflict failure) {

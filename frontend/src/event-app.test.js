@@ -40,7 +40,7 @@ test.each([200,401,403])('App forwards If-Match with current CSRF for PUT %s and
   if(url==='/api/auth/csrf')return response(200,{token:'current-token'})
   if(url==='/api/auth/me')return response(expired?401:200,{userId:'7',username:'manager',role:'CLUB_MANAGER'})
   if(options.method==='PUT'){writes++;expect(options.headers['If-Match']).toBe(event.editToken);expect(options.headers['X-CSRF-TOKEN']).toBe('current-token');expired=status!==200;return response(status,event)}
-  return response(200,url.endsWith('/events')?[event]:event)
+  return response(200,url.endsWith('/events')?[event]:url.endsWith('/review-result')?{event,latestOutcome:null}:event)
  }))
  const w=mount(App);await flushPromises();await w.get('li button').trigger('click');await flushPromises()
  await w.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises()

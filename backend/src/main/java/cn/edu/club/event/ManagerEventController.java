@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.*;
 public class ManagerEventController {
     private final EventCreationService events;
     private final PendingEventEditService editor;
-    public ManagerEventController(EventCreationService events, PendingEventEditService editor) { this.events = events; this.editor = editor; }
+    private final EventReviewService reviewer;
+    private final RejectedEventResubmitService resubmitter;
+    public ManagerEventController(EventCreationService events, PendingEventEditService editor, EventReviewService reviewer, RejectedEventResubmitService resubmitter) { this.events = events; this.editor = editor; this.reviewer=reviewer; this.resubmitter=resubmitter; }
     public record EventView(String eventId, String clubId, String title, String content, String location,
                             Instant startsAt, Instant deadline, int capacity, Instant createdAt,
                             String lifecycle, boolean registrationClosed, String publicCancellationReason, String editToken) {
@@ -31,7 +33,14 @@ public class ManagerEventController {
             @RequestHeader(value = "If-Match", required = false) String ifMatch, @RequestBody JsonNode body) {
         return EventView.from(editor.edit(parseId(eventId), body, ifMatch));
     }
-    private static long parseId(String eventId) {
+    @GetMapping("/{eventId}/review-result") public EventReviewService.ManagerResult result(@PathVariable("eventId") String eventId) {
+        return reviewer.managerResult(parseId(eventId));
+    }
+    @PostMapping("/{eventId}/resubmit") public EventView resubmit(@PathVariable("eventId") String eventId,
+            @RequestHeader(value="If-Match",required=false) String token,@RequestBody JsonNode body) {
+        return EventView.from(resubmitter.resubmit(parseId(eventId),body,token));
+    }
+    static long parseId(String eventId) {
         long id;
         try {
             if (!eventId.matches("[1-9][0-9]*")) throw new NumberFormatException();
