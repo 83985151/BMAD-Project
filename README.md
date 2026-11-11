@@ -297,3 +297,14 @@ PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的
 接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
 
 验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。本地实现待C正式评审，不能据此视为完整NFR通过。
+
+
+### Story 2.6：容量调整B侧本地准备
+
+负责人从创建结果选中已发布活动，可读取独立容量快照并调整。服务器仅允许当前本社团负责人、社团启用、已发布且锁后未截止；手动关闭后可以合法调额但不递补、不重开。核心字段保持锁定。
+
+`GET/PATCH /api/manager/events/{eventId}/capacity`；PATCH仅接受capacity正整数及If-Match，沿用Session/CSRF。当前没有C生产协作适配器：页面明示未就绪，占额/剩余为“未取得”，接口拒绝所有容量写入（409 REGISTRATION_CAPACITY_NOT_READY）。本地测试适配器不会进入生产环境。
+
+隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
+
+本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器、2.5、PR26后续同步及C正式评审仍待完成，不宣称完整Story2.6已完成。

@@ -48,7 +48,7 @@ development_status:
   2-3-管理员审核通过或驳回活动: backlog
   2-4-学生浏览和搜索已发布活动: backlog
   2-5-学生查看活动详情与权威状态: backlog
-  2-6-负责人按规则修改已发布活动与容量: backlog
+  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧本地准备；真实C集成及2.5依赖仍待完成
   2-7-负责人手动关闭本社团活动报名: backlog
   2-8-管理员填写原因下架已发布活动: backlog
   epic-2-retrospective: optional
@@ -398,17 +398,17 @@ story_metadata:
     - 2-2-负责人修改本社团待审核活动
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # 容量关闭/截止资格已确认；不关闭项目全部Q-06
     blocking_items:
-    - 'Q-06'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: local-preparation-verified-c-integration-pending
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-capacity-preparation.md
+      - docs/verification/event-capacity-preparation.json
       reviews: []
       fix_verification: []
   2-7-负责人手动关闭本社团活动报名:

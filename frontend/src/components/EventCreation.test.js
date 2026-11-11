@@ -120,3 +120,14 @@ test('editor saved result updates parent list and selected detail',async()=>{
  const editor=w.get('[aria-label="编辑待审核活动"]');await editor.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises();await editor.get('[name="title"]').setValue(after.title)
  await editor.get('form').trigger('submit');await flushPromises();expect(w.get('li button').text()).toContain(after.title);expect(w.get('[aria-label="活动结果"] h3').text()).toBe(after.title);expect(w.get('[aria-label="活动结果"]').text()).toContain('容量：5');w.unmount()
 })
+
+
+test('published capacity save updates selected detail and list through parent without core edits', async () => {
+ const published={...event,lifecycle:'PUBLISHED',registrationClosed:false,editToken:'"one"'}
+ const saved={...published,capacity:5,editToken:'"two"'}
+ const snapshot=e=>({event:e,registrationCapacityReady:true,occupied:2,remaining:e.capacity-2,adjustable:true})
+ const request=vi.fn(async(url,options)=>options?.method==='PATCH'?snapshot(saved):url.endsWith('/capacity')?snapshot(published):url.endsWith('/events')?[published]:published)
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.findAll('li button')[0].trigger('click');await flushPromises()
+ const section=w.get('[aria-label="容量调整"]');await section.get('input').setValue('5');await section.get('form').trigger('submit');await section.findAll('button').find(b=>b.text().includes('确认保存容量')).trigger('click');await flushPromises()
+ expect(w.get('article').text()).toContain('容量：5');expect(w.get('article').text()).toContain('容量已保存');expect(request.mock.calls.filter(([,o])=>o?.method==='PUT')).toHaveLength(0);w.unmount()
+})

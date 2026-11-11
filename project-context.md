@@ -128,3 +128,12 @@ Story 2.1 由 B 负责实现、C 负责评审。PR [#20](https://github.com/8398
 C 最终复核确认三个并发场景的等待连接、持锁连接、目标表和 PRIMARY 主键锁依赖证据准确；活动创建专项 17/17、环境恢复 26/26 通过。此前实施验证还记录隔离 MySQL 17/17、真实 Session/CSRF HTTP 47/47、普通后端 134 通过和 56 项环境条件跳过，以及已验证的前端 39/39 和生产构建。最终评审未重新运行 HTTP、前端或完整后端回归，跳过项不计为通过。详细记录见 `docs/verification/event-creation-checks.md`。
 
 PR #20 未升级长期日常开发数据库；Story 2.1 完成不等于所有成员本机数据库均已应用 V6，也不代表完整报名链路或项目级 NFR 已完成。
+
+
+## Story 2.6 B侧本地准备（2026-11-11）
+
+按用户批准的独立spec实现负责人容量GET/PATCH `/api/manager/events/{eventId}/capacity`，本轮仍为in-progress。请求仅capacity和If-Match，响应含活动快照、registrationCapacityReady、occupied/remaining及adjustable；缺少唯一协作适配器时人数为null、所有写入409 REGISTRATION_CAPACITY_NOT_READY。当前没有C生产适配器，不能把测试SQL夹具当成C真实联调。
+
+沿用A身份/CSRF、活动→用户/归属→社团锁、实际非只读READ_COMMITTED连接和UTC毫秒；归属先于停用反馈，仅PUBLISHED且now<deadline、社团启用才可调额。容量为正INT且不低于锁内真实占额（含PROMOTED）；关闭后可调额但不递补、不重开，开放扩容才调用候选同事务协作端口。候选occupied/promoteWaitlisted签名仍待C核对；未改变原报名生产逻辑、旧迁移、日常数据库、2.4/2.5或PR26审核代码。
+
+接口本地候选契约、真实执行证据及缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)。本轮未推送/创建PR，不宣称C已评审、真实C集成或完整Story2.6完成。

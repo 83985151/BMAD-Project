@@ -43,6 +43,24 @@ public class EventCreationRepository {
             LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC), eventId);
         if (changed != 1) throw new IllegalStateException("Locked event disappeared");
     }
+    /** Capacity collaboration must use the event datasource's actual owning transaction. */
+    public void requireCapacityTransaction() {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+            || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(jdbc.getDataSource())
+            || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+            || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("容量操作须加入非只读READ_COMMITTED活动数据源事务");
+        jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Void>) connection -> {
+            if (connection.getAutoCommit() || connection.getTransactionIsolation() != java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("容量连接未加入要求的事务");
+            return null;
+        });
+    }
+    public void updateCapacity(long eventId, int capacity) {
+        if (jdbc.update("UPDATE club_event SET capacity=? WHERE event_id=?", capacity, eventId) != 1)
+            throw new IllegalStateException("Locked event disappeared");
+    }
     public Optional<Event> find(long eventId, long clubId) {
         return jdbc.query(SELECT + " WHERE event_id=? AND club_id=?", this::map, eventId, clubId).stream().findFirst();
     }
