@@ -28,6 +28,8 @@ class PendingEventEditMvcTest {
     @MockitoBean ClubService clubs;
     @MockitoBean EventCreationRepository events;
     @MockitoBean BusinessTime time;
+    @MockitoBean EventReviewService reviewer;
+    @MockitoBean RejectedEventResubmitService resubmitter;
     AuthenticatedUser manager() { return new AuthenticatedUser(7,"manager","",UserRole.CLUB_MANAGER,AccountStatus.ACTIVE); }
     EventCreationRepository.Event event(String lifecycle, String title, String content) {
         return new EventCreationRepository.Event(11,9,title,content,"L",Instant.parse("2030-01-03T00:00:00Z"),Instant.parse("2030-01-02T00:00:00Z"),3,Instant.parse("2030-01-01T00:00:00Z"),lifecycle,false,null);

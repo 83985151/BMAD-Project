@@ -8,13 +8,13 @@ async function fill(w) {
  for(const [field,value] of Object.entries({title:' 活动 ',content:'内容',location:' 地点 ',capacity:'3',deadline:'2030-01-02T08:00:00',startsAt:'2030-01-03T08:00:00'})) await w.get(`[name="${field}"]`).setValue(value)
 }
 test('submits only allowed fields, displays pending, refreshes and re-reads exact string ID',async()=>{
- const request=vi.fn(async(url,options)=>options?.method?event:url.endsWith(event.eventId)?event:[event])
+ const request=vi.fn(async(url,options)=>options?.method?event:url.endsWith('/review-result')?{event,latestOutcome:null}:[event])
  const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
  const body=JSON.parse(request.mock.calls.find(([,o])=>o?.method)[1].body)
  expect(Object.keys(body).sort()).toEqual(['capacity','content','deadline','location','startsAt','title']);expect(body.title).toBe('活动');expect(body.capacity).toBe(3)
  expect(w.text()).toContain('已提交，状态：待审核');expect(w.get('article').text()).toContain(event.eventId)
  expect(w.get('article').find('script').exists()).toBe(false)
- await w.findAll('li button')[0].trigger('click');await flushPromises();expect(request).toHaveBeenLastCalledWith('/api/manager/events/'+event.eventId)
+ await w.findAll('li button')[0].trigger('click');await flushPromises();expect(request).toHaveBeenLastCalledWith('/api/manager/events/'+event.eventId+'/review-result')
  w.unmount();const refreshed=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();expect(refreshed.text()).toContain(event.eventId)
 })
 test('invalid fields stop POST and Unicode character limits permit emoji',async()=>{
@@ -52,10 +52,10 @@ const deferred = () => { let resolve, reject; const promise = new Promise((yes, 
 const button = (w, text) => w.findAll('button').find(b => b.text().includes(text))
 test('superseded detail responses cannot replace latest selection', async () => {
  const one = deferred(), two = deferred(), second = {...event,eventId:'2',title:'第二项'}
- const request = vi.fn(url => url.endsWith('/events') ? Promise.resolve([event,second]) : url.endsWith('/2') ? two.promise : one.promise)
+ const request = vi.fn(url => url.endsWith('/events') ? Promise.resolve([event,second]) : url.endsWith('/2/review-result') ? two.promise : one.promise)
  const w = mount(EventCreation,{props:{userId:'7',request}}); await flushPromises()
  await w.findAll('li button')[0].trigger('click'); await w.findAll('li button')[1].trigger('click')
- two.resolve(second); await flushPromises(); one.resolve(event); await flushPromises()
+ two.resolve({event:second,latestOutcome:null}); await flushPromises(); one.resolve({event,latestOutcome:null}); await flushPromises()
  expect(w.get('article').text()).toContain('第二项'); expect(w.get('article').text()).not.toContain(event.eventId)
 })
 test.each(['failure','changed'])('reload %s clears former club results and ignores pending former detail',async mode=>{
@@ -64,7 +64,7 @@ test.each(['failure','changed'])('reload %s clears former club results and ignor
  const w = mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.find('li button').trigger('click')
  await button(w,'检查／刷新').trigger('click');expect(w.findAll('li')).toHaveLength(0)
  if(mode==='failure')reload.reject(new Error('归属已失效'));else reload.resolve([{...event,eventId:'2',clubId:'other',title:'新社团'}])
- await flushPromises();detail.resolve(event);await flushPromises()
+ await flushPromises();detail.resolve({event,latestOutcome:null});await flushPromises()
  expect(w.find('article').exists()).toBe(false);expect(w.text()).not.toContain(event.eventId)
 })
 test('pre-submission list response cannot authorize a later unknown result',async()=>{
@@ -103,7 +103,7 @@ test('links field errors to inputs and focuses the first invalid input',async()=
 test.each(['UTC','America/Los_Angeles'])('Beijing payload and visible time remain fixed under device TZ %s',async tz=>{
  const previous=process.env.TZ;process.env.TZ=tz
  try{
-  const request=vi.fn(async(url,o)=>o?.method?event:url.endsWith(event.eventId)?event:[event]);const w=mount(EventCreation,{props:{userId:'7',request}})
+  const request=vi.fn(async(url,o)=>o?.method?event:url.endsWith('/review-result')?{event,latestOutcome:null}:[event]);const w=mount(EventCreation,{props:{userId:'7',request}})
   await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
   const sent=JSON.parse(request.mock.calls.find(([,o])=>o?.method)[1].body)
   expect(sent.deadline).toBe('2030-01-02T00:00:00.000Z');expect(sent.startsAt).toBe('2030-01-03T00:00:00.000Z')
@@ -115,7 +115,7 @@ test.each(['UTC','America/Los_Angeles'])('Beijing payload and visible time remai
 test('editor saved result updates parent list and selected detail',async()=>{
  const before={eventId:'11',clubId:'9',title:'原活动标题',content:'正文',location:'地点',capacity:3,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',createdAt:'2030-01-01T00:00:00Z',lifecycle:'PENDING_REVIEW',editToken:'"old"'}
  const after={...before,title:'保存后的新标题',capacity:5,editToken:'"new"'}
- const request=vi.fn(async(url,o)=>o?.method==='PUT'?after:url.endsWith('/events')?[before]:before)
+ const request=vi.fn(async(url,o)=>o?.method==='PUT'?after:url.endsWith('/events')?[before]:url.endsWith('/review-result')?{event:before,latestOutcome:null}:before)
  const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.get('li button').trigger('click');await flushPromises()
  const editor=w.get('[aria-label="编辑待审核活动"]');await editor.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises();await editor.get('[name="title"]').setValue(after.title)
  await editor.get('form').trigger('submit');await flushPromises();expect(w.get('li button').text()).toContain(after.title);expect(w.get('[aria-label="活动结果"] h3').text()).toBe(after.title);expect(w.get('[aria-label="活动结果"]').text()).toContain('容量：5');w.unmount()
@@ -126,8 +126,24 @@ test('published capacity save updates selected detail and list through parent wi
  const published={...event,lifecycle:'PUBLISHED',registrationClosed:false,editToken:'"one"'}
  const saved={...published,capacity:5,editToken:'"two"'}
  const snapshot=e=>({event:e,registrationCapacityReady:true,occupied:2,remaining:e.capacity-2,adjustable:true})
- const request=vi.fn(async(url,options)=>options?.method==='PATCH'?snapshot(saved):url.endsWith('/capacity')?snapshot(published):url.endsWith('/events')?[published]:published)
+ const request=vi.fn(async(url,options)=>options?.method==='PATCH'?snapshot(saved):url.endsWith('/capacity')?snapshot(published):url.endsWith('/events')?[published]:url.endsWith('/review-result')?{event:published,latestOutcome:{action:'APPROVE',opinion:'审核意见保留'}}:published)
  const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.findAll('li button')[0].trigger('click');await flushPromises()
- const section=w.get('[aria-label="容量调整"]');await section.get('input').setValue('5');await section.get('form').trigger('submit');await section.findAll('button').find(b=>b.text().includes('确认保存容量')).trigger('click');await flushPromises()
- expect(w.get('article').text()).toContain('容量：5');expect(w.get('article').text()).toContain('容量已保存');expect(request.mock.calls.filter(([,o])=>o?.method==='PUT')).toHaveLength(0);w.unmount()
+ expect(w.get('article').text()).toContain('审核意见保留');const section=w.get('[aria-label="容量调整"]');await section.get('input').setValue('5');await section.get('form').trigger('submit');await section.findAll('button').find(b=>b.text().includes('确认保存容量')).trigger('click');await flushPromises()
+ expect(w.get('article').text()).toContain('容量：5');expect(w.get('article').text()).toContain('容量已保存');expect(w.get('article').text()).toContain('审核意见保留');expect(request.mock.calls.filter(([,o])=>o?.method==='PUT')).toHaveLength(0);w.unmount()
+})
+
+test.each(['success','unknown'])('rejected selection shows latest opinion and %s resubmit updates same ID only after acknowledgement',async mode=>{
+ const rejected={...event,lifecycle:'REJECTED',editToken:'"edit"'};const pending={...rejected,title:'重提标题',lifecycle:'PENDING_REVIEW'};let posted=false
+ const request=vi.fn(async(url,o)=>{
+  if(o?.method==='POST'){posted=true;if(mode==='unknown')throw new Error('offline');return pending}
+  if(url.endsWith('/events'))return [rejected]
+  return {event:posted?pending:rejected,latestOutcome:{action:'REJECT',opinion:'最新驳回意见'},reviewToken:'"review"'}
+ })
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.get('li button').trigger('click');await flushPromises();expect(w.text()).toContain('最新驳回意见')
+ const panel=()=>w.get('[aria-label="修改驳回活动并重新提交"]');await button(w,'修改驳回活动并重新提交').trigger('click');await flushPromises();await panel().get('[name="title"]').setValue('重提标题');await panel().get('form').trigger('submit');await flushPromises()
+ if(mode==='unknown'){
+  await button(w,'核实最新活动').trigger('click');await flushPromises();expect(panel().get('[name="title"]').element.value).toBe('重提标题');expect(w.get('[aria-label="活动结果"] h3').text()).toBe(rejected.title);expect(sessionStorage.getItem('rejected-event-resubmit:7:'+event.eventId)).toBe('unknown')
+  await button(w,'已核实，结束编辑').trigger('click');await flushPromises();expect(sessionStorage.getItem('rejected-event-resubmit:7:'+event.eventId)).toBeNull()
+ }
+ expect(w.get('li button').text()).toContain('重提标题');expect(w.get('[aria-label="活动结果"] h3').text()).toBe('重提标题');expect(w.get('[aria-label="活动结果"]').text()).toContain(event.eventId);expect(w.find('[aria-label="修改驳回活动并重新提交"]').exists()).toBe(false);w.unmount()
 })

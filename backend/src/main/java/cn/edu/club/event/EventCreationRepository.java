@@ -33,6 +33,9 @@ public class EventCreationRepository {
         }, key);
         return key.getKey().longValue();
     }
+    public List<Event> pendingQueue(long afterId) {
+        return jdbc.query(SELECT + " WHERE lifecycle='PENDING_REVIEW' AND event_id>? ORDER BY event_id LIMIT 100", this::map, afterId);
+    }
     public Optional<Event> lock(long eventId) {
         return jdbc.query(SELECT + " WHERE event_id=? FOR UPDATE", this::map, eventId).stream().findFirst();
     }

@@ -1,0 +1,108 @@
+{
+  "preparedDate": "2026-11-10",
+  "branch": "docs/C-pr20-reproduction",
+  "base": "6f856491d8cc50a61c272a2ee73ccaf948c3708e",
+  "hashBasis": "最终Git暂存blob原始字节，不含blob头；manifest不含自身",
+  "reviewedCommits": [
+    "f47ec583059a6a2d991bf33d1494d0762757b236",
+    "3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8"
+  ],
+  "testsRerunDuringPreparation": false,
+  "files": [
+    {
+      "file": "docs/verification/C-pr20-reproduction.md",
+      "sha256": "d4aaba411bf594ef20f1433842cdadbe85cd8175dfcb81d1704f78eb2d514cb0",
+      "bytes": 3298
+    },
+    {
+      "file": "docs/verification/C-pr20-review/environment-output.txt",
+      "sha256": "64bfae6c99df0a42d7538d73fdcc4c3f5f41e5c27c9e93a8c3ac88f2ec371286",
+      "bytes": 100
+    },
+    {
+      "file": "docs/verification/C-pr20-review/frontend-build-output.txt",
+      "sha256": "69731e15151119dd332fbe30b05bfb9c1b876ad07f9c4ac02b274a62ad0f643a",
+      "bytes": 389
+    },
+    {
+      "file": "docs/verification/C-pr20-review/frontend-test-output.txt",
+      "sha256": "1a6700723bc06991c5e4434e17390db898948d3525c1eaabbddbfbb22383f974",
+      "bytes": 517
+    },
+    {
+      "file": "docs/verification/C-pr20-review/http-build-output.txt",
+      "sha256": "0585ae2b0c6183a61684dbe96180e31bafd145531afef58b9d09a3375c99393d",
+      "bytes": 1923
+    },
+    {
+      "file": "docs/verification/C-pr20-review/http-console.txt",
+      "sha256": "1f12c57c4ede3b508830410fcb8b8c18f6d559842e8db4c007e5abee844849f4",
+      "bytes": 1773
+    },
+    {
+      "file": "docs/verification/C-pr20-review/http-summary.json",
+      "sha256": "cd502244f4f897f30fcf9478f9ad585d9b0bdfb471897ba06d6239f5115c556c",
+      "bytes": 12777
+    },
+    {
+      "file": "docs/verification/C-pr20-review/independent-summary.json",
+      "sha256": "58f8b0719ff779ddce356b9d936263c4f876a04cd568024ec1d9aaf977aae4d1",
+      "bytes": 16456
+    },
+    {
+      "file": "docs/verification/C-pr20-review/mysql-console.txt",
+      "sha256": "de2f5f0bdb3803426edadb7417e562b59bf42cb59f2db1fd34c483d1fc9713b8",
+      "bytes": 9513
+    },
+    {
+      "file": "docs/verification/C-pr20-review/mysql-maven-output.txt",
+      "sha256": "8b7599a84dc50e9830ef4382f96ae0b726c232b63445bb761ac7ee644c17b463",
+      "bytes": 9422
+    },
+    {
+      "file": "docs/verification/C-pr20-review/mysql-summary.json",
+      "sha256": "97df9ce5472e7bb76394a9ddc199ed65ac49791b78c1d6e11869236ad5825a85",
+      "bytes": 791
+    },
+    {
+      "file": "docs/verification/C-pr20-review/npm-ci-output.txt",
+      "sha256": "7207234ddc14d7e04bdfe2dd74d567c4240e5329db6ba2a62e6dc57deabf1745",
+      "bytes": 448
+    },
+    {
+      "file": "docs/verification/C-pr20-review/review.md",
+      "sha256": "1aa971e9057f92bc60d3bb15c3f9538fda771e244bb97256c49feae10da94ab9",
+      "bytes": 7340
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/environment-output.txt",
+      "sha256": "64bfae6c99df0a42d7538d73fdcc4c3f5f41e5c27c9e93a8c3ac88f2ec371286",
+      "bytes": 100
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/independent-summary.json",
+      "sha256": "df690223ac13bdd3f0adea0aba3ed065215e5a33585823d0351f70e29aa5861f",
+      "bytes": 14915
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/maven-output.txt",
+      "sha256": "36b2babc63e490c488affdbd8e9984c6dd60ec455ecfa09e262a99e8c0042127",
+      "bytes": 11045
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/mysql-console.txt",
+      "sha256": "c842ea65e82c78ebc2cf09aeb458997357e9a34821c30e9997ece54e81340b58",
+      "bytes": 11138
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/mysql-summary.json",
+      "sha256": "07f8a3c9668aa664959064c278c6e52130a4821a661ad482f1ffaa0dedb6ca39",
+      "bytes": 2764
+    },
+    {
+      "file": "docs/verification/C-pr20-lock-fix/review.md",
+      "sha256": "36e03055dc8419570358588a5efb58dbc2f0308dcdc43c7353e9367d14ad49b5",
+      "bytes": 4503
+    }
+  ]
+}
