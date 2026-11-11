@@ -1,6 +1,6 @@
 # 社团活动报名与名额管理系统 · 基础工程
 
-当前已合并 Story 1.1 登录功能、Story 1.2 身份与权限基础设施，以及 Story 1.4 管理员账号状态管理。Story 1.4 已通过 [PR #18](https://github.com/83985151/BMAD-Project/pull/18) 于 2026-11-10 合并到 main（B 已提交 APPROVED；merge commit `d5cef34433deb34f61e0c7a88986976c1a495355`）。Story 2.1 活动创建已通过 [PR #20](https://github.com/83985151/BMAD-Project/pull/20) 合并到 main，仍按 sprint-status.yaml 跟踪评审状态。工程同时保留 MySQL/Flyway 基线、21 个故事和项目规则。
+当前已合并 Story 1.1 登录功能、Story 1.2 身份与权限基础设施、Story 1.4 管理员账号状态管理，以及 Story 2.1 负责人创建活动。Story 1.4 已通过 [PR #18](https://github.com/83985151/BMAD-Project/pull/18) 于 2026-11-10 合并（B 已 APPROVED）；Story 2.1 已通过 [PR #20](https://github.com/83985151/BMAD-Project/pull/20) 于 2026-11-10 合并（C 已 APPROVED，merge commit `e87aa68d974adb3c25a679ce277376adcf45eaa0`），当前状态为 done。工程同时保留 MySQL/Flyway 基线、21 个故事和项目规则。
 
 ## 从这里找文件
 
@@ -167,7 +167,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3 已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 2.1 活动创建已通过 PR #20 合并到 main，当前仍按 sprint-status.yaml 保持 review，不标记为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
+A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3 已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -185,7 +185,7 @@ PR #6/#7/#8合并后，B接续提供 `EventRegistrationAccess.lockForRegistratio
 ./scripts/Test-EventLock.ps1 -MySqlHome '本机MySQL8.4程序目录'
 ```
 
-此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；活动创建、完整社团归属、真实报名和完整NFR仍未完成。
+此命令使用全新隔离数据库验证真实迁移/行锁/回滚，并回归C的判断策略；不重置开发库。普通构建没有显式测试环境时会跳过MySQL测试，不能算数据库通过。正式开发库需运行本分支后端/初始化工具才执行V3；Story 2.1 活动创建功能已通过 PR #20 合并，长期开发库是否已应用 V6 仍需按本机迁移状态核对；完整社团归属、真实报名和完整NFR仍未完成。
 
 
 ## Story 1.3：社团管理（B）
@@ -214,7 +214,7 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 本轮28项HTTP检查通过，包含社团停用后账号、活动、报名及历史保留；证据见 `docs/verification/club-management-http-checks.json`。前端20项交互/身份测试全部通过，生产构建通过。完整活动、报名功能及NFR不在本故事验收范围，C正式评审仍待。
 
 
-## 负责人创建活动（Story 2.1，本地待评审）
+## 负责人创建活动（Story 2.1，已合并）
 
 我（B）增加负责人创建入口及 `POST /api/manager/events`、`GET /api/manager/events` 和
 `GET /api/manager/events/{eventId}`。身份沿用真实 Session，写入须带 CSRF；当前社团每次从数据库读取，
@@ -233,7 +233,7 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 界面只把内容作为文本显示，不执行其中的HTML。
 
 V6仅追加当前故事字段，已有最小活动行的未知字段保留NULL，不补造历史或自动发布。
-V1–V5不变；本分支依赖PR #15，不能提前独立合并。本轮不升级日常开发数据库。
+V1–V5保持不变；PR #15 已先行合并，Story 2.1 随 PR #20 合并到 main。PR #20 未升级长期日常开发数据库，成员本机需按实际迁移状态确认是否已应用 V6。
 
 隔离验证（PowerShell；MySQLHome指向已有MySQL 8.4二进制目录）：
 
@@ -248,7 +248,7 @@ mvn.cmd --batch-mode --no-transfer-progress -gs tools/maven-central-settings.xml
 两者仅停止本脚本创建的进程，脱敏结果在各自忽略目录的summary JSON中。
 前端在依赖齐全时运行 `npm test` 和 `npm run build`；锁文件不需改变。
 实际结果与已修复的验证问题见 [活动创建验证记录](docs/verification/event-creation-checks.md)。
-尚待C正式评审及A/C对新增限制的核对，不把本地验证记为团队批准或done。
+C 已于 2026-11-10 对最终提交 3ecc88a 提交 APPROVED，PR #20 随后合并到 main。C 最终复核活动创建专项 17/17、环境恢复 26/26 通过；HTTP、前端和完整后端回归未在该次最终复核中重跑，不据此宣称项目级 NFR 全部完成。
 
 
 ### 活动创建评审修复接续
@@ -282,10 +282,10 @@ mvn.cmd --batch-mode --no-transfer-progress -gs tools/maven-central-settings.xml
 
 C报告曾在其Windows中文路径遇到MySQL初始化和Vitest加载问题，使用实际ASCII独立副本后通过。若遇相同错误，可在不覆盖原项目的前提下使用ASCII路径独立副本复现；不据此断言所有电脑均有该问题，不删除原数据库或凭据。C独立材料见[PR17](https://github.com/83985151/BMAD-Project/pull/17)，不覆盖B的历史报告。
 
-本分支已同步合并PR14/PR16后的main，保留BR-09和社团/活动状态约定；Story1.3仍待C复核，不标done。上述范围仅指PR15；当前活动创建分支在其上增加Story2.1与V6，仍依赖PR15先合并。
+历史记录（2026-11-10）：当时PR15分支已同步包含PR14/PR16后的main，保留BR-09和社团/活动状态约定；Story1.3仍待C复核。Story2.1活动创建随后通过PR20合并，当前状态以本节最终合并记录及sprint-status.yaml为准。
 
 
-### Story2.1 同步准备
+### Story 2.1 最终评审与合并（2026-11-11同步）
 
-已合入PR15修复55a1d7d及其main同步内容，活动创建脚本同样保留null/空串/已有环境值；四份脚本恢复检查26项通过。同步后数据库专项17项、真实HTTP47项通过；普通回归134通过、56跳过。前端未改，本轮未重跑。
-PR15等待负责人执行合并；Story2.1仍仅在本地准备，若先建草稿PR，以PR15分支为基线可避免重复审阅其代码，之后再切换到main。正式合并仍须等待PR15及C对本故事的评审。
+PR15修复55a1d7d及其main同步内容已进入main。Story2.1最终由PR20合并；C在最终提交3ecc88a上提交APPROVED，独立复核活动创建专项17/17和环境恢复26/26通过。PR20合并提交为e87aa68d974adb3c25a679ce277376adcf45eaa0。
+PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的最终评审明确接受精确锁等待证据；合并前未重跑的 HTTP、前端和完整后端回归不被描述为本轮新执行。
