@@ -44,7 +44,7 @@ development_status:
 
   epic-2: in-progress
   2-1-负责人创建活动并提交待审核: done
-  2-2-负责人修改本社团待审核活动: backlog
+  2-2-负责人修改本社团待审核活动: review
   2-3-管理员审核通过或驳回活动: backlog
   2-4-学生浏览和搜索已发布活动: backlog
   2-5-学生查看活动详情与权威状态: backlog

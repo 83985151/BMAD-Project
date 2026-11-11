@@ -10,25 +10,33 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/manager/events")
 public class ManagerEventController {
     private final EventCreationService events;
-    public ManagerEventController(EventCreationService events) { this.events = events; }
+    private final PendingEventEditService editor;
+    public ManagerEventController(EventCreationService events, PendingEventEditService editor) { this.events = events; this.editor = editor; }
     public record EventView(String eventId, String clubId, String title, String content, String location,
                             Instant startsAt, Instant deadline, int capacity, Instant createdAt,
-                            String lifecycle, boolean registrationClosed, String publicCancellationReason) {
+                            String lifecycle, boolean registrationClosed, String publicCancellationReason, String editToken) {
         static EventView from(EventCreationRepository.Event event) {
             return new EventView(Long.toString(event.eventId()), Long.toString(event.clubId()), event.title(), event.content(),
                 event.location(), event.startsAt(), event.deadline(), event.capacity(), event.createdAt(),
-                event.lifecycle(), event.registrationClosed(), event.publicCancellationReason());
+                event.lifecycle(), event.registrationClosed(), event.publicCancellationReason(), PendingEventEditService.editToken(event));
         }
     }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public EventView create(@RequestBody JsonNode body) { return EventView.from(events.create(body)); }
     @GetMapping public List<EventView> list() { return events.list().stream().map(EventView::from).toList(); }
     @GetMapping("/{eventId}") public EventView read(@PathVariable("eventId") String eventId) {
+        return EventView.from(events.read(parseId(eventId)));
+    }
+    @PutMapping("/{eventId}") public EventView edit(@PathVariable("eventId") String eventId,
+            @RequestHeader(value = "If-Match", required = false) String ifMatch, @RequestBody JsonNode body) {
+        return EventView.from(editor.edit(parseId(eventId), body, ifMatch));
+    }
+    private static long parseId(String eventId) {
         long id;
         try {
             if (!eventId.matches("[1-9][0-9]*")) throw new NumberFormatException();
             id = Long.parseLong(eventId);
         } catch (NumberFormatException failure) { throw new cn.edu.club.security.ResourceNotFoundException(); }
-        return EventView.from(events.read(id));
+        return id;
     }
 }

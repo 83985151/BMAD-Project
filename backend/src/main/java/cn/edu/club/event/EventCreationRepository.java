@@ -33,6 +33,16 @@ public class EventCreationRepository {
         }, key);
         return key.getKey().longValue();
     }
+    public Optional<Event> lock(long eventId) {
+        return jdbc.query(SELECT + " WHERE event_id=? FOR UPDATE", this::map, eventId).stream().findFirst();
+    }
+    public void update(long eventId, EventCreationInput input) {
+        int changed = jdbc.update("UPDATE club_event SET title=?,content=?,location=?,capacity=?,deadline=?,starts_at=? WHERE event_id=?",
+            input.title(), input.content(), input.location(), input.capacity(),
+            LocalDateTime.ofInstant(input.deadline(), ZoneOffset.UTC),
+            LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC), eventId);
+        if (changed != 1) throw new IllegalStateException("Locked event disappeared");
+    }
     public Optional<Event> find(long eventId, long clubId) {
         return jdbc.query(SELECT + " WHERE event_id=? AND club_id=?", this::map, eventId, clubId).stream().findFirst();
     }

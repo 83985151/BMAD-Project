@@ -91,10 +91,11 @@ try {
   $mavenArgs = @('--batch-mode','--no-transfer-progress','-gs',$settings,'-s',$settings)
   if($MavenRepository) { $mavenArgs += "-Dmaven.repo.local=$MavenRepository" }
   if($Offline) { $mavenArgs += '-o' }
-  $mavenArgs += @('-Dtest=EventCreation*Test','test')
+  $mavenArgs += @('-Dtest=EventCreation*Test,PendingEventEdit*Test','test')
   # 只清理本次必查测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
   $expectedSuites = @{
-    'cn.edu.club.event.EventCreationMySqlTest' = 9
+    'cn.edu.club.event.EventCreationMySqlTest' = 17
+    'cn.edu.club.event.PendingEventEditMvcTest' = 7
     'cn.edu.club.event.EventCreationMvcTest' = 5
     'cn.edu.club.event.EventCreationInputTest' = 3
   }
@@ -130,9 +131,9 @@ try {
     }
   }
   $evidenceLines = @(Select-String -LiteralPath (Join-Path $runRoot 'maven.log') -Pattern '^EVENT_CREATION_LOCK_WAIT_EVIDENCE=' | ForEach-Object Line)
-  if($evidenceLines.Count -ne 3) { throw '必须存在三个并发场景的精确锁等待观测记录' }
+  if($evidenceLines.Count -ne 9) { throw '必须存在九个并发场景的精确锁等待观测记录' }
   $lockWaitEvidence = @($evidenceLines | ForEach-Object { ($_ -replace '^EVENT_CREATION_LOCK_WAIT_EVIDENCE=','') | ConvertFrom-Json })
-  $expectedWaits = @{ 'disable-before-create'='club'; 'reassign-before-create'='app_user'; 'create-before-disable'='club' }
+  $expectedWaits = @{ 'disable-before-create'='club'; 'reassign-before-create'='app_user'; 'create-before-disable'='club'; 'review-sql-before-edit'='club_event'; 'edit-before-review-sql'='club_event'; 'disable-before-edit'='club'; 'reassign-before-edit'='app_user'; 'edit-before-edit'='club_event'; 'deadline-during-edit-wait'='club' }
   foreach($scenario in $expectedWaits.Keys) {
     $matching = @($lockWaitEvidence | Where-Object scenario -eq $scenario)
     if($matching.Count -ne 1) { throw "本次等待记录缺失或重复：$scenario" }
@@ -147,7 +148,7 @@ try {
        $row.confirmed_before_owner_commit -ne $true -or $row.waiter_incomplete_when_observed -ne $true -or
        $row.mismatched_connection_and_key_rejected -ne $true) { throw "精确锁等待证据与本次场景不匹配：$scenario" }
   }
-  [pscustomobject]@{ date=(Get-Date -Format o); scope='V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证'; mysqlVersion=$version.Out.Trim(); lockWaitEvidence=$lockWaitEvidence; suites=$summaries; productionMigrationExecuted=$false } |
+  [pscustomobject]@{ date=(Get-Date -Format o); scope='Story2.1/2.2 V1-V6、UTC毫秒、编辑/审核SQL夹具/归属/停用并发与回滚；HTTP独立验证'; mysqlVersion=$version.Out.Trim(); lockWaitEvidence=$lockWaitEvidence; suites=$summaries; productionMigrationExecuted=$false } |
     ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $runRoot 'summary.json') -Encoding utf8
   Write-Host "验证完成，隔离证据：$runRoot"
 } finally {

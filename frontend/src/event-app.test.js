@@ -32,3 +32,20 @@ test('App forwards POST fieldErrors to adjacent accessible feedback, preserves i
  expect(w.get('#'+input.attributes('aria-describedby')).text()).toBe('后端地点专属错误');expect(writes).toBe(1)
  expect(sessionStorage.getItem('event-creation-submission:7')).toBeNull()
 })
+
+test.each([200,401,403])('App forwards If-Match with current CSRF for PUT %s and never replays',async status=>{
+ const event={eventId:'11',clubId:'9',title:'活动',content:'正文',location:'地点',capacity:1,deadline:'2030-01-02T00:00:00.123Z',startsAt:'2030-01-03T00:00:00.456Z',lifecycle:'PENDING_REVIEW',editToken:'"fingerprint"'}
+ let expired=false,writes=0
+ vi.stubGlobal('fetch',vi.fn(async(url,options={})=>{
+  if(url==='/api/auth/csrf')return response(200,{token:'current-token'})
+  if(url==='/api/auth/me')return response(expired?401:200,{userId:'7',username:'manager',role:'CLUB_MANAGER'})
+  if(options.method==='PUT'){writes++;expect(options.headers['If-Match']).toBe(event.editToken);expect(options.headers['X-CSRF-TOKEN']).toBe('current-token');expired=status!==200;return response(status,event)}
+  return response(200,url.endsWith('/events')?[event]:event)
+ }))
+ const w=mount(App);await flushPromises();await w.get('li button').trigger('click');await flushPromises()
+ await w.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises()
+ await w.findAll('form')[1].trigger('submit');await flushPromises();expect(writes).toBe(1)
+ if(status!==200){expect(w.find('[aria-label="编辑待审核活动"]').exists()).toBe(false);expect(w.text()).toContain('登录')}
+ else expect(w.text()).toContain('修改已保存')
+ w.unmount()
+})
