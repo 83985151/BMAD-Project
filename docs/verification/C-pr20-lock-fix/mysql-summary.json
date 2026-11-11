@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-10T23:43:36.6872657+08:00",
+  "scope": "V1-V6活动创建、UTC毫秒、归属/停用并发与回滚；HTTP独立验证",
+  "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "lockWaitEvidence": [
+    {
+      "waiting_connection": 78,
+      "blocking_connection": 77,
+      "object_schema": "b_club_management_91776ccf279c",
+      "object_name": "club",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "6",
+      "blocking_record_key": "6",
+      "waiting_mode": "S,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "disable-before-create",
+      "expected_key": 6,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 90,
+      "blocking_connection": 89,
+      "object_schema": "b_club_management_91776ccf279c",
+      "object_name": "club",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "7",
+      "blocking_record_key": "7",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "S,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "create-before-disable",
+      "expected_key": 7,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 104,
+      "blocking_connection": 103,
+      "object_schema": "b_club_management_91776ccf279c",
+      "object_name": "app_user",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "6",
+      "blocking_record_key": "6",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "reassign-before-create",
+      "expected_key": 6,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    }
+  ],
+  "suites": [
+    {
+      "suite": "cn.edu.club.event.EventCreationMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationInputTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCreationMvcTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "productionMigrationExecuted": false
+}
