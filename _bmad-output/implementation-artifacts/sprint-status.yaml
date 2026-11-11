@@ -311,9 +311,11 @@ story_metadata:
     depends_on:
     - 2-1-负责人创建活动并提交待审核
     - 2-2-负责人修改本社团待审核活动
-    open_questions: []
+    open_questions:
+    - 'Q-06'
     blocking_items: []
     readiness: done
+    readiness_note: "本故事审核/驳回/重提范围已通过C正式评审并合并；Q-06其他生命周期边界不阻塞本故事已交付范围"
     evidence:
       commits:
       - "d3ea7a240047cf1259ba09f360f1e9265017e286 (PR #26 final reviewed commit)"
