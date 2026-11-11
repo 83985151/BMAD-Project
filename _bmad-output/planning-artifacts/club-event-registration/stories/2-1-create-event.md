@@ -2,7 +2,7 @@
 story_id: '2.1'
 epic: 2
 title: 负责人创建活动并提交待审核
-status: review
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,9 +13,9 @@ priority_confirmed: false
 depends_on: ['1.2', '1.3']
 requirements: ['FR-003', 'NFR-004', 'NFR-005']
 architecture: ['ADR-001', 'ADR-002', 'ADR-004', 'ADR-005']
-open_questions: ['Q-06', 'Q-11']
+open_questions: []
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-11-10
+updated: 2026-11-11
 ---
 # Story 2.1: 负责人创建活动并提交待审核
 
@@ -31,7 +31,7 @@ So that 活动信息经校验后进入统一发布流程。
 
 ## 前置依赖与准备条件
 
-依赖故事：1.2、1.3。需澄清问题：Q-06、Q-11；仅阻塞对应未定验收，不把建议写成已确认规则。
+依赖故事：1.2、1.3，均已具备并合入 main。Q-11 按已确认社团管理契约执行；Q-06 剩余生命周期问题不阻塞本故事已交付的创建范围，继续由受影响的后续故事处理。
 
 
 ## 已确认规则与剩余准备
@@ -88,7 +88,7 @@ Controller 接入、Service 校验、Repository 持久化；不信任客户端�
 
 ## 交付与评审要求
 
-- 状态为 draft：本次用户确认的是规划结构，不表示代码完成、测试通过或 A/C 已评审。存在未定规则时不能标为 ready-for-dev。
+- 本故事最初处于规划草案阶段；当前实现状态以文件头部和 sprint-status.yaml 的 done 为准。PR #20 已合并且 C 已正式 APPROVED，具体证据见下方最终记录。
 - 交付本功能页面、后端、必要迁移及自动化测试；只新增本故事需要的数据结构。页面加载、空结果、失败和成功反馈必须可区分。
 - 同步 README 中受影响的启动、初始化、测试说明。记录真实命令、环境、输入、结果及修复后复测，不预填成功证据。
 - 作者按分工修复评审问题：A 的代码由 B 评审，B 的由 C 评审。测试夹具和服务边界测试不能冒充真实报名模块集成证据。
@@ -119,3 +119,14 @@ V6保留旧行未知字段NULL，不修改V1–V5、不伪造历史、不自动�
 同时覆盖极端时间范围异常400、偏移/小数时间精确落库及Unicode上限真实往返；HTTP脚本强制构建并记录来源哈希，
 专项报告只清理/汇总自身三个套件。原先16/29/43及普通回归结果保留为修复前记录，新增针对性复测见验证文档末尾。
 本轮不重跑完整回归、不将原计数冒充修复后全量结果；C正式评审、A/C限制核对和PR15合并依赖仍保留。
+
+
+## 2026-11-11 最终评审与合并记录
+
+**Story 2.1 已完成（done）。** B 负责实现，C 负责正式评审。PR [#20](https://github.com/83985151/BMAD-Project/pull/20) 于 2026-11-10 合并到 main，合并提交为 `e87aa68d974adb3c25a679ce277376adcf45eaa0`。
+
+C 对最终提交 `3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8` 提交了 `APPROVED`。C 确认三个并发场景均精确匹配等待连接、持锁连接、目标表和 PRIMARY 主键锁依赖；最终独立复测活动创建专项 17/17、环境恢复 26/26，均通过，0 失败、0 错误、0 跳过。
+
+PR #20 的实施证据还记录了真实 Session/CSRF HTTP、隔离 MySQL、后端及前端验证范围，详见 `docs/verification/event-creation-checks.md`。最终评审未重跑 HTTP、前端或完整后端回归，因此不将本故事完成等同于项目级 NFR 全部验收。PR20 未升级长期日常开发数据库；本地是否已应用 V6 需按各成员自己的数据库状态确认。
+
+本节最终记录 supersede 本文件前文在 PR #20 最终评审前写下的“待 C 评审”“保持 review”等阶段性描述；那些段落仅保留历史过程。
