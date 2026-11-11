@@ -1,7 +1,7 @@
 ---
 title: 社团活动系统项目实现规则
 status: adopted
-updated: 2026-11-10
+updated: 2026-11-11
 repository: https://github.com/83985151/BMAD-Project
 repository_access: local-clone-verified
 scope: 项目实现规则、已合并能力与当前开发状态
@@ -10,7 +10,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 
 ## 1. 状态与来源
 
-本实现规则由用户于 2026-10-30 批准采用，适用于本仓库的持续开发。已确认业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准；产品需求、架构、史诗和故事以 `_bmad-output/planning-artifacts/club-event-registration/` 下的对应文件为准；故事实施状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为唯一实时来源。当前 main 已合并 PR #13（Story 1.2 身份与权限基础设施）、PR #14（Q-12 / BR-09 账号状态与会话撤销规则）、PR #16（报名接入的活动状态映射）和 PR #18（Story 1.4 管理员账号状态管理）。PR #18 于 2026-11-10 合并，merge commit 为 `d5cef34433deb34f61e0c7a88986976c1a495355`，B 已完成最终 APPROVED 评审。本文件反映当前 main 的实际状态。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
+本实现规则由用户于 2026-10-30 批准采用，适用于本仓库的持续开发。已确认业务规则以 `_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md` 为准；产品需求、架构、史诗和故事以 `_bmad-output/planning-artifacts/club-event-registration/` 下的对应文件为准；故事实施状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为唯一实时来源。当前 main 已合并 PR #13（Story 1.2 身份与权限基础设施）、PR #14（Q-12 / BR-09 账号状态与会话撤销规则）、PR #16（报名接入的活动状态映射）和 PR #18（Story 1.4 管理员账号状态管理）。PR #18 于 2026-11-10 合并，merge commit 为 `d5cef34433deb34f61e0c7a88986976c1a495355`，B 已完成最终 APPROVED 评审。Story 2.1 活动创建已通过 PR #20 合并到 main（C APPROVED；merge commit `e87aa68d974adb3c25a679ce277376adcf45eaa0`），并在 sprint-status.yaml 标记为 done。本文件反映当前 main 的实际状态。既有 GIT_WORKFLOW.md、BMAD 配置及三份需求原文保留。
 
 ## 2. 已批准的基础工程选型
 
@@ -84,7 +84,7 @@ MySQL 8.4.13 独立开发实例、实际连接和 Flyway 基线迁移已验证�
 
 当前测试证据仅覆盖工程层。开始业务测试前，C需明确独立测试数据库、测试数据准备/清理、并发请求同步与时间边界控制；这些未确定细节留在实施准备报告中，不声称已经采用或执行。已确认的六项业务规则无需重问。
 
-冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`，计划与准备检查放在规划目录。该状态文件创建时的“21个故事全部 backlog”仅是历史初始基线，不是当前状态。截至 2026-11-11，Story 1.1、Story 1.2 和 Story 1.4 已完成；Story 1.4 经 PR #18 合并且 B 已 APPROVED；其他故事以状态文件中的当前记录为准。持续更新、多次 Git 提交和评审证据只能随真实开发形成，不补造历史或把未完成故事标记为 done。
+冲刺跟踪入口为 `_bmad-output/implementation-artifacts/sprint-status.yaml`，计划与准备检查放在规划目录。该状态文件创建时的“21个故事全部 backlog”仅是历史初始基线，不是当前状态。截至 2026-11-11，Story 1.1、Story 1.2、Story 1.4 和 Story 2.1 已完成；Story 1.4 经 PR #18 合并且 B 已 APPROVED，Story 2.1 经 PR #20 合并且 C 已 APPROVED；其他故事以状态文件中的当前记录为准。持续更新、多次 Git 提交和评审证据只能随真实开发形成，不补造历史或把未完成故事标记为 done。
 
 两个冲刺建议及阻塞项推进方式见 `_bmad-output/planning-artifacts/club-event-registration/sprint-plan.md`。状态文件由已安装BMAD6.12.4生成，负责人/优先级/工期仍需团队逐项核对，不用初始跟踪文件替代持续更新与真实多次提交。
 
@@ -119,3 +119,12 @@ EventRegistrationAccess只加入调用方非只读READ_COMMITTED事务；同时�
 
 
 Q-11来源补记：PR #11 中 A 已明确社团软停用规则，C 随后核对 B 的 0b3875f82045cb8af918e4fa5a2d05bd05658e0d 并同意文档合并。因此旧章节的 Q-11 待确认描述仅作历史记录；以生命周期接入说明的确认溯源及报名契约末尾补充为准。Q-12 已由 PR #14 / BR-09 关闭；Q-06 尚有剩余生命周期问题需要继续处理。
+
+
+## Story 2.1 活动创建（2026-11-11状态同步）
+
+Story 2.1 由 B 负责实现、C 负责评审。PR [#20](https://github.com/83985151/BMAD-Project/pull/20) 于 2026-11-10 合并到 main，C 对最终提交 `3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8` 提交 `APPROVED`；合并提交为 `e87aa68d974adb3c25a679ce277376adcf45eaa0`。因此该故事当前状态为 done，不再是 review。
+
+C 最终复核确认三个并发场景的等待连接、持锁连接、目标表和 PRIMARY 主键锁依赖证据准确；活动创建专项 17/17、环境恢复 26/26 通过。此前实施验证还记录隔离 MySQL 17/17、真实 Session/CSRF HTTP 47/47、普通后端 134 通过和 56 项环境条件跳过，以及已验证的前端 39/39 和生产构建。最终评审未重新运行 HTTP、前端或完整后端回归，跳过项不计为通过。详细记录见 `docs/verification/event-creation-checks.md`。
+
+PR #20 未升级长期日常开发数据库；Story 2.1 完成不等于所有成员本机数据库均已应用 V6，也不代表完整报名链路或项目级 NFR 已完成。
