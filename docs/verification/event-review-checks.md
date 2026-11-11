@@ -79,7 +79,7 @@ MVC顺序验证原先把最终重读也算到首次锁，调整为只验证真�
 
 ## 待评审及边界
 
-C正式评审尚未发生，故事保持review。PR23后续修订仍须同步；迁移仅在隔离实例执行。
+本地交付时C正式评审尚未发生，故事保持review；后续PR23同步及C评审见末节。迁移仅在隔离实例执行。
 不承诺性能/NFR、全部历史MySQL套件或学生公开发现/报名端到端已经验收；未修改报名核心代码。
 无草稿、发布后普通编辑、自动发布或取消恢复；Q-06其余生命周期规则继续保留。
 
@@ -100,3 +100,20 @@ C正式评审尚未发生，故事保持review。PR23后续修订仍须同步；
 新增真实MySQL用例验证101条申请游标分页、队列复合索引，以及持有活动写锁时队列仍能完成普通读取。负责人页面测试实际选择驳回活动、显示意见并重提，验证同一ID的列表/详情；未知结果必须明确结束核实后才更新父页面并清除恢复标记。
 
 最终证据目录：`.local/event-review-tests/e48e93e2a5f2/`、`.local/event-review-http-tests/e8f5027913e64534a3f5f4e825acb531/`、`.local/event-creation-tests/072a1635084c/`；普通后端`.local/event-review-final-reviewed-backend.log`。前端工作区`work/event-review-frontend/event-review-final-tests.json`、`event-review-final-timezone.json`、`event-review-final-build.log`。同名JSON保留内审前历史结果及最终结果；工作副本哈希不作Git blob清单。V1–V6与锁文件未改，日常数据库未迁移。
+
+## 2026-11-11 PR26：C评审后的并发测试补充
+
+C已独立复现0ce0349，审核20、真实HTTP99、前端103及构建通过，未发现确定功能失败；提交Comment并要求补充重提并发，尚未Approve。此前“C尚未评审”是本地交付时状态，以本节为准。
+
+本次只修改测试、验证器和证据，不改业务代码、迁移或前端：
+
+1. **重提与旧审核争锁，两种顺序均测。** 使用真实服务及同一活动行锁；旧审核先持锁的场景，在测试仓储取得真实FOR UPDATE锁后暂停，再启动重提，确认其被同一主键阻塞。旧审核冲突回滚后重提成功；重提先持锁时，旧审核等待后返回PendingEventConflict（既有MVC映射为409）。同内容重提仍不恢复旧审核token。
+2. **同一个重提token并发。** 两个请求提交不同标题，首个持锁、另一个确认进入同活动主键锁等待后再放锁；恰一重提成功，另一个冲突，整条活动记录等于成功者，失败者不能夹带覆盖字段。
+3. **历史完整且不重复。** 两类场景均核对原驳回历史逐字段不变、数量仍为1；旧token再次重试仍不增加记录。随后只用新快照完成一次合法审核，历史才增至2，原记录保留。
+
+复测命令：`./scripts/Test-EventReview.ps1 -MySqlHome '<MySQL8.4.13程序目录>' -Offline`。
+结果：22项通过（MVC8、仓储2、真实MySQL12），0失败/错误/跳过；精确锁等待8条，新增resubmit-before-old-review、old-review-before-resubmit、resubmit-before-resubmit三条。全部匹配双方连接、活动表、PRIMARY、目标键及WAITING/GRANTED后才放锁。
+
+本轮证据：`.local/event-review-tests/1c53c8dadf3d/summary.json`及同目录maven.log；控制台原始输出`.local/pr26-resubmit-concurrency.log`。脱敏结果及测试文件工作副本哈希追加至同名JSON。此前20项/5条为历史结果，不冒称当时已覆盖本次新增场景。
+
+HTTP、前端、完整后端本轮未重跑，旧结果保留原范围；后端生产源码已逐项核对与既有HTTP清单一致。日常数据库未改；PR23已合并并同步。故事保持review，待C针对新增测试复核，不将Comment当Approve。

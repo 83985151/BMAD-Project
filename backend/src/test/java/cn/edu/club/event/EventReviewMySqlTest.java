@@ -34,13 +34,21 @@ class EventReviewMySqlTest {
         public ZoneId getZone(){return ZoneOffset.UTC;} public Clock withZone(ZoneId zone){return this;}
         public Instant instant(){probe.run();return value;}
     }
+    /** A test-only pause after the production SELECT FOR UPDATE has actually acquired its row. */
+    static class ProbeEventRepository extends EventCreationRepository {
+        volatile Runnable afterLock=()->{};
+        ProbeEventRepository(JdbcTemplate jdbc){super(jdbc);}
+        @Override public java.util.Optional<Event> lock(long id){
+            var event=super.lock(id);afterLock.run();return event;
+        }
+    }
     @Configuration @EnableTransactionManagement static class Config {
         @Bean DriverManagerDataSource dataSource(){return new DriverManagerDataSource(System.getenv("CLUB_MANAGEMENT_TEST_URL"),System.getenv("CLUB_MANAGEMENT_TEST_USER"),System.getenv("CLUB_MANAGEMENT_TEST_PASSWORD"));}
         @Bean JdbcTemplate jdbc(DriverManagerDataSource ds){return new JdbcTemplate(ds);}
         @Bean PlatformTransactionManager manager(DriverManagerDataSource ds){return new DataSourceTransactionManager(ds);}
         @Bean ClubRepository clubRepository(JdbcTemplate jdbc){return new ClubRepository(jdbc);}
         @Bean ClubService clubs(ClubRepository repository){return new ClubService(repository);}
-        @Bean EventCreationRepository eventRepository(JdbcTemplate jdbc){return new EventCreationRepository(jdbc);}
+        @Bean EventCreationRepository eventRepository(JdbcTemplate jdbc){return new ProbeEventRepository(jdbc);}
         @Bean CurrentUserProvider current(){return new CurrentUserProvider();}
         @Bean AccessAuthorizer access(CurrentUserProvider current){return new AccessAuthorizer(current);}
         @Bean ProbeClock clock(){return new ProbeClock();}
@@ -81,6 +89,7 @@ class EventReviewMySqlTest {
     }
     @AfterAll static void close(){if(context!=null)context.close();}
     @BeforeEach void reset(){
+        ((ProbeEventRepository)context.getBean(EventCreationRepository.class)).afterLock=()->{};
         clock.probe=()->{};clock.value=NOW;jdbc.update("DELETE FROM club_organizer");jdbc.update("DELETE FROM event_review_history");jdbc.update("DELETE FROM club_event");jdbc.update("DELETE FROM club");jdbc.update("DELETE FROM app_user");
         jdbc.update("INSERT INTO app_user(username,password_hash,role_code) VALUES ('manager',?,'CLUB_MANAGER')",HASH);
         userId=jdbc.queryForObject("SELECT user_id FROM app_user WHERE username='manager'",Long.class);
@@ -198,6 +207,72 @@ class EventReviewMySqlTest {
                 asAdmin(()->reviewer.review(event.eventId(),false,opinion("reject still allowed"),before.reviewToken()));clock.value=NOW;
             }finally{stop(pool);}
         }
+    }
+    @Test void resubmitAndOldReviewContendInBothLockOrdersWithoutDuplicateHistory() throws Exception {
+        for(boolean resubmitFirst:List.of(true,false)){
+            var event=asManager(()->events.create(valid()));var old=detail(event.eventId());
+            var rejected=asAdmin(()->reviewer.review(event.eventId(),false,opinion("original rejection"),old.reviewToken()));
+            var resubmitToken=asManager(()->reviewer.managerResult(event.eventId())).reviewToken();
+            var originalHistory=rejected.history();
+            var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+            var probe=(ProbeEventRepository)context.getBean(EventCreationRepository.class);
+            try {
+                if(resubmitFirst){
+                    var committed=asManager(()->tx.execute(status->{
+                        var result=resubmitter.resubmit(event.eventId(),valid(),resubmitToken);
+                        long owner=connectionId();
+                        pending[0]=submitWaiting(pool,connection,()->asAdmin(()->reviewer.review(event.eventId(),true,opinion("stale approval"),old.reviewToken())));
+                        confirmLockWait("resubmit-before-old-review",owner,connection,pending[0],"club_event",event.eventId());
+                        return result;
+                    }));
+                    assertEquals(event,committed,"同内容重提保留原ID、创建时间及六字段");
+                    assertInstanceOf(PendingEventConflict.class,assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS)).getCause());
+                } else {
+                    // Pause the real old-review call immediately after its repository acquires the event lock.
+                    probe.afterLock=()->{
+                        probe.afterLock=()->{};
+                        long owner=connectionId();
+                        pending[0]=submitWaiting(pool,connection,()->asManager(()->resubmitter.resubmit(event.eventId(),valid(),resubmitToken)));
+                        confirmLockWait("old-review-before-resubmit",owner,connection,pending[0],"club_event",event.eventId());
+                    };
+                    assertThrows(PendingEventConflict.class,()->asAdmin(()->reviewer.review(event.eventId(),true,opinion("stale approval"),old.reviewToken())));
+                    assertEquals(event,pending[0].get(10,TimeUnit.SECONDS),"旧审核冲突回滚释放锁后，重提成功");
+                }
+                var current=detail(event.eventId());
+                assertEquals(ManagerEventController.EventView.from(event),current.event());
+                assertEquals(originalHistory,current.history(),"冲突请求不能增加或覆盖原驳回历史");
+                assertEquals(1,count(event.eventId()));
+                assertNotEquals(old.reviewToken(),current.reviewToken(),"同内容重提不得恢复旧审核token");
+                var approved=asAdmin(()->reviewer.review(event.eventId(),true,opinion("fresh approval"),current.reviewToken()));
+                assertEquals("PUBLISHED",approved.event().lifecycle());
+                assertEquals(2,count(event.eventId()),"仅新的合法审核追加一条历史");
+                assertEquals(originalHistory.get(0),approved.history().get(0));
+            } finally {probe.afterLock=()->{};stop(pool);}
+        }
+    }
+    @Test void concurrentResubmitsWithSameTokenOnlyOneCommitsAndHistoryStaysUnique() throws Exception {
+        var event=asManager(()->events.create(valid()));
+        var rejected=asAdmin(()->reviewer.review(event.eventId(),false,opinion("fix"),detail(event.eventId()).reviewToken()));
+        String token=asManager(()->reviewer.managerResult(event.eventId())).reviewToken();
+        var pool=Executors.newSingleThreadExecutor();var connection=new CompletableFuture<Long>();Future<?>[] pending=new Future<?>[1];
+        try {
+            var winner=asManager(()->tx.execute(status->{
+                var result=resubmitter.resubmit(event.eventId(),valid().put("title","winner"),token);
+                long owner=connectionId();
+                pending[0]=submitWaiting(pool,connection,()->asManager(()->resubmitter.resubmit(event.eventId(),valid().put("title","loser"),token)));
+                confirmLockWait("resubmit-before-resubmit",owner,connection,pending[0],"club_event",event.eventId());
+                return result;
+            }));
+            assertInstanceOf(PendingEventConflict.class,assertThrows(ExecutionException.class,()->pending[0].get(10,TimeUnit.SECONDS)).getCause());
+            assertEquals(winner,context.getBean(EventCreationRepository.class).find(event.eventId(),clubId).orElseThrow(),"失败重提不能夹带覆盖任何字段");
+            assertEquals("PENDING_REVIEW",winner.lifecycle());assertEquals("winner",winner.title());
+            assertEquals(event.eventId(),winner.eventId());assertEquals(event.createdAt(),winner.createdAt());
+            assertEquals(1,count(event.eventId()));assertEquals(rejected.history(),detail(event.eventId()).history());
+            assertThrows(PendingEventConflict.class,()->asManager(()->resubmitter.resubmit(event.eventId(),valid(),token)));
+            assertEquals(1,count(event.eventId()),"旧token重试仍无新增审核历史");
+            var approved=asAdmin(()->reviewer.review(event.eventId(),true,opinion("approved after resubmit"),detail(event.eventId()).reviewToken()));
+            assertEquals(2,approved.history().size());assertEquals(rejected.history().get(0),approved.history().get(0));
+        } finally {stop(pool);}
     }
     @Test void pendingQueuePagesRemainStableAndReadDoesNotWaitForEventWriter() throws Exception {
         var ids=new java.util.ArrayList<Long>();

@@ -95,7 +95,7 @@ try {
   $mavenArgs += @('-Dtest=EventReview*Test','test')
   # 只清理本次必查测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
   $expectedSuites = @{
-    'cn.edu.club.event.EventReviewMySqlTest' = 10
+    'cn.edu.club.event.EventReviewMySqlTest' = 12
     'cn.edu.club.event.EventReviewMvcTest' = 8
     'cn.edu.club.event.EventReviewRepositoryTest' = 2
   }
@@ -131,9 +131,9 @@ try {
     }
   }
   $evidenceLines = @(Select-String -LiteralPath (Join-Path $runRoot 'maven.log') -Pattern '^EVENT_REVIEW_LOCK_WAIT_EVIDENCE=' | ForEach-Object Line)
-  if($evidenceLines.Count -ne 5) { throw '必须存在五个并发场景的精确锁等待观测记录' }
+  if($evidenceLines.Count -ne 8) { throw '必须存在八个并发场景的精确锁等待观测记录' }
   $lockWaitEvidence = @($evidenceLines | ForEach-Object { ($_ -replace '^EVENT_REVIEW_LOCK_WAIT_EVIDENCE=','') | ConvertFrom-Json })
-  $expectedWaits = @{ 'review-before-review'='club_event'; 'edit-before-review'='club_event'; 'review-before-edit'='club_event'; 'disable-before-review'='club'; 'deadline-before-review'='club' }
+  $expectedWaits = @{ 'review-before-review'='club_event'; 'edit-before-review'='club_event'; 'review-before-edit'='club_event'; 'disable-before-review'='club'; 'deadline-before-review'='club'; 'resubmit-before-old-review'='club_event'; 'old-review-before-resubmit'='club_event'; 'resubmit-before-resubmit'='club_event' }
   foreach($scenario in $expectedWaits.Keys) {
     $matching = @($lockWaitEvidence | Where-Object scenario -eq $scenario)
     if($matching.Count -ne 1) { throw "本次等待记录缺失或重复：$scenario" }
