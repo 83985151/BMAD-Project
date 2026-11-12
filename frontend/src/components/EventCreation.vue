@@ -1,5 +1,6 @@
 <script setup>
 import EventEditor from './EventEditor.vue'
+import EventCapacity from './EventCapacity.vue'
 import EventResubmit from './EventResubmit.vue'
 import { reactive, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true } })
@@ -97,6 +98,9 @@ function edited(event) {
   ++detailGeneration; ++listGeneration; loading.value = false
   selected.value = event; events.value = events.value.map(current => current.eventId === event.eventId ? event : current)
 }
+function capacityUpdated(event) {
+  edited({ ...selected.value, ...event })
+}
 function newActivity() {
   if (!checked.value) return
   Object.assign(form, empty()); errors.value = {}; unknown.value = false; checked.value = false
@@ -135,6 +139,7 @@ onBeforeUnmount(() => { active = false; ++listGeneration; ++detailGeneration; co
       <p style="white-space: pre-wrap">{{ selected.content }}</p>
       <p>地点：{{ selected.location }}；容量：{{ selected.capacity }}</p>
       <p>北京时间 — 截止：{{ beijingTime(selected.deadline) }}；开始：{{ beijingTime(selected.startsAt) }}；创建：{{ beijingTime(selected.createdAt) }}</p>
+      <EventCapacity :key="`capacity:${selected.eventId}`" :event="selected" :user-id="userId" :request="request" @saved="capacityUpdated" @verified="capacityUpdated" />
       <p v-if="selected.latestOutcome" style="white-space: pre-wrap">处理结果：{{ selected.latestOutcome.action }}；意见：{{ selected.latestOutcome.opinion }}</p>
       <EventResubmit v-if="selected.lifecycle === 'REJECTED'" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
       <EventEditor :key="selected.eventId" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />

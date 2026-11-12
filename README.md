@@ -324,7 +324,17 @@ npm.cmd test
 npm.cmd run build
 ```
 
-结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
+结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；PR26已于2026-11-11合并到main，合并提交a6365a2，Story2.3同步为done，不代表真实报名集成或完整NFR通过。
+
+### Story 2.6：容量调整B侧本地准备
+
+负责人从创建结果选中已发布活动，可读取独立容量快照并调整。服务器仅允许当前本社团负责人、社团启用、已发布且锁后未截止；手动关闭后可以合法调额但不递补、不重开。核心字段保持锁定。
+
+`GET/PATCH /api/manager/events/{eventId}/capacity`；PATCH仅接受capacity正整数及If-Match，沿用Session/CSRF。当前没有C生产协作适配器：页面明示未就绪，占额/剩余为“未取得”，接口拒绝所有容量写入（409 REGISTRATION_CAPACITY_NOT_READY）。本地测试适配器不会进入生产环境。
+
+隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
+
+本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器及C正式评审仍待完成；PR26、PR31和PR32已同步，不宣称完整Story2.6已完成。
 
 ### Story 2.5：学生查看活动详情与权威状态
 

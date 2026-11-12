@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-11-2026
+last_updated: 11-11-2026 20:41
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -48,7 +48,7 @@ development_status:
   2-3-管理员审核通过或驳回活动: done
   2-4-学生浏览和搜索已发布活动: in-progress
   2-5-学生查看活动详情与权威状态: review
-  2-6-负责人按规则修改已发布活动与容量: backlog
+  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
   2-7-负责人手动关闭本社团活动报名: backlog
   2-8-管理员填写原因下架已发布活动: backlog
   epic-2-retrospective: optional
@@ -390,17 +390,17 @@ story_metadata:
     - 2-2-负责人修改本社团待审核活动
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # 容量关闭/截止资格已确认；不关闭项目全部Q-06
     blocking_items:
-    - 'Q-06'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: b-preparation-awaiting-c-review-and-production-integration
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-capacity-preparation.md
+      - docs/verification/event-capacity-preparation.json
       reviews: []
       fix_verification: []
   2-7-负责人手动关闭本社团活动报名:
@@ -1176,4 +1176,18 @@ student_event_query_contract:
   branch: feat/A-student-event-detail
   implementation_started: true
   performance_executed: false
-  note: "2.4列表/搜索已实现但真实MySQL混合数据与P95仍待联合验收；2.5详情已进入开发并完成分支功能验证，性能尚未执行。"
+  note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
+
+event_capacity_pr_preparation:
+  updated: '2026-11-12'
+  owner: B
+  reviewer: C
+  branch: feat/B-capacity-adjustment
+  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
+  scope: B侧容量接口、页面、协作端口及测试准备，提交C交叉评审
+  full_story_status: in-progress
+  production_c_adapter_installed: false
+  production_registration_integration_verified: false
+  public_query_capacity_change_integration_verified: false
+  formal_c_review_approved: false
+  evidence: docs/verification/event-capacity-preparation.md
