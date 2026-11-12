@@ -47,7 +47,7 @@ development_status:
   2-2-负责人修改本社团待审核活动: review
   2-3-管理员审核通过或驳回活动: done
   2-4-学生浏览和搜索已发布活动: in-progress
-  2-5-学生查看活动详情与权威状态: backlog
+  2-5-学生查看活动详情与权威状态: review
   2-6-负责人按规则修改已发布活动与容量: backlog
   2-7-负责人手动关闭本社团活动报名: backlog
   2-8-管理员填写原因下架已发布活动: backlog
@@ -1169,11 +1169,11 @@ event_creation_pr20_merge:
 
 
 student_event_query_contract:
-  updated: 2026-11-11
+  updated: 2026-11-12
   owner: A
   reviewer: B
   document: docs/design/student-event-query-contract.md
-  branch: docs/A-story-24-25-contract-sync
-  implementation_started: false
+  branch: feat/A-student-event-detail
+  implementation_started: true
   performance_executed: false
-  note: "2.4/2.5接口契约已明确；故事保持backlog，准备度ready-for-dev。"
+  note: "2.4列表/搜索已实现但真实MySQL混合数据与P95仍待联合验收；2.5详情已进入开发并完成分支功能验证，性能尚未执行。"
