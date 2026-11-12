@@ -1,0 +1,52 @@
+{
+  "algorithm": "SHA-256",
+  "byteSource": "Git blob raw bytes; manifest excluded",
+  "testedCommit": "2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d",
+  "files": [
+    {
+      "path": "docs/verification/C-pr35-evidence.md",
+      "bytes": 1509,
+      "sha256": "3f1b16342e3666fcbee34ba18182db2465e9dbb79708ec4458ff29830147def6"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/frontend-build-output.txt",
+      "bytes": 392,
+      "sha256": "58227610d738d5ffa1906b2611693d3a1bc89e603b8331866833c5fbddc8ed5c"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/frontend-test-output.txt",
+      "bytes": 450,
+      "sha256": "a38838840c7ffb1986191b518ce4aeb19b7a8527c2ebc72df258ceee17ffb475"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/independent-summary.json",
+      "bytes": 29385,
+      "sha256": "d3cfd5920abddfec556fa1841190d1184d56c8a8772f3581b0a696fc6443527e"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/maven-output.txt",
+      "bytes": 15434,
+      "sha256": "296229f5d51bdf88efa3a6d769ac466ee5e314991a7fd59b9c7a95321b8b15fe"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/mysql-console.txt",
+      "bytes": 15537,
+      "sha256": "dd256a004cc309cbdeb64f9356a91ef8cb377c0c8d5d3dc97c800f01302e25ae"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/mysql-summary.json",
+      "bytes": 7317,
+      "sha256": "2e792630880ef78dab6883b2bb33c1a86dcd46879ad30ab465c86a344093a2fe"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/npm-ci-output.txt",
+      "bytes": 448,
+      "sha256": "1bfd0782793d26980480e7a3cb888e6c3568cb3524447318a52512b0971e9270"
+    },
+    {
+      "path": "docs/verification/C-pr35-review/review.md",
+      "bytes": 6178,
+      "sha256": "45da634f030e4a6e8c136b263b0826c0d9769a2184ac1f5316b0aee2e6744567"
+    }
+  ]
+}

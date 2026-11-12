@@ -70,3 +70,12 @@ C 目前只有真实首次报名内部服务，尚无学生取消/自动递补�
 本次原始证据位于独立工作区`.local/`：`event-registration-closure-tests/fa1e3d8a7538/{summary.json,maven.log}`、`closure-sync.log`、`frontend-sync.log`、`frontend-build-sync.log`、`backend-sync.log`、`environment-sync.log`。脚本仅在随机端口新建测试实例并关闭自建进程，没有更新日常库。源码SHA256与新结果追加至公开JSON的`pr32Sync`，原始历史记录保留，不冒充本次重跑。
 
 本次提交B侧关闭准备供C评审，完整Story2.7保持in-progress。首次报名与关闭的串行已用现有真实内部服务验证；学生取消/禁止递补、关闭后的A公开查询完整链路、真实Session HTTP、浏览器视觉和P95仍未验收。没有将mock或夹具计为这些链路通过。
+
+
+### 2026-11-13：PR34合并后解决PR35冲突
+
+PR34已合并至main 4791e6c。2.6与2.7基于共同旧主线并行修改活动管理页、App测试、环境恢复入口及进度文档，产生7处文本冲突，并非2.7新增对2.6的业务依赖。本次把该main合入2.7分支，保留容量与关闭两个组件/事件处理、两组App测试、两故事in-progress状态和双方文档。环境恢复同时验证容量/关闭脚本，共六份；2.8未带入。
+
+合并后实测：关闭22/22及10组精确锁等待（75c263a51e24）；容量23/23及8组精确锁等待（9af097f661f3）；前端163/163、生产构建通过；普通后端327项中194通过/133条件跳过，失败/错误0；环境恢复32/32。日志位于本工作区.local/pr35-main-sync/{closure,capacity,backend,environment}.log和.local-pr35-{frontend,build}.log。完整Story2.7仍in-progress，真实取消/递补、公开查询、Session HTTP和NFR边界未因解决冲突而宣称完成。
+
+C已批准旧head 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d；该批准不自动覆盖此次合并增量，需C复核新head。没有改旧迁移或日常数据库，未合并PR35到main。

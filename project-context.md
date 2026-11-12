@@ -129,6 +129,23 @@ C 最终复核确认三个并发场景的等待连接、持锁连接、目标表
 
 PR #20 未升级长期日常开发数据库；Story 2.1 完成不等于所有成员本机数据库均已应用 V6，也不代表完整报名链路或项目级 NFR 已完成。
 
+
+## Story 2.6 B侧本地准备（2026-11-11）
+
+按用户批准的独立spec实现负责人容量GET/PATCH `/api/manager/events/{eventId}/capacity`，本轮仍为in-progress。请求仅capacity和If-Match，响应含活动快照、registrationCapacityReady、occupied/remaining及adjustable；缺少唯一协作适配器时人数为null、所有写入409 REGISTRATION_CAPACITY_NOT_READY。当前没有C生产适配器，不能把测试SQL夹具当成C真实联调。
+
+沿用A身份/CSRF、活动→用户/归属→社团锁、实际非只读READ_COMMITTED连接和UTC毫秒；归属先于停用反馈，仅PUBLISHED且now<deadline、社团启用才可调额。容量为正INT且不低于锁内真实占额（含PROMOTED）；关闭后可调额但不递补、不重开，开放扩容才调用候选同事务协作端口。候选occupied/promoteWaitlisted签名仍待C核对；未改变原报名生产逻辑、旧迁移、日常数据库、2.4/2.5或PR26审核代码。
+
+接口本地候选契约、真实执行证据及缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)。本轮未推送/创建PR，不宣称C已评审、真实C集成或完整Story2.6完成。
+
+### PR26同步（2026-11-11）
+
+PR26审核/重提已合并至main a6365a2，当前容量功能分支已同步，Story2.3记录done、2.6仍in-progress。保留review-result及容量组件，容量快照更新不清除已显示审核意见。当前容量23/23、审核22/22、前端133/133及构建通过；普通后端174通过/118环境跳过；环境恢复29通过。无C生产适配器，未推送/PR，未更新日常库。
+
+### PR32同步及B侧准备评审（2026-11-12）
+
+用户已授权推送Story2.6并创建供C评审的PR，取代此前仅本地限制。容量分支已同步main 06c8943，包含PR29/31/32；A学生列表/详情实现已合入，真实容量变更后的查询联调仍待完成。本次容量23/23与8组精确等待、前端139/139及构建、普通后端184通过/121条件跳过、环境恢复29/29。无C生产容量适配器，真实递补/历史及C评审仍待；完整Story2.6维持in-progress，不夹带2.7/2.8、不改旧迁移或日常库。此前审核专项结果不算本次重跑。
+
 ## Story 2.7 B侧关闭准备提交评审（2026-11-12）
 
 用户已授权同步并提交Story2.7 PR，由B（谭园园）实现、C评审。独立分支feat/B-close-registration已合入main 06c8943（含PR29/31/32），不依赖或混入2.6/2.8实现。沿用Session/CSRF及负责人归属校验，仅在社团启用、PUBLISHED且锁后now<deadline时首次关闭；合法已关闭重复截止后仍只读成功，取消/未知状态拒绝，不能重开。活动→用户/归属→社团锁，仅更新关闭标识，保留数据和历史，无新迁移。

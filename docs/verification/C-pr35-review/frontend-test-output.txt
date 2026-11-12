@@ -1,0 +1,15 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/EventRegistrationClosure.test.js src/event-app.test.js
+
+
+ RUN  v4.0.18 F:/C-pr35-frontend-2cbfd69/frontend
+
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 212ms
+ ✓ src/event-app.test.js (9 tests) 379ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  23:08:53
+   Duration  1.98s (transform 568ms, setup 0ms, import 845ms, tests 591ms, environment 1.71s)
+

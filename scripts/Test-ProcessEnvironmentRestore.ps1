@@ -40,8 +40,8 @@ try {
     Restore-ProcessEnvironmentSnapshot -Snapshot $snapshot
     foreach ($name in $names[0..2]) { Assert-ExactState $name $snapshot[$name]; $checks++ }
   }
-  # 直接执行两份调用脚本的真实finally语句，注入清理进程失败；不启动数据库。
-  foreach ($scriptName in @('Test-ClubManagement.ps1', 'Test-ClubManagementHttp.ps1', 'Test-EventCreation.ps1', 'Test-EventCreationHttp.ps1', 'Test-EventRegistrationClosure.ps1')) {
+  # 直接执行验证脚本的真实finally语句，注入清理进程失败；不启动数据库。
+  foreach ($scriptName in @('Test-ClubManagement.ps1', 'Test-ClubManagementHttp.ps1', 'Test-EventCreation.ps1', 'Test-EventCreationHttp.ps1', 'Test-EventCapacity.ps1', 'Test-EventRegistrationClosure.ps1')) {
     $tokens=$null; $parseErrors=$null
     $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot $scriptName),[ref]$tokens,[ref]$parseErrors)
     if ($parseErrors.Count) { throw '验证脚本语法解析失败' }
@@ -68,5 +68,5 @@ try {
     if (-not $observed) { throw '未触发预期清理异常' }
     foreach ($name in $names[0..2]) { Assert-ExactState $name $snapshot[$name]; $checks++ }
   }
-  Write-Output ('进程环境恢复：' + $checks + '项检查通过，含五份验证脚本的真实finally清理异常路径。')
+  Write-Output ('进程环境恢复：' + $checks + '项检查通过，含六份验证脚本的真实finally清理异常路径。')
 } finally { Restore-ProcessEnvironmentSnapshot -Snapshot $entry }

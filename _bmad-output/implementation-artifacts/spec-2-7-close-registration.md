@@ -93,3 +93,12 @@ context: ['{project-root}/project-context.md', '{project-root}/_bmad-output/plan
 已合入origin/main 06c89434c58ef875a94649c9952c6b20123a517e（含PR29/31/32），README和deferred-work冲突保留双方内容。2.7仅依赖2.3/2.5，不依赖2.6；当前无容量/下架实现混入。A列表/详情已合入，不再称2.5尚未实现；关闭后的学生展示实际联调仍待验收。
 
 本次关闭22/22（MVC10、MySQL12）、10组精确锁等待；前端133/133及构建；普通后端304项中183通过、121条件跳过，失败/错误0；环境恢复29/29。旧迁移、C生产报名源码及A查询源码保持main原样；未操作日常库。真实取消/递补、公开查询链路、服务器Session HTTP、视觉和P95未验收，完整Story2.7保持in-progress。证据详见关闭验证记录及JSON的pr32Sync。
+
+
+### 2026-11-13：PR34合并后解决PR35冲突
+
+PR34已合并至main 4791e6c。2.6与2.7基于共同旧主线并行修改活动管理页、App测试、环境恢复入口及进度文档，产生7处文本冲突，并非2.7新增对2.6的业务依赖。本次把该main合入2.7分支，保留容量与关闭两个组件/事件处理、两组App测试、两故事in-progress状态和双方文档。环境恢复同时验证容量/关闭脚本，共六份；2.8未带入。
+
+合并后实测：关闭22/22及10组精确锁等待（75c263a51e24）；容量23/23及8组精确锁等待（9af097f661f3）；前端163/163、生产构建通过；普通后端327项中194通过/133条件跳过，失败/错误0；环境恢复32/32。日志位于本工作区.local/pr35-main-sync/{closure,capacity,backend,environment}.log和.local-pr35-{frontend,build}.log。完整Story2.7仍in-progress，真实取消/递补、公开查询、Session HTTP和NFR边界未因解决冲突而宣称完成。
+
+C已批准旧head 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d；该批准不自动覆盖此次合并增量，需C复核新head。没有改旧迁移或日常数据库，未合并PR35到main。
