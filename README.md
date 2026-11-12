@@ -325,3 +325,6 @@ npm.cmd run build
 ```
 
 结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
+### 首次报名 HTTP 切片
+
+首次报名及本人当前结果查询的接口、隔离验证命令与边界见[接入说明](docs/registration-http-first-integration.md)。该切片不代表完整Story 3.1完成。
