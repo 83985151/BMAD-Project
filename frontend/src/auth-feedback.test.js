@@ -40,6 +40,7 @@ describe('App session feedback', () => {
     vi.stubGlobal('fetch', vi.fn()
       .mockResolvedValueOnce(response(200, { token: 'csrf' }))
       .mockResolvedValueOnce(response(200, { userId: '7', username: 'old-user', role: 'STUDENT', accountStatus: 'ACTIVE' }))
+      .mockResolvedValueOnce(response(200, { items: [], page: 0, size: 20, totalElements: 0, totalPages: 0, evaluatedAt: '2030-01-01T00:00:00.000Z' }))
       .mockResolvedValueOnce(response(401)))
     const wrapper = mount(App)
     await flushPromises()
