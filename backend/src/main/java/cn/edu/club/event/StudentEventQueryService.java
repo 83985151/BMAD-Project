@@ -18,6 +18,9 @@ public class StudentEventQueryService {
     public record Item(String eventId,String title,String clubName,String startsAt,String location,String deadline,
                        String eventStatus,String registrationStatus) {}
     public record Page(List<Item> items,int page,int size,long totalElements,int totalPages,String evaluatedAt) {}
+    public record Detail(String eventId,String title,String content,String clubName,String startsAt,String location,
+                         String deadline,String eventStatus,int capacity,long occupiedCount,long remainingCapacity,
+                         String registrationStatus,String evaluatedAt) {}
     @Transactional(readOnly=true)
     public Page find(String keyword,String pageText,String sizeText) {
         access.requireRole(UserRole.STUDENT);
@@ -37,6 +40,15 @@ public class StudentEventQueryService {
         int pages=total==0?0:(int)Math.ceil((double)total/size);
         return new Page(items,page,size,total,pages,format(evaluatedAt));
     }
+    @Transactional(readOnly=true)
+    public Detail read(long eventId) {
+        access.requireRole(UserRole.STUDENT);
+        var row=repository.findDetail(eventId).orElseThrow(cn.edu.club.security.ResourceNotFoundException::new);
+        Instant evaluatedAt=time.now();
+        return new Detail(Long.toString(row.eventId()),row.title(),row.content(),row.clubName(),format(row.startsAt()),
+            row.location(),format(row.deadline()),"PUBLISHED",row.capacity(),row.occupied(),
+            Math.max(0L,(long)row.capacity()-row.occupied()),status(row.registrationClosed(),row.capacity(),row.occupied(),row.deadline(),evaluatedAt),format(evaluatedAt));
+    }
     private static int parse(String text,int fallback,String field,int min,int max,Map<String,String> errors) {
         if(text==null) return fallback;
         try { long value=Long.parseLong(text); if(value<min||value>max) throw new NumberFormatException(); return (int)value; }
@@ -45,9 +57,12 @@ public class StudentEventQueryService {
     private static String escape(String value){return value.replace("!","!!").replace("%","!%").replace("_","!_");}
     private static String format(Instant value){return new DateTimeFormatterBuilder().appendInstant(3).toFormatter().format(value);}
     private static String status(StudentEventQueryRepository.Row row,Instant now) {
-        if(!now.isBefore(row.deadline())) return "DEADLINE_REACHED";
-        if(row.registrationClosed()) return "MANUALLY_CLOSED";
-        if(row.occupied()>=row.capacity()) return "FULL";
+        return status(row.registrationClosed(),row.capacity(),row.occupied(),row.deadline(),now);
+    }
+    private static String status(boolean closed,int capacity,long occupied,Instant deadline,Instant now) {
+        if(!now.isBefore(deadline)) return "DEADLINE_REACHED";
+        if(closed) return "MANUALLY_CLOSED";
+        if(occupied>=capacity) return "FULL";
         return "OPEN";
     }
 }

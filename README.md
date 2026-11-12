@@ -325,3 +325,20 @@ npm.cmd run build
 ```
 
 结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
+
+### Story 2.5：学生查看活动详情与权威状态
+
+学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。
+
+详情中的有效占额仅统计 `EFFECTIVE` 和 `PROMOTED`，剩余名额由后端按 `max(0, capacity - occupiedCount)` 计算。状态优先级为已截止、手动关闭、满额、开放。停用社团已有的公开活动仍可查看。本故事没有新增迁移，也没有修改活动或报名写服务。
+
+复现命令（Maven 使用项目内指定配置）：
+
+```powershell
+C:\Users\lenovo\Documents\Codex\apache-maven-3.9.9\bin\mvn.cmd -gs tools\maven-central-settings.xml -s tools\maven-central-settings.xml -f backend\pom.xml test
+cd frontend
+npm.cmd test -- --run --maxWorkers=1
+npm.cmd run build
+```
+
+隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
