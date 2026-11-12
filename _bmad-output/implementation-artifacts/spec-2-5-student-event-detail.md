@@ -2,7 +2,7 @@
 title: 'Story 2.5 学生查看活动详情与权威状态'
 type: 'feature'
 created: '2026-11-12'
-status: 'review'
+status: 'in-review'
 route: 'dispatch'
 review_loop_iteration: 0
 baseline_commit: '0bfccab94520017c8dfafee48d3ed3bfe943545f'
@@ -82,11 +82,45 @@ context:
 ## Review Triage Log
 
 - 2026-11-12 三路独立复核：后端无发现；前端与验证复核提出稳定无障碍标题、上海时区评估时间、真实翻页导航测试、随机库脚本、超额剩余名额及文档状态问题，均已修正并针对性复测。
+- 2026-11-12 PR #32 复核修订：用户确认功能无阻塞，仅要求环境变量恢复。本轮工作流复核逐项判定如下：
+  - `false`：性能 AC 未执行与执行任务勾选不冲突；验证章节已明确性能待验收。
+  - `false`：规划故事文件不是实施状态的唯一来源，实际状态由 sprint status 与本规格记录。
+  - `low/patch`：契约仍写“待提交”，已改为 PR #32 等待 B 复核。
+  - `medium/patch`：摘要硬编码 MySQL 8.4，已改为执行 `SELECT VERSION()` 保存实际版本。
+  - `false`：MVC 已验证 HTTP/Security/序列化，隔离 MySQL 验证真实聚合；当前意图未要求把两者合成单一测试。
+  - `maybe-false/reject`：空白字段是否应等同不完整没有已确认规则，本次不扩大可见性定义。
+  - `defer`：逐个 NULL 字段的 MySQL 防回归覆盖属于后续测试增强，不是本次脚本恢复修订。
+  - `false`：生命周期列受数据库枚举约束，未知值无法作为兼容夹具写入。
+  - `false`：详情组件在当前父组件中按 `v-if` 创建，切换活动必须先返回列表，不会原地复用新 ID。
+  - `low/reject`：错误消息来自统一请求层，当前没有证明会泄露实现细节。
+  - `high/patch`：脚本覆盖后删除四个 `STUDENT_EVENT_*` 与 `MYSQL_PWD`，已改为保存并精确恢复 null、空串和已有值。
+  - `high/patch`：数据库删除异常可阻断变量恢复并掩盖原异常，已改为嵌套清理、始终恢复且优先保留原异常。
+  - `medium/defer`：缺少 title/location/startsAt 等独立 NULL 夹具，记录为后续测试增强，不混入本次脚本修订。
+  - `false`：列表无需完整 content，而详情契约明确要求 content；两者字段完整性不同不等于 PUBLISHED 可见性泄露。
+  - `false`：关于“列表与详情完全相同字段过滤”的声明并不存在，当前契约只要求共享生命周期、占额和状态口径。
+- 2026-11-12 PR #32 复核修订：用户确认功能无阻塞，仅要求环境变量恢复。本轮工作流复核逐项判定如下：
+  - `false`：性能 AC 未执行与执行任务勾选不冲突；验证章节已明确性能待验收。
+  - `false`：规划故事文件不是实施状态的唯一来源，实际状态由 sprint status 与本规格记录。
+  - `low/patch`：契约仍写“待提交”，已改为 PR #32 等待 B 复核。
+  - `medium/patch`：摘要硬编码 MySQL 8.4，已改为执行 `SELECT VERSION()` 保存实际版本。
+  - `false`：MVC 已验证 HTTP/Security/序列化，隔离 MySQL 验证真实聚合；当前意图未要求把两者合成单一测试。
+  - `maybe-false/reject`：空白字段是否应等同不完整没有已确认规则，本次不扩大可见性定义。
+  - `defer`：逐个 NULL 字段的 MySQL 防回归覆盖属于后续测试增强，不是本次脚本恢复修订。
+  - `false`：生命周期列受数据库枚举约束，未知值无法作为兼容夹具写入。
+  - `false`：详情组件在当前父组件中按 `v-if` 创建，切换活动必须先返回列表，不会原地复用新 ID。
+  - `low/reject`：错误消息来自统一请求层，当前没有证明会泄露实现细节。
+  - `high/patch`：脚本覆盖后删除四个 `STUDENT_EVENT_*` 与 `MYSQL_PWD`，已改为保存并精确恢复 null、空串和已有值。
+  - `high/patch`：数据库删除异常可阻断变量恢复并掩盖原异常，已改为嵌套清理、始终恢复且优先保留原异常。
+  - `medium/defer`：缺少 title/location/startsAt 等独立 NULL 夹具，记录为后续测试增强，不混入本次脚本修订。
+  - `false`：列表无需完整 content，而详情契约明确要求 content；两者字段完整性不同不等于 PUBLISHED 可见性泄露。
+  - `false`：关于“列表与详情完全相同字段过滤”的声明并不存在，当前契约只要求共享生命周期、占额和状态口径。
 
 ## Verification
 
 **Commands:**
 - `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-StudentEventQueryMySql.ps1` -- 创建并清理随机隔离库，执行真实 MySQL 功能测试并保存脱敏摘要；三组 HTTP 性能仍待联合验收。
+- `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-StudentEventQueryEnvironmentRestore.ps1` -- 真实成功路径与受控异常路径均恢复五个调用者环境变量。
+- `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/Test-StudentEventQueryEnvironmentRestore.ps1` -- 真实成功路径与受控异常路径均恢复五个调用者环境变量。
 - `C:\Users\lenovo\Documents\Codex\apache-maven-3.9.9\bin\mvn.cmd ... test` -- 后端完整回归和隔离 MySQL 测试通过。
 - `npm.cmd test -- --run --maxWorkers=1` -- 前端完整测试通过。
 - `npm.cmd run build` -- 前端生产构建成功。
@@ -94,3 +128,7 @@ context:
 **Observed results (2026-11-12):** 后端完整回归282项（失败0、错误0、跳过109）；Story 2.5 MVC 10/10；隔离 MySQL 3/3；前端完整109/109；生产构建成功。完整后端中的条件 MySQL 组默认跳过，Story 2.5 的3项另由隔离脚本显式启用并通过。性能验收未执行。
 
 **Delivery:** 提交 `8d74dd4` 已推送，PR #32 已创建并请求 B（Ran0615）评审；未合并。
+
+**PR #32 follow-up:** 环境恢复专项10/10通过；真实 MySQL 3/3随成功路径再次通过；P95未执行。
+
+**PR #32 follow-up:** 环境恢复专项10/10通过；真实 MySQL 3/3随成功路径再次通过；P95未执行。

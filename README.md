@@ -341,4 +341,4 @@ npm.cmd test -- --run --maxWorkers=1
 npm.cmd run build
 ```
 
-隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
+隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。

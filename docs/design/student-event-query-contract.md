@@ -155,4 +155,4 @@ stories: ['2.4', '2.5']
 
 A 新增学生查询 Controller、只读 Query Service、Repository/DTO 及前端列表和详情组件。建议接口入口为 `StudentEventController`，路径前缀 `/api/student/events`。查询层复用现有身份、安全和时间组件；不修改 `EventCreationService`、`EventReviewService`、`RegistrationWriteService` 的写入职责。B 按 A→B 分工评审，C 配合真实 MySQL 性能验收与 Epic 3 报名数据集成复测。
 
-本文件冻结的是本次只读接口及其响应。Story 2.5 当前分支已实现详情接口、页面、MVC 与隔离 MySQL 功能测试，待提交和 B 评审；约1000条数据下三组真实 HTTP P95 仍由 A、B、C 联合验收，且尚未执行，不得以构建或 PREPARE 结果替代。
+本文件冻结的是本次只读接口及其响应。Story 2.5 已在 PR #32 提交详情接口、页面、MVC 与隔离 MySQL 功能测试，当前等待 B 复核；约1000条数据下三组真实 HTTP P95 仍由 A、B、C 联合验收，且尚未执行，不得以构建或 PREPARE 结果替代。

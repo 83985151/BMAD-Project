@@ -13,6 +13,7 @@
 - Story 2.5 隔离 MySQL：`scripts/Test-StudentEventQueryMySql.ps1` 创建随机库、执行后在 `finally` 删除，3项通过，失败0、跳过0；使用 MySQL 8.4.13，覆盖真实占额集合、剩余名额、空报名、停用社团公开活动及隐藏资源直访。脱敏机器可读摘要保存在忽略目录 `.local/verification/story-2-5-mysql.json`。
 - 前端完整测试：10个测试文件、109项通过。
 - 前端生产构建：通过。
+- PR #32 评审修订：MySQL 脚本保存并恢复四个 `STUDENT_EVENT_*` 变量和 `MYSQL_PWD`；真实成功路径与受控异常路径共10项精确状态检查通过。摘要中的 MySQL 版本改为实际查询值，本机结果为8.4.13。
 
 前端首次全量运行因 Codex 桌面隔离临时目录的文件重命名权限失败，测试文件尚未加载。将 `TEMP/TMP` 指向项目忽略目录 `.local/task-temp` 后重新完整执行，109项通过；该首次环境失败没有计作测试通过。
 
