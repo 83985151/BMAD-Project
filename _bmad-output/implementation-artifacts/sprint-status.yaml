@@ -46,9 +46,9 @@ development_status:
   2-1-负责人创建活动并提交待审核: done
   2-2-负责人修改本社团待审核活动: review
   2-3-管理员审核通过或驳回活动: done
-  2-4-学生浏览和搜索已发布活动: backlog
-  2-5-学生查看活动详情与权威状态: backlog
-  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧本地准备；真实C集成及2.5依赖仍待完成
+  2-4-学生浏览和搜索已发布活动: in-progress
+  2-5-学生查看活动详情与权威状态: review
+  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
   2-7-负责人手动关闭本社团活动报名: backlog
   2-8-管理员填写原因下架已发布活动: backlog
   epic-2-retrospective: optional
@@ -303,7 +303,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-3-review-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 2026-11-11 用户确认 B 实施、C 评审
+    owner_confirmation: "B 已完成实现；PR #26 已由 C 在最终提交 d3ea7a2 上 APPROVED，并于 2026-11-11 合并"
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -314,21 +314,27 @@ story_metadata:
     open_questions:
     - 'Q-06'
     blocking_items: []
-    readiness: merged-pr26
+    readiness: done
+    readiness_note: "本故事审核/驳回/重提范围已通过C正式评审并合并；Q-06其他生命周期边界不阻塞本故事已交付范围"
     evidence:
-      commits: []
+      commits:
+      - "d3ea7a240047cf1259ba09f360f1e9265017e286 (PR #26 final reviewed commit)"
+      - "a6365a21541ce660843ebf32af1b92b79225ad91 (PR #26 merge commit)"
       tests:
-      - docs/verification/event-review-checks.md
-      - docs/verification/event-review-checks.json
-      reviews: []
-      fix_verification: []
+      - "docs/verification/event-review-checks.md"
+      - "docs/verification/event-review-checks.json"
+      - "PR #26 final review: 审核专项22项全部通过，0失败/错误/跳过；HTTP、前端和创建回归结果见PR正文，未将未重跑项记为本次通过"
+      reviews:
+      - "PR #26: C 提交 APPROVED，确认d3ea7a2最终提交可合并"
+      fix_verification:
+      - "C复核重提与旧审核双向争锁、同token并发重提，确认冲突结果、最终数据及审核历史不重复"
   2-4-学生浏览和搜索已发布活动:
     story_id: '2.4'
     title: 学生浏览和搜索已发布活动
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-4-browse-search-events.md
     proposed_sprint: 1
     proposed_owner: A
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: "A 已确认负责；B 按 A→B 分工评审（2026-11-11）"
     reviewer: B
     proposed_priority: P0
     priority_confirmed: false
@@ -336,16 +342,11 @@ story_metadata:
     depends_on:
     - 1-2-按角色与资源归属限制访问
     - 2-3-管理员审核通过或驳回活动
-    open_questions:
-    - 'Q-07'
-    - 'Q-08'
-    blocking_items:
-    - 'Q-07'
-    - 'Q-08'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    open_questions: []
+    blocking_items: []
+    readiness: ready-for-dev
+    contract: docs/design/student-event-query-contract.md
+    readiness_note: "列表/搜索接口契约、可见性、分页、状态和性能条件已明确；开发及测试尚未开始"
     evidence:
       commits: []
       tests: []
@@ -357,25 +358,18 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-5-event-details.md
     proposed_sprint: 1
     proposed_owner: A
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: "A 已确认负责；B 按 A→B 分工评审（2026-11-11）"
     reviewer: B
     proposed_priority: P0
     priority_confirmed: false
     estimate:
     depends_on:
     - 2-4-学生浏览和搜索已发布活动
-    open_questions:
-    - 'Q-06'
-    - 'Q-07'
-    - 'Q-08'
-    blocking_items:
-    - 'Q-06'
-    - 'Q-07'
-    - 'Q-08'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    open_questions: []
+    blocking_items: []
+    readiness: ready-for-dev
+    contract: docs/design/student-event-query-contract.md
+    readiness_note: "只读详情接口、人数口径和状态优先级已明确；Q-06其他生命周期边界不阻塞本故事范围；实际开发依赖2.4完成"
     evidence:
       commits: []
       tests: []
@@ -401,7 +395,7 @@ story_metadata:
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: local-preparation-verified-c-integration-pending
+    readiness: b-preparation-awaiting-c-review-and-production-integration
     evidence:
       commits: []
       tests:
@@ -785,7 +779,7 @@ blocking_items:
   evidence: []
 - id: Q-07
   title: 性能测量环境与方法
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - A
@@ -794,13 +788,16 @@ blocking_items:
   affected_stories:
   - '2.4'
   - '2.5'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
-  resolution_criteria: 固定机器、环境、采样、预热和P95测量方法；保留原始数据。
-  resolution:
-  evidence: []
+  resolve_by: 2026-11-11
+  resolution_criteria: 固定测试机、真实HTTP测量起止、串行采样和P95算法，保留原始数据。
+  resolution: "PR #28已合并；A于2026-11-11确认C在PR #28记录的Windows 11本机作为测试机，列表/搜索/详情各100次串行请求，计时从HTTP请求发起至完整响应接收，最近秩法计算P95。执行前重新记录实际运行版本和配置。性能实测尚未执行。"
+  evidence:
+  - "PR #28 merge commit adde37dc983035e087e132e279f8d01da7adf41f"
+  - "docs/testing/C-story-2-4-2-5-performance-draft.md"
+  - "docs/design/student-event-query-contract.md"
 - id: Q-08
   title: 性能测试数据与负载
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - A
@@ -809,10 +806,13 @@ blocking_items:
   affected_stories:
   - '2.4'
   - '2.5'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
-  resolution_criteria: 确定列表/详情的数据量和请求负载，并记录P95≤2秒的可重复执行方法。
-  resolution:
-  evidence: []
+  resolve_by: 2026-11-11
+  resolution_criteria: 固定列表/搜索/详情数据量、请求参数、样本数和P95阈值。
+  resolution: "约1000条活动，包含可见与不可见数据；列表page=0,size=20，搜索使用一个固定关键词，详情使用真实可见空报名活动；三个接口各100次串行请求，分别P95≤2秒。搜索纳入阈值；不增加并发、预热、重试或额外错误率门槛。"
+  evidence:
+  - "PR #28 merge commit adde37dc983035e087e132e279f8d01da7adf41f"
+  - "docs/testing/C-story-2-4-2-5-performance-draft.md"
+  - "docs/design/student-event-query-contract.md"
 - id: Q-10
   title: Excel生成库
   status: open
@@ -1166,3 +1166,28 @@ event_creation_pr20_merge:
     errors: 0
     skipped: 0
   scope_note: "Story 2.1按本故事创建范围完成；日常开发数据库未由PR20升级，完整报名流程及项目级NFR不因此宣称完成。"
+
+
+student_event_query_contract:
+  updated: 2026-11-12
+  owner: A
+  reviewer: B
+  document: docs/design/student-event-query-contract.md
+  branch: feat/A-student-event-detail
+  implementation_started: true
+  performance_executed: false
+  note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
+
+event_capacity_pr_preparation:
+  updated: '2026-11-12'
+  owner: B
+  reviewer: C
+  branch: feat/B-capacity-adjustment
+  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
+  scope: B侧容量接口、页面、协作端口及测试准备，提交C交叉评审
+  full_story_status: in-progress
+  production_c_adapter_installed: false
+  production_registration_integration_verified: false
+  public_query_capacity_change_integration_verified: false
+  formal_c_review_approved: false
+  evidence: docs/verification/event-capacity-preparation.md
