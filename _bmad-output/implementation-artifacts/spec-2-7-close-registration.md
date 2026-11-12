@@ -2,7 +2,7 @@
 title: 'Story 2.7 负责人关闭报名本地准备'
 type: 'feature'
 created: '2026-11-11'
-status: 'done'
+status: 'in-review'
 route: 'dispatch'
 baseline_commit: 'a6365a21541ce660843ebf32af1b92b79225ad91'
 review_loop_iteration: 0
@@ -56,6 +56,8 @@ context: ['{project-root}/project-context.md', '{project-root}/_bmad-output/plan
 
 ## Spec Change Log
 
+- 2026-11-12 用户授权检查2.7并在符合条件时推送、创建PR，取代最初仅本地限制；冻结块保留批准时历史。本实现不依赖或合入2.6，完整故事仍in-progress，B侧准备进入C交叉评审。
+
 ## Review Triage Log
 
 | 编号/来源 | 判定/处理 | 核查证据 |
@@ -85,3 +87,9 @@ context: ['{project-root}/project-context.md', '{project-root}/_bmad-output/plan
 ### 2026-11-11 最终本地准备验证
 
 本规格范围完成并经内部三层复核；关闭22/22、10条精确锁等待、Vue/App127/127和构建、普通后端173通过/118环境跳过、环境恢复29。证据见docs/verification/event-registration-closure.md及JSON。上下文精简维护已单列deferred-work。完整Story2.7保持in-progress，C/2.5/真实取消递补及HTTP视觉NFR未验收，未推送/PR。
+
+### 2026-11-12：同步PR32后提交C评审
+
+已合入origin/main 06c89434c58ef875a94649c9952c6b20123a517e（含PR29/31/32），README和deferred-work冲突保留双方内容。2.7仅依赖2.3/2.5，不依赖2.6；当前无容量/下架实现混入。A列表/详情已合入，不再称2.5尚未实现；关闭后的学生展示实际联调仍待验收。
+
+本次关闭22/22（MVC10、MySQL12）、10组精确锁等待；前端133/133及构建；普通后端304项中183通过、121条件跳过，失败/错误0；环境恢复29/29。旧迁移、C生产报名源码及A查询源码保持main原样；未操作日常库。真实取消/递补、公开查询链路、服务器Session HTTP、视觉和P95未验收，完整Story2.7保持in-progress。证据详见关闭验证记录及JSON的pr32Sync。

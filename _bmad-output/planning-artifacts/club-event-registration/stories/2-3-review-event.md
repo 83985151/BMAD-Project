@@ -2,7 +2,7 @@
 story_id: '2.3'
 epic: 2
 title: 管理员审核通过或驳回活动
-status: review
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28

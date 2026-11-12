@@ -3,6 +3,7 @@ import { ref, onMounted } from 'vue'
 import ClubManagement from './components/ClubManagement.vue'
 import EventCreation from './components/EventCreation.vue'
 import EventReview from './components/EventReview.vue'
+import StudentEventBrowser from './components/StudentEventBrowser.vue'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
@@ -65,6 +66,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <EventReview v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
+    <StudentEventBrowser v-if="identity?.role === 'STUDENT'" :key="identity.userId" :request="clubRequest" />
     <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>
