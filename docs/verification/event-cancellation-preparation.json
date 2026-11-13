@@ -1,0 +1,3681 @@
+{
+  "date": "2026-11-12T17:34:35.5698005+08:00",
+  "scope": "Story 2.8 B local preparation; registration fixture only",
+  "mysqlVersion": "MySQL Community Server 8.4.13 Win64 x86_64",
+  "lockWaitEvidence": [
+    {
+      "waiting_connection": 42,
+      "blocking_connection": 41,
+      "object_schema": "isolated_test_schema",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "1",
+      "blocking_record_key": "1",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "cancel-before-registration",
+      "expected_key": 1,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 51,
+      "blocking_connection": 50,
+      "object_schema": "isolated_test_schema",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "2",
+      "blocking_record_key": "2",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "registration-before-cancel",
+      "expected_key": 2,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    },
+    {
+      "waiting_connection": 355,
+      "blocking_connection": 354,
+      "object_schema": "isolated_test_schema",
+      "object_name": "club_event",
+      "index_name": "PRIMARY",
+      "lock_type": "RECORD",
+      "record_key": "106",
+      "blocking_record_key": "106",
+      "waiting_mode": "X,REC_NOT_GAP",
+      "blocking_mode": "X,REC_NOT_GAP",
+      "waiting_status": "WAITING",
+      "blocking_status": "GRANTED",
+      "scenario": "cancel-before-cancel",
+      "expected_key": 106,
+      "confirmed_before_owner_commit": true,
+      "waiter_incomplete_when_observed": true,
+      "mismatched_connection_and_key_rejected": true
+    }
+  ],
+  "suites": [
+    {
+      "suite": "cn.edu.club.event.EventCancellationMvcTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "cn.edu.club.event.EventCancellationMySqlTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "productionMigrationExecuted": false,
+  "backendRegression": {
+    "total": 285,
+    "passed": 170,
+    "failures": 0,
+    "errors": 0,
+    "environmentSkipped": 115,
+    "skipSuites": [
+      {
+        "suite": "AccountDatabaseMySqlTest",
+        "skipped": 12
+      },
+      {
+        "suite": "ClubManagementMySqlTest",
+        "skipped": 15
+      },
+      {
+        "suite": "EventCancellationMySqlTest",
+        "skipped": 9
+      },
+      {
+        "suite": "EventCreationMySqlTest",
+        "skipped": 17
+      },
+      {
+        "suite": "EventLockMySqlTest",
+        "skipped": 12
+      },
+      {
+        "suite": "EventReviewMySqlTest",
+        "skipped": 12
+      },
+      {
+        "suite": "RegistrationStorageMySqlTest",
+        "skipped": 11
+      },
+      {
+        "suite": "RegistrationWriteMySqlTest",
+        "skipped": 27
+      }
+    ]
+  },
+  "reviewRegression": {
+    "passed": 22,
+    "skipped": 0,
+    "exactLockWaitScenarios": 8,
+    "localEvidence": ".local/event-review-tests/4db1bd6b7d70/summary.json"
+  },
+  "frontend": {
+    "testsPassed": 122,
+    "testFilesPassed": 10,
+    "cancellationComponentTests": 14,
+    "cancellationAppTests": 5,
+    "productionBuild": "passed",
+    "sourceSnapshotSha256Matched": true,
+    "packageLockSha256": "899fd3a90137ff3f388c2d4f793a867885f94b5fd6dd7cb333ca9465e1bed4ce",
+    "displayTimeZone": "Asia/Shanghai"
+  },
+  "remoteMigrationCheck": {
+    "main": "0bfccab94520017c8dfafee48d3ed3bfe943545f",
+    "refsChecked": 37,
+    "v8OrLaterCollisionFound": false,
+    "allocation": "local proposal; A/C reconfirmation required before integration"
+  },
+  "productionRegistrationAdapterInstalled": false,
+  "actualProductionRegistrationIntegrationVerified": false,
+  "studentPublicQueryIntegrationExecuted": false,
+  "storyComplete": false,
+  "pushed": false,
+  "prCreated": false,
+  "committed": false,
+  "privateEvidence": [
+    ".local/event-cancellation-tests/64715e76a87c/summary.json",
+    ".local/event-cancellation-tests/64715e76a87c/maven.log",
+    ".local/event-cancellation-tests/backend-regression-final.log",
+    ".local/event-cancellation-tests/frontend.log",
+    ".local/event-cancellation-tests/frontend-build.log"
+  ],
+  "reasonStorageBoundary": {
+    "activityColumnCharacters": 1000,
+    "mysqlBmp1000Persisted": true,
+    "mysqlEmoji1000Persisted": true,
+    "emojiUtf8Bytes": 4000,
+    "firstAndRepeated1001RejectedWithoutWrites": true
+  },
+  "finalContinuation": {
+    "recordedAt": "2026-11-12T22:53:05.9592968+08:00",
+    "validationMain": "06c89434c58ef875a94649c9952c6b20123a517e",
+    "validationWorktree": ".local/story28-validation",
+    "sourceBranchMainMergeCompleted": true,
+    "cancellation": {
+      "date": "2026-11-12T22:45:29.9799612+08:00",
+      "scope": "Story2.8 B本地准备 V1-V8；真实取消事务/回滚和报名夹具竞争，非C生产报名集成",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 42,
+          "blocking_connection": 41,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "1",
+          "blocking_record_key": "1",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-registration",
+          "expected_key": 1,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 51,
+          "blocking_connection": 50,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "registration-before-cancel",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 355,
+          "blocking_connection": 354,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "106",
+          "blocking_record_key": "106",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-cancel",
+          "expected_key": 106,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventCancellationMySqlTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCancellationMvcTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "reviewRegression": {
+      "date": "2026-11-12T22:46:58.1845967+08:00",
+      "scope": "Story2.3 V1-V7、真实审核/重提服务、UTC毫秒、快照/停用/期限并发与审计回滚；HTTP独立验证",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 41,
+          "blocking_connection": 40,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "deadline-before-review",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 49,
+          "blocking_connection": 48,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "disable-before-review",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 210,
+          "blocking_connection": 209,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "107",
+          "blocking_record_key": "107",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "review-before-review",
+          "expected_key": 107,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 232,
+          "blocking_connection": 231,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "108",
+          "blocking_record_key": "108",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "resubmit-before-resubmit",
+          "expected_key": 108,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 442,
+          "blocking_connection": 441,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "213",
+          "blocking_record_key": "213",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "resubmit-before-old-review",
+          "expected_key": 213,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 453,
+          "blocking_connection": 452,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "214",
+          "blocking_record_key": "214",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "old-review-before-resubmit",
+          "expected_key": 214,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 494,
+          "blocking_connection": 493,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "216",
+          "blocking_record_key": "216",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "edit-before-review",
+          "expected_key": 216,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 500,
+          "blocking_connection": 499,
+          "object_schema": "isolated_test_schema",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "217",
+          "blocking_record_key": "217",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "review-before-edit",
+          "expected_key": 217,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventReviewMvcTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventReviewMySqlTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventReviewRepositoryTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "frontend": {
+      "files": 12,
+      "passed": 137,
+      "appTests": 8,
+      "componentTests": 20,
+      "productionBuild": "passed"
+    },
+    "backend": {
+      "failures": 0,
+      "passed": 181,
+      "environmentSkipped": 118,
+      "discovered": 299,
+      "errors": 0
+    },
+    "environmentRestore": {
+      "passed": 29,
+      "actualFinallyScripts": 5,
+      "includesCancellation": true
+    },
+    "bSideSourceSha256": {
+      "frontend/src/App.vue": "9580e8acf3bdfd5479c33a600f63195d52a18ee85def2b47b84df84101ad85ca",
+      "frontend/src/components/EventCancellation.vue": "4ab40487f33f5c5393c8097a19f696d3c61c50a0e49ae2e00ffeb5de2cf94d62",
+      "frontend/src/components/EventCancellation.test.js": "5f66ef8656eeb1a02a157afb77abb6587e7b299dde739b0cd7acfb7c4138db43",
+      "frontend/src/cancellation-app.test.js": "a71d31a834b5061940041a5c74c9eb9d2f5dc9daab24c924ee1f737c14121f80",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationController.java": "1a4adf2c70e83d91c8398ceae3f783be8b9e28f2d59f0f00da38b2958c5b75cc",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationService.java": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java": "552d9ac1d8d68c0f80c195fd71ea8ba4d9e1efd261418bdb79dcc0f5226fe695",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMvcTest.java": "5dea2486dd978c3ed82d8be1c46fe60b65b48ba02e7342f88bbe92f2b28286e7",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "600c13a7b11a564c7c2d7fab49623785984f2c1a571a158ae3c9e20b40093dc9",
+      "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql": "d125330a49c17245c258457f9ec5e477dbb90a9f8c82db2be49dbc05f7696d87",
+      "scripts/Test-EventCancellation.ps1": "12379d0328ee60cfc9a563e34da58e2cd2116131e095c7f6e39a864e7f4ba2d5",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "b91a2d0af84653bdf2c2180966f78b76a64b687e56bf0d35196c1567305bf5ab"
+    },
+    "integratedSourceSha256": {
+      "frontend/src/App.vue": "9580e8acf3bdfd5479c33a600f63195d52a18ee85def2b47b84df84101ad85ca",
+      "frontend/src/components/EventCancellation.vue": "4ab40487f33f5c5393c8097a19f696d3c61c50a0e49ae2e00ffeb5de2cf94d62",
+      "frontend/src/components/EventCancellation.test.js": "5f66ef8656eeb1a02a157afb77abb6587e7b299dde739b0cd7acfb7c4138db43",
+      "frontend/src/cancellation-app.test.js": "a71d31a834b5061940041a5c74c9eb9d2f5dc9daab24c924ee1f737c14121f80",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationController.java": "1a4adf2c70e83d91c8398ceae3f783be8b9e28f2d59f0f00da38b2958c5b75cc",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationService.java": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java": "552d9ac1d8d68c0f80c195fd71ea8ba4d9e1efd261418bdb79dcc0f5226fe695",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMvcTest.java": "5dea2486dd978c3ed82d8be1c46fe60b65b48ba02e7342f88bbe92f2b28286e7",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "600c13a7b11a564c7c2d7fab49623785984f2c1a571a158ae3c9e20b40093dc9",
+      "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql": "d125330a49c17245c258457f9ec5e477dbb90a9f8c82db2be49dbc05f7696d87",
+      "scripts/Test-EventCancellation.ps1": "12379d0328ee60cfc9a563e34da58e2cd2116131e095c7f6e39a864e7f4ba2d5",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "b91a2d0af84653bdf2c2180966f78b76a64b687e56bf0d35196c1567305bf5ab"
+    },
+    "remoteMigrationCheck": {
+      "v8OrLaterCollisionFound": false,
+      "refsChecked": 39,
+      "allocation": "local proposal, A/C confirmation pending"
+    },
+    "pendingReviewPatchesVerified": true,
+    "productionRegistrationAdapterInstalled": false,
+    "actualProductionRegistrationIntegrationVerified": false,
+    "publicQueryHttpIntegrationVerified": false,
+    "developmentDatabaseMigrated": false,
+    "committed": false,
+    "pushed": false,
+    "prCreated": false,
+    "storyComplete": false,
+    "note": "Latest results are from the main-compatible independent worktree. Actual source branch was then backed up and fast-forwarded to the same main; restored source/test bytes match the verified snapshot. No new commit or push.",
+    "preSyncBSideSourceSha256": {
+      "frontend/src/App.vue": "a1ddd979c3d5e530eee25339bfa1f429788899c622078a6acb27c36ea6071d00",
+      "frontend/src/components/EventCancellation.vue": "4ab40487f33f5c5393c8097a19f696d3c61c50a0e49ae2e00ffeb5de2cf94d62",
+      "frontend/src/components/EventCancellation.test.js": "5f66ef8656eeb1a02a157afb77abb6587e7b299dde739b0cd7acfb7c4138db43",
+      "frontend/src/cancellation-app.test.js": "a71d31a834b5061940041a5c74c9eb9d2f5dc9daab24c924ee1f737c14121f80",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationController.java": "1a4adf2c70e83d91c8398ceae3f783be8b9e28f2d59f0f00da38b2958c5b75cc",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationService.java": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java": "552d9ac1d8d68c0f80c195fd71ea8ba4d9e1efd261418bdb79dcc0f5226fe695",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMvcTest.java": "5dea2486dd978c3ed82d8be1c46fe60b65b48ba02e7342f88bbe92f2b28286e7",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "600c13a7b11a564c7c2d7fab49623785984f2c1a571a158ae3c9e20b40093dc9",
+      "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql": "d125330a49c17245c258457f9ec5e477dbb90a9f8c82db2be49dbc05f7696d87",
+      "scripts/Test-EventCancellation.ps1": "12379d0328ee60cfc9a563e34da58e2cd2116131e095c7f6e39a864e7f4ba2d5",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "b91a2d0af84653bdf2c2180966f78b76a64b687e56bf0d35196c1567305bf5ab"
+    },
+    "currentBranchHead": "06c89434c58ef875a94649c9952c6b20123a517e",
+    "sourceMatchesVerifiedSnapshot": true
+  },
+  "publicQueryContinuation": {
+    "date": "2026-11-13",
+    "scope": "B侧公开查询MVC与隔离MySQL联调，使用测试身份和独立报名夹具",
+    "baseline": "06c89434c58ef875a94649c9952c6b20123a517e",
+    "evidenceDirectory": ".local/event-cancellation-tests/25e76978f63e",
+    "cancellationSummary": {
+      "date": "2026-11-13T00:39:47.0562936+08:00",
+      "scope": "Story2.8 B本地准备 V1-V8；真实取消事务/回滚和报名夹具竞争，非C生产报名集成",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 44,
+          "blocking_connection": 43,
+          "object_schema": "b_club_management_25e76978f63e",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "1",
+          "blocking_record_key": "1",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-registration",
+          "expected_key": 1,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 53,
+          "blocking_connection": 52,
+          "object_schema": "b_club_management_25e76978f63e",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "registration-before-cancel",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 363,
+          "blocking_connection": 362,
+          "object_schema": "b_club_management_25e76978f63e",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "106",
+          "blocking_record_key": "106",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-cancel",
+          "expected_key": 106,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventCancellationMvcTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCancellationMySqlTest",
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "ordinaryBackend": {
+      "tests": 301,
+      "passed": 181,
+      "skipped": 120,
+      "failures": 0,
+      "errors": 0,
+      "log": ".local/story28-public-query/backend.log"
+    },
+    "newTests": [
+      "committedCancellationHidesListSearchAndDetailWithoutHidingOtherEvents",
+      "rollbackAfterFixtureInvalidationPreservesListSearchAndDetail"
+    ],
+    "verified": [
+      "提交后列表、标题及社团搜索隐藏",
+      "size=1跨页内容及总数/页数同步",
+      "取消详情与不存在活动404相同",
+      "其他关闭/过期已发布活动仍可查询",
+      "重复取消保留原因及单份审计",
+      "失败回滚恢复报名夹具完整状态/原因快照及公开查询"
+    ],
+    "review": {
+      "independentLenses": 3,
+      "edgeFindings": 0,
+      "verificationFindings": 0,
+      "blindCoverageSuggestions": 4,
+      "patchedAndVerified": 4
+    },
+    "initialFailedRun": {
+      "failures": 2,
+      "cause": "测试配置仅Jackson转换器导致String请求体400",
+      "log": ".local/story28-public-query/run.log",
+      "fixed": "UTF-8字符串转换器后接Jackson转换器，19/19复测通过"
+    },
+    "sourceSha256": {
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "c9764a2745f7fdc3a4ade91d24f0b65d68748fb20e71129ffbb0a71abad6fabe",
+      "scripts/Test-EventCancellation.ps1": "9e71fa16981e4aa3328a9421e179e7b95058fa4cbdc4e18ff675c3b38caaf1bc",
+      "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java": "5896844daa966f27e4ece3bba5e0fa03b447dbf950297bd1d7c191e410a6fdf2",
+      "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java": "381a89ad49408e61a91b04a5cdb242bb4e4a028324d33e488ce0142a5c7f9702",
+      "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java": "b87d76a89fc9a290eaa03a83ecd163a13e8451b8da52cd09379a1a55e1796796"
+    },
+    "publicQueryMvcMySqlIntegrationVerified": true,
+    "publicQueryHttpIntegrationVerified": false,
+    "productionRegistrationAdapterInstalled": false,
+    "actualProductionRegistrationIntegrationVerified": false,
+    "frontendRerun": false,
+    "storyComplete": false,
+    "committed": false,
+    "pushed": false,
+    "prCreated": false,
+    "remaining": "C生产失效、本人结果/名单/导出、真实Session HTTP、NFR及正式C评审仍待完成"
+  },
+  "latestVerification": "pr35PublishVerification",
+  "mainSyncContinuation": {
+    "date": "2026-11-13",
+    "integrationBaseline": "4791e6ce19d0ebb70751589c09508bfebaba2c0e",
+    "originalSpecBaselinePreserved": "06c89434c58ef875a94649c9952c6b20123a517e",
+    "backupDirectory": ".local/story28-main-sync",
+    "stashRetained": true,
+    "conflictFiles": 3,
+    "pr35MergedAtCheck": false,
+    "pr37MergedAtCheck": false,
+    "cancellation": {
+      "date": "2026-11-13T11:45:58.0506320+08:00",
+      "scope": "Story2.8 B本地准备 V1-V8；真实取消事务/回滚和报名夹具竞争，非C生产报名集成",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 44,
+          "blocking_connection": 43,
+          "object_schema": "b_club_management_60c050402e75",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "1",
+          "blocking_record_key": "1",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-registration",
+          "expected_key": 1,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 53,
+          "blocking_connection": 52,
+          "object_schema": "b_club_management_60c050402e75",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "registration-before-cancel",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 369,
+          "blocking_connection": 368,
+          "object_schema": "b_club_management_60c050402e75",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "106",
+          "blocking_record_key": "106",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-capacity",
+          "expected_key": 106,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 410,
+          "blocking_connection": 409,
+          "object_schema": "b_club_management_60c050402e75",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "107",
+          "blocking_record_key": "107",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancel-before-cancel",
+          "expected_key": 107,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 582,
+          "blocking_connection": 581,
+          "object_schema": "b_club_management_60c050402e75",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "114",
+          "blocking_record_key": "114",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "capacity-before-cancel",
+          "expected_key": 114,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventCancellationMySqlTest",
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCancellationMvcTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "capacityRegression": {
+      "date": "2026-11-13T11:48:16.7208638+08:00",
+      "scope": "Story2.6 B侧本地准备；真实MySQL行锁/占额SQL夹具/授权/回滚；测试适配器不是C生产集成",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 76,
+          "blocking_connection": 75,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "3",
+          "blocking_record_key": "3",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "capacity-before-registration",
+          "expected_key": 3,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 191,
+          "blocking_connection": 190,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "7",
+          "blocking_record_key": "7",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "registration-before-capacity",
+          "expected_key": 7,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 262,
+          "blocking_connection": 261,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "10",
+          "blocking_record_key": "10",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "closed-before-capacity",
+          "expected_key": 10,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 269,
+          "blocking_connection": 268,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "11",
+          "blocking_record_key": "11",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "cancelled-before-capacity",
+          "expected_key": 11,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 288,
+          "blocking_connection": 287,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "12",
+          "blocking_record_key": "12",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "capacity-before-capacity",
+          "expected_key": 12,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 307,
+          "blocking_connection": 306,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "13",
+          "blocking_record_key": "13",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "disable-before-capacity",
+          "expected_key": 13,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 316,
+          "blocking_connection": 315,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "app_user",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "23",
+          "blocking_record_key": "23",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "reassign-before-capacity",
+          "expected_key": 23,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 325,
+          "blocking_connection": 324,
+          "object_schema": "b_club_management_cf2eb463849a",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "15",
+          "blocking_record_key": "15",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "deadline-before-capacity",
+          "expected_key": 15,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventCapacityMvcTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCapacityNotReadyMvcTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventCapacityMySqlTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "reviewRegression": {
+      "date": "2026-11-13T11:48:49.3850209+08:00",
+      "scope": "Story2.3 V1-V7、真实审核/重提服务、UTC毫秒、快照/停用/期限并发与审计回滚；HTTP独立验证",
+      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+      "lockWaitEvidence": [
+        {
+          "waiting_connection": 41,
+          "blocking_connection": 40,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "deadline-before-review",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 49,
+          "blocking_connection": 48,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "2",
+          "blocking_record_key": "2",
+          "waiting_mode": "S,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "disable-before-review",
+          "expected_key": 2,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 210,
+          "blocking_connection": 209,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "107",
+          "blocking_record_key": "107",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "review-before-review",
+          "expected_key": 107,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 232,
+          "blocking_connection": 231,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "108",
+          "blocking_record_key": "108",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "resubmit-before-resubmit",
+          "expected_key": 108,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 442,
+          "blocking_connection": 441,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "213",
+          "blocking_record_key": "213",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "resubmit-before-old-review",
+          "expected_key": 213,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 453,
+          "blocking_connection": 452,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "214",
+          "blocking_record_key": "214",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "old-review-before-resubmit",
+          "expected_key": 214,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 494,
+          "blocking_connection": 493,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "216",
+          "blocking_record_key": "216",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "edit-before-review",
+          "expected_key": 216,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        },
+        {
+          "waiting_connection": 500,
+          "blocking_connection": 499,
+          "object_schema": "b_club_management_15de7dc5f59b",
+          "object_name": "club_event",
+          "index_name": "PRIMARY",
+          "lock_type": "RECORD",
+          "record_key": "217",
+          "blocking_record_key": "217",
+          "waiting_mode": "X,REC_NOT_GAP",
+          "blocking_mode": "X,REC_NOT_GAP",
+          "waiting_status": "WAITING",
+          "blocking_status": "GRANTED",
+          "scenario": "review-before-edit",
+          "expected_key": 217,
+          "confirmed_before_owner_commit": true,
+          "waiter_incomplete_when_observed": true,
+          "mismatched_connection_and_key_rejected": true
+        }
+      ],
+      "suites": [
+        {
+          "suite": "cn.edu.club.event.EventReviewMvcTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventReviewMySqlTest",
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "cn.edu.club.event.EventReviewRepositoryTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "productionMigrationExecuted": false
+    },
+    "frontend": {
+      "files": 13,
+      "passed": 168,
+      "buildPassed": true
+    },
+    "backend": {
+      "tests": 326,
+      "passed": 192,
+      "skipped": 134,
+      "failures": 0,
+      "errors": 0
+    },
+    "environmentRestore": {
+      "passed": 32,
+      "scripts": 6
+    },
+    "review": {
+      "independentLenses": 3,
+      "blindFindings": 10,
+      "edgeFindings": 0,
+      "verificationFindings": 0,
+      "patchedAndVerified": [
+        "S8",
+        "S9",
+        "S10"
+      ],
+      "newDeferred": [
+        "S1",
+        "S2"
+      ],
+      "carriedDeferred": [
+        "S4"
+      ]
+    },
+    "sourceSha256": {
+      "backend/src/main/java/cn/edu/club/event/EventCancellationService.java": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java": "a7332fd428ebeac484f357b910a8ffe2628941961052e587046f5b3dcf12253e",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "ec6b6a226941a48a08562641894a7f50bba70764deec9b40a8d33d164f254aa7",
+      "frontend/src/App.vue": "9580e8acf3bdfd5479c33a600f63195d52a18ee85def2b47b84df84101ad85ca",
+      "frontend/src/components/EventCreation.vue": "39e69298474c7cc02988a80fea009d565463eaadd79f80ce7caf53390fda69cd",
+      "frontend/src/components/EventCreation.test.js": "15544cd12f791c95d4e7a71369c7bf93e1afaf05a7228452b4baaac18b0ab297",
+      "frontend/src/components/EventCancellation.vue": "c78f5eedb8b2a21c2f7028f9903005723d790bc91fdc1b9012a2cc8904268b73",
+      "frontend/src/components/EventCancellation.test.js": "f4056f23205ae891a545da2ace564a89c5859d44e827147bf8ec563068c149ff",
+      "scripts/Test-EventCancellation.ps1": "2c44e1add271de09ed52eed8d4feb7d2829d5a20d609327ac73b764321684d7d",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "87b0e5bf49cde0822d25f9ce252843b725c632bfdfb444abf43b284c3cba3875"
+    },
+    "publicQueryMvcMySqlIntegrationVerified": true,
+    "publicQueryHttpIntegrationVerified": false,
+    "productionRegistrationAdapterInstalled": false,
+    "actualProductionRegistrationIntegrationVerified": false,
+    "developmentDatabaseMigrated": false,
+    "storyComplete": false,
+    "committed": false,
+    "pushed": false,
+    "prCreated": false,
+    "migrationNote": "V8为待协调本地提案；本轮main迁移到V7，未完成新的全远程迁移扫描",
+    "remaining": "PR35合并后再同步；C生产失效、本人结果/名单/导出、真实Session HTTP、NFR及正式C评审"
+  },
+  "httpSecurityContinuation": {
+    "date": "2026-11-13",
+    "scope": "真实Session/CSRF与取消拒绝边界，非成功取消全链路",
+    "independentRun": "6fcb57a39023",
+    "implementationFixedRun": "ad8c96f86bf3",
+    "summary": {
+      "date": "2026-11-13T12:18:54.7975555+08:00",
+      "scope": "Story2.8 real Session/CSRF rejection boundaries only",
+      "mysqlVersion": "8.4.13",
+      "checks": [
+        {
+          "name": "fresh-build-source-manifest-exact",
+          "passed": true
+        },
+        {
+          "name": "source-manifest-stable-across-package",
+          "passed": true
+        },
+        {
+          "name": "built-source-manifest-stable",
+          "passed": true
+        },
+        {
+          "name": "isolated-mysql-datadir-confirmed",
+          "passed": true
+        },
+        {
+          "name": "real-mysql-version-8.4",
+          "passed": true
+        },
+        {
+          "name": "initializer-uses-fresh-build-jar",
+          "passed": true
+        },
+        {
+          "name": "real-backend-database-health",
+          "passed": true
+        },
+        {
+          "name": "owned-process-is-direct-jdk-jvm",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-8",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-9",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-10",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-login-11",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-login-rotates-session-cookie-12",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-post-login-csrf-13",
+          "passed": true
+        },
+        {
+          "name": "dev_student-login-14",
+          "passed": true
+        },
+        {
+          "name": "dev_student-login-rotates-session-cookie-15",
+          "passed": true
+        },
+        {
+          "name": "dev_student-post-login-csrf-16",
+          "passed": true
+        },
+        {
+          "name": "migration-v1-through-v8",
+          "passed": true
+        },
+        {
+          "name": "real-admin-creates-club",
+          "passed": true
+        },
+        {
+          "name": "real-admin-assigns-manager",
+          "passed": true
+        },
+        {
+          "name": "real-manager-creates-pending-event",
+          "passed": true
+        },
+        {
+          "name": "real-admin-reads-review",
+          "passed": true
+        },
+        {
+          "name": "real-admin-publishes-event",
+          "passed": true
+        },
+        {
+          "name": "admin-queue-200",
+          "passed": true
+        },
+        {
+          "name": "admin-detail-200",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-25-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-25-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-27-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-27-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-29-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-29-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-queue-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-detail-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-own-csrf-cancel-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-own-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-queue-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-detail-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-valid-csrf-cancel-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-valid-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-forged-admin-identity-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-forged-admin-identity-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-queue-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-detail-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-valid-csrf-cancel-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-valid-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-forged-admin-identity-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-forged-admin-identity-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-forged-identity-fields-http-400",
+          "passed": true
+        },
+        {
+          "name": "admin-forged-identity-fields-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-missing-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-missing-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-wrong-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-wrong-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-pre-login-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-pre-login-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-http-409",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-code",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-http-409",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-code",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "rejected-cancel-still-published-student-detail-200",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-68",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-69",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-70",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-71-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-71-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-73",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-74",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-75",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-76-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-76-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-78",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-79",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-80",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-81-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-81-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-cross-session-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-cross-session-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-85",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-86",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-87",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-login-88",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-login-rotates-session-cookie-89",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-post-login-csrf-90",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-old-cookie-replay-91-http-401",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-old-cookie-replay-91-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "other-admin-disables-real-account",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-http-401",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-code",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-http-401",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-code",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "other-admin-re-enables-real-account",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-http-401",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-code",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-104",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-105",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-106",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-107-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-107-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-get-200",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-http-409",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-code",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "logout-204",
+          "passed": true
+        },
+        {
+          "name": "logout-following-get-http-401",
+          "passed": true
+        },
+        {
+          "name": "logout-following-get-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "logout-old-csrf-post-explicitly-rejected",
+          "passed": true
+        },
+        {
+          "name": "logout-old-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "source-manifest-stable-through-http",
+          "passed": true
+        },
+        {
+          "name": "owned-jvm-and-mysql-pids-confirmed-exited",
+          "passed": true
+        }
+      ],
+      "artifactSha256": "726BCEB56EA59C84EB79355761C232CDCE4BE5DE4A098643222ADF907C3F0532",
+      "sourceSha256": "CE016BC7D8096BAB5BE7A39977854DBBB9861CD2F519E60B2DF07B261EC8F80A",
+      "sourceFiles": [
+        {
+          "path": "backend/pom.xml",
+          "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java",
+          "sha256": "4CB6D845C34E6B4BBE900F3BA28B00CEF612C427704D3FD3050547573443C997"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java",
+          "sha256": "8EF9F70ED0865F9C0859BD43B5F68CE788017C8DCD7091E88B01833FBA7B3A80"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+          "sha256": "F7D5A89C48C5EE85283EFEFBC3F0C80E738DF1FC3DD3C8F0B4615C1CA63A97A3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+          "sha256": "A78D802571B84BE3940277256267CBFCD5D9BAC4D4C5A36F3369E4ABF36CC390"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java",
+          "sha256": "79E04973257CD3A1B25277B3B4327171693D7AB02BC99CBAC41F666B25ACB20A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java",
+          "sha256": "EDB8B9E1A669FCB247B1A805874C3827A1BFE4E71F91B683A5D409A98DAA3351"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java",
+          "sha256": "A392C0267EEF3C86727D8BC66EE885CABE454E22AAF3E914DBB4ADC343C18255"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java",
+          "sha256": "8219BAB519D65885B58491F118457E33156F553B7DFA9C5CD7C9F710770C6EC1"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java",
+          "sha256": "3B4CEF756CE5C0D0196551F6CD358079FB65CCF529350536A7CBCF1E3B6BAA9F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
+          "sha256": "6C82EB2B49EA309C80C3B6B0F5C5BB350859A695C426829763297BF9A7AFE06B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubService.java",
+          "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+          "sha256": "0DA0495E4B8633626822B4A51F32083340165373C6D8C4E3B396FBF1E2488212"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java",
+          "sha256": "8BFA0F392E7EC4EBB3358785AB09B92D6BB2E8E058445FDDDD6F50E8711904BA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationController.java",
+          "sha256": "1A4ADF2C70E83D91C8398CEAE3F783BE8B9E28F2D59F0F00DA38B2958C5B75CC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationFailure.java",
+          "sha256": "99BD3B7ADD97A9C2F440464C7598802BE4540826CEE62FFD99180062085C8166"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRegistrationPort.java",
+          "sha256": "932E93DC7C102B69A0E33E6B57D5D56173AA7B077F836EC7AE9FBA18677B92DC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java",
+          "sha256": "552D9AC1D8D68C0F80C195FD71EA8BA4D9E1EFD261418BDB79DCC0F5226FE695"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationService.java",
+          "sha256": "76BE3B2A893F87C858364D88BC3D59DE741BC08E991B9F8B60A1ACF24656DF02"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityController.java",
+          "sha256": "4D00FBC6FEF117CE2D0A786461B88DBBFE0012606E37FACAEED29BE46DBAA1B5"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityExceptionHandler.java",
+          "sha256": "8BE7614B0D6A61714EA8B98E37966B4F2B1DDC887A8B6CD00397F4AAC91BF7C2"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityInput.java",
+          "sha256": "9F6DA1394567B8BD8365BD16A7CEB128FCB4C6DAFFE4864B4C5D296C8006986D"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityService.java",
+          "sha256": "3023851C59C307664A2F3983B4F9F5C64EDD8ABCFBE24868F5A2386AD85A45CE"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java",
+          "sha256": "9404E28C13D5D28BA2026DFCABFC874824ECBE09864FCFA6CFE48DE57CD64CBF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java",
+          "sha256": "41F6004295DAC57AC6A6EBF4310EE699A7CCE4484A4F83D46EB876B59D25636F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java",
+          "sha256": "A7332FD428EBEAC484F357B910A8FFE2628941961052E587046F5B3DCF12253E"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java",
+          "sha256": "2DB103114F3781410DAB18CD5AB2D47B3C14057E57267C1AA4632522C8C72DFB"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java",
+          "sha256": "4B97282ED4DA521453A0DB2FA9F9A88016A4162B95AA92F1EB47F1B17AF9BE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java",
+          "sha256": "724678F39431C1DCFB62A5CECCCDB49957FCC0719ADB83096F9E475FE8D58BCF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java",
+          "sha256": "7C10C64669D4633E96D54F0FFD827B6C514A2F143E0F0979FE82F155CC69AEBA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java",
+          "sha256": "8C0AA4168C3FCCCCBD4686568329ED664E366570E98E2D4C4BBDA98A284D9639"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java",
+          "sha256": "4225B5C70E3965C09F66031683A7A861A59057282621F1E9320ADE6B3C047E1F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java",
+          "sha256": "59F4F290CA0DB504E60DFA4B01DEE97C08A38E3B1C74F1CD4391EA58AEC6406D"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java",
+          "sha256": "CFE6F97BEFBEDD7193AB2189D64CA95125DE9872DE11270E7BF71390FDBFC179"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java",
+          "sha256": "76F4C79E19551E7B939C87B2129AE7E0573E0F9DC8AC9E6215E957D655894526"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java",
+          "sha256": "C130818B50A5A80C0C245FB38E93868F7521AF8B098750E9488BAB5555675EB7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java",
+          "sha256": "890789332D5A68BFE3E90294C93ED63138D16946AF40B5A103A40215C2625F42"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java",
+          "sha256": "4258AE83040C7200B1904FF9C07262AA694DA7C6BFA7DE783C15B09CC98490FF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java",
+          "sha256": "A90395C6D92C0F01249956B6D4004E2B8F7FD74C3DE0E84BC2E09406C06D2523"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java",
+          "sha256": "E6349D211E1D615B5861E1F42CBB3720E9EB07B8A68B5C526F379C8A36117E02"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java",
+          "sha256": "A5B7E7402C2E0D5D1032D2E6FEA4C0BA941BFE9BB852F6C9A1DA9F501555EDD9"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java",
+          "sha256": "5896844DAA966F27E4ECE3BBA5E0FA03B447DBF950297BD1D7C191E410A6FDF2"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryExceptionHandler.java",
+          "sha256": "002331E925E69A9EB9ECBC556BF721375EF73E6936A6CE20DB1B02186A6D2032"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryFailure.java",
+          "sha256": "70350F0F03925399741086B4F8FA89E1F1865631B768F0062E88BE213E8445C1"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java",
+          "sha256": "B87D76A89FC9A290EAA03A83ECD163A13E8451B8DA52CD09379A1A55E1796796"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java",
+          "sha256": "381A89AD49408E61A91B04A5CDB242BB4E4A028324D33E488CE0142A5C7F9702"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java",
+          "sha256": "C11F788522D2B3E30E02790363538F6A5F36C8E5F113EAFBDEA11B0E4C506148"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java",
+          "sha256": "5AD2C29716EAE2233B1DA0E713EC47BB204AE68987A0B8A859D1024C6F532957"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java",
+          "sha256": "4CD6F21B8AC51FA02B8E9A1E180AF6B0565526263B564DA302022CDB1F4042B6"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java",
+          "sha256": "2CBDFA56A6293637EF410FB5457ABD38525E321EB489EC5F6EDF4664DABE48B3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java",
+          "sha256": "318766C1476F1A951D34F6FEEF7771378FD66781DD7E44D1B14652A2E9DF7892"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+          "sha256": "54396DB6B8161DBB73338DBFB80BD1DA263D6EAC732B0D5961799DED34D1C739"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+          "sha256": "32B20380C2A12924FA3AD4517BD1AC1269453FDCD065BCABE27823610316EE8B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+          "sha256": "0560148350EF9500875A71CFDF680EE00EE7E50390E335240B8597229C1C1435"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+          "sha256": "C1EEF1DDCDDE80D1E76511A61AB63A4397BE7ABDB22DA67F0808F63431936DBD"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+          "sha256": "04ECE05AEF11E52C273AF9440472FE1E360327D29DCD480A48A95788DEE39335"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+          "sha256": "FE554026B3B91E6945EB5D197D8C9A6A68DEA4470C0AE1DB3D4DDB418CBC0054"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+          "sha256": "CE2D2914E5496667F6D98EE622CAAD5E3CFAEC2245739B55B6E9C2CD05711201"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+          "sha256": "1B1DCC1D480C7B11C69F248459C2244CD8F64D3033E5FCDA5E411B2D598CDEAC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+          "sha256": "7F85FF257FD9CAFB468B3F560884A1CE627B057CFFB3E44F2109FE587AA86913"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+          "sha256": "F1922D57989E8861A261DFB4D5D6A30ABC4D3928EDF5BA96D04870E0F1F30655"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+          "sha256": "58F80D44068B3FE4D83D53F3FB7E6836DFD5880BDA96042BE6E1C0072D9C6948"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+          "sha256": "F63DE581D752CF0FF5100D4EDF47346CCF32EDBBD6780499DB7D1633DB33A1B9"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+          "sha256": "17ADEB2ACF8E2261C6D712238EDA35591306F269C5C31E534C565F60BD186902"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+          "sha256": "8522E87C635F7074070D7130E3708C178A28F04870C9005631F8D80B38434ED5"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+          "sha256": "292C97C3A7357AB20B3A28075332E79C98C1BEBFA8924E4017B376CDB53DC0D7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+          "sha256": "0ACCE7A96EA730C8F5DC27B1A8B5FCFB5499973CE406829D6C4F082418E4FD3C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+          "sha256": "8E9688C9738D5B042805A3D5095E1E14E1BEAE860AE60CB0BE0B4412A7E0A72A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+          "sha256": "F18AF2BE0BE0AE9C28FC85F22B94F545CFDA92287D3ADBF09361CF181F0B737F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+          "sha256": "D7DCA590A29F26EAED897E202242F5D4ADF38A0D56DDEAE308FC3EC4D04B26C0"
+        },
+        {
+          "path": "backend/src/main/resources/application.yml",
+          "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+          "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+          "sha256": "470050BD5EEBF4E4425D40647EFB8B018A2F21C14060EF3CF89B6EFD3D3FCB5E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+          "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+          "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+          "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+          "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+          "sha256": "1244BE35646356221B6559675FE12F7B195EAED3971293DB61A1EF2082D3FBB3"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql",
+          "sha256": "D125330A49C17245C258457F9EC5E477DBB90A9F8C82DB2BE49DBC05F7696D87"
+        }
+      ],
+      "revision": "4791e6ce19d0ebb70751589c09508bfebaba2c0e",
+      "existingProjectDatabaseTouched": false,
+      "accountFixture": "Only fixture_admin copied from dev_admin for real account status API; no registration fixtures or writes",
+      "successfulCancellationVerified": false,
+      "productionCInvalidationVerified": false,
+      "personalResultsVerified": false,
+      "successfulCancellationPublicHidingHttpVerified": false,
+      "concurrencyVerified": false,
+      "p95Verified": false,
+      "ownedProcessIds": {
+        "backendId": 6560,
+        "backendStart": 639301690920940645,
+        "mysqlId": 4200,
+        "mysqlStart": 639301690854599693
+      },
+      "javaExecutable": "C:\\Program Files\\Java\\jdk-17.0.18\\bin\\java.exe",
+      "processCleanupCompleted": true,
+      "environmentRestored": true
+    },
+    "environmentAndCleanupFaultChecks": {
+      "passed": 51,
+      "previousChecksPreserved": 35,
+      "addedChecks": 16
+    },
+    "independentAudit": {
+      "date": "2026-11-13",
+      "run": "6fcb57a39023",
+      "httpChecksPassed": 120,
+      "environmentAndCleanupFaultChecksPassed": 51,
+      "actualSevenCallerEnvironmentVariablesRestored": true,
+      "independentCimAllCancellationHttpRunsRemainingProcesses": 0,
+      "unchangedProductionSourceManifest": true,
+      "previousCleanupFailuresManuallyCleared": [
+        "e67130eddd27",
+        "e1203856f881"
+      ]
+    },
+    "review": {
+      "independentLenses": 3,
+      "blindFindings": 5,
+      "edgeFindings": 1,
+      "verificationFindings": 0,
+      "allPatchedAndVerified": true,
+      "independentOwnedJvmIssuePatched": true
+    },
+    "scriptSha256": {
+      "scripts/Test-EventCancellationHttp.ps1": "429a1c06b1dc403b4564cb3b9871810c6beeb7b74b7113ef25003eb2e4f8a7ce",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "3687bcdd2275c3247a9b632e95312db95ef905c0fdb4aaa4e02b0e707476db9c"
+    },
+    "failedRuns": [
+      {
+        "id": "e67130eddd27",
+        "cause": "测试预期200与真实membership204不同；有启动器造成的Java残留，已按归属清理",
+        "successfulSummary": false
+      },
+      {
+        "id": "e1203856f881",
+        "cause": "HTTP83断言通过但独立清理审计失败，成功摘要撤销；已清理",
+        "successfulSummary": false
+      },
+      {
+        "id": "64b9422c290c",
+        "cause": "离线缺clean插件，构建失败；改用全新隔离构建目录",
+        "successfulSummary": false
+      }
+    ],
+    "realSessionCsrfRejectionHttpVerified": true,
+    "successfulCancellationHttpVerified": false,
+    "publicQueryHttpIntegrationVerified": false,
+    "actualProductionRegistrationIntegrationVerified": false,
+    "productionSourceChanged": false,
+    "frontendRerun": false,
+    "ordinaryBackendRerun": false,
+    "developmentDatabaseMigrated": false,
+    "storyComplete": false,
+    "committed": false,
+    "pushed": false,
+    "prCreated": false
+  },
+  "pr35PublishVerification": {
+    "date": "2026-11-13",
+    "scope": "用户授权提交PR的B侧准备，完整故事in-progress",
+    "mainBaseline": "a4c29ced43f5be1b077064c50b3b4e32afd583a8",
+    "pr35Merged": true,
+    "conflictFiles": 4,
+    "suites": {
+      "cancellation": {
+        "date": "2026-11-13T12:45:00.1301975+08:00",
+        "scope": "Story2.8 B本地准备 V1-V8；真实取消事务/回滚和报名夹具竞争，非C生产报名集成",
+        "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+        "lockWaitEvidence": [
+          {
+            "waiting_connection": 44,
+            "blocking_connection": 43,
+            "object_schema": "b_club_management_757f86072292",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "1",
+            "blocking_record_key": "1",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "cancel-before-registration",
+            "expected_key": 1,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 53,
+            "blocking_connection": 52,
+            "object_schema": "b_club_management_757f86072292",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "2",
+            "blocking_record_key": "2",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "registration-before-cancel",
+            "expected_key": 2,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 369,
+            "blocking_connection": 368,
+            "object_schema": "b_club_management_757f86072292",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "106",
+            "blocking_record_key": "106",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "cancel-before-capacity",
+            "expected_key": 106,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 410,
+            "blocking_connection": 409,
+            "object_schema": "b_club_management_757f86072292",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "107",
+            "blocking_record_key": "107",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "cancel-before-cancel",
+            "expected_key": 107,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 582,
+            "blocking_connection": 581,
+            "object_schema": "b_club_management_757f86072292",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "114",
+            "blocking_record_key": "114",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "capacity-before-cancel",
+            "expected_key": 114,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          }
+        ],
+        "suites": [
+          {
+            "suite": "cn.edu.club.event.EventCancellationMvcTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventCancellationMySqlTest",
+            "tests": 13,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ],
+        "productionMigrationExecuted": false
+      },
+      "closure": {
+        "date": "2026-11-13T12:45:33.3719988+08:00",
+        "scope": "Story2.7 V1-V7、真实首次报名与关闭串行、归属/停用/期限/取消/未知状态竞争、幂等零写入及回滚；未运行真实HTTP/取消/递补",
+        "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+        "lockWaitEvidence": [
+          {
+            "waiting_connection": 103,
+            "blocking_connection": 102,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "5",
+            "blocking_record_key": "5",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "close-before-registration",
+            "expected_key": 5,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 112,
+            "blocking_connection": 111,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "6",
+            "blocking_record_key": "6",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "registration-before-close",
+            "expected_key": 6,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 140,
+            "blocking_connection": 139,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "app_user",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "9",
+            "blocking_record_key": "9",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "membership-before-close",
+            "expected_key": 9,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 150,
+            "blocking_connection": 149,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "5",
+            "blocking_record_key": "5",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "disable-before-close",
+            "expected_key": 5,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 160,
+            "blocking_connection": 159,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "5",
+            "blocking_record_key": "5",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "deadline-before-close",
+            "expected_key": 5,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 237,
+            "blocking_connection": 236,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "11",
+            "blocking_record_key": "11",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "cancelled-before-close",
+            "expected_key": 11,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 245,
+            "blocking_connection": 244,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "12",
+            "blocking_record_key": "12",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "unknown-before-close",
+            "expected_key": 12,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 312,
+            "blocking_connection": 311,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "14",
+            "blocking_record_key": "14",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "close-before-close",
+            "expected_key": 14,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 345,
+            "blocking_connection": 344,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "10",
+            "blocking_record_key": "10",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "S,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "close-before-disable",
+            "expected_key": 10,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 362,
+            "blocking_connection": 361,
+            "object_schema": "b_club_management_7c5aa8565852",
+            "object_name": "app_user",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "32",
+            "blocking_record_key": "32",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "close-before-membership",
+            "expected_key": 32,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          }
+        ],
+        "suites": [
+          {
+            "suite": "cn.edu.club.event.EventRegistrationClosureMySqlTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventRegistrationClosureMvcTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ],
+        "productionMigrationExecuted": false
+      },
+      "capacity": {
+        "date": "2026-11-13T12:46:11.9396506+08:00",
+        "scope": "Story2.6 B侧本地准备；真实MySQL行锁/占额SQL夹具/授权/回滚；测试适配器不是C生产集成",
+        "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+        "lockWaitEvidence": [
+          {
+            "waiting_connection": 76,
+            "blocking_connection": 75,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "3",
+            "blocking_record_key": "3",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "capacity-before-registration",
+            "expected_key": 3,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 191,
+            "blocking_connection": 190,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "7",
+            "blocking_record_key": "7",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "registration-before-capacity",
+            "expected_key": 7,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 262,
+            "blocking_connection": 261,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "10",
+            "blocking_record_key": "10",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "closed-before-capacity",
+            "expected_key": 10,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 269,
+            "blocking_connection": 268,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "11",
+            "blocking_record_key": "11",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "cancelled-before-capacity",
+            "expected_key": 11,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 288,
+            "blocking_connection": 287,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "12",
+            "blocking_record_key": "12",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "capacity-before-capacity",
+            "expected_key": 12,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 307,
+            "blocking_connection": 306,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "13",
+            "blocking_record_key": "13",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "disable-before-capacity",
+            "expected_key": 13,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 316,
+            "blocking_connection": 315,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "app_user",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "23",
+            "blocking_record_key": "23",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "reassign-before-capacity",
+            "expected_key": 23,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 325,
+            "blocking_connection": 324,
+            "object_schema": "b_club_management_e4138e61ce3e",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "15",
+            "blocking_record_key": "15",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "deadline-before-capacity",
+            "expected_key": 15,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          }
+        ],
+        "suites": [
+          {
+            "suite": "cn.edu.club.event.EventCapacityMvcTest",
+            "tests": 10,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventCapacityMySqlTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventCapacityNotReadyMvcTest",
+            "tests": 1,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ],
+        "productionMigrationExecuted": false
+      },
+      "review": {
+        "date": "2026-11-13T12:46:37.4344876+08:00",
+        "scope": "Story2.3 V1-V7、真实审核/重提服务、UTC毫秒、快照/停用/期限并发与审计回滚；HTTP独立验证",
+        "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+        "lockWaitEvidence": [
+          {
+            "waiting_connection": 41,
+            "blocking_connection": 40,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "2",
+            "blocking_record_key": "2",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "deadline-before-review",
+            "expected_key": 2,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 49,
+            "blocking_connection": 48,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "2",
+            "blocking_record_key": "2",
+            "waiting_mode": "S,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "disable-before-review",
+            "expected_key": 2,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 210,
+            "blocking_connection": 209,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "107",
+            "blocking_record_key": "107",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "review-before-review",
+            "expected_key": 107,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 232,
+            "blocking_connection": 231,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "108",
+            "blocking_record_key": "108",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "resubmit-before-resubmit",
+            "expected_key": 108,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 442,
+            "blocking_connection": 441,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "213",
+            "blocking_record_key": "213",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "resubmit-before-old-review",
+            "expected_key": 213,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 453,
+            "blocking_connection": 452,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "214",
+            "blocking_record_key": "214",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "old-review-before-resubmit",
+            "expected_key": 214,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 494,
+            "blocking_connection": 493,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "216",
+            "blocking_record_key": "216",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "edit-before-review",
+            "expected_key": 216,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          },
+          {
+            "waiting_connection": 500,
+            "blocking_connection": 499,
+            "object_schema": "b_club_management_f2a25242d7d5",
+            "object_name": "club_event",
+            "index_name": "PRIMARY",
+            "lock_type": "RECORD",
+            "record_key": "217",
+            "blocking_record_key": "217",
+            "waiting_mode": "X,REC_NOT_GAP",
+            "blocking_mode": "X,REC_NOT_GAP",
+            "waiting_status": "WAITING",
+            "blocking_status": "GRANTED",
+            "scenario": "review-before-edit",
+            "expected_key": 217,
+            "confirmed_before_owner_commit": true,
+            "waiter_incomplete_when_observed": true,
+            "mismatched_connection_and_key_rejected": true
+          }
+        ],
+        "suites": [
+          {
+            "suite": "cn.edu.club.event.EventReviewMySqlTest",
+            "tests": 12,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventReviewRepositoryTest",
+            "tests": 2,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          },
+          {
+            "suite": "cn.edu.club.event.EventReviewMvcTest",
+            "tests": 8,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0
+          }
+        ],
+        "productionMigrationExecuted": false
+      }
+    },
+    "http": {
+      "date": "2026-11-13T12:48:01.1839041+08:00",
+      "scope": "Story2.8 real Session/CSRF rejection boundaries only",
+      "mysqlVersion": "8.4.13",
+      "checks": [
+        {
+          "name": "fresh-build-source-manifest-exact",
+          "passed": true
+        },
+        {
+          "name": "source-manifest-stable-across-package",
+          "passed": true
+        },
+        {
+          "name": "built-source-manifest-stable",
+          "passed": true
+        },
+        {
+          "name": "isolated-mysql-datadir-confirmed",
+          "passed": true
+        },
+        {
+          "name": "real-mysql-version-8.4",
+          "passed": true
+        },
+        {
+          "name": "initializer-uses-fresh-build-jar",
+          "passed": true
+        },
+        {
+          "name": "real-backend-database-health",
+          "passed": true
+        },
+        {
+          "name": "owned-process-is-direct-jdk-jvm",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-8",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-9",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-10",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-login-11",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-login-rotates-session-cookie-12",
+          "passed": true
+        },
+        {
+          "name": "dev_manager-post-login-csrf-13",
+          "passed": true
+        },
+        {
+          "name": "dev_student-login-14",
+          "passed": true
+        },
+        {
+          "name": "dev_student-login-rotates-session-cookie-15",
+          "passed": true
+        },
+        {
+          "name": "dev_student-post-login-csrf-16",
+          "passed": true
+        },
+        {
+          "name": "migration-v1-through-v8",
+          "passed": true
+        },
+        {
+          "name": "real-admin-creates-club",
+          "passed": true
+        },
+        {
+          "name": "real-admin-assigns-manager",
+          "passed": true
+        },
+        {
+          "name": "real-manager-creates-pending-event",
+          "passed": true
+        },
+        {
+          "name": "real-admin-reads-review",
+          "passed": true
+        },
+        {
+          "name": "real-admin-publishes-event",
+          "passed": true
+        },
+        {
+          "name": "admin-queue-200",
+          "passed": true
+        },
+        {
+          "name": "admin-detail-200",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-25-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-25-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-27-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-27-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-29-http-401",
+          "passed": true
+        },
+        {
+          "name": "initial-login-old-cookie-replay-29-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-queue-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-detail-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "anonymous-own-csrf-cancel-http-401",
+          "passed": true
+        },
+        {
+          "name": "anonymous-own-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-queue-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-detail-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-valid-csrf-cancel-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-valid-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "student-forged-admin-identity-http-403",
+          "passed": true
+        },
+        {
+          "name": "student-forged-admin-identity-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-queue-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-queue-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-detail-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-detail-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-valid-csrf-cancel-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-valid-csrf-cancel-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "manager-forged-admin-identity-http-403",
+          "passed": true
+        },
+        {
+          "name": "manager-forged-admin-identity-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-forged-identity-fields-http-400",
+          "passed": true
+        },
+        {
+          "name": "admin-forged-identity-fields-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-missing-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-missing-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-wrong-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-wrong-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-pre-login-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-pre-login-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-http-409",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-code",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-1-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-http-409",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-code",
+          "passed": true
+        },
+        {
+          "name": "admin-dependency-not-ready-2-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "rejected-cancel-still-published-student-detail-200",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-68",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-69",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-70",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-71-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-71-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-73",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-74",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-75",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-76-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-76-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-78",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-79",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-80",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-81-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-81-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "admin-cross-session-csrf-http-403",
+          "passed": true
+        },
+        {
+          "name": "admin-cross-session-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-85",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-86",
+          "passed": true
+        },
+        {
+          "name": "old-admin-session-usable-87",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-login-88",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-login-rotates-session-cookie-89",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-post-login-csrf-90",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-old-cookie-replay-91-http-401",
+          "passed": true
+        },
+        {
+          "name": "fixture_admin-old-cookie-replay-91-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "other-admin-disables-real-account",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-http-401",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-code",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-get-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-http-401",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-code",
+          "passed": true
+        },
+        {
+          "name": "disabled-old-independent-post-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "other-admin-re-enables-real-account",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-http-401",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-code",
+          "passed": true
+        },
+        {
+          "name": "re-enabled-untouched-old-session-still-expired-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-104",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-login-rotates-session-cookie-105",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-post-login-csrf-106",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-107-http-401",
+          "passed": true
+        },
+        {
+          "name": "dev_admin-old-cookie-replay-107-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-get-200",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-http-409",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-code",
+          "passed": true
+        },
+        {
+          "name": "re-login-new-session-valid-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "logout-204",
+          "passed": true
+        },
+        {
+          "name": "logout-following-get-http-401",
+          "passed": true
+        },
+        {
+          "name": "logout-following-get-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "logout-old-csrf-post-explicitly-rejected",
+          "passed": true
+        },
+        {
+          "name": "logout-old-csrf-full-business-snapshot-unchanged",
+          "passed": true
+        },
+        {
+          "name": "source-manifest-stable-through-http",
+          "passed": true
+        },
+        {
+          "name": "owned-jvm-and-mysql-pids-confirmed-exited",
+          "passed": true
+        }
+      ],
+      "artifactSha256": "7CC966DBCB07C85727944CD1B14781B4F7DFC097A68D02C7E890C5AF04651ACE",
+      "sourceSha256": "3DF234FCF14DCCF253FD51EBC054364AFBD649A3542FBC5B01AD4826523A3A74",
+      "sourceFiles": [
+        {
+          "path": "backend/pom.xml",
+          "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java",
+          "sha256": "4CB6D845C34E6B4BBE900F3BA28B00CEF612C427704D3FD3050547573443C997"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java",
+          "sha256": "8EF9F70ED0865F9C0859BD43B5F68CE788017C8DCD7091E88B01833FBA7B3A80"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+          "sha256": "F7D5A89C48C5EE85283EFEFBC3F0C80E738DF1FC3DD3C8F0B4615C1CA63A97A3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+          "sha256": "A78D802571B84BE3940277256267CBFCD5D9BAC4D4C5A36F3369E4ABF36CC390"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java",
+          "sha256": "79E04973257CD3A1B25277B3B4327171693D7AB02BC99CBAC41F666B25ACB20A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java",
+          "sha256": "EDB8B9E1A669FCB247B1A805874C3827A1BFE4E71F91B683A5D409A98DAA3351"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java",
+          "sha256": "A392C0267EEF3C86727D8BC66EE885CABE454E22AAF3E914DBB4ADC343C18255"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java",
+          "sha256": "8219BAB519D65885B58491F118457E33156F553B7DFA9C5CD7C9F710770C6EC1"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java",
+          "sha256": "3B4CEF756CE5C0D0196551F6CD358079FB65CCF529350536A7CBCF1E3B6BAA9F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
+          "sha256": "6C82EB2B49EA309C80C3B6B0F5C5BB350859A695C426829763297BF9A7AFE06B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/club/ClubService.java",
+          "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+          "sha256": "0DA0495E4B8633626822B4A51F32083340165373C6D8C4E3B396FBF1E2488212"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java",
+          "sha256": "8BFA0F392E7EC4EBB3358785AB09B92D6BB2E8E058445FDDDD6F50E8711904BA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationController.java",
+          "sha256": "1A4ADF2C70E83D91C8398CEAE3F783BE8B9E28F2D59F0F00DA38B2958C5B75CC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationFailure.java",
+          "sha256": "99BD3B7ADD97A9C2F440464C7598802BE4540826CEE62FFD99180062085C8166"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRegistrationPort.java",
+          "sha256": "932E93DC7C102B69A0E33E6B57D5D56173AA7B077F836EC7AE9FBA18677B92DC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java",
+          "sha256": "552D9AC1D8D68C0F80C195FD71EA8BA4D9E1EFD261418BDB79DCC0F5226FE695"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCancellationService.java",
+          "sha256": "76BE3B2A893F87C858364D88BC3D59DE741BC08E991B9F8B60A1ACF24656DF02"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityController.java",
+          "sha256": "4D00FBC6FEF117CE2D0A786461B88DBBFE0012606E37FACAEED29BE46DBAA1B5"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityExceptionHandler.java",
+          "sha256": "8BE7614B0D6A61714EA8B98E37966B4F2B1DDC887A8B6CD00397F4AAC91BF7C2"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityInput.java",
+          "sha256": "9F6DA1394567B8BD8365BD16A7CEB128FCB4C6DAFFE4864B4C5D296C8006986D"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCapacityService.java",
+          "sha256": "3023851C59C307664A2F3983B4F9F5C64EDD8ABCFBE24868F5A2386AD85A45CE"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java",
+          "sha256": "6EE2C5CB3C60301F30155A4D854256C4D38C11178A258236FC948B17FFAF4D2C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java",
+          "sha256": "41F6004295DAC57AC6A6EBF4310EE699A7CCE4484A4F83D46EB876B59D25636F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java",
+          "sha256": "8CBA917467533344E7D67AF4AF6477582271F2F82126B81477FF326CBA5B1491"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java",
+          "sha256": "2DB103114F3781410DAB18CD5AB2D47B3C14057E57267C1AA4632522C8C72DFB"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java",
+          "sha256": "4B97282ED4DA521453A0DB2FA9F9A88016A4162B95AA92F1EB47F1B17AF9BE5C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java",
+          "sha256": "724678F39431C1DCFB62A5CECCCDB49957FCC0719ADB83096F9E475FE8D58BCF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java",
+          "sha256": "7C10C64669D4633E96D54F0FFD827B6C514A2F143E0F0979FE82F155CC69AEBA"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java",
+          "sha256": "8C0AA4168C3FCCCCBD4686568329ED664E366570E98E2D4C4BBDA98A284D9639"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureController.java",
+          "sha256": "045F8166C6A94A7DD2D487C660093F1BBD94ED953FDB3D382FA8A8EE29E3D3CF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureService.java",
+          "sha256": "0D580885D4762A1D0B451A442AAA5B2C11B68036598692FDA745CF1400AB1891"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java",
+          "sha256": "4225B5C70E3965C09F66031683A7A861A59057282621F1E9320ADE6B3C047E1F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java",
+          "sha256": "59F4F290CA0DB504E60DFA4B01DEE97C08A38E3B1C74F1CD4391EA58AEC6406D"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java",
+          "sha256": "CFE6F97BEFBEDD7193AB2189D64CA95125DE9872DE11270E7BF71390FDBFC179"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java",
+          "sha256": "76F4C79E19551E7B939C87B2129AE7E0573E0F9DC8AC9E6215E957D655894526"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java",
+          "sha256": "C130818B50A5A80C0C245FB38E93868F7521AF8B098750E9488BAB5555675EB7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java",
+          "sha256": "890789332D5A68BFE3E90294C93ED63138D16946AF40B5A103A40215C2625F42"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java",
+          "sha256": "4258AE83040C7200B1904FF9C07262AA694DA7C6BFA7DE783C15B09CC98490FF"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java",
+          "sha256": "A90395C6D92C0F01249956B6D4004E2B8F7FD74C3DE0E84BC2E09406C06D2523"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java",
+          "sha256": "E6349D211E1D615B5861E1F42CBB3720E9EB07B8A68B5C526F379C8A36117E02"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java",
+          "sha256": "A5B7E7402C2E0D5D1032D2E6FEA4C0BA941BFE9BB852F6C9A1DA9F501555EDD9"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java",
+          "sha256": "5896844DAA966F27E4ECE3BBA5E0FA03B447DBF950297BD1D7C191E410A6FDF2"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryExceptionHandler.java",
+          "sha256": "002331E925E69A9EB9ECBC556BF721375EF73E6936A6CE20DB1B02186A6D2032"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryFailure.java",
+          "sha256": "70350F0F03925399741086B4F8FA89E1F1865631B768F0062E88BE213E8445C1"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java",
+          "sha256": "B87D76A89FC9A290EAA03A83ECD163A13E8451B8DA52CD09379A1A55E1796796"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java",
+          "sha256": "381A89AD49408E61A91B04A5CDB242BB4E4A028324D33E488CE0142A5C7F9702"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java",
+          "sha256": "C11F788522D2B3E30E02790363538F6A5F36C8E5F113EAFBDEA11B0E4C506148"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java",
+          "sha256": "5AD2C29716EAE2233B1DA0E713EC47BB204AE68987A0B8A859D1024C6F532957"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java",
+          "sha256": "4CD6F21B8AC51FA02B8E9A1E180AF6B0565526263B564DA302022CDB1F4042B6"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java",
+          "sha256": "2CBDFA56A6293637EF410FB5457ABD38525E321EB489EC5F6EDF4664DABE48B3"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java",
+          "sha256": "318766C1476F1A951D34F6FEEF7771378FD66781DD7E44D1B14652A2E9DF7892"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+          "sha256": "54396DB6B8161DBB73338DBFB80BD1DA263D6EAC732B0D5961799DED34D1C739"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+          "sha256": "32B20380C2A12924FA3AD4517BD1AC1269453FDCD065BCABE27823610316EE8B"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+          "sha256": "0560148350EF9500875A71CFDF680EE00EE7E50390E335240B8597229C1C1435"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+          "sha256": "C1EEF1DDCDDE80D1E76511A61AB63A4397BE7ABDB22DA67F0808F63431936DBD"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+          "sha256": "04ECE05AEF11E52C273AF9440472FE1E360327D29DCD480A48A95788DEE39335"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+          "sha256": "FE554026B3B91E6945EB5D197D8C9A6A68DEA4470C0AE1DB3D4DDB418CBC0054"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+          "sha256": "CE2D2914E5496667F6D98EE622CAAD5E3CFAEC2245739B55B6E9C2CD05711201"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+          "sha256": "1B1DCC1D480C7B11C69F248459C2244CD8F64D3033E5FCDA5E411B2D598CDEAC"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+          "sha256": "7F85FF257FD9CAFB468B3F560884A1CE627B057CFFB3E44F2109FE587AA86913"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+          "sha256": "F1922D57989E8861A261DFB4D5D6A30ABC4D3928EDF5BA96D04870E0F1F30655"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+          "sha256": "58F80D44068B3FE4D83D53F3FB7E6836DFD5880BDA96042BE6E1C0072D9C6948"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+          "sha256": "F63DE581D752CF0FF5100D4EDF47346CCF32EDBBD6780499DB7D1633DB33A1B9"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+          "sha256": "17ADEB2ACF8E2261C6D712238EDA35591306F269C5C31E534C565F60BD186902"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+          "sha256": "8522E87C635F7074070D7130E3708C178A28F04870C9005631F8D80B38434ED5"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+          "sha256": "292C97C3A7357AB20B3A28075332E79C98C1BEBFA8924E4017B376CDB53DC0D7"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+          "sha256": "0ACCE7A96EA730C8F5DC27B1A8B5FCFB5499973CE406829D6C4F082418E4FD3C"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+          "sha256": "8E9688C9738D5B042805A3D5095E1E14E1BEAE860AE60CB0BE0B4412A7E0A72A"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+          "sha256": "F18AF2BE0BE0AE9C28FC85F22B94F545CFDA92287D3ADBF09361CF181F0B737F"
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+          "sha256": "D7DCA590A29F26EAED897E202242F5D4ADF38A0D56DDEAE308FC3EC4D04B26C0"
+        },
+        {
+          "path": "backend/src/main/resources/application.yml",
+          "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+          "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+          "sha256": "470050BD5EEBF4E4425D40647EFB8B018A2F21C14060EF3CF89B6EFD3D3FCB5E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+          "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+          "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+          "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+          "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+          "sha256": "1244BE35646356221B6559675FE12F7B195EAED3971293DB61A1EF2082D3FBB3"
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql",
+          "sha256": "D125330A49C17245C258457F9EC5E477DBB90A9F8C82DB2BE49DBC05F7696D87"
+        }
+      ],
+      "revision": "a4c29ced43f5be1b077064c50b3b4e32afd583a8",
+      "existingProjectDatabaseTouched": false,
+      "accountFixture": "Only fixture_admin copied from dev_admin for real account status API; no registration fixtures or writes",
+      "successfulCancellationVerified": false,
+      "productionCInvalidationVerified": false,
+      "personalResultsVerified": false,
+      "successfulCancellationPublicHidingHttpVerified": false,
+      "concurrencyVerified": false,
+      "p95Verified": false,
+      "ownedProcessIds": {
+        "backendStart": 639301708403768156,
+        "mysqlId": 22880,
+        "mysqlStart": 639301708338765809,
+        "backendId": 21256
+      },
+      "javaExecutable": "C:\\Program Files\\Java\\jdk-17.0.18\\bin\\java.exe",
+      "processCleanupCompleted": true,
+      "environmentRestored": true
+    },
+    "frontend": {
+      "files": 14,
+      "passed": 192,
+      "buildPassed": true
+    },
+    "backend": {
+      "tests": 348,
+      "passed": 202,
+      "skipped": 146,
+      "failures": 0,
+      "errors": 0
+    },
+    "environmentAndCleanupFaultChecks": {
+      "passed": 54,
+      "scripts": 8
+    },
+    "independentOwnedHttpProcessResidue": 0,
+    "migrationScan": {
+      "refsChecked": 41,
+      "collisions": []
+    },
+    "migrationAllocation": "V8 proposal pending A/C coordination before merge",
+    "sourceSha256": {
+      "backend/src/main/java/cn/edu/club/event/EventCancellationController.java": "1a4adf2c70e83d91c8398ceae3f783be8b9e28f2d59f0f00da38b2958c5b75cc",
+      "backend/src/main/java/cn/edu/club/event/EventCancellationService.java": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java": "6ee2c5cb3c60301f30155a4d854256c4d38c11178a258236fc948b17ffaf4d2c",
+      "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java": "8cba917467533344e7d67af4af6477582271f2f82126b81477ff326cba5b1491",
+      "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java": "ec6b6a226941a48a08562641894a7f50bba70764deec9b40a8d33d164f254aa7",
+      "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql": "d125330a49c17245c258457f9ec5e477dbb90a9f8c82db2be49dbc05f7696d87",
+      "frontend/src/App.vue": "9580e8acf3bdfd5479c33a600f63195d52a18ee85def2b47b84df84101ad85ca",
+      "frontend/src/components/EventCreation.vue": "a92e0f84c5522262a4500ea3a055f745db081a6ac1c41ce7a8272e8f03ac6932",
+      "frontend/src/components/EventCancellation.vue": "c78f5eedb8b2a21c2f7028f9903005723d790bc91fdc1b9012a2cc8904268b73",
+      "scripts/Test-EventCancellation.ps1": "2c44e1add271de09ed52eed8d4feb7d2829d5a20d609327ac73b764321684d7d",
+      "scripts/Test-EventCancellationHttp.ps1": "9c49b7bdc36137c180a0f878a3e516c669bcd51b07681ffee1c07210e9a73bbc",
+      "scripts/Test-ProcessEnvironmentRestore.ps1": "bc122062c8bd90cdac9f55e8802715a3a6430056192d2ed5a4fb8dc5e074217b"
+    },
+    "submissionAuthorizedByUser": true,
+    "deliveryScope": "B-side preparation for C review",
+    "actualProductionRegistrationIntegrationVerified": false,
+    "successfulCancellationHttpVerified": false,
+    "publicQueryHttpIntegrationVerified": false,
+    "developmentDatabaseMigrated": false,
+    "formalCReviewApproved": false,
+    "storyComplete": false,
+    "previousEvidenceSectionsAreHistorical": true,
+    "httpScriptTestedSha256": "41b1c14f2a64caf8e24fba57385744f7c50f780ce4fb6f3f1afad5b1c570b6b4",
+    "postVerificationFormattingOnly": "HTTP脚本提交前去掉末尾多余空行；生产源码与脚本语义未变"
+  }
+}

@@ -141,6 +141,7 @@ onBeforeUnmount(() => { active = false; ++listGeneration; ++detailGeneration; co
     <article v-if="selected" aria-label="活动结果">
       <h3>{{ selected.title || '历史活动' }}</h3>
       <p>活动标识：{{ selected.eventId }}；社团标识：{{ selected.clubId }}；状态：{{ status(selected.lifecycle) }}</p>
+      <p v-if="selected.lifecycle === 'CANCELLED' && selected.publicCancellationReason" style="white-space: pre-wrap" data-testid="public-cancellation-reason">公开取消原因：{{ selected.publicCancellationReason }}</p>
       <p style="white-space: pre-wrap">{{ selected.content }}</p>
       <p>地点：{{ selected.location }}；容量：{{ selected.capacity }}</p>
       <p>北京时间 — 截止：{{ beijingTime(selected.deadline) }}；开始：{{ beijingTime(selected.startsAt) }}；创建：{{ beijingTime(selected.createdAt) }}</p>

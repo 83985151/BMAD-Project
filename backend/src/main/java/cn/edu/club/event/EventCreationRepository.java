@@ -36,7 +36,27 @@ public class EventCreationRepository {
     public List<Event> pendingQueue(long afterId) {
         return jdbc.query(SELECT + " WHERE lifecycle='PENDING_REVIEW' AND event_id>? ORDER BY event_id LIMIT 100", this::map, afterId);
     }
+    public List<Event> publishedQueue(long afterId) {
+        return jdbc.query(SELECT + " WHERE lifecycle='PUBLISHED' AND event_id>? ORDER BY event_id LIMIT 100", this::map, afterId);
+    }
+    /** Verify both Spring's transaction metadata and the actual data-source connection. */
+    public long requireWriteTransaction() {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+                || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(jdbc.getDataSource())
+                || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+                || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                    org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("Requires writable READ_COMMITTED activity transaction");
+        return jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Long>) connection -> {
+            if(connection.getAutoCommit() || connection.getTransactionIsolation()!=java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("Activity connection is not enlisted");
+            try(var statement=connection.createStatement();var result=statement.executeQuery("SELECT CONNECTION_ID()")) {
+                result.next(); return result.getLong(1);
+            }
+        });
+    }
     public Optional<Event> lock(long eventId) {
+        requireWriteTransaction();
         return jdbc.query(SELECT + " WHERE event_id=? FOR UPDATE", this::map, eventId).stream().findFirst();
     }
     /** Same data-source transaction guard as the registration activity lock. */

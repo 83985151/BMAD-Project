@@ -4,6 +4,7 @@ import ClubManagement from './components/ClubManagement.vue'
 import EventCreation from './components/EventCreation.vue'
 import EventReview from './components/EventReview.vue'
 import StudentEventBrowser from './components/StudentEventBrowser.vue'
+import EventCancellation from './components/EventCancellation.vue'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const username = ref(''); const password = ref(''); const identity = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
@@ -14,21 +15,27 @@ function clearClientSession() { identity.value = null; accounts.value = []; csrf
 function requireAdminResponse(response, fallback) { if (response.status === 401) { clearClientSession(); throw new Error(authFailureMessage(401)) } if (!response.ok) throw new Error(fallback) }
 async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
 async function changeAccountStatus(account) { try { if(!csrf) await loadCsrf(); const target=account.accountStatus==='ACTIVE'?'DISABLED':'ACTIVE'; const r=await fetch(`/api/admin/accounts/${account.userId}/status`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({accountStatus:target})}); if(r.status===401){clearClientSession();throw new Error(authFailureMessage(401))} if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.code||'账号状态更新失败。')} await loadAccounts() } catch(e) { error.value=e.message } }
-async function loadCsrf() { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); csrf = token }
+async function loadCsrf(expectedIdentity = identity.value) { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); if (expectedIdentity !== identity.value) throw new Error('身份已切换，请重新读取安全令牌。'); csrf = token }
 async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { identity.value = await r.json(); return } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
 async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf(); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
 async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
+  const requestIdentity = identity.value
+  const ensureIdentity = () => { if (requestIdentity !== identity.value) throw Object.assign(new Error('身份已切换，请重新读取当前账号的数据。'), { status: 409 }) }
   if (options.method && !csrf) await loadCsrf()
+  ensureIdentity()
   const r = await fetch(url, { ...options, headers: { ...options.headers, 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
+  ensureIdentity()
   if (!r.ok) {
     let body = {}; try { body = await r.json() } catch {}
+    ensureIdentity()
     if (r.status === 401) {
       clearClientSession(); error.value = authFailureMessage(401)
       throw Object.assign(new Error(error.value), { status: 401 })
     }
     if (r.status === 403) {
       const me = await fetch('/api/auth/me')
+      ensureIdentity()
       if (me.status === 401) {
         clearClientSession(); error.value = authFailureMessage(401)
         throw Object.assign(new Error(error.value), { status: 401 })
@@ -38,7 +45,9 @@ async function clubRequest(url, options = {}) {
     }
     const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.fieldErrors = body.fieldErrors || {}; throw failure
   }
-  return r.status === 204 ? null : r.json()
+  const body = r.status === 204 ? null : await r.json()
+  ensureIdentity()
+  return body
 }
 defineExpose({ loadMe, loadAccounts, changeAccountStatus, identity, accounts })
 onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { error.value = e.message || '暂未连接后端，请按 README 启动服务后重试。' } })
@@ -67,6 +76,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <EventReview v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <StudentEventBrowser v-if="identity?.role === 'STUDENT'" :key="identity.userId" :request="clubRequest" />
+    <EventCancellation v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>
