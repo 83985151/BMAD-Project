@@ -1,8 +1,17 @@
 <script setup>
-import { ref, watch, onBeforeUnmount } from 'vue'
+import { ref, watch, onBeforeUnmount, nextTick } from 'vue'
 const props=defineProps({ event: { type:Object, required:true }, userId: { type:String, required:true }, request: { type:Function, required:true } })
 const emit=defineEmits(['saved','verified'])
 const snapshot=ref(null), busy=ref(false), unknown=ref(false), confirming=ref(false), message=ref(''), recoveredOpen=ref(false)
+const closeElement=ref(null), confirmationElement=ref(null)
+async function openConfirmation() {
+  confirming.value=true
+  await nextTick(); confirmationElement.value?.focus()
+}
+async function dismissConfirmation() {
+  confirming.value=false
+  await nextTick(); closeElement.value?.focus()
+}
 let generation=0, active=true, controller
 const key=()=>`event-registration-closure:${props.userId}:${props.event.clubId}:${props.event.eventId}`
 const current=(n)=>active && generation===n
@@ -67,11 +76,11 @@ onBeforeUnmount(()=>{active=false; ++generation; controller?.abort()})
     <p>手动关闭后禁止新增有效或候补报名及自动转正；截止前仍可取消。活动、报名、候补及历史全部保留，首版不提供重新开放。</p>
     <p v-if="message" role="status">{{ message }}</p>
     <button type="button" :disabled="busy" @click="perform(false)">{{ busy ? '处理中…' : '核实／刷新关闭结果' }}</button>
-    <button v-if="snapshot?.eligible && (!unknown || recoveredOpen) && !confirming" type="button" :disabled="busy" @click="confirming=true">关闭报名</button>
+    <button v-if="snapshot?.eligible && (!unknown || recoveredOpen) && !confirming" ref="closeElement" type="button" :disabled="busy" @click="openConfirmation">关闭报名</button>
     <div v-if="confirming" role="group" aria-label="确认关闭报名">
       <p>确定关闭此活动报名？关闭后不可重新开放，已有记录将保留。</p>
-      <button type="button" :disabled="busy" @click="perform(true)">确认关闭报名</button>
-      <button type="button" :disabled="busy" @click="confirming=false">暂不关闭</button>
+      <button ref="confirmationElement" type="button" :disabled="busy" @click="perform(true)">确认关闭报名</button>
+      <button type="button" :disabled="busy" @click="dismissConfirmation">暂不关闭</button>
     </div>
   </section>
 </template>

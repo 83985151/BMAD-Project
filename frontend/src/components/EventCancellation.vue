@@ -106,3 +106,14 @@ onBeforeUnmount(() => { active = false; ++generation; reader?.abort(); writer?.a
     </article>
   </section>
 </template>
+
+<style scoped>
+section {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+button, textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+</style>

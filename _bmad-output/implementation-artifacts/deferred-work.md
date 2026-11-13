@@ -28,3 +28,6 @@
 - source_spec: `spec-2-8-take-down-event-preparation.md`
   summary: C取消生产接入时验证适配器不修改B活动字段，必要时增加最终取消快照完整性守卫（medium影响未验证）。
   evidence: S2：当前没有生产实现且首次409，无法认定未来C会越权；需实际实现评审及注入活动字段异常变更，验证全事务回滚。
+- source_spec: `_bmad-output/implementation-artifacts/spec-event-ui-focus-wrap.md`
+  summary: 评估关闭报名提交开始及会话存储失败时的焦点安置。
+  evidence: 原有 perform 路径会删除确认按钮；本次修复仅涉及打开和主动退出确认，提交路径仍可能使焦点落在 BODY，未影响请求与恢复标记语义。
