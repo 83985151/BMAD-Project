@@ -38,13 +38,13 @@ development_status:
   epic-1: in-progress
   1-1-三类用户在可运行工程中完成登录: done
   1-2-按角色与资源归属限制访问: done
-  1-3-管理员维护社团及负责人归属: review
+  1-3-管理员维护社团及负责人归属: done
   1-4-管理员维护三类账号状态: done
   epic-1-retrospective: optional
 
   epic-2: in-progress
   2-1-负责人创建活动并提交待审核: done
-  2-2-负责人修改本社团待审核活动: review
+  2-2-负责人修改本社团待审核活动: done
   2-3-管理员审核通过或驳回活动: done
   2-4-学生浏览和搜索已发布活动: in-progress
   2-5-学生查看活动详情与权威状态: review
@@ -200,20 +200,23 @@ story_metadata:
     - 1-1-三类用户在可运行工程中完成登录
     - 1-2-按角色与资源归属限制访问
     open_questions: []
-    blocking_items:
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: implementation-awaiting-verification-and-C-review
+    blocking_items: []
+    readiness: done
+    readiness_note: PR15最终提交已获C批准并合并；负责人业务HTTP与完整NFR边界见B-story-1.3-2.2-closeout.md
     decision_record: docs/design/club-management-contract.md
-    pending_dependencies:
-    - C正式交叉评审与修复复核
+    pending_dependencies: []
     evidence:
-      commits: []
+      commits:
+      - 55a1d7d3f6cb0724f675201b2d87848b90417887 (PR15 final reviewed commit)
+      - 58a44cc8e7912a8c0c712f57c1bb23f1789f3390 (PR15 merge commit)
       tests:
       - docs/verification/club-management-storage-checks.json
-      reviews: []
-      fix_verification: []
+      - docs/verification/club-management-http-checks.json
+      - docs/verification/B-story-1.3-2.2-closeout.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/15#pullrequestreview-5842365938
+      fix_verification:
+      - C复核最终55a1d7d，环境恢复专项20项通过；沿用此前业务审查及独立复现，保留负责人业务HTTP验证边界
   1-4-管理员维护三类账号状态:
     story_id: '1.4'
     title: 管理员维护三类账号状态
@@ -277,7 +280,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-2-edit-pending-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户授权B实施；PR23最终提交已获C批准并合并
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -286,17 +289,21 @@ story_metadata:
     - 2-1-负责人创建活动并提交待审核
     open_questions:
     - 'Q-06'
-    blocking_items:
-    - 'Q-06'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    blocking_items: []
+    readiness: done
+    readiness_note: 仅收尾PR23已交付的PENDING_REVIEW编辑范围；Q-06范围外条款与完整NFR不计为本故事已验收
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 79a12ecd4c48cf6ec28d19e196d1296c3291922e (PR23 final reviewed commit)
+      - 2036e54aa90ca1d2b2267c564b307dc5cf6ca996 (PR23 merge commit)
+      tests:
+      - docs/verification/pending-event-edit-checks.md
+      - docs/verification/pending-event-edit-checks.json
+      - docs/verification/B-story-1.3-2.2-closeout.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/23#pullrequestreview-5855496787
+      fix_verification:
+      - C独立执行后端专项32、前端66、跨时区44、环境恢复26及构建；MySQL确认9条精确锁等待，C本轮未重跑真实HTTP
   2-3-管理员审核通过或驳回活动:
     story_id: '2.3'
     title: 管理员审核通过或驳回活动
