@@ -2,6 +2,10 @@
 
 依据 spec-2-8-take-down-event-preparation.md。当前交付为PR38的B侧准备切片，C生产接入及完整联合验收仍待完成。下架即永久取消，保留历史及公开原因，不提供恢复。2026-11-13 A已明确决定V8正式分配及历史数据处理；以下带日期的早期提案/仅本地限制仅保留为历史。
 
+生产失效接入的测试数据、HTTP步骤、快照、回滚和争锁矩阵见[联调手册](../verification/event-cancellation-integration-runbook.md)。A已在PR42正式确认EVENT_CANCEL规则：实际EFFECTIVE/PROMOTED/WAITLISTED转EVENT_INVALIDATED时version_no恰+1，保留registration_id、round_no、wait_seq及原请求关联，恰追加一条前后状态/新版本/真实管理员/同一传入UTC毫秒时间/公开原因正确对应的EVENT_CANCEL历史；既有CANCELLED和EVENT_INVALIDATED及无状态变化记录原样保留，不增版本或历史。与活动取消同事务整体提交或回滚，不递补、不新建轮次、不改旧历史或请求。
+
+EVENT_CANCEL使用V4已有operator_user_id、occurred_at、reason；V9存在时executor_type、trigger_source均保持NULL，不套用PROMOTE编码。V8继续记录活动级正式取消审计。不需要V10，不新增迁移，V1–V9均不回写。F05仅验证事务提交前最终结果读取失败的整体回滚；提交后响应丢失归U01未知结果核实，不能回滚已提交事务。上述为A已确认业务规则，生产适配器与联合验收仍待完成。
+
 ## HTTP 与输入
 
 仅可信 Session ADMIN。保留既有 CSRF；GET /api/admin/event-cancellations?afterId=0 按正主键升序返回最多100条 PUBLISHED 活动（含手动关闭/截止/停用社团）；游标为0或正BIGINT。GET /api/admin/event-cancellations/{eventId} 读取活动、原取消审计及 cancellationToken。ID全部按字符串传输。
