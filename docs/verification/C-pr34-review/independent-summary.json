@@ -1,0 +1,588 @@
+{
+  "recordedAt": "2026-11-12T23:43:34.503857+08:00",
+  "head": "c03922328acc671e9cbd307d20e0649efca2f3f3",
+  "base": "06c89434c58ef875a94649c9952c6b20123a517e",
+  "scope": "Story2.6 B-side preparation only",
+  "suites": [
+    {
+      "name": "cn.edu.club.event.EventCapacityMvcTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "cn.edu.club.event.EventCapacityMySqlTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "cn.edu.club.event.EventCapacityNotReadyMvcTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "capacityTotalPassed": 23,
+  "capacityFailures": 0,
+  "capacityErrors": 0,
+  "capacitySkipped": 0,
+  "preciseLockWaitCount": 8,
+  "frontend": {
+    "command": "npm test -- src/components/EventCapacity.test.js src/components/EventCreation.test.js src/event-app.test.js",
+    "files": 3,
+    "passed": 55,
+    "failed": 0,
+    "capacityComponent": 26,
+    "parentComponent": 20,
+    "app": 9,
+    "buildExit": 0,
+    "exportMatchesWorktreeRawBytes": true,
+    "gitBlobVsWorktree": "Windows CRLF checkout/archive versus LF Git blob; hashes recorded separately, not conflated"
+  },
+  "environmentRestoreChecks": 29,
+  "authorEvidenceHashChecks": {
+    "backend/src/main/java/cn/edu/club/event/EventCapacityController.java": true,
+    "backend/src/main/java/cn/edu/club/event/EventCapacityService.java": true,
+    "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java": true,
+    "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java": true,
+    "frontend/src/App.vue": true,
+    "frontend/src/components/EventCapacity.vue": true,
+    "frontend/src/components/EventCreation.vue": true,
+    "frontend/package-lock.json": true,
+    "scripts/Test-EventCapacity.ps1": true
+  },
+  "sourceHashes": {
+    "backend/pom.xml": {
+      "worktreeSha256": "53ea2387c1832f16fd236a89dd5d2c12a37e3b7da3bb29c14b1c37ccf906ae5c",
+      "gitBlobSha256": "9ccbd99aca3327aac25708e424de594edea81ef426971259fb0ec711e479c023"
+    },
+    "backend/src/main/java/cn/edu/club/ClubEventApplication.java": {
+      "worktreeSha256": "0da0495e4b8633626822b4a51f32083340165373c6d8c4e3b396fbf1e2488212",
+      "gitBlobSha256": "7a80b77317dabfd452ecb7f66551892a43d54f654f43cf2ec718132d56c8d879"
+    },
+    "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java": {
+      "worktreeSha256": "4cb6d845c34e6b4bbe900f3ba28b00cef612c427704d3fd3050547573443c997",
+      "gitBlobSha256": "8805db16de07ae0294a0ceb063ffe5b777dd19a719cdd753a343496640b70a64"
+    },
+    "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java": {
+      "worktreeSha256": "8ef9f70ed0865f9c0859bd43b5f68ce788017c8dcd7091e88b01833fba7b3a80",
+      "gitBlobSha256": "4cc93747e81383f135bfceca5ba347e65dbcac45e3951eb841fdd5982585f1d2"
+    },
+    "backend/src/main/java/cn/edu/club/account/AccountRepository.java": {
+      "worktreeSha256": "f7d5a89c48c5ee85283efefbc3f0c80e738df1fc3dd3c8f0b4615c1ca63a97a3",
+      "gitBlobSha256": "8c66d1a62f20898247bef5c1fe3e3b50fb19ee87dfc8d57f15a27716e6f5469a"
+    },
+    "backend/src/main/java/cn/edu/club/account/AccountStatusException.java": {
+      "worktreeSha256": "a78d802571b84be3940277256267cbfcd5d9bac4d4c5a36f3369e4abf36cc390",
+      "gitBlobSha256": "20f6eb44f21baaa22d1a66c2ffe07fa65a3a2e40176e3b0948a11beee723902b"
+    },
+    "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java": {
+      "worktreeSha256": "79e04973257cd3a1b25277b3b4327171693d7ab02bc99cbac41f666b25acb20a",
+      "gitBlobSha256": "4e8dc950600b0778fdadd8b1c0ece7aa5bdf8e93bc5364ee31fd4e3394f257c9"
+    },
+    "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java": {
+      "worktreeSha256": "47f15c49b84d1d22ab438397919fecf996f7c3e8c0ae71706f6f1d24d8c79583",
+      "gitBlobSha256": "edb8b9e1a669fcb247b1a805874c3827a1bfe4e71f91b683a5d409a98daa3351"
+    },
+    "backend/src/main/java/cn/edu/club/club/ClubAdminController.java": {
+      "worktreeSha256": "a392c0267eef3c86727d8bc66ee885cabe454e22aaf3e914dbb4adc343c18255",
+      "gitBlobSha256": "4f90e34b339f73c88bc70366e54956f211bbdeb6edac09656bbc718bd375dd22"
+    },
+    "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java": {
+      "worktreeSha256": "8219bab519d65885b58491f118457e33156f553b7dfa9c5cd7c9f710770c6ec1",
+      "gitBlobSha256": "04a81ee61b7fa8761a3f264374f6aac82a0159b69f7db166909646b982128583"
+    },
+    "backend/src/main/java/cn/edu/club/club/ClubFailure.java": {
+      "worktreeSha256": "3b4cef756ce5c0d0196551f6cd358079fb65ccf529350536a7cbcf1e3b6baa9f",
+      "gitBlobSha256": "d724787dfbcddd634b5cad516fb867ec2c2669f6382f6b8bfd10499515d28df9"
+    },
+    "backend/src/main/java/cn/edu/club/club/ClubRepository.java": {
+      "worktreeSha256": "6c82eb2b49ea309c80c3b6b0f5c5bb350859a695c426829763297bf9a7afe06b",
+      "gitBlobSha256": "7d3d77a984438ad91aacfac705d3f8c5f411fcdd608347ebd85fb58d012770ee"
+    },
+    "backend/src/main/java/cn/edu/club/club/ClubService.java": {
+      "worktreeSha256": "0746ab206e6d7bde490fa810d2aeed6b43e40b6965500edbf58475746b098c27",
+      "gitBlobSha256": "70b8e1c65b48261606621d41a9dfff6f59fce6d3ebe938581ddd2e552d8280f0"
+    },
+    "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java": {
+      "worktreeSha256": "8bfa0f392e7ec4ebb3358785ab09b92d6bb2e8e058445fdddd6f50e8711904ba",
+      "gitBlobSha256": "1bb6ae5751e0175218294e1f96a2bf4e09c3ade770a3e9efb33646f16d11bc50"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCapacityController.java": {
+      "worktreeSha256": "4d00fbc6fef117ce2d0a786461b88dbbfe0012606e37facaeed29be46dbaa1b5",
+      "gitBlobSha256": "01384d993a4613f5c2fe8064081055892afee5b41292fb880dc6c9a35b582269"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCapacityExceptionHandler.java": {
+      "worktreeSha256": "8be7614b0d6a61714ea8b98e37966b4f2b1ddc887a8b6cd00397f4aac91bf7c2",
+      "gitBlobSha256": "1be363a2a0675d714f79c94f20bd128691b31bdf63ff48d1705353e657ee3afe"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCapacityInput.java": {
+      "worktreeSha256": "9f6da1394567b8bd8365bd16a7ceb128fcb4c6daffe4864b4c5d296c8006986d",
+      "gitBlobSha256": "4d9d063b7b7be2f2fa05858819e37b4728d10981e68f22663d4d4df4116fe7ce"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCapacityService.java": {
+      "worktreeSha256": "3023851c59c307664a2f3983b4f9f5c64edd8abcfbe24868f5a2386ad85a45ce",
+      "gitBlobSha256": "e1b44d21461a8318bcb82494d50eae5c428a9cbbb74c58fabe6c5bb22d4285ff"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java": {
+      "worktreeSha256": "befd2d7916184f614956ecd447fa4258cb578eb5a3bfd25630ac620a4bdac97e",
+      "gitBlobSha256": "34fab528d4b31e422f85cb57112b718526178faec3f5785b621bd0adbd8a5ef9"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCreationInput.java": {
+      "worktreeSha256": "41f6004295dac57ac6a6ebf4310ee699a7cce4484a4f83d46eb876b59d25636f",
+      "gitBlobSha256": "64ad2aa3ea2b904e71fae302482dda76896e13b30a6cd1ddcb3f06abc02f6f07"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java": {
+      "worktreeSha256": "2fafed7455335013cbdeebe1f69cc4e1e5beb859f879bebeb1018f808b3aa5ce",
+      "gitBlobSha256": "1fd9c9d01dba25ed3dca9b407170569307c70831f3bbe1e2744d37894ae2bc20"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventCreationService.java": {
+      "worktreeSha256": "2db103114f3781410dab18cd5ab2d47b3c14057e57267c1aa4632522c8c72dfb",
+      "gitBlobSha256": "59d503bcac3bc1e0bfede662706d51c4f86f4ed514e759878d720a38fc64b66c"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventInputFailure.java": {
+      "worktreeSha256": "4b97282ed4da521453a0db2fa9f9a88016a4162b95aa92f1eb47f1b17af9be5c",
+      "gitBlobSha256": "12bfca7e775b76b46cfb752e05b54e239601a05e38f11f938f733e05ff0b252d"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventLifecycle.java": {
+      "worktreeSha256": "724678f39431c1dcfb62a5cecccdb49957fcc0719adb83096f9e475fe8d58bcf",
+      "gitBlobSha256": "691019e4066b6a486a9f420a4f8fdac9e4c99ba05b094dc572710224effd7cb5"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java": {
+      "worktreeSha256": "7c10c64669d4633e96d54f0ffd827b6c514a2f143e0f0979fe82f155cc69aeba",
+      "gitBlobSha256": "b1a08132ebfa2a0b3df1d25ab8723b860187a1fad2006d8d9297f28a691633e7"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java": {
+      "worktreeSha256": "8c0aa4168c3fccccbd4686568329ed664e366570e98e2d4c4bbda98a284d9639",
+      "gitBlobSha256": "1e12b865ea21cd0c16dae1580d03b8683883ae7763c2d1dd393bdf97cf76d27d"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java": {
+      "worktreeSha256": "4225b5c70e3965c09f66031683a7a861a59057282621f1e9320ade6b3c047e1f",
+      "gitBlobSha256": "7085cf7fac9aef65f828bee6cfd8d205a8e1d5f31b0dcbc5a0fbd6128f604f35"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java": {
+      "worktreeSha256": "59f4f290ca0db504e60dfa4b01dee97c08a38e3b1c74f1cd4391ea58aec6406d",
+      "gitBlobSha256": "d12b2b285a08adcc1f0709bdfba752698136d98409bba80288ff45b82976d408"
+    },
+    "backend/src/main/java/cn/edu/club/event/EventReviewService.java": {
+      "worktreeSha256": "cfe6f97befbedd7193ab2189d64ca95125de9872de11270e7bf71390fdbfc179",
+      "gitBlobSha256": "92667cf4c67763f0e308e1d1999edcb71f4fa43eb783b9c73c2e53869779726f"
+    },
+    "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java": {
+      "worktreeSha256": "76f4c79e19551e7b939c87b2129ae7e0573e0f9dc8ac9e6215e957d655894526",
+      "gitBlobSha256": "104947d130250870bf2ebcb9b81c4ce464a1419dd7a4d45087aa9b8cc541073b"
+    },
+    "backend/src/main/java/cn/edu/club/event/LockedEvent.java": {
+      "worktreeSha256": "c130818b50a5a80c0c245fb38e93868f7521af8b098750e9488bab5555675eb7",
+      "gitBlobSha256": "f1092c2c59b8f91d0215bc2822a65d888b23317df1e35e5f1e2c3ba74f189e26"
+    },
+    "backend/src/main/java/cn/edu/club/event/ManagerEventController.java": {
+      "worktreeSha256": "890789332d5a68bfe3e90294c93ed63138d16946af40b5a103a40215c2625f42",
+      "gitBlobSha256": "ea5d037f7d26140c13c6ebf3205819d7c13c88059f253e023b570341635eea63"
+    },
+    "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java": {
+      "worktreeSha256": "4258ae83040c7200b1904ff9c07262aa694da7c6bfa7de783c15b09cc98490ff",
+      "gitBlobSha256": "5010efba7e868db9105eb73945a45bc776ed95a6c243a7a4e3dee3364de333f6"
+    },
+    "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java": {
+      "worktreeSha256": "a90395c6d92c0f01249956b6d4004e2b8f7fd74c3de0e84bc2e09406c06d2523",
+      "gitBlobSha256": "007b762085bcee0bc8f3684005e4150fab6aacb9feb9839fd7d49c419f93f15e"
+    },
+    "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java": {
+      "worktreeSha256": "e6349d211e1d615b5861e1f42cbb3720e9eb07b8a68b5c526f379c8a36117e02",
+      "gitBlobSha256": "df633891c5c8ba0686c433ff46e2c033e205c3da7d30febd597c5bb2ce23ca4e"
+    },
+    "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java": {
+      "worktreeSha256": "a5b7e7402c2e0d5d1032d2e6fea4c0ba941bfe9bb852f6c9a1da9f501555edd9",
+      "gitBlobSha256": "9ae92864ee9504c2fe9c3d63dbeec4cf201f3d9c9340183fbb77313a857498b3"
+    },
+    "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java": {
+      "worktreeSha256": "5896844daa966f27e4ece3bba5e0fa03b447dbf950297bd1d7c191e410a6fdf2",
+      "gitBlobSha256": "09ab328ad073026421c345c839cfebe214ad8751345beb9c1101fabf0d27cac7"
+    },
+    "backend/src/main/java/cn/edu/club/event/StudentEventQueryExceptionHandler.java": {
+      "worktreeSha256": "002331e925e69a9eb9ecbc556bf721375ef73e6936a6ce20db1b02186a6d2032",
+      "gitBlobSha256": "9f0d55a50a81957926e66c9998cc99f7103e144c37ddd7dd15595a0dee8853de"
+    },
+    "backend/src/main/java/cn/edu/club/event/StudentEventQueryFailure.java": {
+      "worktreeSha256": "70350f0f03925399741086b4f8fa89e1f1865631b768f0062e88be213e8445c1",
+      "gitBlobSha256": "6a3b57ccd4ba84902f3275e75aef4b106190da8659c146c0a16df8540ad21c19"
+    },
+    "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java": {
+      "worktreeSha256": "b87d76a89fc9a290eaa03a83ecd163a13e8451b8da52cd09379a1a55e1796796",
+      "gitBlobSha256": "e7c9dbdecf866857ff00e3fa99248090689a6174185310fd2ef4cb9d2b1ef15c"
+    },
+    "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java": {
+      "worktreeSha256": "381a89ad49408e61a91b04a5cdb242bb4e4a028324d33e488ce0142a5c7f9702",
+      "gitBlobSha256": "b4847aaf5613d8aed1ed99a4e0ead3ba34e1554b6d7a654479be01a3c423c205"
+    },
+    "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java": {
+      "worktreeSha256": "c11f788522d2b3e30e02790363538f6a5f36c8e5f113eafbdea11b0e4c506148",
+      "gitBlobSha256": "71c39947b91ac428de06fc00bdd5e989356543981169d143fcffde77fab03a86"
+    },
+    "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java": {
+      "worktreeSha256": "5ad2c29716eae2233b1da0e713ec47bb204ae68987a0b8a859d1024c6f532957",
+      "gitBlobSha256": "da938cf7c2765cca2b48433c7cd31fd9a1b0400717c2473b416569ab6c56f241"
+    },
+    "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java": {
+      "worktreeSha256": "4cd6f21b8ac51fa02b8e9a1e180af6b0565526263b564da302022cdb1f4042b6",
+      "gitBlobSha256": "27e092be4d2c0616ce0e392b5052da2ac41805f7c90ba55deb0cfc455526c797"
+    },
+    "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java": {
+      "worktreeSha256": "2cbdfa56a6293637ef410fb5457abd38525e321eb489ec5f6edf4664dabe48b3",
+      "gitBlobSha256": "e136ee4d3a22691b39f82a4129cb7414f2e0cb235f4361aed3ccade189d1a336"
+    },
+    "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java": {
+      "worktreeSha256": "318766c1476f1a951d34f6feef7771378fd66781dd7e44d1b14652a2e9df7892",
+      "gitBlobSha256": "a1b48f9685e428ca3e1bc0d55a9ed6e7bc8fe01f7e160ce25b55e6f491e326c6"
+    },
+    "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java": {
+      "worktreeSha256": "54396db6b8161dbb73338dbfb80bd1da263d6eac732b0d5961799ded34d1c739",
+      "gitBlobSha256": "33ce1d0aea40e7061d1930e0faacc5557e23ad320347f8e097bdc4a266e6638c"
+    },
+    "backend/src/main/java/cn/edu/club/security/AccountStatus.java": {
+      "worktreeSha256": "32b20380c2a12924fa3ad4517bd1ac1269453fdcd065bcabe27823610316ee8b",
+      "gitBlobSha256": "8d5686f3fa8939a0187b5bc0e76a00e6dff523d82a53962465211050833f5612"
+    },
+    "backend/src/main/java/cn/edu/club/security/AuthController.java": {
+      "worktreeSha256": "0560148350ef9500875a71cfdf680ee00ee7e50390e335240b8597229c1c1435",
+      "gitBlobSha256": "dc600bd36853ef0252325066516bfbe4308287b1f501e97afaf48ef31536d23c"
+    },
+    "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java": {
+      "worktreeSha256": "c1eef1ddcdde80d1e76511a61ab63a4397be7abdb22da67f0808f63431936dbd",
+      "gitBlobSha256": "ee1d1d03b05db8001be92223d5326152f36b553fe2f997014ab8a65e8c286f86"
+    },
+    "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java": {
+      "worktreeSha256": "04ece05aef11e52c273af9440472fe1e360327d29dcd480a48a95788dee39335",
+      "gitBlobSha256": "30dbcea131691723b6b71685045abd1166c22585096a2cd85046ce7bb1f0d376"
+    },
+    "backend/src/main/java/cn/edu/club/security/CurrentUser.java": {
+      "worktreeSha256": "fe554026b3b91e6945eb5d197d8c9a6a68dea4470c0ae1db3d4ddb418cbc0054",
+      "gitBlobSha256": "4477601654bc90ec49ebf9a229aed26cf7f27777fba642f663b7812bf369fe54"
+    },
+    "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java": {
+      "worktreeSha256": "ce2d2914e5496667f6d98ee622caad5e3cfaec2245739b55b6e9c2cd05711201",
+      "gitBlobSha256": "8be24d1e3fd43ebda6aedebe542c938f794c115f95f7e5bb7b97506327ccfb1f"
+    },
+    "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java": {
+      "worktreeSha256": "1b1dcc1d480c7b11c69f248459c2244cd8f64d3033e5fcda5e411b2d598cdeac",
+      "gitBlobSha256": "16c76768a25df04be418231909fd589f4655039583f5a3e600c68d4def24eabb"
+    },
+    "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java": {
+      "worktreeSha256": "7f85ff257fd9cafb468b3f560884a1ce627b057cffb3e44f2109fe587aa86913",
+      "gitBlobSha256": "72aee6414769e70ed296ced93b6f5ef8205031a615fe9be9a36b1cf6f5c4dea3"
+    },
+    "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java": {
+      "worktreeSha256": "f1922d57989e8861a261dfb4d5d6a30abc4d3928edf5ba96d04870e0f1f30655",
+      "gitBlobSha256": "ee53c6e34b14c977f88c2ede43fa48c70dc8e5726eb294d1296f44a0af2f1b54"
+    },
+    "backend/src/main/java/cn/edu/club/security/SecurityConfig.java": {
+      "worktreeSha256": "58f80d44068b3fe4d83d53f3fb7e6836dfd5880bda96042be6e1c0072d9c6948",
+      "gitBlobSha256": "38c3d83d55bd9c9f345303b4925dcae12e7d2e029e73f4850244361ed03ef358"
+    },
+    "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java": {
+      "worktreeSha256": "f63de581d752cf0ff5100d4edf47346ccf32edbbd6780499db7d1633db33a1b9",
+      "gitBlobSha256": "3906dbc3e0ef3f175788c56764bd89d892a81eda526d926e1d1cf71d78cc2ee3"
+    },
+    "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java": {
+      "worktreeSha256": "17adeb2acf8e2261c6d712238eda35591306f269c5c31e534c565f60bd186902",
+      "gitBlobSha256": "629cdb8942d2f542963c04287aa06b6f8981aa512874770639cbeb9b5914e258"
+    },
+    "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java": {
+      "worktreeSha256": "8522e87c635f7074070d7130e3708c178a28f04870c9005631f8d80b38434ed5",
+      "gitBlobSha256": "e9af44ea1597a5080a520ce11aa2cd33a4e91ce7fe4d5a58a5ceda4ad37965b9"
+    },
+    "backend/src/main/java/cn/edu/club/security/UserRole.java": {
+      "worktreeSha256": "292c97c3a7357ab20b3a28075332e79c98c1bebfa8924e4017b376cdb53dc0d7",
+      "gitBlobSha256": "3d58d565c6c9c068606d1f2b3288823052c078bfb2e1e7906b4c59cccf683bcd"
+    },
+    "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java": {
+      "worktreeSha256": "0acce7a96ea730c8f5dc27b1a8b5fcfb5499973ce406829d6c4f082418e4fd3c",
+      "gitBlobSha256": "4cf5f54502901ee408828f45b725bc732ccd43586bdf6ea8634288f37d0e6c9d"
+    },
+    "backend/src/main/java/cn/edu/club/system/SystemController.java": {
+      "worktreeSha256": "8e9688c9738d5b042805a3d5095e1e14e1beae860ae60cb0be0b4412a7e0a72a",
+      "gitBlobSha256": "9b723eb7ae9c389046da37364368e308ee0b7a6bce2e1853ee396b022e9891df"
+    },
+    "backend/src/main/java/cn/edu/club/time/BusinessTime.java": {
+      "worktreeSha256": "f18af2be0be0ae9c28fc85f22b94f545cfda92287d3adbf09361cf181f0b737f",
+      "gitBlobSha256": "4d1222c5ca4a5a2f0c45f626b18dd1673e9bb64357b8076e838a2537fc98c692"
+    },
+    "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java": {
+      "worktreeSha256": "d7dca590a29f26eaed897e202242f5d4adf38a0d56ddeae308fc3ec4d04b26c0",
+      "gitBlobSha256": "941d45051013e92408183fecd8a037502fc08caae08714a92e5ce3b5bb98574b"
+    },
+    "backend/src/main/resources/application.yml": {
+      "worktreeSha256": "da0d5aba8209801d1a68bbd70300306a941f434f62a288748ef0c4e16f4f935e",
+      "gitBlobSha256": "033a006eb58387e735b439460bd79be7442e50cdb848a75cdc9cd7b27411c9b0"
+    },
+    "backend/src/main/resources/db/migration/V1__baseline.sql": {
+      "worktreeSha256": "143e09781912572c9f24ffd82b1e28b1f20c5a5105928b7e5c9815a6d7212e65",
+      "gitBlobSha256": "1bec44092ad70ddbdbb1dff0bc932056a04cd8fcfe6eb7c7ddcaefb5d0a26661"
+    },
+    "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql": {
+      "worktreeSha256": "a9f2731d87761bcefa502a3aed42292779ecc481ae848c414ca81b52181c7cad",
+      "gitBlobSha256": "470050bd5eebf4e4425d40647efb8b018a2f21c14060ef3cf89b6efd3d3fcb5e"
+    },
+    "backend/src/main/resources/db/migration/V3__event_registration_access.sql": {
+      "worktreeSha256": "567d804b13d1dc3d18e724c2f4c3898b1e6b564e127bf340c982d24470dd1d6e",
+      "gitBlobSha256": "7920d50ec7f17f0784ac0b45ff655d9718eae9f99b80c0ce7525340bd393f778"
+    },
+    "backend/src/main/resources/db/migration/V4__registration_storage.sql": {
+      "worktreeSha256": "37c2b3905a36d2fa2413bd4c40ec11eadebcadf9bbcef79483c6a346e22d4890",
+      "gitBlobSha256": "b131e8252dcdb2e26b28d1bd89f628bd0d9f8cbb89442bbabaee56396b053f92"
+    },
+    "backend/src/main/resources/db/migration/V5__club_management.sql": {
+      "worktreeSha256": "7f16905bd34d1e8b8025ec7dfc1b8962ee2ed2b1e636b3d79b576af0061e459d",
+      "gitBlobSha256": "96f9442ca4928c92a5efd43a2568c72561b0dc326cc7f5a1e2e2ec3ed0bf991c"
+    },
+    "backend/src/main/resources/db/migration/V6__event_creation.sql": {
+      "worktreeSha256": "b6472bda648c1d0c2b940783ac5c8e87a5d89fe1b5a02d83d3c346f98eccee4a",
+      "gitBlobSha256": "15d2cad479f7f22c14716a213fb6ffff03436077807adba7f0983def761d338a"
+    },
+    "backend/src/main/resources/db/migration/V7__event_review_history.sql": {
+      "worktreeSha256": "1244be35646356221b6559675fe12f7b195eaed3971293db61a1ef2082d3fbb3",
+      "gitBlobSha256": "367e29602a48464e4d187d2fdadc697c5b9afa208d82a334059e52d3e83914dc"
+    },
+    "backend/src/test/java/cn/edu/club/account/AccountAdministrationServiceTest.java": {
+      "worktreeSha256": "fcd15039591bf85719d9a9fe44b962d7fd285673c4421bacd763fbe2583be33d",
+      "gitBlobSha256": "2abe0d564e8a829fc304a4c81501375bb9d99b0ff8df9f5ff7d203e75cea28aa"
+    },
+    "backend/src/test/java/cn/edu/club/account/AccountDatabaseMySqlTest.java": {
+      "worktreeSha256": "d069677d65f18622b0716753283fa5b855be3bf62145008cdae9ac5acb280655",
+      "gitBlobSha256": "8c2330395a7cda33b4c09224a2c50d421c3701168d916f951f25d2701df72e9a"
+    },
+    "backend/src/test/java/cn/edu/club/club/ClubAdminMvcTest.java": {
+      "worktreeSha256": "43ebb9cac6bfdc55572505fb45023ec787f4d94036c1b114105eb48294808d72",
+      "gitBlobSha256": "b169a670ff889b45007bc26ee17ec7119d4a190df269c4f22786201c0a7e70ab"
+    },
+    "backend/src/test/java/cn/edu/club/club/ClubManagementMySqlTest.java": {
+      "worktreeSha256": "7f1f2844e3d2953aa516ec50d2c1bf2ece932ba55e6492c3eaea366b4a884672",
+      "gitBlobSha256": "c9bcc05e6f125e44df8ed6e4bb4fd72ca82fc8bd343dda0163ac66213ce55a0d"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCapacityMvcTest.java": {
+      "worktreeSha256": "49206e94789471a8f84c50b5b9af395af9093999a021db9b9e190452d9bf6bdf",
+      "gitBlobSha256": "d398562a5d54c850f586d436005fd3ea264d3e3a530ba56b371e9909808abd2a"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCapacityMySqlTest.java": {
+      "worktreeSha256": "0faa7a7fa4146891dc92f9f748f766953892fc6a6329d6c3e1950c688b5b4262",
+      "gitBlobSha256": "c5fffe8071b9d9d4319cebc8ac13abbe59dc9ee58751b1a69f2a21a3954640ea"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCapacityNotReadyMvcTest.java": {
+      "worktreeSha256": "7c13adf3de8c62cfc2e2ce9fd7056111b513afa95e55d44fb78d3875ec330404",
+      "gitBlobSha256": "260151fbf801be944977b38575a490026fde6d5450f5861b31b32e8b6e6e84af"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCreationInputTest.java": {
+      "worktreeSha256": "6a0cf3c85d628bc8e7ed97015699931658495675df12d28b98a31f5cac010955",
+      "gitBlobSha256": "ceaa70f41d8baaa4c860754d9a7b8d1172a44b987fc884b15e2871db955896a8"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCreationMvcTest.java": {
+      "worktreeSha256": "2512837204705b66d15de4e60479a75c8ea7ac05441d382ea922e34871568088",
+      "gitBlobSha256": "8b086fbac8c1cd7e49673b9761d53e6fe32de7773438e82247eb49439b6d4a13"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventCreationMySqlTest.java": {
+      "worktreeSha256": "7f9561f106a22703e619821e55fb90e3c0c105de75bff116dcb85ff68831a7da",
+      "gitBlobSha256": "a7537f7a384e585f9d91ec78cc652d5f01c278ac8817e7ceb44569b6d4d797f4"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventLifecycleRegistrationPolicyTest.java": {
+      "worktreeSha256": "61850517f618466e660057bcd09950803f77e083ab45fd3b5f554c50e8a2db14",
+      "gitBlobSha256": "46a3faebb9d945c9a9f5da19d927886cae57fde68d25c5ada4551077d7376201"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventLifecycleTest.java": {
+      "worktreeSha256": "68a615bda1d43375babad80585d53cb0ea35f592f17b0c0b665865ac6b06dcdf",
+      "gitBlobSha256": "7ed4240ed3bd930e37c79b585d2cac17303f4aad7d46625b5d7d0a56f3664e73"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventLockMySqlTest.java": {
+      "worktreeSha256": "4672a3c12894b9fcb056fce5d117c03bd1504ed9eee7196b9b94573efe7fa02a",
+      "gitBlobSha256": "ccf9932c41227be509d592d143761b5d55db33bbc677373b1c880e38cd8cd7ab"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventReviewMvcTest.java": {
+      "worktreeSha256": "cb01c28e571686e609f2ae2bf4737e246b8b68f2c8485a93067c33bb001c02c6",
+      "gitBlobSha256": "e3a4a41e1b8f1e190f2fc0f7b8e6b8f49a41836ce0ef8120f702104ff4861388"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventReviewMySqlTest.java": {
+      "worktreeSha256": "736c1d84b5f8b37b46ef57483805209e0b2447deaae7dac6ccfc61a576895f66",
+      "gitBlobSha256": "2f26fb052c9d50128b91bda04926599f39cdf471d108a9169052652796ec5b11"
+    },
+    "backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java": {
+      "worktreeSha256": "b74b67c1785068b8c432fce353a7b57281e6f22dd0df12187b640e1e3defb5e7",
+      "gitBlobSha256": "a9fa1850e9603a88bdba30c29147fadeda32bc6ee37e897efdd7acda67b348d3"
+    },
+    "backend/src/test/java/cn/edu/club/event/PendingEventEditMvcTest.java": {
+      "worktreeSha256": "a7508b22c8468515cb45adc8a6885e839efdd3d61535b7d94f74d5f54b357398",
+      "gitBlobSha256": "e0d6a5bf9915ef26ceafc904512e5c195d1b00a6bb38b97956ff567106968016"
+    },
+    "backend/src/test/java/cn/edu/club/event/StudentEventQueryMvcTest.java": {
+      "worktreeSha256": "cb1a0efd7b3c4001b342b6c781a4d18c51dabded65b4ba1f9b3954cd1e35508f",
+      "gitBlobSha256": "5826177d6613a88fa8af5f9f6890bb372b39a299b74a17bbcaa9944e1518b0d1"
+    },
+    "backend/src/test/java/cn/edu/club/event/StudentEventQueryMySqlTest.java": {
+      "worktreeSha256": "f36d814efe1ba8cd300374a0c199c693b6abbc2b97c5efef1ed22c26c5d7020e",
+      "gitBlobSha256": "7ea82866f19d1169e78bd0356b8ec0c2939dc5293e9f6d29f4d663b4f7d5b7f2"
+    },
+    "backend/src/test/java/cn/edu/club/registration/RegistrationStorageMySqlTest.java": {
+      "worktreeSha256": "556bfe91d14f2f4b4bb4098758964fd72c1a064286d1af6974cf8a870f0823f9",
+      "gitBlobSha256": "852bedda058b3d0aaa67eccdadc6c511fc1aa5cc35dc5987ac23f2ab6febb84d"
+    },
+    "backend/src/test/java/cn/edu/club/registration/RegistrationWriteMySqlTest.java": {
+      "worktreeSha256": "63502cce40a3471c888f82523ecefd58d699fb1fd602dbf91e8c03e20d2a284f",
+      "gitBlobSha256": "f50ed291bdb683e3d45c1ca321865c1b98b1546483b5db9bb955df994b983f28"
+    },
+    "backend/src/test/java/cn/edu/club/registration/domain/RegistrationDecisionPolicyTest.java": {
+      "worktreeSha256": "5aa3a94622a093731c4572e6d7b28c9f200052d477429263533ca3b5825284b9",
+      "gitBlobSha256": "f23660f4c923a49e6ab4ba2fced2dfe3c0e56e25633038243e1315988003910a"
+    },
+    "backend/src/test/java/cn/edu/club/security/AuthControllerTest.java": {
+      "worktreeSha256": "e05fe9b9e07932adb4f35b59a3b54ff1f3774e277f53be340d2d61c1a3ec74bb",
+      "gitBlobSha256": "8df06676f064f962e823f0ce07aadb02fee34c148b2a6d36d6621baa802cbec9"
+    },
+    "backend/src/test/java/cn/edu/club/security/SecurityAccessMvcTest.java": {
+      "worktreeSha256": "a35aa6ff0cd057a48fb8e15c274869bf9bf0653cc37e75620dd24742cefc8a9f",
+      "gitBlobSha256": "0fe8429f09f5dfba1bbf6649a38848fc1c238e981c700ad36aa4a7ca358cb550"
+    },
+    "backend/src/test/java/cn/edu/club/security/SecurityFoundationTest.java": {
+      "worktreeSha256": "c7684c07616a6ccb46c78e4baf5773de8940138e3887e912d12ec1211b0f21e8",
+      "gitBlobSha256": "dd08e4356ee627a6c15e68b286485bdad426a1d083b0049721d01117d17dd755"
+    },
+    "backend/src/test/java/cn/edu/club/security/SessionRegistryCleanupListenerTest.java": {
+      "worktreeSha256": "b6c77f6e3146c487c385c77ef3670392a18fb34bd12e34c61bc45fd2df797c35",
+      "gitBlobSha256": "bd107688403e350afcba946ab9bce96072b19e3fb39fc146934e9434da998e16"
+    },
+    "backend/src/test/java/cn/edu/club/system/SystemControllerTest.java": {
+      "worktreeSha256": "c2826ae59ed5e37b3ab39c464ea4c39e8a1eab3bee28c1b822a73db317f6c706",
+      "gitBlobSha256": "d98529eef595beff5ca1e1d5e2ce73c160ab57a7e2a59ef43ac21f85ae0650b7"
+    },
+    "backend/src/test/java/cn/edu/club/time/BusinessTimeTest.java": {
+      "worktreeSha256": "2bf1f03cc1aa249c142057caace60209d148291902719b96ac07c6ce0a0a2442",
+      "gitBlobSha256": "14bd837cc8a8f240645e24c417d6e4cfdfb214be8eb693ea2897b18ae6b41fbc"
+    },
+    "frontend/package-lock.json": {
+      "worktreeSha256": "899fd3a90137ff3f388c2d4f793a867885f94b5fd6dd7cb333ca9465e1bed4ce",
+      "gitBlobSha256": "4b222cf3912d9ff4acba000d847d450ad2bdfb911cbc3a8b5473286c58c1c308"
+    },
+    "frontend/package.json": {
+      "worktreeSha256": "ba7965340cca3bde14328d8cb17a39932df2270e31d036b09b045d816e1c6dcc",
+      "gitBlobSha256": "a6488f8a42c3df56dca05cf929e2c3088d7c622247c7badc35c0e5e3bf4e5018"
+    },
+    "frontend/src/App.vue": {
+      "worktreeSha256": "eeca3401441aee93cb1b873651ce0dc5c07dc80d8f35ac58679b7c7bbc6c64de",
+      "gitBlobSha256": "c60d632dd0febfa3b6e2175a223d8f127ee5ceb6a6ce7eced35c75d587632aab"
+    },
+    "frontend/src/auth-feedback.js": {
+      "worktreeSha256": "83315b88e0c9ea47ef6d03b8bf7cfd72acc198486bc3a10e97ce24cbb7b3b87f",
+      "gitBlobSha256": "be8437d69ed8c95738bc4056ae75fd27e43cb916fd29274bf7c6a1e94b6e21d8"
+    },
+    "frontend/src/auth-feedback.test.js": {
+      "worktreeSha256": "ffe20dc2a4da4d3dbf07713f93c6e281db1527e3aefc010fc3b2a01a57dffed9",
+      "gitBlobSha256": "b25f7f31da84644cef8e60cb985a7d2f1e40ea9240be59ba82cb86d1e10860c9"
+    },
+    "frontend/src/club-app.test.js": {
+      "worktreeSha256": "c2ed270cc3a25130a33c2da818e0385ce6c7902dd1f368267a54cda3444d57a3",
+      "gitBlobSha256": "3b551c22682cf69d5f1239dfe614ae5ccf3bb928a682384bba17ffb1159cb2f9"
+    },
+    "frontend/src/components/ClubManagement.test.js": {
+      "worktreeSha256": "5d9dff28008d69765e7060858d85b70160d8b17b1bd09b56f7280bedb8a5e288",
+      "gitBlobSha256": "587d142fcba392625639b15de0f8a83c1e738452f875c251befd92921f30f6b6"
+    },
+    "frontend/src/components/ClubManagement.vue": {
+      "worktreeSha256": "3b08d0fbf6dd64f2bebbae690cbf4b4a729546e01e8dacfc1d489f6acf79dea2",
+      "gitBlobSha256": "c66dccd5d2bc0df435f20b509ad6bded6497c74f075b548e2290d384e49f5ee9"
+    },
+    "frontend/src/components/EventCapacity.test.js": {
+      "worktreeSha256": "daf73e89863cb382101ae13b12fbbf21aee3c97fef42b1861a66a85e56f26faf",
+      "gitBlobSha256": "97322d195def0187a0a71c58245f6d40782ee4094360e62d59314b552dfff19f"
+    },
+    "frontend/src/components/EventCapacity.vue": {
+      "worktreeSha256": "497fa15a2d7906a8e8992914ceba3b1633d995a755a51ebcc0b73c84682438b7",
+      "gitBlobSha256": "b10e68ec180e73970ee2f32b14274efdf63540f575b44660669b5f29cf56f9c8"
+    },
+    "frontend/src/components/EventCreation.test.js": {
+      "worktreeSha256": "561ee6f0d5ffcb0b6a639038c2cce04b0b2bbc303a75e9a0729020c5b73bc9a7",
+      "gitBlobSha256": "55cc0359e70611eff9f0db0756e326da3f9286fea0a66d7107fc8729b5969de7"
+    },
+    "frontend/src/components/EventCreation.vue": {
+      "worktreeSha256": "9ef2d075c4af38320403b1f11c239d1a8d090e447564b8b1f51cd1ec10f745cb",
+      "gitBlobSha256": "5baedf19f0bccbb89acac917e134fdbb008e82312ce3136cfabb34dcb73612a4"
+    },
+    "frontend/src/components/EventEditor.test.js": {
+      "worktreeSha256": "dbc66767c9587ee2495160954fe44957367fcde52affc89fb6df8552250ccf30",
+      "gitBlobSha256": "cbd989afd5a905b50393e3d4d8951703b726bed76a9da5a9364b907c4246091c"
+    },
+    "frontend/src/components/EventEditor.vue": {
+      "worktreeSha256": "a03d953dfb02c7c59de96dd2a40acbf3e47189e5f5cbcf6dec3117fa487b604b",
+      "gitBlobSha256": "187bb9d8bb0028e0f81eaa61a401ccbb72f70b6de6708261fc8a69901ca3bddc"
+    },
+    "frontend/src/components/EventResubmit.test.js": {
+      "worktreeSha256": "69ba9893d0ad75d5618afb47bbfb038ba67d091d394c88a53a2baa4046e50310",
+      "gitBlobSha256": "1cea3f3bff0d8760dbb5ec1bd4eee77a72cba48705fe58800abc3e784bccfc54"
+    },
+    "frontend/src/components/EventResubmit.vue": {
+      "worktreeSha256": "da80db7e69a78baa75b63d4acb56324c2d61ede1425fe6987ada088489b65e8f",
+      "gitBlobSha256": "6ad5205e0ad0d19db103a5ac75ef58ac164dcd1be2586fb7139ccab67abfe6aa"
+    },
+    "frontend/src/components/EventReview.test.js": {
+      "worktreeSha256": "425b031597332c47098863f61aec4ad20b6d357d798ac1a60af9f17c3973d21c",
+      "gitBlobSha256": "f5496925b37ee11eae0910c275d13ae6a9bedceb03319aa9e3a9b646976e8b13"
+    },
+    "frontend/src/components/EventReview.vue": {
+      "worktreeSha256": "bf558834f8cc83454d52ff75709373a0062d9fdd2f1b0ca17d5f29eb44de1f4a",
+      "gitBlobSha256": "7a61bf73b0927ef126b683be4ad51ff29d6c9cc074ebd8de889b6db42d5445c4"
+    },
+    "frontend/src/components/StudentEventBrowser.test.js": {
+      "worktreeSha256": "12f6ba3272be77c57a1481431166cb9750308e587f678aea37ee5845bea790fa",
+      "gitBlobSha256": "e2553a9392948bd8b92fe1d8b769f52a639af56157a7c8f708f2bc1b0cc2d6c6"
+    },
+    "frontend/src/components/StudentEventBrowser.vue": {
+      "worktreeSha256": "bf6f404dd3644bcf660bdda41c70ecedf4ddc20c5c899d0807f77a62c476c40b",
+      "gitBlobSha256": "706735904596ee32d197307449571776717ce60fa1a8cf8a726b3c66f818316b"
+    },
+    "frontend/src/components/StudentEventDetail.test.js": {
+      "worktreeSha256": "79636e834ea380202d7880a31b86d6d8a461810698035eefd44e89b43a37d3e1",
+      "gitBlobSha256": "92abf4fa278c2368bac002c4c2e37d2f151b92595af725e661bb7cd8abf9de03"
+    },
+    "frontend/src/components/StudentEventDetail.vue": {
+      "worktreeSha256": "733b707628409aaa7c9e11f3b5dcc80b5166287812cf85d49c867a4b227bfc94",
+      "gitBlobSha256": "88e5065e303ee0b0d09a4b83ba8f78812451ceb8d2f9c82a23bad535fc0293ae"
+    },
+    "frontend/src/event-app.test.js": {
+      "worktreeSha256": "f750bc1620bdba5f69404e34eb83a39f897160763f7dd133566aa2dd467d7da9",
+      "gitBlobSha256": "dfa13b1103072a5d85dbf974bf7fa28101e2dff4b11e3c30da4326ed882ca208"
+    },
+    "frontend/src/main.js": {
+      "worktreeSha256": "a95e1fa692b69edc3c9bb1d4a684f6fbe30617d56bc1f4ad221394cafa92ac23",
+      "gitBlobSha256": "0d42fb6bb74a51d647f20a0cd2bcdcc7b89b146f4cdfbf6f1f7b640e7e036119"
+    },
+    "frontend/src/style.css": {
+      "worktreeSha256": "205ba90027dcf707bf9c171454573a4efd4e0e697115a507c73c0ff8b440922b",
+      "gitBlobSha256": "fedb42137758e59b81bd17f38244db56d0934516303e185924d6d412dba689ce"
+    },
+    "scripts/Local-Dev.Common.ps1": {
+      "worktreeSha256": "d28dbfda62c492196c19ae5b38231a4e0c1bafc9053cb8ebc8d3cb69f71b972d",
+      "gitBlobSha256": "46145fe13ad9545191fc44ed52e9ff741895342afcd8d99ceb97eb42c9870072"
+    },
+    "scripts/Test-EventCapacity.ps1": {
+      "worktreeSha256": "d0df770e17c349bc58259ca00262fa9678974aba21bb6dc16b7821964c71300b",
+      "gitBlobSha256": "7ae74ae7e7eb2e4ac98f48b1c2d7feff0d65851136ac00f3482f980c4c2b980a"
+    },
+    "scripts/Test-ProcessEnvironmentRestore.ps1": {
+      "worktreeSha256": "7ffe782d42e00faf23cf9f3b5cf37620ff57d6ae1e620348e3d85b4b69110560",
+      "gitBlobSha256": "97ff659e3da3de73f57c61e43eabb57ab8ff90cfc23164955e11884487443dd0"
+    },
+    "tools/maven-central-settings.xml": {
+      "worktreeSha256": "47c67221f432905a0065d56624cb6fe65b5dfb679291f946a6741e29698b2d69",
+      "gitBlobSha256": "5fa8ef308dc49738f3b405c707cfecc30db3d0e27ea38831aad970e719db3cfc"
+    }
+  },
+  "productionCAdapterExecuted": false,
+  "realCancellationPromotionExecuted": false,
+  "realSessionHttpExecuted": false,
+  "publicStudentCapacityChangeIntegrationExecuted": false,
+  "fullBackendRegressionRerun": false,
+  "fullFrontend139Rerun": false,
+  "fullNfrAccepted": false,
+  "fullStoryDone": false
+}
