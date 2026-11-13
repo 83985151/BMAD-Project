@@ -1,0 +1,32 @@
+{
+  "testedSha": "832b7ff0c4f2a284ab8427710729272e09d20a44",
+  "hashScope": "Git blob raw bytes; INDEX excludes itself",
+  "originalEvidenceUnchanged": true,
+  "files": [
+    {
+      "file": "SUMMARY.md",
+      "bytes": 3397,
+      "sha256": "610705bf96cbd99629d479e8226f9eab463bb7be8b24ebb2361f06b76c3d520d"
+    },
+    {
+      "file": "http-results.redacted.json",
+      "bytes": 5173,
+      "sha256": "1259318b4e9e932252b9593087462281cd75ce435a2e20b81eba0962ecfe2191"
+    },
+    {
+      "file": "business-snapshots.json",
+      "bytes": 8738,
+      "sha256": "45f4bc322dda7cd3fc8ee06f862de8a2ec8b4c015e8785eda0ae15885f7726f0"
+    },
+    {
+      "file": "checks-cleanup.json",
+      "bytes": 4783,
+      "sha256": "84c0a703405e4de5243d60160eba0ba4a2e8a6ab03f3760faf51d5403149889d"
+    },
+    {
+      "file": "build-source-manifest.json",
+      "bytes": 16546,
+      "sha256": "8170b194dd9ae3ce89507d8a59cdacfe469ee82a7b90c80d88ca80e8a8ceda96"
+    }
+  ]
+}

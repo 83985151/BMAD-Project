@@ -1,0 +1,135 @@
+{
+  "public-before.json": {
+    "status": 200,
+    "body": {
+      "eventId": "1",
+      "title": "Cancellation HTTP",
+      "content": "HTTP boundary",
+      "clubName": "Cancellation HTTP",
+      "startsAt": "2090-01-03T00:00:00Z",
+      "location": "Room",
+      "deadline": "2090-01-02T00:00:00Z",
+      "eventStatus": "PUBLISHED",
+      "capacity": 3,
+      "occupiedCount": 2,
+      "remainingCapacity": 1,
+      "registrationStatus": "OPEN",
+      "evaluatedAt": "2026-11-13T16:56:00.055Z"
+    }
+  },
+  "S01-http.json": {
+    "status": 200,
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "Cancellation HTTP",
+        "content": "HTTP boundary",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-13T16:55:58.743Z",
+        "lifecycle": "CANCELLED",
+        "registrationClosed": false,
+        "publicCancellationReason": "场地不可用，活动取消。",
+        "editToken": "\"[REDACTED_SNAPSHOT_TOKEN]\""
+      },
+      "cancellation": {
+        "cancellationId": "1",
+        "eventId": "1",
+        "actorUserId": "3",
+        "cancelledAt": "2026-11-13T16:56:00.096Z",
+        "action": "CANCEL",
+        "publicReason": "场地不可用，活动取消。",
+        "snapshot": "{\"event\":{\"eventId\":\"1\",\"clubId\":\"1\",\"title\":\"Cancellation HTTP\",\"content\":\"HTTP boundary\",\"location\":\"Room\",\"startsAt\":\"2090-01-03T00:00:00Z\",\"deadline\":\"2090-01-02T00:00:00Z\",\"capacity\":3,\"createdAt\":\"2026-11-13T16:55:58.743Z\",\"lifecycle\":\"PUBLISHED\",\"registrationClosed\":false,\"publicCancellationReason\":null,\"editToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"},\"cancellation\":null,\"cancellationToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"}"
+      }
+    }
+  },
+  "Q01-public-list.json": {
+    "status": 200,
+    "body": {
+      "items": [],
+      "page": 0,
+      "size": 20,
+      "totalElements": 0,
+      "totalPages": 0,
+      "evaluatedAt": "2026-11-13T16:56:01.216Z"
+    }
+  },
+  "Q01-public-search.json": {
+    "status": 200,
+    "body": {
+      "items": [],
+      "page": 0,
+      "size": 20,
+      "totalElements": 0,
+      "totalPages": 0,
+      "evaluatedAt": "2026-11-13T16:56:01.228Z"
+    }
+  },
+  "Q01-public-detail.json": {
+    "status": 404,
+    "body": {
+      "code": "RESOURCE_NOT_FOUND"
+    }
+  },
+  "S03-repeat-42.json": {
+    "status": 200,
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "Cancellation HTTP",
+        "content": "HTTP boundary",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-13T16:55:58.743Z",
+        "lifecycle": "CANCELLED",
+        "registrationClosed": false,
+        "publicCancellationReason": "场地不可用，活动取消。",
+        "editToken": "\"[REDACTED_SNAPSHOT_TOKEN]\""
+      },
+      "cancellation": {
+        "cancellationId": "1",
+        "eventId": "1",
+        "actorUserId": "3",
+        "cancelledAt": "2026-11-13T16:56:00.096Z",
+        "action": "CANCEL",
+        "publicReason": "场地不可用，活动取消。",
+        "snapshot": "{\"event\":{\"eventId\":\"1\",\"clubId\":\"1\",\"title\":\"Cancellation HTTP\",\"content\":\"HTTP boundary\",\"location\":\"Room\",\"startsAt\":\"2090-01-03T00:00:00Z\",\"deadline\":\"2090-01-02T00:00:00Z\",\"capacity\":3,\"createdAt\":\"2026-11-13T16:55:58.743Z\",\"lifecycle\":\"PUBLISHED\",\"registrationClosed\":false,\"publicCancellationReason\":null,\"editToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"},\"cancellation\":null,\"cancellationToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"}"
+      }
+    }
+  },
+  "S03-repeat-44.json": {
+    "status": 200,
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "Cancellation HTTP",
+        "content": "HTTP boundary",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-13T16:55:58.743Z",
+        "lifecycle": "CANCELLED",
+        "registrationClosed": false,
+        "publicCancellationReason": "场地不可用，活动取消。",
+        "editToken": "\"[REDACTED_SNAPSHOT_TOKEN]\""
+      },
+      "cancellation": {
+        "cancellationId": "1",
+        "eventId": "1",
+        "actorUserId": "3",
+        "cancelledAt": "2026-11-13T16:56:00.096Z",
+        "action": "CANCEL",
+        "publicReason": "场地不可用，活动取消。",
+        "snapshot": "{\"event\":{\"eventId\":\"1\",\"clubId\":\"1\",\"title\":\"Cancellation HTTP\",\"content\":\"HTTP boundary\",\"location\":\"Room\",\"startsAt\":\"2090-01-03T00:00:00Z\",\"deadline\":\"2090-01-02T00:00:00Z\",\"capacity\":3,\"createdAt\":\"2026-11-13T16:55:58.743Z\",\"lifecycle\":\"PUBLISHED\",\"registrationClosed\":false,\"publicCancellationReason\":null,\"editToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"},\"cancellation\":null,\"cancellationToken\":\"\\\"[REDACTED_SNAPSHOT_TOKEN]\\\"\"}"
+      }
+    }
+  }
+}

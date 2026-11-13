@@ -1,0 +1,221 @@
+{
+  "sha": "832b7ff0c4f2a284ab8427710729272e09d20a44",
+  "executedAt": "2026-11-14T00:56:03.9726066+08:00",
+  "checks": [
+    {
+      "name": "fresh-build-source-manifest-exact",
+      "passed": true
+    },
+    {
+      "name": "source-manifest-stable-across-package",
+      "passed": true
+    },
+    {
+      "name": "built-source-manifest-stable",
+      "passed": true
+    },
+    {
+      "name": "isolated-mysql-datadir-confirmed",
+      "passed": true
+    },
+    {
+      "name": "real-mysql-version-8.4",
+      "passed": true
+    },
+    {
+      "name": "initializer-uses-fresh-build-jar",
+      "passed": true
+    },
+    {
+      "name": "real-backend-database-health",
+      "passed": true
+    },
+    {
+      "name": "owned-process-is-direct-jdk-jvm",
+      "passed": true
+    },
+    {
+      "name": "dev_admin-login-8",
+      "passed": true
+    },
+    {
+      "name": "dev_admin-login-rotates-session-cookie-9",
+      "passed": true
+    },
+    {
+      "name": "dev_admin-post-login-csrf-10",
+      "passed": true
+    },
+    {
+      "name": "dev_manager-login-11",
+      "passed": true
+    },
+    {
+      "name": "dev_manager-login-rotates-session-cookie-12",
+      "passed": true
+    },
+    {
+      "name": "dev_manager-post-login-csrf-13",
+      "passed": true
+    },
+    {
+      "name": "dev_student-login-14",
+      "passed": true
+    },
+    {
+      "name": "dev_student-login-rotates-session-cookie-15",
+      "passed": true
+    },
+    {
+      "name": "dev_student-post-login-csrf-16",
+      "passed": true
+    },
+    {
+      "name": "migration-v1-through-v9",
+      "passed": true
+    },
+    {
+      "name": "real-admin-creates-club",
+      "passed": true
+    },
+    {
+      "name": "real-admin-assigns-manager",
+      "passed": true
+    },
+    {
+      "name": "real-manager-creates-pending-event",
+      "passed": true
+    },
+    {
+      "name": "real-admin-reads-review",
+      "passed": true
+    },
+    {
+      "name": "real-admin-publishes-event",
+      "passed": true
+    },
+    {
+      "name": "public-detail-before-is-visible",
+      "passed": true
+    },
+    {
+      "name": "S01-real-session-csrf-cancellation-200",
+      "passed": true
+    },
+    {
+      "name": "S01-real-production-adapter-unique-gate-passed",
+      "passed": true
+    },
+    {
+      "name": "S01-public-reason-trimmed",
+      "passed": true
+    },
+    {
+      "name": "S01-activity-audit-real-admin",
+      "passed": true
+    },
+    {
+      "name": "S01-three-invalidated-version-round-sequence",
+      "passed": true
+    },
+    {
+      "name": "S01-old-cancelled-invalidated-unchanged",
+      "passed": true
+    },
+    {
+      "name": "S01-requests-full-rows-unchanged",
+      "passed": true
+    },
+    {
+      "name": "S01-nonzero-queue-unchanged",
+      "passed": true
+    },
+    {
+      "name": "S01-old-history-full-rows-unchanged",
+      "passed": true
+    },
+    {
+      "name": "S01-exactly-three-new-histories",
+      "passed": true
+    },
+    {
+      "name": "S01-each-history-full-mapping-and-shared-activity-audit",
+      "passed": true
+    },
+    {
+      "name": "S01-no-participation-residual",
+      "passed": true
+    },
+    {
+      "name": "S01-one-activity-audit",
+      "passed": true
+    },
+    {
+      "name": "Q01-public-list-200",
+      "passed": true
+    },
+    {
+      "name": "Q01-public-list-absent",
+      "passed": true
+    },
+    {
+      "name": "Q01-public-search-200",
+      "passed": true
+    },
+    {
+      "name": "Q01-public-search-absent",
+      "passed": true
+    },
+    {
+      "name": "Q01-public-detail-404",
+      "passed": true
+    },
+    {
+      "name": "S03-repeat-200-original-result",
+      "passed": true
+    },
+    {
+      "name": "S03-all-business-tables-unchanged",
+      "passed": true
+    },
+    {
+      "name": "S03-repeat-200-original-result",
+      "passed": true
+    },
+    {
+      "name": "S03-all-business-tables-unchanged",
+      "passed": true
+    },
+    {
+      "name": "source-manifest-stable-through-http",
+      "passed": true
+    },
+    {
+      "name": "owned-jvm-and-mysql-pids-confirmed-exited",
+      "passed": true
+    }
+  ],
+  "cleanup": {
+    "ownedJvmAndMysqlExited": true,
+    "independentOwnedPidsAbsent": [
+      15428,
+      12140
+    ],
+    "environmentRestored": true,
+    "dailyDatabaseUntouched": true
+  },
+  "savedResponseRecheck": {
+    "savedHttpBodiesParsedIndependently": true,
+    "publicListItems": 0,
+    "publicSearchItems": 0,
+    "publicDetailStatus": 404,
+    "requestsAndNonzeroQueueUnchanged": true,
+    "S03CompleteSnapshotUnchanged": true,
+    "ownedPidsAbsent": [
+      15428,
+      12140
+    ],
+    "note": "Script absence check strengthened after execution; saved JSON independently verified without repeating HTTP."
+  },
+  "scope": "48 internal assertions; not 48 independent acceptance cases"
+}
