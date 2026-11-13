@@ -360,3 +360,28 @@ npm.cmd run build
 ```
 
 隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
+
+### Story 2.8：管理员取消活动（B 侧准备，提交 C 评审）
+
+管理员“活动取消”入口可选择已发布活动，填写公开原因并确认永久取消及全部当前报名失效。GET `/api/admin/event-cancellations?afterId=0`、GET `/{eventId}` 和 POST `/{eventId}/cancel`（相同前缀），POST只接收 `{"reason":"公开原因"}`，须保持Session/CSRF并用If-Match原样带回详情cancellationToken。公开原因去Unicode首尾空白后1–1000码点，以纯文本展示。已取消的合法重复请求返回原结果，不覆盖原原因。
+
+**当前未安装 C 生产报名失效适配器，首次取消将明确409拒绝且零写入。** B不会只改活动状态，也不将测试夹具装入生产。V8是本地取消审计迁移提案，V1–V7未改，本次未升级日常数据库。完整报名、本人历史、学生查询联调和C评审仍待完成；Story2.8保持in-progress，不代表全故事完成。
+
+```powershell
+./scripts/Test-EventCancellation.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline
+```
+
+脚本新建随机端口隔离实例，只关闭其创建的进程；原始日志保留.local。页面网络/超时结果未知时先显式核实，不自动重放且不跨账号恢复。协作、错误和事务边界见[取消契约](docs/design/event-cancellation-contract.md)，实际测试、环境跳过及剩余边界见[取消准备验证](docs/verification/event-cancellation-preparation.md)。本轮仅本地开发，未提交、推送或发PR。
+
+V8本地提案还将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，支持完整1000个Unicode码点；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝已验证。
+
+2026-11-12接续修复完成，最新main 06c8943独立整合副本取消17/17、审核22/22、前端137/137及构建、普通后端181通过/118条件跳过、环境恢复29/29通过。实际分支已备份并快进同一main，恢复的B源码/测试与已验证副本哈希一致，修改仍未提交；不推送、不发PR，C生产接入及正式交叉评审未完成，完整故事仍in-progress。详情与当前源码摘要见取消准备验证末节。
+
+
+2026-11-13接续：已同步PR34主线4791e6c，保留容量入口，未提前合入仍open的PR35。取消21/21（含容量/取消双向竞争，共5组精确活动锁等待）、容量23/23、审核22/22、前端最终168/168及构建、普通后端192通过/134条件跳过、环境恢复32/32通过。取消页补中文状态和原因Unicode码点计数，负责人已授权取消结果显示纯文本公开原因。A公开查询MVC+真实MySQL已验证，真实Session HTTP与C生产失效/本人结果仍待；完整故事in-progress，未提交/推送，详细证据见取消准备验证最新章节。
+
+
+取消真实HTTP安全边界验证：`./scripts/Test-EventCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline`。每轮复制并核验当前生产源码，在全新隔离构建目录打包；使用新MySQL和真实JDK进程，不操作日常库。2026-11-13最终独立120/120及清理/环境故障51/51通过，覆盖真实Session/CSRF、角色/伪造身份拒绝、C依赖未就绪409零业务写入、停用撤销及登出。成功取消/C生产失效及本人结果仍未验收，完整故事in-progress；详见取消准备验证最新HTTP章节。
+
+
+2026-11-13提交评审同步：用户已授权推送并发PR，覆盖上述早期仅本地限制。已同步PR35合并后的main a4c29ce，复测取消21/21、关闭22/22、容量23/23、审核22/22、前端192/192及构建、普通后端202通过/146条件跳过、真实HTTP拒绝边界120/120、环境与清理54/54通过。仍没有C生产取消适配器；完整故事in-progress。V8以迁移提案供A/C协调，位于正常Flyway目录，本分支启动会执行至配置库；本轮仅新隔离库验证，日常库未升级。

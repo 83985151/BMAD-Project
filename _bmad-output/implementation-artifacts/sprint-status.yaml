@@ -50,7 +50,7 @@ development_status:
   2-5-学生查看活动详情与权威状态: review
   2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
   2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
-  2-8-管理员填写原因下架已发布活动: backlog
+  2-8-管理员填写原因下架已发布活动: in-progress
   epic-2-retrospective: optional
 
   epic-3: backlog
@@ -1223,3 +1223,41 @@ pr35_main_sync:
   backend: 194 passed, 133 environment skips, 0 failures/errors
   environment_restore: 32/32
   full_story_status: in-progress
+
+event_cancellation_local_preparation:
+  updated: '2026-11-13'
+  owner: B
+  reviewer: C
+  status: in-progress
+  branch: feat/B-take-down-event
+  spec: _bmad-output/implementation-artifacts/spec-2-8-take-down-event-preparation.md
+  evidence: docs/verification/event-cancellation-preparation.md
+  production_registration_adapter_installed: false
+  actual_registration_integration_verified: false
+  public_query_http_integration_verified: false
+  migration_v8: local-proposal
+  development_database_migrated: false
+  formal_member_review_approved: false
+  b_side_pending_fixes_completed: true
+  current_worktree_main_compatibility_verified: true
+  compatibility_main: a4c29ced43f5be1b077064c50b3b4e32afd583a8
+  source_branch_main_merge_completed: true
+  public_query_mvc_mysql_integration_verified: true
+  final_cancellation_suite: '21/21 (MVC8 + MySQL13), 5 exact lock waits'
+  final_frontend: '192/192 and build passed'
+  final_backend: '202 passed, 146 environment skips, 0 failures/errors'
+  final_environment_restore: '54/54 (eight scripts plus cleanup fault scenarios)'
+  pr34_main_sync_verified: true
+  capacity_cancellation_lock_orders_verified: true
+  capacity_regression: 23/23
+  review_regression: 22/22
+  pr35_main_sync_pending_merge: false
+  real_session_csrf_rejection_http_verified: true
+  cancellation_http_rejection_checks: 120/120
+  cancellation_http_evidence_run: 0af555426e2d
+  successful_cancellation_http_verified: false
+  independent_test_process_residue: 0
+  submission_authorized: true
+  delivery_scope: B-side-preparation-for-C-review
+  pr35_synced_main: a4c29ced43f5be1b077064c50b3b4e32afd583a8
+  closure_regression: 22/22
