@@ -167,7 +167,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3 已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
+A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3、2.2 已分别通过 C 对最终提交的正式批准并随 PR #15、#23 合入 main，状态同步为 done，证据及边界见[交付收尾记录](docs/verification/B-story-1.3-2.2-closeout.md)。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -202,7 +202,7 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 ./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录' -Offline
 ```
 
-脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证进度见docs/verification/club-management-storage-checks.json及故事记录。C正式交叉评审尚待，Story1.3处于review等待评审。
+脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证记录见docs/verification/club-management-storage-checks.json及故事记录。PR15最终55a1d7d已获C正式批准并合并，Story1.3为done；负责人业务HTTP全链路的验证边界继续保留。
 
 
 真实登录HTTP验证（先按README打包后端，再运行；使用随机端口和独立数据库/凭据组，不改日常数据库）：
@@ -296,7 +296,7 @@ PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的
 
 接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
 
-验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。本地实现待C正式评审，不能据此视为完整NFR通过。
+验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。PR23最终79a12ec已获C正式批准并合并，Story2.2为done；C最终复核未重跑真实HTTP，完整NFR仍未据此视为通过。
 
 
 ### Story 2.3：管理员审核与负责人驳回重提
