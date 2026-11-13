@@ -10,7 +10,7 @@
 ./scripts/Test-CEventCancellation.ps1 -MySqlHome 'C:/Program Files/MySQL/MySQL Server 8.4' -Offline
 ```
 
-最终2026-11-13T23:51:47+08:00隔离实例c_cancellation_01321ca6efff，MySQL8.4.13，实际从空库应用V1–V9。专项5项通过，0失败/错误/跳过，BUILD SUCCESS。各轮复测不累加数量。容量与取消完整适配器在测试上下文中各1。
+最终2026-11-14T00:23:59+08:00隔离实例c_cancellation_d76637619bba，MySQL8.4.13，实际从空库应用V1–V9。专项6项通过，0失败/错误/跳过，BUILD SUCCESS。各轮复测不累加数量。容量与取消完整适配器在测试上下文中各1。
 
 - 混合参与逐条核对前后状态、round、新版本、管理员、同一传入UTC毫秒时间、公开原因与两结构化字段NULL；学生取消原历史及完整请求关联不变。
 - 非零queue.last_seq=77样本成功失效后保持77；四阶段失败快照包含队列及registration_request所有字段（request_id采用HEX精确比较）。
@@ -24,3 +24,5 @@
 测试直接执行Flyway并装配Spring事务服务，未验证真实Boot自动扫描/迁移启动、缺表启动失败、真实管理员Session/CSRF成功HTTP、浏览器恢复或完整公开列表/搜索HTTP。本人结果HTTP仍依赖PR33；容量与取消完整竞争未运行。手册整项按NOT_RUN/BLOCKED记录，内部5项证据不冒充27项端到端通过。此前6项准备验证仅历史记录，不计入本轮生产通过数。
 
 V1–V9未修改，不新增迁移。不扩展学生取消、重报、完整名单或导出，不将完整Story2.8或3.4标done。
+
+PR44 A/B复核增量：成功路径逐条比较current与EVENT_CANCEL的wait_seq；完整registration_request所有字段采用HEX精确比较；新增round3/version7合法REAPPLY样本，验证round3/version8及旧FIRST/新REAPPLY关联不变。脚本源码枚举、哈希和Git基线均基于repoRoot，实际从F:/目录用绝对路径调用通过，6项不与历史轮次累加。acceptance元数据已改为适配器已实现、内部专项部分通过，27项端到端状态保持不变。

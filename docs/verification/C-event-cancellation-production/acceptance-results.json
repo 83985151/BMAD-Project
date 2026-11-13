@@ -1,19 +1,23 @@
 {
-  "purpose": "Story2.8 production cancellation integration; A EVENT_CANCEL semantics confirmed, C adapter and execution pending",
+  "purpose": "Story2.8 production cancellation adapter implemented; internal MySQL partial verification completed; full HTTP acceptance pending",
   "preparedAt": "2026-11-13",
-  "executedAt": "2026-11-13T23:51:47+08:00",
+  "executedAt": "2026-11-14T00:23:59+08:00",
   "overallStatus": "PARTIAL_INTERNAL_VERIFIED",
   "baseline": {
     "mainSha": "3d442982f16c193555355ae80223a29916b04282",
     "bImplementationSha": "270b95c99e605fb5439775220fda6c2d8b71d5f1",
-    "cImplementationSha": null,
-    "aQuerySha": null,
-    "sourceManifestPath": null,
-    "migrationManifestPath": null,
-    "mysqlVersion": null,
-    "isolatedDatabase": null,
-    "adapterBeanTypes": [],
-    "cCancellationHistoryMapping": null
+    "cImplementationSha": "802b03f49d11b85fd79bb150a5d6f92d0ce518b1",
+    "aQuerySha": "3d442982f16c193555355ae80223a29916b04282",
+    "sourceManifestPath": "summary.json#verificationSources",
+    "migrationManifestPath": "summary.json#verificationSources",
+    "mysqlVersion": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+    "isolatedDatabase": "c_cancellation_d76637619bba",
+    "adapterBeanTypes": [
+      "cn.edu.club.registration.application.EventRegistrationInvalidationService",
+      "cn.edu.club.registration.application.RegistrationCapacityService"
+    ],
+    "cCancellationHistoryMapping": "EVENT_CANCEL from_state/to_state, preserved round/wait_seq, version+1, real ADMIN, shared B UTC millisecond time/reason; executor_type/trigger_source NULL",
+    "workingTreeNote": "Verified source revision plus uncommitted review-test/script changes identified by summary.json hashes"
   },
   "existingEvidence": [],
   "cases": [
@@ -480,6 +484,11 @@
     },
     {
       "name": "registrationCancellationBothOrders",
+      "status": "PASS",
+      "evidence": "maven-output.txt"
+    },
+    {
+      "name": "laterRoundPreservesAllRequestFields",
       "status": "PASS",
       "evidence": "maven-output.txt"
     }

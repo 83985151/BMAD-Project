@@ -96,7 +96,7 @@ try {
   if($Offline) { $mavenArgs += '-o' }
   $mavenArgs += @('-Dtest=EventCancellationProductionMySqlTest','test')
   # 只清理本次必查测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
-  $expectedSuites = @{ 'cn.edu.club.event.EventCancellationProductionMySqlTest' = 5 }
+  $expectedSuites = @{ 'cn.edu.club.event.EventCancellationProductionMySqlTest' = 6 }
   $reportsRoot = Join-Path $repoRoot 'backend/target/surefire-reports'
   if(Test-Path -LiteralPath $reportsRoot) {
     foreach($suite in $expectedSuites.Keys) {
@@ -128,7 +128,7 @@ try {
       throw "本次测试未完整执行：$suite"
     }
   }
-  [pscustomobject]@{baseline=(git rev-parse HEAD); suites=$summaries; database=$database; scope='C production invalidation service MySQL, not HTTP or CI'} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $runRoot 'summary.json')
+  [pscustomobject]@{baseline=(git -C $repoRoot rev-parse HEAD); suites=$summaries; database=$database; scope='C production invalidation service MySQL, not HTTP or CI'} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $runRoot 'summary.json')
   Write-Host "验证完成，隔离证据：$runRoot"
 } finally {
   try {
@@ -158,10 +158,10 @@ $summary | Add-Member cleanupChecksPassed $true
 $summary | Add-Member mysqlVersion $version.Out.Trim()
 $log=Get-Content (Join-Path $runRoot 'maven.log') -Raw
 $summary | Add-Member lockWaitEvidence @([regex]::Matches($log,'EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE=([^\r\n]+)') | ForEach-Object {$_.Groups[1].Value | ConvertFrom-Json})
-$files=@(Get-ChildItem backend/src/main/java -Recurse -Filter *.java | ForEach-Object {[IO.Path]::GetRelativePath($repoRoot,$_.FullName).Replace('\','/')})
-$files+=@(Get-ChildItem backend/src/main/resources/db/migration -Filter V*.sql | ForEach-Object {[IO.Path]::GetRelativePath($repoRoot,$_.FullName).Replace('\','/')})
+$files=@(Get-ChildItem (Join-Path $repoRoot 'backend/src/main/java') -Recurse -Filter *.java | ForEach-Object {[IO.Path]::GetRelativePath($repoRoot,$_.FullName).Replace('\','/')})
+$files+=@(Get-ChildItem (Join-Path $repoRoot 'backend/src/main/resources/db/migration') -Filter V*.sql | ForEach-Object {[IO.Path]::GetRelativePath($repoRoot,$_.FullName).Replace('\','/')})
 $files+=@('backend/src/test/java/cn/edu/club/event/EventCancellationProductionMySqlTest.java','scripts/Test-CEventCancellation.ps1')
-$summary | Add-Member verificationSources @($files | ForEach-Object {[pscustomobject]@{file=$_;sha256=(Get-FileHash $_).Hash}})
+$summary | Add-Member verificationSources @($files | ForEach-Object {[pscustomobject]@{file=$_;sha256=(Get-FileHash -LiteralPath (Join-Path $repoRoot $_)).Hash}})
 $summary | Add-Member hashScope 'verification-end source snapshot; not before-after comparison'
 $summary | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $runRoot 'summary.json') -Encoding utf8
 $evidence=Join-Path $repoRoot 'docs/verification/C-event-cancellation-production'
