@@ -365,7 +365,7 @@ npm.cmd run build
 
 管理员“活动取消”入口可选择已发布活动，填写公开原因并确认永久取消及全部当前报名失效。GET `/api/admin/event-cancellations?afterId=0`、GET `/{eventId}` 和 POST `/{eventId}/cancel`（相同前缀），POST只接收 `{"reason":"公开原因"}`，须保持Session/CSRF并用If-Match原样带回详情cancellationToken。公开原因去Unicode首尾空白后1–1000码点，以纯文本展示。已取消的合法重复请求返回原结果，不覆盖原原因。
 
-**当前未安装 C 生产报名失效适配器，首次取消将明确409拒绝且零写入。** B不会只改活动状态，也不将测试夹具装入生产。V8是本地取消审计迁移提案，V1–V7未改，本次未升级日常数据库。完整报名、本人历史、学生查询联调和C评审仍待完成；Story2.8保持in-progress，不代表全故事完成。
+**当前未安装 C 生产报名失效适配器，首次取消将明确409拒绝且零写入。** B不会只改活动状态，也不将测试夹具装入生产。V8已由A确认分配给Story2.8，V1–V7未改，本次未升级日常数据库。C已完成代码复核且未发现代码阻断，待本次文字同步后正式批准；完整报名、本人历史及联合验收仍待完成，Story2.8保持in-progress。
 
 ```powershell
 ./scripts/Test-EventCancellation.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline
@@ -373,7 +373,9 @@ npm.cmd run build
 
 脚本新建随机端口隔离实例，只关闭其创建的进程；原始日志保留.local。页面网络/超时结果未知时先显式核实，不自动重放且不跨账号恢复。协作、错误和事务边界见[取消契约](docs/design/event-cancellation-contract.md)，实际测试、环境跳过及剩余边界见[取消准备验证](docs/verification/event-cancellation-preparation.md)。本轮仅本地开发，未提交、推送或发PR。
 
-V8本地提案还将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，支持完整1000个Unicode码点；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝已验证。
+V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，并新增只追加的取消审计；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝是既有验证结果，本次未重跑。
+
+2026-11-13 A明确决定：迁移前CANCELLED记录保持原状态、公开原因及既有审核/报名数据；没有V8审计时允许cancellation detail为空，不补造操作者、取消时间、原因或快照。B本机3307/club_events只读核查旧CANCELLED为0，仅代表该库。其他库的差异不阻断本次B准备PR；C生产适配器启用前须只读检查取消活动下是否残留EFFECTIVE/PROMOTED/WAITLISTED，若有则先做独立、可审计治理，V8不改报名数据、不触发递补。详见[取消契约](docs/design/event-cancellation-contract.md)；此前带日期的提案表述仅为历史。
 
 2026-11-12接续修复完成，最新main 06c8943独立整合副本取消17/17、审核22/22、前端137/137及构建、普通后端181通过/118条件跳过、环境恢复29/29通过。实际分支已备份并快进同一main，恢复的B源码/测试与已验证副本哈希一致，修改仍未提交；不推送、不发PR，C生产接入及正式交叉评审未完成，完整故事仍in-progress。详情与当前源码摘要见取消准备验证末节。
 

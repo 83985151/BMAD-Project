@@ -1235,7 +1235,12 @@ event_cancellation_local_preparation:
   production_registration_adapter_installed: false
   actual_registration_integration_verified: false
   public_query_http_integration_verified: false
-  migration_v8: local-proposal
+  migration_v8: allocated-by-A-to-story-2.8
+  migration_v8_confirmation_date: '2026-11-13'
+  legacy_cancelled_policy: preserve-existing-data-without-fabricated-audit-backfill
+  local_legacy_cancelled_count: 0
+  local_legacy_check_scope: '127.0.0.1:3307/club_events only; other databases not inferred'
+  production_adapter_preflight: read-only-check-for-active-registrations-under-cancelled-events
   development_database_migrated: false
   formal_member_review_approved: false
   b_side_pending_fixes_completed: true

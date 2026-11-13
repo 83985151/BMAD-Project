@@ -1,6 +1,6 @@
-# 活动取消本地准备契约（B 提案，待 C 接入/评审）
+# 活动取消B侧准备契约（V8与历史数据规则已由A确认）
 
-依据 spec-2-8-take-down-event-preparation.md；本次不提交、不推送、不发 PR。下架即永久取消，保留历史及公开原因，不提供恢复。
+依据 spec-2-8-take-down-event-preparation.md。当前交付为PR38的B侧准备切片，C生产接入及完整联合验收仍待完成。下架即永久取消，保留历史及公开原因，不提供恢复。2026-11-13 A已明确决定V8正式分配及历史数据处理；以下带日期的早期提案/仅本地限制仅保留为历史。
 
 ## HTTP 与输入
 
@@ -20,7 +20,27 @@ B在活动锁内重读当前状态及快照；只允许PUBLISHED→CANCELLED，�
 
 取消先提交：后续报名在同一活动锁后重读CANCELLED并拒绝。报名先提交：随后取消统一失效。测试使用独立fixture表和测试适配器，明确不代表C生产报名集成。A公开查询已有PUBLISHED过滤，本次不修改A代码；本地基线尚未含A查询实现，实际查询集成留待整合验证。本人历史由C接入。
 
-## 迁移提案与远程检查
+## V8正式分配与历史数据处理（A确认，2026-11-13）
+
+A在用户转述的明确业务决定中正式将V8分配给Story2.8；PR37为文档契约，不占用迁移版本。V1–V7保持不可修改。V8仅扩展public_cancellation_reason至VARCHAR(1000)，新增只追加event_cancellation_history，记录真实管理员、服务端UTC时间、CANCEL、公开原因和取消前快照；event_id唯一，不伪造审核记录，不提供恢复。
+
+V8之前已有CANCELLED但没有取消审计的记录，保留原活动状态、原公开原因及既有审核/报名记录。V8不虚构回填；重复读取/合法重复取消允许cancellation detail为空，不视为一次新取消。不能以当前管理员、迁移执行时间、默认原因或伪快照补造正式审计。该统一规则无需等待所有开发库均为0，也不阻断本次B侧准备PR。
+
+B本机127.0.0.1:3307/club_events已于2026-11-13只读核查，旧CANCELLED活动0条；当时Flyway为V1–V3，无取消审计表或registration_current。本次只启动数据库核查，未启动应用、执行迁移或写业务数据，之后恢复停机并独立确认无残留。A已接受该库结果；不能外推A/C或共享库也为0。
+
+V8不得修改报名current/history/request/queue。C生产适配器启用前，在目标库只读检查以下残留（需已有C报名表）；无残留通过，有残留先单独、可审计治理。治理不得伪造历史操作者或时间，不改写学生主动取消记录，不触发递补，不扩大本PR。仅有旧审计缺口但无报名残留，按上述历史保留规则处理，不能擅自增加A已排除的合并阻断。
+
+```sql
+SELECT e.event_id, r.state, COUNT(*) AS remaining_count
+FROM club_event e JOIN registration_current r ON r.event_id=e.event_id
+WHERE e.lifecycle='CANCELLED'
+  AND r.state IN ('EFFECTIVE','PROMOTED','WAITLISTED')
+GROUP BY e.event_id,r.state ORDER BY e.event_id,r.state;
+```
+
+缺少报名表或检查失败不得记为“无残留”；应在生产C接入所需结构就绪后完成检查。数据治理由对应模块负责，不由B直接修改C报名表。完整Story2.8保持in-progress，待C生产失效、本人结果/名单/导出与联合验收，不因A本次确认而标done。
+
+### 历史：迁移提案与远程检查（2026-11-12，现已由上述分配决定取代）
 
 2026-11-12 落文件前执行 git fetch origin main、git ls-remote --heads origin，远程main=0bfccab94520017c8dfafee48d3ed3bfe943545f，main迁移止于V7，广告分支中无2.6/2.7迁移分支。V8__event_cancellation_history.sql仅为本地版本提案，合入前仍须A/C重新核对所有在途迁移，不声称已获版本分配批准。V1–V7不修改，不升级日常数据库。
 
@@ -28,7 +48,7 @@ B在活动锁内重读当前状态及快照；只允许PUBLISHED→CANCELLED，�
 
 账号ID隔离的sessionStorage只保存目标活动ID，不保存原因或身份。首次发送前保存恢复标记；15秒超时、网络/5xx或409后阻止继续写入，仅显式GET核实并确认后解除。不自动重放。账号切换卸载并中止请求、忽略迟到结果；新账号不恢复其他账号请求。会话存储不可用时只读并要求恢复存储后显式确认。
 
-V8本地提案还将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，支持完整1000个Unicode码点；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝已验证。
+V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，支持完整1000个Unicode码点；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝为既有验证，本次仅同步说明。
 
 ## 2026-11-12 接续验证与C接入清单
 

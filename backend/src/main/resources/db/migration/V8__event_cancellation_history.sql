@@ -1,5 +1,7 @@
--- Local proposal only: remote main and advertised branch tips checked 2026-11-12.
--- Reconfirm allocation with A/C before integration. V1-V7 remain immutable.
+-- V8 formally allocated to Story 2.8 by A, confirmed 2026-11-13.
+-- V1-V7 remain immutable. Append-only cancellation audit; no recovery operation.
+-- Preserve pre-V8 CANCELLED records without fabricated audit backfill.
+-- Do not modify registration current/history/request/queue data in this migration.
 -- V3 had a 500-character limit; the approved cancellation input allows 1000 Unicode code points.
 ALTER TABLE club_event MODIFY COLUMN public_cancellation_reason VARCHAR(1000) NULL;
 

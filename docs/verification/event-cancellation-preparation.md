@@ -1,5 +1,15 @@
 # Story 2.8：B 本地取消准备验证
 
+## 当前状态补记：A确认V8与历史数据规则（2026-11-13）
+
+以下原有日期段落及测试结果保留为历史，不将“本地提案/待A/C分配”沿用为当前状态。A已正式将V8分配给Story2.8，用于公开原因列500→1000及独立追加取消审计；V1–V7不改。V8 SQL本次仅更新文件头注释，执行语句不变，未重跑全量或追加业务测试通过计数。
+
+A明确：旧CANCELLED记录保留原状态、原因及审核/报名数据；V8不虚构回填，缺少cancellation detail允许如实为空，重复读取不产生新取消。B本机3307/club_events只读核查旧CANCELLED为0，仅代表该库，A已接受；其他开发/共享库未知不构成本次准备PR阻断。C生产适配器启用前须在目标库只读检查取消活动下EFFECTIVE/PROMOTED/WAITLISTED残留，有则单独可审计治理，不能由V8改报名数据或触发递补。规则及查询见[取消契约](../design/event-cancellation-contract.md)。
+
+C已评论独立复核和相关测试通过、未发现代码阻断，待本次文字同步后正式批准；这不等于完整Story2.8验收。生产失效适配器、本人结果/名单/导出及联合验收仍未完成，故事保持in-progress。
+
+## 历史实施与验证记录
+
 2026-11-12 在 feat/B-take-down-event 实施。规格为 `_bmad-output/implementation-artifacts/spec-2-8-take-down-event-preparation.md`；冻结意图块保持原文。仅完成 B 页面、接口、事务协作和测试准备；故事仍为 in-progress，未提交、推送或创建 PR，未取得 C 交叉评审。
 
 ## 已实现
