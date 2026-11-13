@@ -1,5 +1,5 @@
 {
-  "purpose": "Story2.8 production cancellation integration; A semantics and C adapter pending",
+  "purpose": "Story2.8 production cancellation integration; A EVENT_CANCEL semantics confirmed, C adapter and execution pending",
   "preparedAt": "2026-11-13",
   "executedAt": null,
   "overallStatus": "NOT_RUN",
