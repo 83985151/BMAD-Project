@@ -2,6 +2,8 @@
 
 依据 spec-2-8-take-down-event-preparation.md。当前交付为PR38的B侧准备切片，C生产接入及完整联合验收仍待完成。下架即永久取消，保留历史及公开原因，不提供恢复。2026-11-13 A已明确决定V8正式分配及历史数据处理；以下带日期的早期提案/仅本地限制仅保留为历史。
 
+生产失效接入的测试数据、HTTP步骤、快照、回滚和争锁矩阵见[联调手册](../verification/event-cancellation-integration-runbook.md)。C补充提出的EVENT_CANCEL版本/历史和结构化审计字段仍待A确认，手册明确标注待决项，不提前将PROMOTE协议套用到取消动作。
+
 ## HTTP 与输入
 
 仅可信 Session ADMIN。保留既有 CSRF；GET /api/admin/event-cancellations?afterId=0 按正主键升序返回最多100条 PUBLISHED 活动（含手动关闭/截止/停用社团）；游标为0或正BIGINT。GET /api/admin/event-cancellations/{eventId} 读取活动、原取消审计及 cancellationToken。ID全部按字符串传输。
