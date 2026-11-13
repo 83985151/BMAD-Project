@@ -336,6 +336,14 @@ npm.cmd run build
 
 本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器及C正式评审仍待完成；PR26、PR31和PR32已同步，不宣称完整Story2.6已完成。
 
+
+### Story 2.7：负责人手动关闭报名（本地准备）
+
+负责人选择本社团活动，先“核实／刷新关闭结果”，再确认关闭。首次要求已发布、社团启用及服务器锁后 now < deadline；关闭后保留活动、报名、候补和历史，禁止新增及自动转正，首版不提供重新开放。合法重复关闭只读返回已关闭，截止后仍成功；取消/未知状态不能绕过资格。
+
+GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
+
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码；已同步PR32后的main，独立提交C评审，不依赖2.6。2026-11-13为解决PR35冲突同步已合并PR34的main，保留主线容量入口，未带入2.8。A详情实现已合入，关闭后的学生展示联调及真实取消/递补仍待验证，完整Story2.7保持in-progress。
 ### Story 2.5：学生查看活动详情与权威状态
 
 学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。

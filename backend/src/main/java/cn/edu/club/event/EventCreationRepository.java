@@ -39,6 +39,26 @@ public class EventCreationRepository {
     public Optional<Event> lock(long eventId) {
         return jdbc.query(SELECT + " WHERE event_id=? FOR UPDATE", this::map, eventId).stream().findFirst();
     }
+    /** Same data-source transaction guard as the registration activity lock. */
+    public void requireClosureTransaction() {
+        var ds=jdbc.getDataSource();
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+                || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(ds)
+                || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+                || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                    org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("关闭报名必须加入非只读 READ_COMMITTED 活动数据源事务");
+        jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Void>) connection -> {
+            if(connection.getAutoCommit() || connection.getTransactionIsolation()!=java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("活动数据源连接未加入关闭事务");
+            return null;
+        });
+    }
+    public void closeRegistration(long eventId) {
+        requireClosureTransaction();
+        int changed=jdbc.update("UPDATE club_event SET registration_closed=TRUE WHERE event_id=? AND registration_closed=FALSE",eventId);
+        if(changed!=1) throw new IllegalStateException("Locked event closure changed unexpectedly");
+    }
     public void update(long eventId, EventCreationInput input) {
         int changed = jdbc.update("UPDATE club_event SET title=?,content=?,location=?,capacity=?,deadline=?,starts_at=? WHERE event_id=?",
             input.title(), input.content(), input.location(), input.capacity(),
