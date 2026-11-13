@@ -1,0 +1,40 @@
+[
+  {
+    "waiting_connection": 447,
+    "blocking_connection": 446,
+    "object_schema": "c_cancellation_f0ed8fc01d76",
+    "object_name": "club_event",
+    "index_name": "PRIMARY",
+    "lock_type": "RECORD",
+    "record_key": "8",
+    "blocking_record_key": "8",
+    "waiting_mode": "X,REC_NOT_GAP",
+    "blocking_mode": "X,REC_NOT_GAP",
+    "waiting_status": "WAITING",
+    "blocking_status": "GRANTED",
+    "scenario": "capacity-before-cancel",
+    "expected_key": 8,
+    "confirmed_before_owner_commit": true,
+    "waiter_incomplete_when_observed": true,
+    "mismatched_connection_and_key_rejected": true
+  },
+  {
+    "waiting_connection": 506,
+    "blocking_connection": 505,
+    "object_schema": "c_cancellation_f0ed8fc01d76",
+    "object_name": "club_event",
+    "index_name": "PRIMARY",
+    "lock_type": "RECORD",
+    "record_key": "9",
+    "blocking_record_key": "9",
+    "waiting_mode": "X,REC_NOT_GAP",
+    "blocking_mode": "X,REC_NOT_GAP",
+    "waiting_status": "WAITING",
+    "blocking_status": "GRANTED",
+    "scenario": "capacity-after-cancel",
+    "expected_key": 9,
+    "confirmed_before_owner_commit": true,
+    "waiter_incomplete_when_observed": true,
+    "mismatched_connection_and_key_rejected": true
+  }
+]

@@ -1,0 +1,109 @@
+PASS: fresh-build-source-manifest-exact
+PASS: source-manifest-stable-across-package
+PASS: built-source-manifest-stable
+PASS: isolated-mysql-datadir-confirmed
+PASS: real-mysql-version-8.4
+PASS: initializer-uses-fresh-build-jar
+PASS: real-backend-database-health
+PASS: owned-process-is-direct-jdk-jvm
+PASS: boot-applied-v1-through-v9-on-empty-schema
+PASS: cold-boot-created-no-users
+PASS: cold-boot-log-confirms-nine-migrations
+PASS: dev_admin-login-11
+PASS: dev_admin-login-rotates-session-cookie-12
+PASS: dev_admin-post-login-csrf-13
+PASS: dev_manager-login-14
+PASS: dev_manager-login-rotates-session-cookie-15
+PASS: dev_manager-post-login-csrf-16
+PASS: dev_student-login-17
+PASS: dev_student-login-rotates-session-cookie-18
+PASS: dev_student-post-login-csrf-19
+PASS: admin-creates-club
+PASS: admin-assigns-manager
+PASS: create-Story28 target unique
+PASS: publish-Story28 target unique
+PASS: create-Visible control
+PASS: publish-Visible control
+PASS: published-target-public-detail-before-cancel
+PASS: target-search-visible-before-cancel
+PASS: admin-read-1
+PASS: S01-production-cancellation-real-session-http200
+PASS: S01-real-admin-actor
+PASS: S01-public-reason-unicode-trim
+PASS: S01-activity-cancelled
+PASS: S01-exactly-three-new-event-cancel-histories
+PASS: S01-1-identity-round-sequence-and-registration-time-preserved
+PASS: S01-1-state-and-version
+PASS: S01-1-one-correct-transition-history
+PASS: S01-1-history-actor-time-reason-and-null-structured-fields
+PASS: S01-2-identity-round-sequence-and-registration-time-preserved
+PASS: S01-2-state-and-version
+PASS: S01-2-one-correct-transition-history
+PASS: S01-2-history-actor-time-reason-and-null-structured-fields
+PASS: S01-3-identity-round-sequence-and-registration-time-preserved
+PASS: S01-3-state-and-version
+PASS: S01-3-one-correct-transition-history
+PASS: S01-3-history-actor-time-reason-and-null-structured-fields
+PASS: S01-4-identity-round-sequence-and-registration-time-preserved
+PASS: S01-4-nonparticipating-current-untouched
+PASS: S01-5-identity-round-sequence-and-registration-time-preserved
+PASS: S01-5-nonparticipating-current-untouched
+PASS: S01-original-history-unchanged
+PASS: S01-full-register-request-associations-unchanged
+PASS: S01-queue-high-water-77-unchanged
+PASS: S01-no-active-or-waitlist-remains
+PASS: S01-one-activity-cancellation-audit
+PASS: S01-control-activity-unchanged
+PASS: public-list-search-http200-56
+PASS: public-list-search-target-hidden-57
+PASS: public-list-search-no-internal-or-reason-leak-58
+PASS: public-list-search-http200-59
+PASS: public-list-search-target-hidden-60
+PASS: public-list-search-no-internal-or-reason-leak-61
+PASS: public-list-search-http200-62
+PASS: public-list-search-target-hidden-63
+PASS: public-list-search-no-internal-or-reason-leak-64
+PASS: public-list-search-http200-65
+PASS: public-list-search-target-hidden-66
+PASS: public-list-search-no-internal-or-reason-leak-67
+PASS: public-cancelled-detail-404-same-as-missing
+PASS: public-control-still-visible
+PASS: S03-repeat-returns-original-result-70
+PASS: S03-repeat-full-business-snapshot-unchanged-71
+PASS: S03-repeat-returns-original-result-72
+PASS: S03-repeat-full-business-snapshot-unchanged-73
+PASS: authenticated-manager-sees-public-cancellation-reason
+PASS: create-Boundary 75
+PASS: publish-Boundary 75
+PASS: admin-read-3
+PASS: V02-unicode-boundary-78-http200
+PASS: V02-unicode-boundary-79-reason-roundtrip
+PASS: S02-empty-event-3-no-registration-history
+PASS: create-Boundary 81
+PASS: publish-Boundary 81
+PASS: admin-read-4
+PASS: V02-unicode-boundary-84-http200
+PASS: V02-unicode-boundary-85-reason-roundtrip
+PASS: S02-empty-event-4-no-registration-history
+PASS: create-Validation target
+PASS: publish-Validation target
+PASS: admin-read-5
+PASS: V01-input-rejected-90
+PASS: V01-zero-writes-91
+PASS: V01-input-rejected-92
+PASS: V01-zero-writes-93
+PASS: V01-input-rejected-94
+PASS: V01-zero-writes-95
+PASS: V01-input-rejected-96
+PASS: V01-zero-writes-97
+PASS: A02-success-path-still-requires-csrf
+PASS: A02-no-csrf-zero-writes
+PASS: A01-nonadmin-forbidden-100
+PASS: A01-nonadmin-zero-writes-101
+PASS: A01-nonadmin-forbidden-102
+PASS: A01-nonadmin-zero-writes-103
+PASS: A03-stale-token-409
+PASS: A03-stale-token-zero-writes
+PASS: source-manifest-stable-through-http
+PASS: owned-jvm-and-mysql-pids-confirmed-exited
+生产取消HTTP首批联合验收完成：108项；证据：<REPO>\.local\story28-production-http\b6bb9ea34c6b

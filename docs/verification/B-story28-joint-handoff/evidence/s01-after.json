@@ -1,0 +1,276 @@
+{
+  "note": "Isolated synthetic fixtures only. Raw MySQL NULL marker preserved as string NULL; numbers and timestamps kept verbatim as strings. Authentication data and nested audit snapshot/edit tokens are excluded.",
+  "tables": {
+    "registration_history": [
+      {
+        "history_id": "1",
+        "registration_id": "2",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "PROMOTE",
+        "from_state": "WAITLISTED",
+        "to_state": "PROMOTED",
+        "occurred_at": "2030-01-01 00:00:00.000",
+        "operator_user_id": "5",
+        "wait_seq": "8",
+        "reason": "original-fixture-history",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      },
+      {
+        "history_id": "2",
+        "registration_id": "4",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "STUDENT_CANCEL",
+        "from_state": "EFFECTIVE",
+        "to_state": "CANCELLED",
+        "occurred_at": "2030-01-01 00:00:00.000",
+        "operator_user_id": "7",
+        "wait_seq": "NULL",
+        "reason": "original-fixture-history",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      },
+      {
+        "history_id": "3",
+        "registration_id": "5",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "EVENT_CANCEL",
+        "from_state": "EFFECTIVE",
+        "to_state": "EVENT_INVALIDATED",
+        "occurred_at": "2030-01-01 00:00:00.000",
+        "operator_user_id": "8",
+        "wait_seq": "NULL",
+        "reason": "original-fixture-history",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      },
+      {
+        "history_id": "4",
+        "registration_id": "1",
+        "round_no": "1",
+        "version_after": "2",
+        "action": "EVENT_CANCEL",
+        "from_state": "EFFECTIVE",
+        "to_state": "EVENT_INVALIDATED",
+        "occurred_at": "2026-11-13 16:59:06.200",
+        "operator_user_id": "3",
+        "wait_seq": "NULL",
+        "reason": "场地不可用 😀。",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      },
+      {
+        "history_id": "5",
+        "registration_id": "2",
+        "round_no": "1",
+        "version_after": "2",
+        "action": "EVENT_CANCEL",
+        "from_state": "PROMOTED",
+        "to_state": "EVENT_INVALIDATED",
+        "occurred_at": "2026-11-13 16:59:06.200",
+        "operator_user_id": "3",
+        "wait_seq": "8",
+        "reason": "场地不可用 😀。",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      },
+      {
+        "history_id": "6",
+        "registration_id": "3",
+        "round_no": "3",
+        "version_after": "8",
+        "action": "EVENT_CANCEL",
+        "from_state": "WAITLISTED",
+        "to_state": "EVENT_INVALIDATED",
+        "occurred_at": "2026-11-13 16:59:06.200",
+        "operator_user_id": "3",
+        "wait_seq": "9",
+        "reason": "场地不可用 😀。",
+        "executor_type": "NULL",
+        "trigger_source": "NULL"
+      }
+    ],
+    "registration_request": [
+      {
+        "user_id": "4",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "r1",
+        "intent_type": "FIRST",
+        "expected_state": "ABSENT",
+        "expected_round": "NULL",
+        "expected_version": "NULL",
+        "registration_id": "1",
+        "success_round": "1",
+        "created_at": "2030-01-01 00:00:00.000"
+      },
+      {
+        "user_id": "5",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "r2",
+        "intent_type": "FIRST",
+        "expected_state": "ABSENT",
+        "expected_round": "NULL",
+        "expected_version": "NULL",
+        "registration_id": "2",
+        "success_round": "1",
+        "created_at": "2030-01-01 00:00:00.000"
+      },
+      {
+        "user_id": "6",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "r3",
+        "intent_type": "FIRST",
+        "expected_state": "ABSENT",
+        "expected_round": "NULL",
+        "expected_version": "NULL",
+        "registration_id": "3",
+        "success_round": "1",
+        "created_at": "2030-01-01 00:00:00.000"
+      },
+      {
+        "user_id": "6",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "round3",
+        "intent_type": "REAPPLY",
+        "expected_state": "CANCELLED",
+        "expected_round": "1",
+        "expected_version": "2",
+        "registration_id": "3",
+        "success_round": "3",
+        "created_at": "2030-01-01 00:00:00.000"
+      },
+      {
+        "user_id": "7",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "r4",
+        "intent_type": "FIRST",
+        "expected_state": "ABSENT",
+        "expected_round": "NULL",
+        "expected_version": "NULL",
+        "registration_id": "4",
+        "success_round": "1",
+        "created_at": "2030-01-01 00:00:00.000"
+      },
+      {
+        "user_id": "8",
+        "event_id": "1",
+        "action": "REGISTER",
+        "request_id": "r5",
+        "intent_type": "FIRST",
+        "expected_state": "ABSENT",
+        "expected_round": "NULL",
+        "expected_version": "NULL",
+        "registration_id": "5",
+        "success_round": "1",
+        "created_at": "2030-01-01 00:00:00.000"
+      }
+    ],
+    "registration_current": [
+      {
+        "registration_id": "1",
+        "event_id": "1",
+        "user_id": "4",
+        "round_no": "1",
+        "version_no": "2",
+        "state": "EVENT_INVALIDATED",
+        "registered_at": "2030-01-01 00:00:00.000",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "2",
+        "event_id": "1",
+        "user_id": "5",
+        "round_no": "1",
+        "version_no": "2",
+        "state": "EVENT_INVALIDATED",
+        "registered_at": "2030-01-01 00:00:00.000",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "3",
+        "event_id": "1",
+        "user_id": "6",
+        "round_no": "3",
+        "version_no": "8",
+        "state": "EVENT_INVALIDATED",
+        "registered_at": "2030-01-01 00:00:00.000",
+        "wait_seq": "9"
+      },
+      {
+        "registration_id": "4",
+        "event_id": "1",
+        "user_id": "7",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "CANCELLED",
+        "registered_at": "2030-01-01 00:00:00.000",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "5",
+        "event_id": "1",
+        "user_id": "8",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EVENT_INVALIDATED",
+        "registered_at": "2030-01-01 00:00:00.000",
+        "wait_seq": "NULL"
+      }
+    ],
+    "registration_queue": [
+      {
+        "event_id": "1",
+        "last_seq": "77"
+      }
+    ],
+    "club_event": [
+      {
+        "event_id": "1",
+        "club_id": "1",
+        "lifecycle": "CANCELLED",
+        "registration_closed": "0",
+        "deadline": "2090-01-02 00:00:00.000",
+        "capacity": "2",
+        "public_cancellation_reason": "场地不可用 😀。",
+        "title": "Story28 target unique",
+        "content": "Public content",
+        "location": "Room",
+        "starts_at": "2090-01-03 00:00:00.000",
+        "created_at": "2026-11-13 16:59:04.205"
+      },
+      {
+        "event_id": "2",
+        "club_id": "1",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "deadline": "2090-01-02 00:00:00.000",
+        "capacity": "2",
+        "public_cancellation_reason": "NULL",
+        "title": "Visible control",
+        "content": "Public content",
+        "location": "Room",
+        "starts_at": "2090-01-03 00:00:00.000",
+        "created_at": "2026-11-13 16:59:04.269"
+      }
+    ],
+    "event_cancellation_history": [
+      {
+        "cancellation_id": "1",
+        "event_id": "1",
+        "actor_user_id": "3",
+        "cancelled_at": "2026-11-13 16:59:06.200",
+        "action": "CANCEL",
+        "public_reason": "场地不可用 😀。",
+        "snapshot": "OMITTED: nested before snapshot with resource tokens; original retained locally"
+      }
+    ]
+  }
+}

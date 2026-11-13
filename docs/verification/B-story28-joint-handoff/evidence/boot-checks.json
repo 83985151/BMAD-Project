@@ -1,0 +1,88 @@
+{
+  "executedAt": "2026-11-14T01:02:54.4984499+08:00",
+  "baseline": "832b7ff0c4f2a284ab8427710729272e09d20a44",
+  "checkCount": 19,
+  "checks": [
+    {
+      "name": "new-isolated-mysql-initialized",
+      "passed": true
+    },
+    {
+      "name": "isolated-datadir-confirmed",
+      "passed": true
+    },
+    {
+      "name": "application-schema-empty-before-boot",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-jar-reused",
+      "passed": true
+    },
+    {
+      "name": "exact-reviewed-source-revision",
+      "passed": true
+    },
+    {
+      "name": "boot-starts-with-production-adapter-on-empty-schema",
+      "passed": true
+    },
+    {
+      "name": "boot-auto-migrated-v1-through-v9",
+      "passed": true
+    },
+    {
+      "name": "boot-created-structured-audit-columns",
+      "passed": true
+    },
+    {
+      "name": "boot-log-confirms-nine-applied-migrations",
+      "passed": true
+    },
+    {
+      "name": "no-account-initializer-was-run",
+      "passed": true
+    },
+    {
+      "name": "positive-boot-exited-before-preflight-negatives",
+      "passed": true
+    },
+    {
+      "name": "residual-preflight-exits-within-deadline",
+      "passed": true
+    },
+    {
+      "name": "residual-preflight-nonzero-exit",
+      "passed": true
+    },
+    {
+      "name": "residual-boot-reason-explicit",
+      "passed": true
+    },
+    {
+      "name": "residual-boot-data-unchanged",
+      "passed": true
+    },
+    {
+      "name": "missing-registration-table-exits-within-deadline",
+      "passed": true
+    },
+    {
+      "name": "missing-registration-table-nonzero-exit",
+      "passed": true
+    },
+    {
+      "name": "missing-table-boot-reason-explicit",
+      "passed": true
+    },
+    {
+      "name": "missing-table-not-silently-recreated",
+      "passed": true
+    }
+  ],
+  "cleanupCompleted": true,
+  "environmentRestored": true,
+  "existingDatabaseTouched": false,
+  "error": null,
+  "artifactSha256": "A9F9903801B40ECB8AF3D1793DA2FF35F2659B87DF43F6FF8748FA9914683204"
+}

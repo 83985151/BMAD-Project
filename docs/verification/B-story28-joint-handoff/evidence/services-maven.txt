@@ -1,0 +1,80 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 9 resources from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory <REPO>\.local\story28-service\backend\src\test\resources
+[INFO]
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 37 source files to <REPO>\.local\story28-service\backend\target\test-classes
+[INFO] /<REPO>/.local/story28-service/backend/src/test/java/cn/edu/club/account/AccountDatabaseMySqlTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /<REPO>/.local/story28-service/backend/src/test/java/cn/edu/club/account/AccountDatabaseMySqlTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /<REPO>/.local/story28-service/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /<REPO>/.local/story28-service/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO]
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.event.EventCancellationProductionMySqlTest
+01:05:43.998 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:mysql://127.0.0.1:19977/c_cancellation_f0ed8fc01d76?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+01:05:44.074 [main] WARN org.flywaydb.core.internal.database.base.Database -- Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+01:05:44.138 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table `c_cancellation_f0ed8fc01d76`.`flyway_schema_history` does not exist yet
+01:05:44.145 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 9 migrations (execution time 00:00.052s)
+01:05:44.180 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table `c_cancellation_f0ed8fc01d76`.`flyway_schema_history` ...
+01:05:44.289 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema `c_cancellation_f0ed8fc01d76`: << Empty Schema >>
+01:05:44.305 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "1 - baseline"
+01:05:44.311 [main] INFO org.flywaydb.core.internal.sqlscript.DefaultSqlScriptExecutor -- +---+
+| 1 |
++---+
+| 1 |
++---+
+
+01:05:44.371 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "2 - accounts and roles"
+01:05:44.509 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "3 - event registration access"
+01:05:44.576 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "4 - registration storage"
+01:05:44.734 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "5 - club management"
+01:05:44.931 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "6 - event creation"
+01:05:45.020 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "7 - event review history"
+01:05:45.102 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "8 - event cancellation history"
+01:05:45.172 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema `c_cancellation_f0ed8fc01d76` to version "9 - registration promotion audit"
+01:05:45.278 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 9 migrations to schema `c_cancellation_f0ed8fc01d76`, now at version v9 (execution time 00:00.667s)
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":447,"blocking_connection":446,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"8","blocking_record_key":"8","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"capacity-before-cancel","expected_key":8,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":506,"blocking_connection":505,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"9","blocking_record_key":"9","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"capacity-after-cancel","expected_key":9,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":565,"blocking_connection":564,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"10","blocking_record_key":"10","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"closure-before-cancel","expected_key":10,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":624,"blocking_connection":623,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"11","blocking_record_key":"11","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"closure-after-cancel","expected_key":11,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":716,"blocking_connection":715,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"13","blocking_record_key":"13","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"register-before-cancel","expected_key":13,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+EVENT_CANCELLATION_LOCK_WAIT_EVIDENCE={"waiting_connection":726,"blocking_connection":725,"object_schema":"c_cancellation_f0ed8fc01d76","object_name":"club_event","index_name":"PRIMARY","lock_type":"RECORD","record_key":"14","blocking_record_key":"14","waiting_mode":"X,REC_NOT_GAP","blocking_mode":"X,REC_NOT_GAP","waiting_status":"WAITING","blocking_status":"GRANTED","scenario":"cancel-before-register","expected_key":14,"confirmed_before_owner_commit":true,"waiter_incomplete_when_observed":true,"mismatched_connection_and_key_rejected":true}
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.515 s -- in cn.edu.club.event.EventCancellationProductionMySqlTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.378 s
+[INFO] Finished at: 2026-11-14T01:05:50+08:00
+[INFO] ------------------------------------------------------------------------
+[WARNING]
+[WARNING] Plugin validation issues were detected in 1 plugin(s)
+[WARNING]
+[WARNING]  * org.apache.maven.plugins:maven-compiler-plugin:3.8.1
+[WARNING]
+[WARNING] For more or less details, use 'maven.plugin.validation' property with one of the values (case insensitive): [BRIEF, DEFAULT, VERBOSE]
+[WARNING]
+验证完成，隔离证据：<REPO>\.local\story28-service\.local\c-cancellation-tests\f0ed8fc01d76

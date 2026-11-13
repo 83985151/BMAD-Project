@@ -1,0 +1,195 @@
+{
+  "algorithm": "SHA256",
+  "testedSha": "832b7ff0c4f2a284ab8427710729272e09d20a44",
+  "hashScope": "Git blob raw bytes; manifest excludes itself; text is published as UTF-8 LF",
+  "publicationTransforms": [
+    "Absolute paths redacted in logs as documented",
+    "UTF-8 LF line endings",
+    "Trailing whitespace and extra end-of-file blank lines removed"
+  ],
+  "prePublicationHashes": [
+    {
+      "file": ".gitattributes",
+      "sha256": "8B9C3028D6467FF3BE7C793141927841D70F47F52D0590677438F488CA154992"
+    },
+    {
+      "file": "C-first-evidence-review.md",
+      "sha256": "93EDC62E9D07A8E3543BBB6FCDC3FA9946D2D931B2671A595BD736AC4AD02ADF"
+    },
+    {
+      "file": "evidence/boot-checks.json",
+      "sha256": "3DEAC2AF9372EFC0BBFE05FC5135A2A825792DD1C46760BB39E892F0BC9868DD"
+    },
+    {
+      "file": "evidence/boot-run.txt",
+      "sha256": "3E0E3880F17B0FF19C9556B5E0FC8AB90E278B4323B7EAC99C16013A27FEB2CA"
+    },
+    {
+      "file": "evidence/http-checks.json",
+      "sha256": "6D61E4E8E1E277F3B2B796821B26A03C4AFB9E45560C2EB4D127F36EC47F31A2"
+    },
+    {
+      "file": "evidence/http-run.txt",
+      "sha256": "CE044FDD87153621169ED965CCB35DD641FEAE832CCC12D8AB80A1353C8292E0"
+    },
+    {
+      "file": "evidence/r03-r04-lock-waits.json",
+      "sha256": "8684EE40596FD858ED9D354FCDD23A2F61A15B3E092128F7A04052A34BC6E5C3"
+    },
+    {
+      "file": "evidence/s01-after.json",
+      "sha256": "2BFF7430AC8B26895B4A7D817A312553859258258CE4E7D3D321EA65DDF3877B"
+    },
+    {
+      "file": "evidence/s01-before.json",
+      "sha256": "6A373E0CD9A07A73EEDC394CE9AEDABE34C1651EDFBCAC79A5E9D36261779537"
+    },
+    {
+      "file": "evidence/s01-new-histories.json",
+      "sha256": "5783E52C9A9A3FCFA6404D8FE86C27C8E5F5D60F5BC487D59311F784D6D309E0"
+    },
+    {
+      "file": "evidence/s01-response-redacted.json",
+      "sha256": "943B0DF53C22B6E0C5017625F28D137D47144ADB39555441A4537E1A8A601715"
+    },
+    {
+      "file": "evidence/service-summary.json",
+      "sha256": "5E19DAFF5FF26F30D0C10D562FCA70018BEA78995F2790FB72BFD05648B4B481"
+    },
+    {
+      "file": "evidence/services-maven.txt",
+      "sha256": "0803004E77AB4C2C2F86D35BEA00475DE98DBF32609ABD74093D6D6E3CAF3022"
+    },
+    {
+      "file": "README.md",
+      "sha256": "AE65AF7C806E720314857CBE99D72108605B61B7C1B101F06AD5879DE0635EC2"
+    },
+    {
+      "file": "results.json",
+      "sha256": "290489D0D35AE7439A000370AF755683476C7419856BE34E5E8A050ABF0C5E4A"
+    },
+    {
+      "file": "source/boot-preflight.ps1.txt",
+      "sha256": "9392F584A4948DB4EB327491ACDDF6AE1764F5E7DA159BB40FBEC2EEA5B7CAE5"
+    },
+    {
+      "file": "source/c-fixture.sql",
+      "sha256": "F9961D94B4DE16AAA92A2EF9334A4D32491E21CDBCEC309CF39865F6F0AFA46E"
+    },
+    {
+      "file": "source/EventCancellationProductionMySqlTest.java.txt",
+      "sha256": "ADAF3E93F6CB3D0B11A6E1D27E234C164B56B2C04D553093013D2D03EE122EB7"
+    },
+    {
+      "file": "source/production-http.ps1.txt",
+      "sha256": "12BB0B96D7820B12809CD439186E53E080E47054A70409785719824A1615799A"
+    },
+    {
+      "file": "source/service-runner.ps1.txt",
+      "sha256": "B75882C3BA8B395FC5594821893ADBB7824CB82DC73643156C479F19EE5F3A7F"
+    }
+  ],
+  "files": [
+    {
+      "file": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705FD4D6451A31D36B3DF7DE96F83F30AC976C9B4A6D1E51671D8E2F33E2D0DA"
+    },
+    {
+      "file": "C-first-evidence-review.md",
+      "bytes": 3290,
+      "sha256": "1D2472D86C4BD482016D55DCD88BC381712302326859FD6897FF5A0896A1AB73"
+    },
+    {
+      "file": "evidence/boot-checks.json",
+      "bytes": 2010,
+      "sha256": "A38B2DB0D3356283D87AE70226A8C334DA81EF9FB847FB13BF1F2CBC8C88A7D7"
+    },
+    {
+      "file": "evidence/boot-run.txt",
+      "bytes": 900,
+      "sha256": "CCE6A47465DD7850CF079AB02C940832F3816A0A4B22A93FAC451129714A9113"
+    },
+    {
+      "file": "evidence/http-checks.json",
+      "bytes": 26339,
+      "sha256": "7F119F309257BD250CECA40EF4A6FB0E549015AA74E0B5FDAF5794FD10F182A6"
+    },
+    {
+      "file": "evidence/http-run.txt",
+      "bytes": 4397,
+      "sha256": "1A2E3035ADD089617AC2D43DFBCF29105A466D555D419A628A6DBEB7BDC36D9E"
+    },
+    {
+      "file": "evidence/r03-r04-lock-waits.json",
+      "bytes": 1230,
+      "sha256": "06352F7801C446287E990D7D9F24CCC5C374A2DBCF90511014CA3168BDD130C6"
+    },
+    {
+      "file": "evidence/s01-after.json",
+      "bytes": 8087,
+      "sha256": "80C57A8FB5B1FB2638172DC98BF64792CECC7B2A062D762ED121EEB26F5A83DF"
+    },
+    {
+      "file": "evidence/s01-before.json",
+      "bytes": 6320,
+      "sha256": "2AD8B99315340484D1ECE278717A29166C8BF1A720AD3A16B00D4DCCB0A14DEC"
+    },
+    {
+      "file": "evidence/s01-new-histories.json",
+      "bytes": 807,
+      "sha256": "E11801ABF5F7A2D06FF92B6176AA373F3326999DAC56F82C2831B0B4A27533C6"
+    },
+    {
+      "file": "evidence/s01-response-redacted.json",
+      "bytes": 1137,
+      "sha256": "A990097F6EB22F2D47ADB1745F1BAEF554185E2A5B3D75AD3EA6FD885CC8E467"
+    },
+    {
+      "file": "evidence/service-summary.json",
+      "bytes": 20936,
+      "sha256": "36D12809C4E7F3CE8460CA6CB114A9438FFEE2712DD356A5C3DB99C9CE44F23E"
+    },
+    {
+      "file": "evidence/services-maven.txt",
+      "bytes": 9315,
+      "sha256": "A24A76907D02E408AEEF013B304EB35241E83AC39A392A2E98207C4E587941D2"
+    },
+    {
+      "file": "README.md",
+      "bytes": 10189,
+      "sha256": "A8F7BD5AD09979DE522FE95BB6CAEBF26A2EF969C6CF069A66D3C329B46AA06D"
+    },
+    {
+      "file": "results.json",
+      "bytes": 2551,
+      "sha256": "863CC687FC1A5BFD4ED93D583895EF66DD737BDE0C77B5EB28B200CBD94F3436"
+    },
+    {
+      "file": "source/boot-preflight.ps1.txt",
+      "bytes": 8973,
+      "sha256": "155AD09485E05310461B088A58F4AC6B66D143BCD72723DDF05B84DD9C95736D"
+    },
+    {
+      "file": "source/c-fixture.sql",
+      "bytes": 1955,
+      "sha256": "A7213BBF44A53EB9DFB53CC94A4526C8403E462AF037B7668AB92A2897084286"
+    },
+    {
+      "file": "source/EventCancellationProductionMySqlTest.java.txt",
+      "bytes": 31979,
+      "sha256": "76B9D07CBC8AFEF00D5726CB6AEC89871F1A03461E7CBDD8FA10873D90F4C0B6"
+    },
+    {
+      "file": "source/production-http.ps1.txt",
+      "bytes": 28083,
+      "sha256": "7A6536CA19FFDA75A17D6F74E3979353C85D775E280F8538208A8F06F6A770CD"
+    },
+    {
+      "file": "source/service-runner.ps1.txt",
+      "bytes": 11235,
+      "sha256": "81FEC62ECB47E6DC66330F088279811E3FC98E21B1AEB5A5115446F33B3AC4B8"
+    }
+  ],
+  "prePublicationHashesNote": "Hashes of earlier prepared redacted copies before publication formatting; explanatory documents were also updated. Not claimed to be complete raw execution bytes."
+}
