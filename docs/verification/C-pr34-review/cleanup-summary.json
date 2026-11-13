@@ -1,0 +1,8 @@
+{
+  "checkedAt": "2026-11-12T23:41:19.5810219+08:00",
+  "matchingProcessCount": 0,
+  "scope": "Only this review directory and ASCII alias; no other processes stopped",
+  "initialHarnessFailure": "First attempt 9592b41b6c0f failed at outer Tee relative output path after backend cwd change; no suite completed; preserved .local diagnostics; rerun f8cd49aa22f8 with absolute log path completed exit0",
+  "scriptExit": 0,
+  "environmentRestoreChecks": 29
+}

@@ -1,0 +1,136 @@
+{
+  "base": "80250f6ff0142410b867e45baa0ab6902af1fce0",
+  "object": "final Git index blob raw bytes, excluding blob header",
+  "files": [
+    {
+      "file": "docs/verification/C-pr34-review/cleanup-summary.json",
+      "bytes": 454,
+      "sha256": "e24fa140c7c95330b208f44225159e1595a241ead47b50d696213295efc60770"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/environment-restore-output.txt",
+      "bytes": 100,
+      "sha256": "73ff113f830b266562f0ef8861cc8d8482bcaab05ab1c9e78029335d7ab5cf86"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/frontend-build-output.txt",
+      "bytes": 392,
+      "sha256": "1f20a9c7542ba5efdfaf705b1b1c460ecd8a81216ac0f942c6ed596e81524174"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/frontend-test-output.txt",
+      "bytes": 524,
+      "sha256": "63b3ade8e400c38a2af439f893bc15a966f7fbd2d05cdebc9499d74836d64351"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/independent-summary.json",
+      "bytes": 35998,
+      "sha256": "6593898e4fa184c6ce32f3b2d46787c28f181391f1f3a65a5eadb70fed865c56"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/mysql-console.txt",
+      "bytes": 15733,
+      "sha256": "7c3b6da813caf97efcfd8cfec21ea2af9ecc2a84b74956d800a4ce994a92446f"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/mysql-summary.json",
+      "bytes": 6124,
+      "sha256": "a9f81b1cb91c05ff4858d3caa5aca3e99078f9b0e28e5a702b9b7248983f0071"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/pr-snapshot.json",
+      "bytes": 2327,
+      "sha256": "4ed0acfdd7f32e8c7ad84f93ff5239551f972f36e48aa52da4a560105e1ae8e1"
+    },
+    {
+      "file": "docs/verification/C-pr34-review/review.md",
+      "bytes": 12245,
+      "sha256": "fec22544da11b4cd940d50f228cc8936438d5ecaeace79b9b132bec48dfecfea"
+    },
+    {
+      "file": "docs/verification/C-pr35-delta-0475ddb/environment.txt",
+      "bytes": 100,
+      "sha256": "ac98ddd64d02e9404e43246d5ee2f0755758731958ec8621f3d15880e3a3c138"
+    },
+    {
+      "file": "docs/verification/C-pr35-delta-0475ddb/frontend-build.txt",
+      "bytes": 392,
+      "sha256": "8f518713a6a0a1e952f4ae4bfa4e8fcd915e4cfe276bd198ffd3640463951064"
+    },
+    {
+      "file": "docs/verification/C-pr35-delta-0475ddb/frontend-tests.txt",
+      "bytes": 640,
+      "sha256": "63af7bddf9773b9abe9e3e4652408f4e37cd8de83a8f36d25649e2ad3e300a7e"
+    },
+    {
+      "file": "docs/verification/C-pr35-delta-0475ddb/remerge.diff",
+      "bytes": 41796,
+      "sha256": "e50fe45b7ebf211ca599106a8127762806a55c0b97cd8e6bc689caff390576ae"
+    },
+    {
+      "file": "docs/verification/C-pr35-delta-0475ddb/review.md",
+      "bytes": 3555,
+      "sha256": "5a4150a9e85e9a861343118e9df719897c1ba2445096a2f4bc584793bb74cfe4"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/environment.txt",
+      "bytes": 100,
+      "sha256": "c47d1b5b08b5887e928520b00fba3ab7d139daa3cab690b84c2856df43fb8767"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/frontend-build.txt",
+      "bytes": 392,
+      "sha256": "f346ac1292c0f4f9bbf2d423d25b22fdfd063417ad1361bc0f2850f9ebeb9715"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/frontend-tests.txt",
+      "bytes": 616,
+      "sha256": "e3e18409f59369d59f5cc24d91a5bf0d75965f41ce86376fb454403e81ca361f"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/mysql-console.txt",
+      "bytes": 12038,
+      "sha256": "d2c14d7cb701a73000926aaa8c629f23bd238e2dd3174e160dc8cdde5c4187b3"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/mysql-summary.json",
+      "bytes": 3997,
+      "sha256": "373feab2ed040eb37e9affe80496adc632f638f9b7864ffb06d97695d88bb5b0"
+    },
+    {
+      "file": "docs/verification/C-pr38-review/review.md",
+      "bytes": 4209,
+      "sha256": "5223fda2706e45e0edebbd82f8428d51b56dba0447f8cbc8d622ec7b57d25f28"
+    },
+    {
+      "file": "docs/verification/C-query-performance/cleanup.json",
+      "bytes": 84,
+      "sha256": "0a43d5ec1c0340f8729baba4c3bc81bc95b56e660c733902cf068ac84ff5b656"
+    },
+    {
+      "file": "docs/verification/C-query-performance/report.md",
+      "bytes": 2390,
+      "sha256": "38c63897d65758ce8e6cab251f7c494d91ab3df72d037e02d3e6a9a13406dc28"
+    },
+    {
+      "file": "docs/verification/C-query-performance/requests.jsonl",
+      "bytes": 66997,
+      "sha256": "d5d4d77c68a8fe544219ce6c2dbda7de711c25abb5d6ed16a9aab59b32101309"
+    },
+    {
+      "file": "docs/verification/C-query-performance/summary.json",
+      "bytes": 2506,
+      "sha256": "4ec27d7e78979bfa21c731a0f262081535abb78d3fae9046fe281b27c56141ac"
+    },
+    {
+      "file": "docs/verification/C-stage-evidence-index.md",
+      "bytes": 2379,
+      "sha256": "47dee27003f00b6c65a3d75a9b10be52b8126d2cae8302ca7c41c6182e103bc9"
+    },
+    {
+      "file": "scripts/Test-StudentQueryPerformance.ps1",
+      "bytes": 12737,
+      "sha256": "f3bea50f0015c5bfdec84fead1ce8c6cc6f6c446f911c00228e6d49f02a575b8"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/EventCancellation.test.js src/cancellation-app.test.js src/components/EventCreation.test.js src/auth-feedback.test.js
+
+
+ RUN  v4.0.18 F:/C-pr38-front-1a4b869/frontend
+
+ ✓ src/auth-feedback.test.js (9 tests) 208ms
+ ✓ src/cancellation-app.test.js (8 tests) 352ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 513ms
+ ✓ src/components/EventCreation.test.js (21 tests) 516ms
+
+ Test Files  4 passed (4)
+      Tests  58 passed (58)
+   Start at  17:14:03
+   Duration  2.05s (transform 1.07s, setup 0ms, import 1.94s, tests 1.59s, environment 3.31s)
+

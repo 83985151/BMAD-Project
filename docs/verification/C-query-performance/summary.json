@@ -1,0 +1,98 @@
+{
+  "revision": "2b31b1413b0f834ba67132075017e09932e41465",
+  "mysql": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)\r\n",
+  "java": "Oracle Java 17+35-LTS-2724, HotSpot 64-bit, D:/JAVA/jdk17",
+  "timeoutSeconds": 10,
+  "activities": 1000,
+  "published": 800,
+  "pendingReview": 200,
+  "keyword": "FixedKeyword",
+  "keywordMatches": 100,
+  "registrations": 0,
+  "groups": [
+    {
+      "group": "list",
+      "samples": 100,
+      "failures": 0,
+      "p95Ms": 16.0402,
+      "p95Infinite": false,
+      "p95Within2000ms": true
+    },
+    {
+      "group": "search",
+      "samples": 100,
+      "failures": 0,
+      "p95Ms": 12.2726,
+      "p95Infinite": false,
+      "p95Within2000ms": true
+    },
+    {
+      "group": "detail",
+      "samples": 100,
+      "failures": 0,
+      "p95Ms": 5.848,
+      "p95Infinite": false,
+      "p95Within2000ms": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "real-database-backend-health",
+      "passed": true
+    },
+    {
+      "name": "student-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "manager-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "admin-real-database-login",
+      "passed": true
+    },
+    {
+      "name": "fixture-count",
+      "passed": true
+    },
+    {
+      "name": "content-valid",
+      "passed": true
+    },
+    {
+      "name": "empty-registration",
+      "passed": true
+    },
+    {
+      "name": "visible-list-800",
+      "passed": true
+    },
+    {
+      "name": "search-100",
+      "passed": true
+    },
+    {
+      "name": "detail-empty-occupancy",
+      "passed": true
+    },
+    {
+      "name": "hidden-detail-404",
+      "passed": true
+    }
+  ],
+  "sourceSha256": "31ADD19180F5CF2A12DE092F12214F639E10E201E665AE383926E67FAE76E18D",
+  "artifactSha256": "CE1DFCED87BA28B221053B01913E6DC2B8BACBFDA153DC8853674193AC691E09",
+  "privateDiagnostics": "C:\\Windows\\Temp\\c-query-performance\\2d892f04db174a4e874c62f4ab4ad365",
+  "environment": {
+    "cpu": "Intel i5-11400H 6 cores 12 logical",
+    "physicalMemoryBytes": 16889200640,
+    "os": "Windows 11 Home Chinese 10.0.22000 build 22000",
+    "node": "24.18.0",
+    "maven": "3.9.9",
+    "boot": "3.5.16",
+    "deployment": "isolated local MySQL and Spring Boot JAR over loopback HTTP",
+    "mysqlConfig": "mysqlx OFF, skip-log-bin; otherwise MySQL defaults; random independent ports",
+    "hikari": "application defaults, connection-timeout 5000ms"
+  }
+}
