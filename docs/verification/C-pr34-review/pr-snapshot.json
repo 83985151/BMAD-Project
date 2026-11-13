@@ -1,0 +1,17 @@
+{
+  "readAt": "2026-11-12T23:44:57.4229696+08:00",
+  "number": 34,
+  "head": "c03922328acc671e9cbd307d20e0649efca2f3f3",
+  "base": "06c89434c58ef875a94649c9952c6b20123a517e",
+  "state": "open",
+  "draft": false,
+  "merged": false,
+  "author": "Ran0615",
+  "body": "负责人目前缺少独立调额入口。本PR提供容量快照GET和仅修改capacity的PATCH、负责人确认/冲突核实页面，以及B侧事务协作端口和回滚/并发验证。\n\n仅允许本社团当前负责人在社团启用、活动PUBLISHED且锁后未截止时调额；容量不低于锁内真实占额。手动关闭后可调额，但不递补、不重开。保留Session/CSRF与If-Match；未知人数显示未取得。当前缺少唯一C生产适配器时所有写入返回409 REGISTRATION_CAPACITY_NOT_READY，不使用默认0或直接修改C报名生产表。\n\n已同步main `06c8943`，包含PR29、PR31和PR32。没有混入Story2.7/2.8，没有新增迁移或修改日常数据库。完整Story2.6保持in-progress，本PR仅提交B侧准备供C评审。\n\n## 本次同步后验证\n\n- 容量专项23/23通过（12真实MySQL、10 MVC、1无适配器上下文MVC），8组精确主键锁等待。\n- 前端11文件139/139通过，生产构建通过。\n- 普通后端305项：184通过、121环境门控跳过，失败0、错误0；跳过不计通过。\n- 环境恢复29/29通过。\n- 旧迁移、C生产registration、A学生列表/详情组件与main无差异。\n\n证据：`docs/verification/event-capacity-preparation.md`及JSON的`pr32Sync`。此前审核22/22为历史证据，本次未重跑；不声称真实HTTP、浏览器视觉或P95验收通过。\n\n## 请C重点核对\n\n- 候选RegistrationCapacitySupport端口及同活动锁、同数据源、同事务协作契约。\n- 无唯一适配器默认拒绝；活动容量、测试递补及历史的整体回滚和竞争证据。\n- C生产适配器、真实候补顺序/轮次/历史、容量变化后的A查询联调仍待后续，不把测试适配器当成完整报名集成。\n\n作者B（谭园园）；评审C。修复后仍由C复核，不自动合并。\n",
+  "discussionCounts": {
+    "pulls/34/reviews": 0,
+    "pulls/34/comments": 0,
+    "issues/34/comments": 0
+  },
+  "source": "Authenticated read-only GitHub REST via Clash7890; git fetch HTTP/1.1"
+}

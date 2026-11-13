@@ -1,0 +1,730 @@
+diff --git a/README.md b/README.md
+remerge CONFLICT (content): Merge conflict in README.md
+index 5cb6824..f247adf 100644
+--- a/README.md
++++ b/README.md
+@@ -324,9 +324,6 @@ npm.cmd test
+ npm.cmd run build
+ ```
+ 
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3已通过C评审并随PR26合并，不代表完整报名链路或项目级NFR通过。
+-=======
+ 结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；PR26已于2026-11-11合并到main，合并提交a6365a2，Story2.3同步为done，不代表真实报名集成或完整NFR通过。
+ 
+ ### Story 2.6：容量调整B侧本地准备
+@@ -338,7 +335,6 @@ npm.cmd run build
+ 隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
+ 
+ 本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器及C正式评审仍待完成；PR26、PR31和PR32已同步，不宣称完整Story2.6已完成。
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
+ 
+ 
+ ### Story 2.7：负责人手动关闭报名（本地准备）
+@@ -347,7 +343,7 @@ npm.cmd run build
+ 
+ GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
+ 
+-隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码；已同步PR32后的main，独立提交C评审，不依赖或夹带2.6/2.8。A详情实现已合入，关闭后的学生展示联调及真实取消/递补仍待验证，完整Story2.7保持in-progress。
++隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码；已同步PR32后的main，独立提交C评审，不依赖2.6。2026-11-13为解决PR35冲突同步已合并PR34的main，保留主线容量入口，未带入2.8。A详情实现已合入，关闭后的学生展示联调及真实取消/递补仍待验证，完整Story2.7保持in-progress。
+ ### Story 2.5：学生查看活动详情与权威状态
+ 
+ 学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。
+diff --git a/_bmad-output/implementation-artifacts/epic-2-context.md b/_bmad-output/implementation-artifacts/epic-2-context.md
+remerge CONFLICT (content): Merge conflict in _bmad-output/implementation-artifacts/epic-2-context.md
+index b1f0f93..db70953 100644
+--- a/_bmad-output/implementation-artifacts/epic-2-context.md
++++ b/_bmad-output/implementation-artifacts/epic-2-context.md
+@@ -41,15 +41,6 @@
+ 
+ ## Cross-Story Dependencies
+ 
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-- 依赖 Epic 1 的登录、角色、账号及社团归属。创建/编辑→审核发布→公开发现与详情；容量、关闭及下架共享状态与资格契约。
+-- Epic 2 在零报名时可独立演示；Epic 3 接入真实人数、候补、扩容与取消失效，并验证关闭/下架与报名竞争、容量一致性和回滚。报名先提交则随后取消统一失效，取消先提交则报名拒绝。
+-- 审核及下架审计写入在本 Epic 完成；Epic 4 扩充全局查询及只读审计入口。
+-
+-## Story 2.7 本轮确认补充
+-
+-2026-11-11用户确认首次关闭仅允许社团启用、本社团PUBLISHED且锁后now<deadline；合法已关闭未取消重复在截止后也只读成功。正文首次关闭仍未确定为本轮确认前历史状态，其余Q-06不关闭；权威来源见confirmed-business-rules.md新增2.7节。
+-=======
+ - 依赖 Epic 1 的真实身份、统一授权、社团归属及状态。活动创建与待审编辑为审核提供申请；审核发布为学生列表和详情提供可见数据。
+ - 发布、搜索、详情可先以无报名活动独立交付；真实占额汇总、扩容递补及下架失效由 Epic 3 联调验证，不另造第二套报名写入入口。
+ - Epic 4 复用本史诗产生的审核、驳回和下架记录，仅补充管理查询及已明确的异常处置；不复制活动状态转换。
+@@ -58,4 +49,7 @@
+ ## 容量本地准备同步（2026-11-11）
+ 
+ 容量资格按用户补充确认：已发布、社团启用、服务器now<deadline时允许调额，手动关闭后仍可调但不递补、不重开；截止后禁止调额。真实占额包括PROMOTED，容量不低于锁内占额。B候选容量端口尚无C生产适配器，无唯一适配器时人数未知且拒绝写入。PR26审核/重提已合并并同步，真实C集成和A的2.5仍待完成。
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
++
++## Story 2.7 本轮确认补充
++
++2026-11-11用户确认首次关闭仅允许社团启用、本社团PUBLISHED且锁后now<deadline；合法已关闭未取消重复在截止后也只读成功。正文首次关闭仍未确定为本轮确认前历史状态，其余Q-06不关闭；权威来源见confirmed-business-rules.md新增2.7节。
+diff --git a/_bmad-output/implementation-artifacts/spec-2-7-close-registration.md b/_bmad-output/implementation-artifacts/spec-2-7-close-registration.md
+index bb5ff54..ae212fd 100644
+--- a/_bmad-output/implementation-artifacts/spec-2-7-close-registration.md
++++ b/_bmad-output/implementation-artifacts/spec-2-7-close-registration.md
+@@ -93,3 +93,12 @@ context: ['{project-root}/project-context.md', '{project-root}/_bmad-output/plan
+ 已合入origin/main 06c89434c58ef875a94649c9952c6b20123a517e（含PR29/31/32），README和deferred-work冲突保留双方内容。2.7仅依赖2.3/2.5，不依赖2.6；当前无容量/下架实现混入。A列表/详情已合入，不再称2.5尚未实现；关闭后的学生展示实际联调仍待验收。
+ 
+ 本次关闭22/22（MVC10、MySQL12）、10组精确锁等待；前端133/133及构建；普通后端304项中183通过、121条件跳过，失败/错误0；环境恢复29/29。旧迁移、C生产报名源码及A查询源码保持main原样；未操作日常库。真实取消/递补、公开查询链路、服务器Session HTTP、视觉和P95未验收，完整Story2.7保持in-progress。证据详见关闭验证记录及JSON的pr32Sync。
++
++
++### 2026-11-13：PR34合并后解决PR35冲突
++
++PR34已合并至main 4791e6c。2.6与2.7基于共同旧主线并行修改活动管理页、App测试、环境恢复入口及进度文档，产生7处文本冲突，并非2.7新增对2.6的业务依赖。本次把该main合入2.7分支，保留容量与关闭两个组件/事件处理、两组App测试、两故事in-progress状态和双方文档。环境恢复同时验证容量/关闭脚本，共六份；2.8未带入。
++
++合并后实测：关闭22/22及10组精确锁等待（75c263a51e24）；容量23/23及8组精确锁等待（9af097f661f3）；前端163/163、生产构建通过；普通后端327项中194通过/133条件跳过，失败/错误0；环境恢复32/32。日志位于本工作区.local/pr35-main-sync/{closure,capacity,backend,environment}.log和.local-pr35-{frontend,build}.log。完整Story2.7仍in-progress，真实取消/递补、公开查询、Session HTTP和NFR边界未因解决冲突而宣称完成。
++
++C已批准旧head 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d；该批准不自动覆盖此次合并增量，需C复核新head。没有改旧迁移或日常数据库，未合并PR35到main。
+diff --git a/_bmad-output/implementation-artifacts/sprint-status.yaml b/_bmad-output/implementation-artifacts/sprint-status.yaml
+remerge CONFLICT (content): Merge conflict in _bmad-output/implementation-artifacts/sprint-status.yaml
+index 0573ee0..96ab6fd 100644
+--- a/_bmad-output/implementation-artifacts/sprint-status.yaml
++++ b/_bmad-output/implementation-artifacts/sprint-status.yaml
+@@ -29,11 +29,7 @@
+ # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+ # - Retrospective appends its action items to action_items; the status view surfaces open ones
+ generated: 10-30-2026 12:32
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-last_updated: '2026-11-12'
+-=======
+-last_updated: 11-11-2026 20:41
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
++last_updated: '2026-11-13'
+ project: BMAD-Project
+ project_key: NOKEY
+ tracking_system: file-system
+@@ -52,13 +48,8 @@ development_status:
+   2-3-管理员审核通过或驳回活动: done
+   2-4-学生浏览和搜索已发布活动: in-progress
+   2-5-学生查看活动详情与权威状态: review
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-  2-6-负责人按规则修改已发布活动与容量: backlog
+-  2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
+-=======
+   2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
+-  2-7-负责人手动关闭本社团活动报名: backlog
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
++  2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
+   2-8-管理员填写原因下架已发布活动: backlog
+   epic-2-retrospective: optional
+ 
+@@ -1189,8 +1180,21 @@ student_event_query_contract:
+   branch: feat/A-student-event-detail
+   implementation_started: true
+   performance_executed: false
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-  note: "PR31/32已合并，列表/搜索和详情实现已在main；本次保留主线故事状态，P95尚未执行。"
++  note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
++
++event_capacity_pr_preparation:
++  updated: '2026-11-12'
++  owner: B
++  reviewer: C
++  branch: feat/B-capacity-adjustment
++  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
++  scope: B侧容量接口、页面、协作端口及测试准备，提交C交叉评审
++  full_story_status: in-progress
++  production_c_adapter_installed: false
++  production_registration_integration_verified: false
++  public_query_capacity_change_integration_verified: false
++  formal_c_review_approved: false
++  evidence: docs/verification/event-capacity-preparation.md
+ 
+ event_registration_closure_pr_preparation:
+   updated: '2026-11-12'
+@@ -1206,20 +1210,16 @@ event_registration_closure_pr_preparation:
+   public_query_closure_integration_verified: false
+   formal_c_review_approved: false
+   evidence: docs/verification/event-registration-closure.md
+-=======
+-  note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
+ 
+-event_capacity_pr_preparation:
+-  updated: '2026-11-12'
+-  owner: B
+-  reviewer: C
+-  branch: feat/B-capacity-adjustment
+-  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
+-  scope: B侧容量接口、页面、协作端口及测试准备，提交C交叉评审
++pr35_main_sync:
++  updated: 2026-11-13
++  main: 4791e6c
++  reason: PR34合并后的共享文件冲突
++  previous_c_approved_head: 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d
++  new_head_c_review_pending: true
++  closure: 22/22
++  capacity_regression: 23/23
++  frontend: 163/163 and build passed
++  backend: 194 passed, 133 environment skips, 0 failures/errors
++  environment_restore: 32/32
+   full_story_status: in-progress
+-  production_c_adapter_installed: false
+-  production_registration_integration_verified: false
+-  public_query_capacity_change_integration_verified: false
+-  formal_c_review_approved: false
+-  evidence: docs/verification/event-capacity-preparation.md
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
+diff --git a/docs/verification/event-registration-closure.json b/docs/verification/event-registration-closure.json
+index 4519561..c1a5e40 100644
+--- a/docs/verification/event-registration-closure.json
++++ b/docs/verification/event-registration-closure.json
+@@ -540,5 +540,436 @@
+     "publicQueryClosureIntegrationVerified": false,
+     "developmentDatabaseMigrated": false,
+     "note": "Merged PR29/31/32, no Story2.6/2.8 implementation. Real server Session HTTP, browser visual and P95 not run."
++  },
++  "pr34MergeSync": {
++    "date": "2026-11-13",
++    "main": "4791e6c",
++    "previousReviewedHead": "2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d",
++    "cReviewOfNewHeadPending": true,
++    "conflictFiles": 7,
++    "resolution": "保留容量及关闭报名双方组件、App用例、进度文档与六脚本恢复验证",
++    "closure": {
++      "date": "2026-11-13T00:46:34.6378636+08:00",
++      "scope": "Story2.7 V1-V7、真实首次报名与关闭串行、归属/停用/期限/取消/未知状态竞争、幂等零写入及回滚；未运行真实HTTP/取消/递补",
++      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
++      "lockWaitEvidence": [
++        {
++          "waiting_connection": 103,
++          "blocking_connection": 102,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "5",
++          "blocking_record_key": "5",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "close-before-registration",
++          "expected_key": 5,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 112,
++          "blocking_connection": 111,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "6",
++          "blocking_record_key": "6",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "registration-before-close",
++          "expected_key": 6,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 140,
++          "blocking_connection": 139,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "app_user",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "9",
++          "blocking_record_key": "9",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "membership-before-close",
++          "expected_key": 9,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 150,
++          "blocking_connection": 149,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "5",
++          "blocking_record_key": "5",
++          "waiting_mode": "S,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "disable-before-close",
++          "expected_key": 5,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 160,
++          "blocking_connection": 159,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "5",
++          "blocking_record_key": "5",
++          "waiting_mode": "S,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "deadline-before-close",
++          "expected_key": 5,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 237,
++          "blocking_connection": 236,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "11",
++          "blocking_record_key": "11",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "cancelled-before-close",
++          "expected_key": 11,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 245,
++          "blocking_connection": 244,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "12",
++          "blocking_record_key": "12",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "unknown-before-close",
++          "expected_key": 12,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 312,
++          "blocking_connection": 311,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "14",
++          "blocking_record_key": "14",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "close-before-close",
++          "expected_key": 14,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 345,
++          "blocking_connection": 344,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "club",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "10",
++          "blocking_record_key": "10",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "S,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "close-before-disable",
++          "expected_key": 10,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 362,
++          "blocking_connection": 361,
++          "object_schema": "b_club_management_75c263a51e24",
++          "object_name": "app_user",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "32",
++          "blocking_record_key": "32",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "close-before-membership",
++          "expected_key": 32,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        }
++      ],
++      "suites": [
++        {
++          "suite": "cn.edu.club.event.EventRegistrationClosureMySqlTest",
++          "tests": 12,
++          "failures": 0,
++          "errors": 0,
++          "skipped": 0
++        },
++        {
++          "suite": "cn.edu.club.event.EventRegistrationClosureMvcTest",
++          "tests": 10,
++          "failures": 0,
++          "errors": 0,
++          "skipped": 0
++        }
++      ],
++      "productionMigrationExecuted": false
++    },
++    "capacityRegression": {
++      "date": "2026-11-13T00:47:02.5325767+08:00",
++      "scope": "Story2.6 B侧本地准备；真实MySQL行锁/占额SQL夹具/授权/回滚；测试适配器不是C生产集成",
++      "mysqlVersion": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
++      "lockWaitEvidence": [
++        {
++          "waiting_connection": 76,
++          "blocking_connection": 75,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "3",
++          "blocking_record_key": "3",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "capacity-before-registration",
++          "expected_key": 3,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 191,
++          "blocking_connection": 190,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "7",
++          "blocking_record_key": "7",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "registration-before-capacity",
++          "expected_key": 7,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 262,
++          "blocking_connection": 261,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "10",
++          "blocking_record_key": "10",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "closed-before-capacity",
++          "expected_key": 10,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 269,
++          "blocking_connection": 268,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "11",
++          "blocking_record_key": "11",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "cancelled-before-capacity",
++          "expected_key": 11,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 288,
++          "blocking_connection": 287,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club_event",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "12",
++          "blocking_record_key": "12",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "capacity-before-capacity",
++          "expected_key": 12,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 307,
++          "blocking_connection": 306,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "13",
++          "blocking_record_key": "13",
++          "waiting_mode": "S,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "disable-before-capacity",
++          "expected_key": 13,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 316,
++          "blocking_connection": 315,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "app_user",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "23",
++          "blocking_record_key": "23",
++          "waiting_mode": "X,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "reassign-before-capacity",
++          "expected_key": 23,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        },
++        {
++          "waiting_connection": 325,
++          "blocking_connection": 324,
++          "object_schema": "b_club_management_9af097f661f3",
++          "object_name": "club",
++          "index_name": "PRIMARY",
++          "lock_type": "RECORD",
++          "record_key": "15",
++          "blocking_record_key": "15",
++          "waiting_mode": "S,REC_NOT_GAP",
++          "blocking_mode": "X,REC_NOT_GAP",
++          "waiting_status": "WAITING",
++          "blocking_status": "GRANTED",
++          "scenario": "deadline-before-capacity",
++          "expected_key": 15,
++          "confirmed_before_owner_commit": true,
++          "waiter_incomplete_when_observed": true,
++          "mismatched_connection_and_key_rejected": true
++        }
++      ],
++      "suites": [
++        {
++          "suite": "cn.edu.club.event.EventCapacityMvcTest",
++          "tests": 10,
++          "failures": 0,
++          "errors": 0,
++          "skipped": 0
++        },
++        {
++          "suite": "cn.edu.club.event.EventCapacityMySqlTest",
++          "tests": 12,
++          "failures": 0,
++          "errors": 0,
++          "skipped": 0
++        },
++        {
++          "suite": "cn.edu.club.event.EventCapacityNotReadyMvcTest",
++          "tests": 1,
++          "failures": 0,
++          "errors": 0,
++          "skipped": 0
++        }
++      ],
++      "productionMigrationExecuted": false
++    },
++    "frontend": {
++      "tests": 163,
++      "passed": 163,
++      "buildPassed": true
++    },
++    "backend": {
++      "tests": 327,
++      "passed": 194,
++      "skipped": 133,
++      "failures": 0,
++      "errors": 0
++    },
++    "environmentRestore": {
++      "passed": 32,
++      "scripts": 6
++    },
++    "sourceSha256": {
++      "frontend/src/components/EventCreation.vue": "8207c502e6da96a93719fe36bea80241db94efc171a48e9eedde4512bf2cc427",
++      "frontend/src/event-app.test.js": "2e56b876484ac6d387b2b0f006e3a3094dfb07a7c703f4ad3124c9fdba006675",
++      "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java": "52184caced872a1e8ae33fbb088989b2261a694e24a334bfce646f336e7a2a9e",
++      "scripts/Test-ProcessEnvironmentRestore.ps1": "61fb32c9587dfdc767698e098e015376c3ba1e4b7ed5d77fdc448fd3da789593"
++    },
++    "storyComplete": false,
++    "story28Included": false,
++    "productionRegistrationIntegrationVerified": false,
++    "developmentDatabaseMigrated": false
+   }
+ }
+diff --git a/docs/verification/event-registration-closure.md b/docs/verification/event-registration-closure.md
+index dcd964c..67148df 100644
+--- a/docs/verification/event-registration-closure.md
++++ b/docs/verification/event-registration-closure.md
+@@ -70,3 +70,12 @@ C 目前只有真实首次报名内部服务，尚无学生取消/自动递补
+ 本次原始证据位于独立工作区`.local/`：`event-registration-closure-tests/fa1e3d8a7538/{summary.json,maven.log}`、`closure-sync.log`、`frontend-sync.log`、`frontend-build-sync.log`、`backend-sync.log`、`environment-sync.log`。脚本仅在随机端口新建测试实例并关闭自建进程，没有更新日常库。源码SHA256与新结果追加至公开JSON的`pr32Sync`，原始历史记录保留，不冒充本次重跑。
+ 
+ 本次提交B侧关闭准备供C评审，完整Story2.7保持in-progress。首次报名与关闭的串行已用现有真实内部服务验证；学生取消/禁止递补、关闭后的A公开查询完整链路、真实Session HTTP、浏览器视觉和P95仍未验收。没有将mock或夹具计为这些链路通过。
++
++
++### 2026-11-13：PR34合并后解决PR35冲突
++
++PR34已合并至main 4791e6c。2.6与2.7基于共同旧主线并行修改活动管理页、App测试、环境恢复入口及进度文档，产生7处文本冲突，并非2.7新增对2.6的业务依赖。本次把该main合入2.7分支，保留容量与关闭两个组件/事件处理、两组App测试、两故事in-progress状态和双方文档。环境恢复同时验证容量/关闭脚本，共六份；2.8未带入。
++
++合并后实测：关闭22/22及10组精确锁等待（75c263a51e24）；容量23/23及8组精确锁等待（9af097f661f3）；前端163/163、生产构建通过；普通后端327项中194通过/133条件跳过，失败/错误0；环境恢复32/32。日志位于本工作区.local/pr35-main-sync/{closure,capacity,backend,environment}.log和.local-pr35-{frontend,build}.log。完整Story2.7仍in-progress，真实取消/递补、公开查询、Session HTTP和NFR边界未因解决冲突而宣称完成。
++
++C已批准旧head 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d；该批准不自动覆盖此次合并增量，需C复核新head。没有改旧迁移或日常数据库，未合并PR35到main。
+diff --git a/frontend/src/components/EventCreation.vue b/frontend/src/components/EventCreation.vue
+remerge CONFLICT (content): Merge conflict in frontend/src/components/EventCreation.vue
+index 36af67c..0f24f2a 100644
+--- a/frontend/src/components/EventCreation.vue
++++ b/frontend/src/components/EventCreation.vue
+@@ -1,10 +1,7 @@
+ <script setup>
+ import EventEditor from './EventEditor.vue'
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+ import EventRegistrationClosure from './EventRegistrationClosure.vue'
+-=======
+ import EventCapacity from './EventCapacity.vue'
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
+ import EventResubmit from './EventResubmit.vue'
+ import { reactive, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+ const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true } })
+diff --git a/frontend/src/event-app.test.js b/frontend/src/event-app.test.js
+remerge CONFLICT (content): Merge conflict in frontend/src/event-app.test.js
+index e97e06e..ea1f1eb 100644
+--- a/frontend/src/event-app.test.js
++++ b/frontend/src/event-app.test.js
+@@ -51,7 +51,6 @@ test.each([200,401,403])('App forwards If-Match with current CSRF for PUT %s and
+ })
+ 
+ 
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+ test.each([200,401,403])('closure forwards actual headers and empty body, preserves opinion or clears identity on %s',async status=>{
+  const event={eventId:'11',clubId:'9',title:'关闭活动',content:'正文',location:'地点',capacity:1,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',lifecycle:'PUBLISHED',registrationClosed:false,editToken:'"closure"'}
+  let expired=false,writes=0
+@@ -71,7 +70,9 @@ test.each([200,401,403])('closure forwards actual headers and empty body, preser
+  await button('关闭报名').trigger('click');await button('确认关闭报名').trigger('click');await flushPromises();expect(writes).toBe(1)
+  if(status===200){expect(w.text()).toContain('审核意见必须保留');expect(w.text()).toContain('报名已关闭')}
+  else {expect(w.find('[aria-label="关闭报名"]').exists()).toBe(false);expect(w.text()).toContain('登录')}
+-=======
++ w.unmount()
++})
++
+ test.each([200,401,403])('App forwards capacity PATCH token and CSRF %s, clears expired identity without replay',async status=>{
+  const event={eventId:'11',clubId:'9',title:'活动',content:'正文',location:'地点',capacity:3,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',lifecycle:'PUBLISHED',registrationClosed:false,editToken:'"capacity-token"'}
+  const snapshot=e=>({event:e,registrationCapacityReady:true,occupied:2,remaining:e.capacity-2,adjustable:true})
+@@ -86,6 +87,5 @@ test.each([200,401,403])('App forwards capacity PATCH token and CSRF %s, clears
+  const section=w.get('[aria-label="容量调整"]');await section.get('input').setValue('5');await section.get('form').trigger('submit');await section.findAll('button').find(b=>b.text()==='确认保存容量').trigger('click');await flushPromises();expect(writes).toBe(1)
+  if(status!==200){expect(w.find('[aria-label="容量调整"]').exists()).toBe(false);expect(w.text()).toContain('登录')}
+  else expect(w.text()).toContain('容量已保存')
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
+  w.unmount()
+ })
+diff --git a/project-context.md b/project-context.md
+remerge CONFLICT (content): Merge conflict in project-context.md
+index fdd325b..6f48911 100644
+--- a/project-context.md
++++ b/project-context.md
+@@ -129,13 +129,6 @@ C 最终复核确认三个并发场景的等待连接、持锁连接、目标表
+ 
+ PR #20 未升级长期日常开发数据库；Story 2.1 完成不等于所有成员本机数据库均已应用 V6，也不代表完整报名链路或项目级 NFR 已完成。
+ 
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-## Story 2.7 B侧关闭准备提交评审（2026-11-12）
+-
+-用户已授权同步并提交Story2.7 PR，由B（谭园园）实现、C评审。独立分支feat/B-close-registration已合入main 06c8943（含PR29/31/32），不依赖或混入2.6/2.8实现。沿用Session/CSRF及负责人归属校验，仅在社团启用、PUBLISHED且锁后now<deadline时首次关闭；合法已关闭重复截止后仍只读成功，取消/未知状态拒绝，不能重开。活动→用户/归属→社团锁，仅更新关闭标识，保留数据和历史，无新迁移。
+-
+-本次关闭22/22与10组精确等待、前端133/133及构建、普通后端183通过/121条件跳过、环境恢复29/29。真实首次报名与关闭串行已验证；A查询实现已合入，但关闭后的完整公开查询、学生取消/禁止递补、真实HTTP、视觉和NFR仍未验收，完整Story2.7保持in-progress。验证记录为docs/verification/event-registration-closure.md及JSON，不宣称C已评审，不操作日常库。
+-=======
+ 
+ ## Story 2.6 B侧本地准备（2026-11-11）
+ 
+@@ -152,4 +145,9 @@ PR26审核/重提已合并至main a6365a2，当前容量功能分支已同步，
+ ### PR32同步及B侧准备评审（2026-11-12）
+ 
+ 用户已授权推送Story2.6并创建供C评审的PR，取代此前仅本地限制。容量分支已同步main 06c8943，包含PR29/31/32；A学生列表/详情实现已合入，真实容量变更后的查询联调仍待完成。本次容量23/23与8组精确等待、前端139/139及构建、普通后端184通过/121条件跳过、环境恢复29/29。无C生产容量适配器，真实递补/历史及C评审仍待；完整Story2.6维持in-progress，不夹带2.7/2.8、不改旧迁移或日常库。此前审核专项结果不算本次重跑。
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
++
++## Story 2.7 B侧关闭准备提交评审（2026-11-12）
++
++用户已授权同步并提交Story2.7 PR，由B（谭园园）实现、C评审。独立分支feat/B-close-registration已合入main 06c8943（含PR29/31/32），不依赖或混入2.6/2.8实现。沿用Session/CSRF及负责人归属校验，仅在社团启用、PUBLISHED且锁后now<deadline时首次关闭；合法已关闭重复截止后仍只读成功，取消/未知状态拒绝，不能重开。活动→用户/归属→社团锁，仅更新关闭标识，保留数据和历史，无新迁移。
++
++本次关闭22/22与10组精确等待、前端133/133及构建、普通后端183通过/121条件跳过、环境恢复29/29。真实首次报名与关闭串行已验证；A查询实现已合入，但关闭后的完整公开查询、学生取消/禁止递补、真实HTTP、视觉和NFR仍未验收，完整Story2.7保持in-progress。验证记录为docs/verification/event-registration-closure.md及JSON，不宣称C已评审，不操作日常库。
+diff --git a/scripts/Test-ProcessEnvironmentRestore.ps1 b/scripts/Test-ProcessEnvironmentRestore.ps1
+remerge CONFLICT (content): Merge conflict in scripts/Test-ProcessEnvironmentRestore.ps1
+index befa337..183118f 100644
+--- a/scripts/Test-ProcessEnvironmentRestore.ps1
++++ b/scripts/Test-ProcessEnvironmentRestore.ps1
+@@ -40,13 +40,8 @@ try {
+     Restore-ProcessEnvironmentSnapshot -Snapshot $snapshot
+     foreach ($name in $names[0..2]) { Assert-ExactState $name $snapshot[$name]; $checks++ }
+   }
+-<<<<<<< 2cbfd69 (merge: sync PR32 before Story 2.7 review)
+-  # 直接执行两份调用脚本的真实finally语句，注入清理进程失败；不启动数据库。
+-  foreach ($scriptName in @('Test-ClubManagement.ps1', 'Test-ClubManagementHttp.ps1', 'Test-EventCreation.ps1', 'Test-EventCreationHttp.ps1', 'Test-EventRegistrationClosure.ps1')) {
+-=======
+   # 直接执行验证脚本的真实finally语句，注入清理进程失败；不启动数据库。
+-  foreach ($scriptName in @('Test-ClubManagement.ps1', 'Test-ClubManagementHttp.ps1', 'Test-EventCreation.ps1', 'Test-EventCreationHttp.ps1', 'Test-EventCapacity.ps1')) {
+->>>>>>> 4791e6c (Merge pull request #34 from 83985151/feat/B-capacity-adjustment)
++  foreach ($scriptName in @('Test-ClubManagement.ps1', 'Test-ClubManagementHttp.ps1', 'Test-EventCreation.ps1', 'Test-EventCreationHttp.ps1', 'Test-EventCapacity.ps1', 'Test-EventRegistrationClosure.ps1')) {
+     $tokens=$null; $parseErrors=$null
+     $ast=[Management.Automation.Language.Parser]::ParseFile((Join-Path $PSScriptRoot $scriptName),[ref]$tokens,[ref]$parseErrors)
+     if ($parseErrors.Count) { throw '验证脚本语法解析失败' }
+@@ -73,5 +68,5 @@ try {
+     if (-not $observed) { throw '未触发预期清理异常' }
+     foreach ($name in $names[0..2]) { Assert-ExactState $name $snapshot[$name]; $checks++ }
+   }
+-  Write-Output ('进程环境恢复：' + $checks + '项检查通过，含五份验证脚本的真实finally清理异常路径。')
++  Write-Output ('进程环境恢复：' + $checks + '项检查通过，含六份验证脚本的真实finally清理异常路径。')
+ } finally { Restore-ProcessEnvironmentSnapshot -Snapshot $entry }
