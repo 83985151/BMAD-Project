@@ -1,0 +1,49 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "file": "after.json",
+      "sha256": "86734a938a3da100ad356f7cf17b7f3f4cda9a5a613593498e14524803df016b"
+    },
+    {
+      "file": "before.json",
+      "sha256": "907775ab4909c9fb8107b980a083836e0cdddf6d955d61cdc79c32080b54bf78"
+    },
+    {
+      "file": "new-histories.json",
+      "sha256": "a96cb5b2f870d3a1f539954dfc7e8a5350992fe0118322f81a77bf51231420dc"
+    },
+    {
+      "file": "README.md",
+      "sha256": "0bc078c914760733dab0bd9559b8ae8408ec982f3bff23450fb785e6e41272fd"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "8983da5ae8620ebaa7d2fbb1f7c0b1ea7d5d2c3627c7954aed6a8a3ae0a39ab3"
+    },
+    {
+      "file": "U01-unknown.png",
+      "sha256": "c2566289768746932f16c2fb984054d3368a2a4e6250a7571c247527928d489c"
+    },
+    {
+      "file": "U01-verified.png",
+      "sha256": "c5bc384130c179184139858f368e29911910e544059f3e7175473bce7b736b4f"
+    },
+    {
+      "file": "U01.json",
+      "sha256": "84eaacac75b7d343e40fb17d2b3f8102086a103bf2a1dd0a7ca1df44d7884a22"
+    },
+    {
+      "file": "U02-verified.png",
+      "sha256": "bd4b4c53b1c2121a87a73d67854739050c212af5b979c95d4d204aa83e82d93b"
+    },
+    {
+      "file": "U02.json",
+      "sha256": "692133f7547169bbbff51c65dc7b5cd38eee819eff7918682a3f0088cdef5cf6"
+    }
+  ]
+}

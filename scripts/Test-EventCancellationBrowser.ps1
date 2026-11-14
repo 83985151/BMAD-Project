@@ -183,6 +183,7 @@ log-error="$((Join-Path $proof 'mysql.log').Replace('\','/'))"
   function CancelEvent([string]$id,[string]$reason){$d=CancelDetail $id;RequestAs $admin "/api/admin/event-cancellations/$id/cancel" 'POST' @{reason=$reason} @{'If-Match'=$d.cancellationToken}}
   $eventId=CreatePublished 'Story28 target unique'
   $controlId=CreatePublished 'Visible control'
+  $sessionEventId=CreatePublished 'Late session target'
   # C-supplied PR44 seed convention, extended only as isolated fixture required by PR42 S01.
   # No production registration HTTP claimed; no daily database records are touched.
   $fixture=@"
@@ -203,13 +204,17 @@ INSERT INTO registration_history(registration_id,round_no,version_after,action,f
   $before=BusinessSnapshot;$before|Set-Content (Join-Path $proof 's01-before.json') -Encoding utf8
   $browserSecret=Get-PlainCredential ".local/credentials/dev-accounts/$credentialSet/admin.xml"
   try {
-   $browserInput=@{repoRoot=$repoRoot;proof=$proof;playwrightModule=[IO.Path]::GetFullPath($PlaywrightModule);edge=$EdgeExecutable;base=$base;eventId=$eventId;actorId=$admin.identity.userId;password=$browserSecret;reason='  网络响应丢失，场地不可用😀  '}|ConvertTo-Json -Compress
+   $browserInput=@{repoRoot=$repoRoot;proof=$proof;playwrightModule=[IO.Path]::GetFullPath($PlaywrightModule);edge=$EdgeExecutable;base=$base;eventId=$eventId;sessionEventId=$sessionEventId;actorId=$admin.identity.userId;password=$browserSecret;reason='  网络响应丢失，场地不可用😀  '}|ConvertTo-Json -Compress
    $browserRun=Invoke-VerificationUtf8Native -Executable (Get-Command node.exe).Source -Arguments @((Join-Path $repoRoot 'scripts/verification/event-cancellation-response-recovery.cjs')) -InputText $browserInput
   } finally {$browserSecret=$null;$browserInput=$null}
   [IO.File]::WriteAllText((Join-Path $proof 'browser-run.txt'),$browserRun.Out+$browserRun.Error,[Text.UTF8Encoding]::new($false))
   Check 'U01-real-browser-finished' ($browserRun.ExitCode -eq 0)
   $browser=Get-Content (Join-Path $proof 'browser-result.json') -Raw -Encoding utf8|ConvertFrom-Json -DateKind String
   Check 'U01-browser-assertions-pass' ($browser.execution -ceq 'PASS' -and $browser.posts -eq 1 -and @($browser.checks|Where-Object {-not $_.passed}).Count -eq 0)
+  $session=Get-Content (Join-Path $proof 'browser-session-result.json') -Raw -Encoding utf8|ConvertFrom-Json -DateKind String
+  Check 'U02-browser-assertions-pass' ($session.execution -ceq 'PASS' -and $session.posts -eq 1 -and @($session.checks|Where-Object {-not $_.passed}).Count -eq 0)
+  Check 'U02-empty-activity-committed-once' ((Sql "SELECT COUNT(*) FROM event_cancellation_history WHERE event_id=$sessionEventId;") -ceq '1' -and (Sql "SELECT lifecycle FROM club_event WHERE event_id=$sessionEventId;") -ceq 'CANCELLED')
+  Check 'U02-no-registration-created' ((Sql "SELECT COUNT(*) FROM registration_current WHERE event_id=$sessionEventId;") -ceq '0')
   $cancelled=$browser.authoritativeResult
   Check 'U01-specified-unicode-reason-not-a-lossy-copy' ($cancelled.cancellation.publicReason -ceq '网络响应丢失，场地不可用😀')
   $current=CurrentRows $eventId
@@ -284,6 +289,6 @@ INSERT INTO registration_history(registration_id,round_no,version_after,action,f
  # Publish success only after cleanup and exact environment restoration completed.
  $residue=@(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'mysqld.exe' OR Name = 'msedge.exe' OR Name = 'node.exe'"|Where-Object {$_.CommandLine -and $_.CommandLine.Contains($proof)})
  Check 'independent-owned-process-residue-zero' ($residue.Count -eq 0)
- [pscustomobject]@{date=(Get-Date -Format o);case='U01';execution='PASS';review='PENDING_C';scope='真实App/Edge与Session/CSRF，生产C适配器，已提交后测试代理丢弃响应';checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;sourceFiles=$sourceFiles;revision=$revision;existingProjectDatabaseTouched=$false;accountFixture='C PR44 seed convention + PR42 S01 mixed isolated fixture; no registration HTTP claim';processCleanupCompleted=$true;environmentRestored=$true;independentOwnedProcessResidue=0;wholeStoryStatus='in-progress'}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $proof 'summary.json') -Encoding utf8
- Write-Host "U01真实浏览器和数据库定向补证通过；正式C复核待办；证据：$proof"
+ [pscustomobject]@{date=(Get-Date -Format o);cases=@('U01','U02');execution='PASS';review='PENDING_C';scope='真实App/Edge与Session/CSRF，生产C适配器，U01响应丢失及U02同账号新会话隔离';checks=$checks;artifactSha256=$artifactHash;sourceSha256=$sourceHash;sourceFiles=$sourceFiles;revision=$revision;existingProjectDatabaseTouched=$false;accountFixture='C PR44 seed convention + PR42 S01 mixed isolated fixture; no registration HTTP claim';processCleanupCompleted=$true;environmentRestored=$true;independentOwnedProcessResidue=0;wholeStoryStatus='in-progress'}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $proof 'summary.json') -Encoding utf8
+ Write-Host "U01/U02真实浏览器和数据库定向补证通过；正式C复核待办；证据：$proof"
 } finally {Pop-Location}

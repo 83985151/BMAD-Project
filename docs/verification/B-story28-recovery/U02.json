@@ -1,0 +1,67 @@
+{
+  "case": "U02",
+  "execution": "PASS",
+  "review": "PENDING_C",
+  "checks": [
+    {
+      "name": "旧会话真实取消已返回200",
+      "passed": true
+    },
+    {
+      "name": "延迟前独立读取确认已提交",
+      "passed": true
+    },
+    {
+      "name": "真实同账号登录使用新Session",
+      "passed": true
+    },
+    {
+      "name": "新会话保留旧操作恢复标记",
+      "passed": true
+    },
+    {
+      "name": "释放旧响应后真实新会话仍有效",
+      "passed": true
+    },
+    {
+      "name": "新页面身份未被旧响应清除",
+      "passed": true
+    },
+    {
+      "name": "旧成功响应未覆盖新页面",
+      "passed": true
+    },
+    {
+      "name": "释放旧响应后标记仍在",
+      "passed": true
+    },
+    {
+      "name": "新会话显式读取权威原原因",
+      "passed": true
+    },
+    {
+      "name": "新会话人工确认后清理标记",
+      "passed": true
+    },
+    {
+      "name": "U02不自动重放且无脚本错误",
+      "passed": true
+    }
+  ],
+  "posts": 1,
+  "lateDelivery": "代理在新会话建立后释放旧200；客户端仍遵守原生中止信号",
+  "result": {
+    "event": {
+      "eventId": "3",
+      "lifecycle": "CANCELLED",
+      "publicCancellationReason": "网络响应丢失，场地不可用😀"
+    },
+    "cancellation": {
+      "cancellationId": "2",
+      "actorUserId": "3",
+      "cancelledAt": "2026-11-14T05:02:15.027Z",
+      "publicReason": "网络响应丢失，场地不可用😀"
+    }
+  },
+  "scope": "真实同账号登出重登及延迟旧200；不绕过生产AbortController，不覆盖旧401/body解析全部组合"
+}
