@@ -1,0 +1,47 @@
+[
+  {
+    "label": "forged-user-selector",
+    "path": "/api/events/1/registrations/me?userId=4",
+    "status": 400,
+    "rawBody": "{\"code\":\"INVALID_REGISTRATION_INPUT\",\"data\":null,\"message\":\"报名请求格式不正确\",\"fieldErrors\":{\"request\":\"仅允许合法requestId和expectedState=ABSENT\"}}",
+    "bodyUtf8Hex": "7B22636F6465223A22494E56414C49445F524547495354524154494F4E5F494E505554222C2264617461223A6E756C6C2C226D657373616765223A22E68AA5E5908DE8AFB7E6B182E6A0BCE5BC8FE4B88DE6ADA3E7A1AE222C226669656C644572726F7273223A7B2272657175657374223A22E4BB85E58581E8AEB8E59088E6B395726571756573744964E5928C657870656374656453746174653D414253454E54227D7D",
+    "contentType": "application/json",
+    "cacheControl": "no-store"
+  },
+  {
+    "label": "forged-registration-selector",
+    "path": "/api/events/1/registrations/me?registrationId=1",
+    "status": 400,
+    "rawBody": "{\"code\":\"INVALID_REGISTRATION_INPUT\",\"data\":null,\"message\":\"报名请求格式不正确\",\"fieldErrors\":{\"request\":\"仅允许合法requestId和expectedState=ABSENT\"}}",
+    "bodyUtf8Hex": "7B22636F6465223A22494E56414C49445F524547495354524154494F4E5F494E505554222C2264617461223A6E756C6C2C226D657373616765223A22E68AA5E5908DE8AFB7E6B182E6A0BCE5BC8FE4B88DE6ADA3E7A1AE222C226669656C644572726F7273223A7B2272657175657374223A22E4BB85E58581E8AEB8E59088E6B395726571756573744964E5928C657870656374656453746174653D414253454E54227D7D",
+    "contentType": "application/json",
+    "cacheControl": "no-store"
+  },
+  {
+    "label": "anonymous",
+    "path": "/api/events/1/registrations/me",
+    "status": 401,
+    "rawBody": "{\"code\":\"AUTH_REQUIRED\"}",
+    "bodyUtf8Hex": "7B22636F6465223A22415554485F5245515549524544227D",
+    "contentType": "application/json; charset=ISO-8859-1",
+    "cacheControl": "no-store"
+  },
+  {
+    "label": "manager",
+    "path": "/api/events/1/registrations/me",
+    "status": 403,
+    "rawBody": "{\"code\":\"ACCESS_DENIED\",\"data\":null,\"message\":\"角色不足\"}",
+    "bodyUtf8Hex": "7B22636F6465223A224143434553535F44454E494544222C2264617461223A6E756C6C2C226D657373616765223A22E8A792E889B2E4B88DE8B6B3227D",
+    "contentType": "application/json",
+    "cacheControl": "no-store"
+  },
+  {
+    "label": "admin",
+    "path": "/api/events/1/registrations/me",
+    "status": 403,
+    "rawBody": "{\"code\":\"ACCESS_DENIED\",\"data\":null,\"message\":\"角色不足\"}",
+    "bodyUtf8Hex": "7B22636F6465223A224143434553535F44454E494544222C2264617461223A6E756C6C2C226D657373616765223A22E8A792E889B2E4B88DE8B6B3227D",
+    "contentType": "application/json",
+    "cacheControl": "no-store"
+  }
+]
