@@ -10,7 +10,7 @@ import cn.edu.club.club.ClubService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.*;
 
-/** 首次报名内部事务入口；调用方须完成可信身份及授权，不提供 HTTP 接口。 */
+/** 首次及合法重报内部事务入口；调用方须完成可信身份及授权，不提供 HTTP 接口。 */
 @Service
 public class RegistrationWriteService {
     private final EventRegistrationAccess events;
@@ -46,9 +46,6 @@ public class RegistrationWriteService {
         var decision=policy.decide(new RegistrationFacts(activity,now,command.request(),current,matched,origin));
         boolean create=decision.kind()==RegistrationDecision.Kind.CREATE_EFFECTIVE || decision.kind()==RegistrationDecision.Kind.CREATE_WAITLISTED;
         if(!create)return new Result(Outcome.DECISION_ONLY,Optional.of(decision),decision.currentResult());
-        // 即使策略已能判断重报，本切片也不执行重报写入。
-        if(current.isPresent() || command.request().preconditions().state()!=ExpectedState.ABSENT)
-            return new Result(Outcome.OUTSIDE_FIRST_SLICE,Optional.of(decision),Optional.empty());
         // 仅新增检查真实社团；活动锁→社团共享锁，同一事务持有至提交。
         // 不存在/停用抛 ClubFailure，异常传播使外层事务回滚。
         clubs.requireActiveClub(event.clubId());
@@ -59,9 +56,16 @@ public class RegistrationWriteService {
             return new Result(Outcome.DECISION_ONLY,Optional.of(decision),decision.currentResult());
         boolean waiting=decision.kind()==RegistrationDecision.Kind.CREATE_WAITLISTED;
         Long sequence=waiting?repository.nextWaitSequence(command.eventId()):null;
-        var saved=repository.insertFirst(command.trustedUserId(),command.eventId(),waiting?ParticipationState.WAITLISTED:ParticipationState.EFFECTIVE,now,sequence);
-        repository.appendCreationHistory(saved,command.trustedUserId());
-        repository.saveFirstIntent(saved,command.trustedUserId(),command.eventId(),command.request());
+        CurrentRegistration saved;
+        if(current.isEmpty()) {
+            saved=repository.insertFirst(command.trustedUserId(),command.eventId(),waiting?ParticipationState.WAITLISTED:ParticipationState.EFFECTIVE,now,sequence);
+            repository.appendCreationHistory(saved,command.trustedUserId());
+            repository.saveFirstIntent(saved,command.trustedUserId(),command.eventId(),command.request());
+        } else {
+            saved=repository.updateForReapply(current.orElseThrow(),command.trustedUserId(),command.eventId(),waiting?ParticipationState.WAITLISTED:ParticipationState.EFFECTIVE,now,sequence);
+            repository.appendReapplyHistory(saved,command.trustedUserId());
+            repository.saveReapplyIntent(saved,command.trustedUserId(),command.eventId(),command.request());
+        }
         return new Result(Outcome.CREATED,Optional.of(decision),Optional.of(saved));
     }
 }

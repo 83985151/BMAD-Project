@@ -251,9 +251,9 @@ class RegistrationWriteMySqlTest {
             assertThrows(IllegalArgumentException.class,()->service.register(command(2,invalid)));
         assertEquals(before,snapshot());
     }
-    @Test void reapplicationIsNotImplemented(){
+    @Test void reapplicationNowUsesExistingInternalTransaction(){
         service.register(command(1,"old"));jdbc.update("UPDATE registration_current SET state='CANCELLED',version_no=2");var before=snapshot();
-        var r=service.register(new Command(1,1,new Request("new",Preconditions.cancelled(1,2))));assertEquals(Outcome.OUTSIDE_FIRST_SLICE,r.outcome());assertEquals(before,snapshot());
+        var r=service.register(new Command(1,1,new Request("new",Preconditions.cancelled(1,2))));assertEquals(Outcome.CREATED,r.outcome());assertEquals(2,r.current().orElseThrow().round());assertEquals(3,r.current().orElseThrow().version());assertEquals(1,count("registration_current"));assertEquals(2,count("registration_request"));
     }
     @Test void repositoryRequiresTransaction(){assertThrows(IllegalTransactionStateException.class,()->repository.current(1,1));}
     @Test void lastPlaceCompetitionUsesRealActivityLock()throws Exception{compete(false);}

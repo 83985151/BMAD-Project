@@ -60,6 +60,26 @@ public class JdbcRegistrationRepository {
         jdbc.update("INSERT INTO registration_request(user_id,event_id,action,request_id,intent_type,expected_state,registration_id,success_round,created_at) VALUES (?,?,'REGISTER',?,'FIRST','ABSENT',?,1,?)",
             userId,eventId,requestBytes(request.requestId()),current.id(),LocalDateTime.ofInstant(current.registeredAt(),ZoneOffset.UTC));
     }
+    public CurrentRegistration updateForReapply(CurrentRegistration previous,long userId,long eventId,ParticipationState state,Instant now,Long waitSeq) {
+        if(previous.state()!=ParticipationState.CANCELLED || (state!=ParticipationState.EFFECTIVE && state!=ParticipationState.WAITLISTED))
+            throw new IllegalArgumentException("仅主动取消态允许重报");
+        long round=Math.addExact(previous.round(),1),version=Math.addExact(previous.version(),1);
+        int changed=jdbc.update("UPDATE registration_current SET round_no=?,version_no=?,state=?,registered_at=?,wait_seq=? WHERE registration_id=? AND event_id=? AND user_id=? AND state='CANCELLED' AND round_no=? AND version_no=?",
+            round,version,state.name(),LocalDateTime.ofInstant(now,ZoneOffset.UTC),waitSeq,previous.id(),eventId,userId,previous.round(),previous.version());
+        if(changed!=1)throw new IllegalStateException("重报前置记录已改变");
+        return new CurrentRegistration(previous.id(),round,version,state,now,waitSeq);
+    }
+    public void appendReapplyHistory(CurrentRegistration current,long userId) {
+        int changed=jdbc.update("INSERT INTO registration_history(registration_id,round_no,version_after,action,from_state,to_state,occurred_at,operator_user_id,wait_seq) VALUES (?,?,?,'REAPPLY','CANCELLED',?,?,?,?)",
+            current.id(),current.round(),current.version(),current.state().name(),LocalDateTime.ofInstant(current.registeredAt(),ZoneOffset.UTC),userId,current.waitOrder());
+        if(changed!=1)throw new IllegalStateException("重报历史写入不一致");
+    }
+    public void saveReapplyIntent(CurrentRegistration current,long userId,long eventId,Request request) {
+        if(request.preconditions().state()!=ExpectedState.CANCELLED)throw new IllegalArgumentException("重报来源必须主动取消");
+        int changed=jdbc.update("INSERT INTO registration_request(user_id,event_id,action,request_id,intent_type,expected_state,expected_round,expected_version,registration_id,success_round,created_at) VALUES (?,?,'REGISTER',?,'REAPPLY','CANCELLED',?,?,?,?,?)",
+            userId,eventId,requestBytes(request.requestId()),request.preconditions().round(),request.preconditions().version(),current.id(),current.round(),LocalDateTime.ofInstant(current.registeredAt(),ZoneOffset.UTC));
+        if(changed!=1)throw new IllegalStateException("重报意图写入不一致");
+    }
     public static byte[] requestBytes(String id) {
         Objects.requireNonNull(id,"requestId");
         byte[] bytes=id.getBytes(StandardCharsets.UTF_8);
