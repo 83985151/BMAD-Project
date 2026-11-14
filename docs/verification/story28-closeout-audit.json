@@ -335,9 +335,9 @@
     "oldFormalReviewIsNotCurrentAuthorizationBlock": true
   },
   "delivery": {
-    "stage": "LOCAL_SUPPLEMENT_COMPLETE_INTERNAL_REVIEW_CLOSED_PENDING_C",
+    "stage": "READY_FOR_C_REVIEW",
     "newBusinessTestsRun": true,
-    "newPrCreated": false,
+    "publication": "用户已授权统一推送并创建PR",
     "storyStatus": "in-progress"
   },
   "thisBatch": {
