@@ -1,0 +1,31 @@
+{
+  "baselineMain": "e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15",
+  "sourceRevision": "e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15",
+  "run": "eb8afb71f637",
+  "acceptanceBatches": 1,
+  "internalChecks": 195,
+  "passed": 195,
+  "failed": 0,
+  "execution": "PASS",
+  "formalCReview": "STORY_AC_ACCEPTED_STATUS_SYNC_PENDING",
+  "productionCodeChanged": false,
+  "migrationsChanged": false,
+  "registrationDataOrigin": "isolated MIXED fixture; no student cancellation or registration HTTP claim",
+  "redaction": "仅共享副本移除响应令牌及替换审计snapshot末列，七表原值已在本地比较",
+  "exporterSha256": "F70F705413B10157447C3E4D081A3AE697803F917F171C56F9995B2E1280337D",
+  "priorSuiteRerun": false,
+  "wholeStoryStatus": "done",
+  "scopeExclusions": [
+    "Story3.2完整本人列表/历史页面",
+    "Story3.5跨社团名单",
+    "Story3.6导出",
+    "未执行的恢复分支及项目级P95"
+  ],
+  "environmentRestored": true,
+  "processCleanupCompleted": true,
+  "ownedResidue": 0,
+  "completionComment": "https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688",
+  "reviewedCommit": "244de02b0eac0da4ee40c38e9e6c7aca94b425c1",
+  "formalPrApproval": "PENDING",
+  "additionalTestsRunForStatusSync": false
+}

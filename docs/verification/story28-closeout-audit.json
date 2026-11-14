@@ -3,7 +3,7 @@
   "main": "b468371b810d51adca5665023e19b035185a9738",
   "type": "existing-evidence-audit-with-targeted-local-supplement",
   "newBusinessTestExecutions": 14,
-  "wholeStoryStatus": "in-progress",
+  "wholeStoryStatus": "done",
   "matrixIsNotAutomaticDoneGate": true,
   "source": "Story2.8 AC1-6 plus integration runbook; later-story interfaces retain declared scope",
   "reviews": [
@@ -37,6 +37,25 @@
       "author": "sdrvtrh",
       "url": "https://github.com/83985151/BMAD-Project/pull/47#issuecomment-6872623279",
       "sourceTextRetainedAtReviewUrl": true
+    },
+    {
+      "pr": 50,
+      "author": "sdrvtrh",
+      "url": "https://github.com/83985151/BMAD-Project/pull/50#pullrequestreview-5903466335",
+      "state": "APPROVED",
+      "commit": "8cc3f56c24745e518489c65b3ef87210052451c2",
+      "mergeCommit": "e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15",
+      "scope": "PR50集中补证；不代替本次主线贯通增量评审"
+    },
+    {
+      "pr": 51,
+      "kind": "reviewer-comment",
+      "author": "sdrvtrh",
+      "url": "https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688",
+      "state": "AC_ACCEPTED_DONE_CONDITIONS_CONFIRMED",
+      "commit": "244de02b0eac0da4ee40c38e9e6c7aca94b425c1",
+      "statusSyncIncrementReview": "PENDING",
+      "formalPrApproval": "PENDING"
     }
   ],
   "cases": [
@@ -70,7 +89,7 @@
     },
     {
       "id": "S02",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-joint-handoff/evidence/http-checks.json",
@@ -79,8 +98,9 @@
         "docs/verification/B-story28-closeout/S02-DISABLED-CLUB.json"
       ],
       "scopeAndLimit": "CLOSED、EXPIRED、DISABLED-CLUB三个独立真实HTTP场景通过；空报名复用既有证据。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_INDEPENDENT_VARIANTS"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_INDEPENDENT_VARIANTS",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "S03",
@@ -93,14 +113,15 @@
     },
     {
       "id": "S04",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/event-cancellation-preparation.json",
         "docs/verification/B-story28-closeout/S04.json"
       ],
       "scopeAndLimit": "真实C取消完成后，测试配置将取消服务可见端口数切为0；重复HTTP只读返回，另一个未取消活动首次取消409且七表零写入。不等同无C启动验收。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_FIXTURE_ONLY"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_FIXTURE_ONLY",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "V01",
@@ -154,23 +175,27 @@
     },
     {
       "id": "Q01",
-      "evidenceAssessment": "PASS_SCOPED_ISOLATED",
+      "evidenceAssessment": "PASS_PERSONAL_MAIN_C_SIGNED",
       "evidence": [
         "docs/verification/B-story28-joint-handoff/evidence/http-checks.json",
-        "docs/verification/B-story28-q01-q02/README.md"
+        "docs/verification/B-story28-q01-q02/README.md",
+        "docs/verification/B-story28-main-acceptance/README.md"
       ],
-      "scopeAndLimit": "公开隐藏HTTP及获准隔离集成本人当前结果已完成；C已签认限定子项。PR33现已合并到main；此处签认仍对应原隔离执行版本",
-      "remainingAction": "PR33已合并，登记主线交付与历史隔离执行版本的区别；本次未重跑合并后main测试"
+      "scopeAndLimit": "PR33/PR50已合并主线的一次真实取消、本人结果/公开原因及读取权限隔离通过；195条内部断言不扩大计数。完整本人页面/名单/导出为后续故事范围。",
+      "remainingAction": "PR51已获C确认主线证据及六条AC充分；仅核对done状态同步，跨社团名单留Story3.5且不标通过。",
+      "previousEvidenceAssessmentBeforeMainAcceptance": "PASS_SCOPED_ISOLATED"
     },
     {
       "id": "Q02",
-      "evidenceAssessment": "PARTIAL_PERSONAL_SIGNED_ROSTER_BLOCKED",
+      "evidenceAssessment": "PASS_PERSONAL_MAIN_C_SIGNED_ROSTER_FUTURE",
       "evidence": [
         "docs/verification/B-story28-q01-q02/README.md",
-        "docs/verification/B-story28-closeout/rejected-reads/rejected-http.json"
+        "docs/verification/B-story28-closeout/rejected-reads/rejected-http.json",
+        "docs/verification/B-story28-main-acceptance/README.md"
       ],
-      "scopeAndLimit": "本人隔离限定子项已有C签认；新增两种伪造选择器400、匿名401、负责人/管理员403原文、公开字段白名单及七表零写入通过，新增补证待C。跨社团名单接口未提供，仍BLOCKED。",
-      "remainingAction": "新拒绝响应补证集中交C；缺少的名单接口不由本批提前实现。"
+      "scopeAndLimit": "PR33/PR50已合并主线的一次真实取消、本人结果/公开原因及读取权限隔离通过；195条内部断言不扩大计数。完整本人页面/名单/导出为后续故事范围。",
+      "remainingAction": "PR51已获C确认主线证据及六条AC充分；仅核对done状态同步，跨社团名单留Story3.5且不标通过。",
+      "previousEvidenceAssessmentBeforeMainAcceptance": "PARTIAL_PERSONAL_SIGNED_ROSTER_BLOCKED"
     },
     {
       "id": "U01",
@@ -192,27 +217,29 @@
     },
     {
       "id": "R01",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-joint-handoff/evidence/service-summary.json",
         "docs/verification/B-story28-closeout/R01.json"
       ],
       "scopeAndLimit": "真实报名内部服务先持锁并提交候补v1/序号78，取消HTTP随后失效为v2；逐条版本/历史/请求/队列核对。不是报名HTTP验收。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "R02",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-joint-handoff/evidence/service-summary.json",
         "docs/verification/B-story28-closeout/R02.json"
       ],
       "scopeAndLimit": "取消HTTP先提交，报名内部服务EVENT_CANCELLED决定；七表逐字段零写入。不是报名HTTP验收。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "R03",
@@ -234,49 +261,53 @@
     },
     {
       "id": "R05",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/B-story28-joint-handoff/evidence/service-summary.json",
         "docs/verification/B-story28-closeout/R05.json"
       ],
       "scopeAndLimit": "关闭HTTP先持锁并提交，旧取消快照409且零写入，核实新token后真实取消成功。未假造等待前取得未提交token。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "R06",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/B-story28-joint-handoff/evidence/service-summary.json",
         "docs/verification/B-story28-closeout/R06.json"
       ],
       "scopeAndLimit": "取消HTTP先持锁并提交，关闭HTTP409 EVENT_CONFLICT，七表逐字段零写入。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_SERVICE_FIELDS",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "R07",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/event-cancellation-preparation.json",
         "docs/verification/B-story28-closeout/R07A.json",
         "docs/verification/B-story28-closeout/R07B.json"
       ],
       "scopeAndLimit": "不同ACTIVE管理员及独立真实Session/CSRF，交换持锁顺序，精确PRIMARY等待；后者200返回同一结果，胜出审计/三条失效/请求/队列仅发生一次。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_SAME_ACTOR_FIXTURE"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_SAME_ACTOR_FIXTURE",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "F01",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/event-cancellation-preparation.json",
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-closeout/F01.json"
       ],
       "scopeAndLimit": "测试专用F01精确故障；断言该阶段已到达及事务内实际写入计数，HTTP失败后七表与原token完整恢复。F05发生于提交前，不等同响应丢失。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "F02",
@@ -289,36 +320,39 @@
     },
     {
       "id": "F03",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-closeout/F03.json"
       ],
       "scopeAndLimit": "测试专用F03精确故障；断言该阶段已到达及事务内实际写入计数，HTTP失败后七表与原token完整恢复。F05发生于提交前，不等同响应丢失。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "F04",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-closeout/F04.json"
       ],
       "scopeAndLimit": "测试专用F04精确故障；断言该阶段已到达及事务内实际写入计数，HTTP失败后七表与原token完整恢复。F05发生于提交前，不等同响应丢失。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PARTIAL_EXACT_FAULT_LOCATION",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     },
     {
       "id": "F05",
-      "evidenceAssessment": "PASS_LOCAL_PENDING_C",
+      "evidenceAssessment": "PASS_C_SIGNED_PR50",
       "evidence": [
         "docs/verification/C-event-cancellation-production/summary.json",
         "docs/verification/B-story28-closeout/F05.json"
       ],
       "scopeAndLimit": "测试专用F05精确故障；断言该阶段已到达及事务内实际写入计数，HTTP失败后七表与原token完整恢复。F05发生于提交前，不等同响应丢失。",
-      "remainingAction": "本地定向补证通过；集中交C核验，不再将原缺口列为未执行。",
-      "previousEvidenceAssessment": "PASS_PRODUCTION_TRANSACTION"
+      "remainingAction": "PR50已正式批准并合并；该历史范围无需重复执行或重复签认。",
+      "previousEvidenceAssessment": "PASS_PRODUCTION_TRANSACTION",
+      "previousEvidenceAssessmentBeforePr50Approval": "PASS_LOCAL_PENDING_C"
     }
   ],
   "notCurrentStoryFullImplementation": [
@@ -335,10 +369,10 @@
     "oldFormalReviewIsNotCurrentAuthorizationBlock": true
   },
   "delivery": {
-    "stage": "READY_FOR_C_REVIEW",
+    "stage": "DONE_STATUS_SYNC_AWAITING_PR_APPROVAL",
     "newBusinessTestsRun": true,
-    "publication": "用户已授权统一推送并创建PR",
-    "storyStatus": "in-progress"
+    "publication": "用户已明确授权推送并创建集中收尾PR，不自动合并",
+    "storyStatus": "done"
   },
   "thisBatch": {
     "mainSuiteMethods": 14,
@@ -352,7 +386,8 @@
     "personalInternalChecks": 146,
     "personalEvidence": "docs/verification/B-story28-closeout/rejected-reads/summary.json",
     "counting": "14 suite executions plus re-execution of existing Q01/Q02 limited batch for new response assertions; not 160 new acceptance cases; PR33 42 not rerun",
-    "review": "PENDING_C"
+    "review": "APPROVED_PR50",
+    "reviewUrl": "https://github.com/83985151/BMAD-Project/pull/50#pullrequestreview-5903466335"
   },
   "internalReview": {
     "findings": 10,
@@ -373,6 +408,21 @@
     "mergeCommit": "72db280436d005403474c6f661c972a81bfedeeb",
     "mergedBy": "sdrvtrh",
     "mergedAt": "2026-11-14T09:28:08Z",
-    "postMergeMainTestsRerun": false
+    "postMergeMainTestsRerun": true,
+    "postMergeEvidence": "docs/verification/B-story28-main-acceptance/summary.json"
+  },
+  "finalMainAcceptance": {
+    "baseline": "e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15",
+    "run": "eb8afb71f637",
+    "batches": 1,
+    "internalAssertions": 195,
+    "failures": 0,
+    "review": "AC_ACCEPTED_BY_C_PR51",
+    "evidence": "docs/verification/B-story28-main-acceptance/README.md",
+    "formalStoryDone": true,
+    "completionComment": "https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688",
+    "statusSyncIncrementReview": "PENDING",
+    "formalPrApproval": "PENDING",
+    "additionalTestsRunForStatusSync": false
   }
 }

@@ -361,11 +361,11 @@ npm.cmd run build
 
 隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
 
-### Story 2.8：管理员取消活动（B 侧准备，提交 C 评审）
+### Story 2.8：管理员取消活动（done，PR51状态同步待批准合并）
 
 管理员“活动取消”入口可选择已发布活动，填写公开原因并确认永久取消及全部当前报名失效。GET `/api/admin/event-cancellations?afterId=0`、GET `/{eventId}` 和 POST `/{eventId}/cancel`（相同前缀），POST只接收 `{"reason":"公开原因"}`，须保持Session/CSRF并用If-Match原样带回详情cancellationToken。公开原因去Unicode首尾空白后1–1000码点，以纯文本展示。已取消的合法重复请求返回原结果，不覆盖原原因。
 
-**当前未安装 C 生产报名失效适配器，首次取消将明确409拒绝且零写入。** B不会只改活动状态，也不将测试夹具装入生产。V8已由A确认分配给Story2.8，V1–V7未改，本次未升级日常数据库。C已完成代码复核且未发现代码阻断，待本次文字同步后正式批准；完整报名、本人历史及联合验收仍待完成，Story2.8保持in-progress。
+**C生产报名失效适配器及PR33本人查询入口均已进入main，PR50集中补证已获C批准并合并。** V8用于取消审计，V9用于PROMOTE结构化审计，既有迁移不改写。固定主线e2b5e22的一次真实取消、公开隐藏、本人结果/公开原因及权限隔离贯通验收通过195条内部断言，不计为195个新增用例。C已在[PR51](https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688)确认六条AC及主线证据充分，Story2.8已按意见统一更新done；仅状态同步增量待正式批准合并，无需补测。完整NFR及本人页面、名单、导出的后续故事边界继续保留。当前证据和边界见[最终核对](docs/verification/story28-closeout-audit.md)及[主线验收](docs/verification/B-story28-main-acceptance/README.md)。
 
 ```powershell
 ./scripts/Test-EventCancellation.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline

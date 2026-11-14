@@ -1,0 +1,32 @@
+[
+  {
+    "userId": "4",
+    "role": "STUDENT",
+    "label": "s28_1"
+  },
+  {
+    "userId": "5",
+    "role": "STUDENT",
+    "label": "s28_2"
+  },
+  {
+    "userId": "6",
+    "role": "STUDENT",
+    "label": "s28_3"
+  },
+  {
+    "userId": "7",
+    "role": "STUDENT",
+    "label": "s28_4"
+  },
+  {
+    "userId": "8",
+    "role": "STUDENT",
+    "label": "s28_6"
+  },
+  {
+    "userId": "9",
+    "role": "STUDENT",
+    "label": "s28_7"
+  }
+]
