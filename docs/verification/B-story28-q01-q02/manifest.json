@@ -1,0 +1,65 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "file": "after.json",
+      "sha256": "afdef960c1a991bcb22679132be0728f127b80f133d7c70b3437b3b390421217"
+    },
+    {
+      "file": "before.json",
+      "sha256": "8eaac91f9f79527a33f307bcc21cc44a8b0c6c433dfcb3964367642ded406cd1"
+    },
+    {
+      "file": "cancellation-result.json",
+      "sha256": "9b9a683b027793f591b08f3abf1907f669714e7917c0a61fd4d2fa571ee06062"
+    },
+    {
+      "file": "identities.json",
+      "sha256": "fc1031afff61733ee8a9fb6958d185e4d492410bbfe623c9918f18423bdd8dff"
+    },
+    {
+      "file": "integration-metadata.json",
+      "sha256": "10e6e428bd1943453fd873d43c17a5224fa9e83b2e4abc89007085ed508c5006"
+    },
+    {
+      "file": "internal-review.md",
+      "sha256": "5d90412c52a87ae1564b0d3eb019aa6ae41cd55163caf98f87e90aa0e2311c7b"
+    },
+    {
+      "file": "new-histories.json",
+      "sha256": "a242ac709933751020206ab458f3298c31b4ea07cfdda6099e3e7d3aaf9b7bcb"
+    },
+    {
+      "file": "personal-after.json",
+      "sha256": "db6352a59773e3cf3241cc29c122e893f522764826c24f3c7802dd3d0dfa2d38"
+    },
+    {
+      "file": "personal-before.json",
+      "sha256": "ed43a93149cfbe5570b92289ba265f741e28a6834888aa7444e5c70d7a19d73a"
+    },
+    {
+      "file": "README.md",
+      "sha256": "9cf7465bc28efe2e93d3a3f507f2e9dcd0c16750c29ce6758840ea753c847689"
+    },
+    {
+      "file": "reason-hex.json",
+      "sha256": "340bb111f1d124411f9c22cd4c679dee3ea8b476dfbf3563d52e605f969d0d3b"
+    },
+    {
+      "file": "results.json",
+      "sha256": "8d5f9309c044f2a36a3c2647a9ca5477a4eae61bd8f65a2371f1dcb4e93755ae"
+    },
+    {
+      "file": "runner.ps1.txt",
+      "sha256": "b5476a2884334eec24c416c5c834729d171ed60cd1922e15b1a7a021ed3ef0af"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "5b81016f85ed02e4d6df49441f0d0a4bf9c0b916801730c59b906e6c1c437b7a"
+    }
+  ]
+}

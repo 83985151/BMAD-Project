@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "to": "EVENT_INVALIDATED",
+    "from": "EFFECTIVE",
+    "time": "2026-11-14 05:24:05.420000",
+    "wait": null,
+    "actor": 3,
+    "round": 1,
+    "reason": "场地取消，联调公开原因😀",
+    "source": null,
+    "version": 2,
+    "executor": null
+  },
+  {
+    "id": 2,
+    "to": "EVENT_INVALIDATED",
+    "from": "PROMOTED",
+    "time": "2026-11-14 05:24:05.420000",
+    "wait": 8,
+    "actor": 3,
+    "round": 1,
+    "reason": "场地取消，联调公开原因😀",
+    "source": null,
+    "version": 2,
+    "executor": null
+  },
+  {
+    "id": 3,
+    "to": "EVENT_INVALIDATED",
+    "from": "WAITLISTED",
+    "time": "2026-11-14 05:24:05.420000",
+    "wait": 9,
+    "actor": 3,
+    "round": 3,
+    "reason": "场地取消，联调公开原因😀",
+    "source": null,
+    "version": 8,
+    "executor": null
+  }
+]

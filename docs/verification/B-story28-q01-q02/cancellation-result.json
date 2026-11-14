@@ -1,0 +1,22 @@
+{
+  "event": {
+    "eventId": "1",
+    "clubId": "1",
+    "title": "Story28 target unique",
+    "content": "Public content",
+    "location": "Room",
+    "startsAt": "2090-01-03T00:00:00Z",
+    "deadline": "2090-01-02T00:00:00Z",
+    "capacity": 2,
+    "createdAt": "2026-11-14T05:23:59.670Z",
+    "lifecycle": "CANCELLED",
+    "registrationClosed": false,
+    "publicCancellationReason": "场地取消，联调公开原因😀"
+  },
+  "cancellation": {
+    "publicReason": "场地取消，联调公开原因😀",
+    "cancellationId": "1",
+    "actorUserId": "3",
+    "cancelledAt": "2026-11-14T05:24:05.420Z"
+  }
+}

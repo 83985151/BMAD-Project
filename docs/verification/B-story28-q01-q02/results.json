@@ -1,0 +1,155 @@
+{
+  "Q01PersonalCurrent": {
+    "execution": "PASS",
+    "review": "PENDING_C"
+  },
+  "Q02PersonalIsolation": {
+    "execution": "PASS",
+    "review": "PENDING_C"
+  },
+  "crossClubRoster": {
+    "execution": "BLOCKED",
+    "reason": "No roster endpoint in fixed integration; not replaced by unrelated manager event query"
+  },
+  "internalAssertions": 135,
+  "independentAcceptanceCaseCount": 2,
+  "reranExisting42": false,
+  "productionChanged": false,
+  "newPrCreated": false,
+  "publication": "FIXED_COMMIT_EVIDENCE_FOR_PR33",
+  "wholeStoryStatus": "in-progress",
+  "studentResults": [
+    {
+      "label": "s28_1",
+      "trustedUserId": "4",
+      "before": {
+        "registrationId": "1",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EFFECTIVE",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      },
+      "after": {
+        "registrationId": "1",
+        "eventId": "1",
+        "round": "1",
+        "version": "2",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    {
+      "label": "s28_2",
+      "trustedUserId": "5",
+      "before": {
+        "registrationId": "2",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "PROMOTED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      },
+      "after": {
+        "registrationId": "2",
+        "eventId": "1",
+        "round": "1",
+        "version": "2",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    {
+      "label": "s28_3",
+      "trustedUserId": "6",
+      "before": {
+        "registrationId": "3",
+        "eventId": "1",
+        "round": "3",
+        "version": "7",
+        "participationState": "WAITLISTED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": 1,
+        "publicCancellationReason": null
+      },
+      "after": {
+        "registrationId": "3",
+        "eventId": "1",
+        "round": "3",
+        "version": "8",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    {
+      "label": "s28_4",
+      "trustedUserId": "7",
+      "before": {
+        "registrationId": "4",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "CANCELLED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      },
+      "after": {
+        "registrationId": "4",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "CANCELLED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    {
+      "label": "s28_6",
+      "trustedUserId": "8",
+      "before": null,
+      "after": null
+    },
+    {
+      "label": "s28_7",
+      "trustedUserId": "9",
+      "before": {
+        "registrationId": "5",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      },
+      "after": {
+        "registrationId": "5",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    }
+  ],
+  "evidenceLimitations": [
+    "No full response bodies captured for anonymous/nonstudent/owner-selector rejection branches; summary records actual status assertions and zero-write checks",
+    "Audit nested snapshots redacted only in shared copy; original SQL comparisons occurred before redaction",
+    "Own result API only; not complete my registrations list/history/page or roster/export"
+  ],
+  "publicationRerunsBusinessTests": false
+}

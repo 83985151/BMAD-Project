@@ -1,0 +1,14 @@
+{
+  "integrationSha": "66dbb87b6a726bbf6e10141cb300a3a909236d4a",
+  "treeSha": "02a7de330cc03792ff71b7eff393a525eb43b8ad",
+  "parents": [
+    "13fdbd66b071bcfb3f686648f52a9a8ed4879c7b",
+    "6a55d547f354bfbd33f3f2639fbf00d850c1951b"
+  ],
+  "authorizationUrl": "https://github.com/83985151/BMAD-Project/pull/33#issuecomment-6872184223",
+  "integrationCommitPublished": false,
+  "PR33State": "Draft, not merged",
+  "run": "1e9f0b6efd40",
+  "runnerUncommittedAtExecution": true,
+  "sourceHashScope": "summary.sourceFiles contains the exact execution bytes including new runner; production tree fixed by integration SHA"
+}
