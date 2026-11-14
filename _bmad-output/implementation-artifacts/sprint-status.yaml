@@ -50,7 +50,7 @@ development_status:
   2-5-学生查看活动详情与权威状态: review
   2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
   2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
-  2-8-管理员填写原因下架已发布活动: in-progress
+  2-8-管理员填写原因下架已发布活动: review
   epic-2-retrospective: optional
 
   epic-3: backlog
@@ -447,7 +447,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-8-take-down-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: B已按用户安排主导并完成PR50集中交付，C为正式评审人
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -457,15 +457,18 @@ story_metadata:
     - 2-5-学生查看活动详情与权威状态
     open_questions: []
     blocking_items:
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: needs-review
+    - C-FINAL-INCREMENT-REVIEW
+    readiness: final-main-acceptance-awaiting-c-review
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15 (PR50 merged main acceptance baseline)
+      tests:
+      - docs/verification/B-story28-main-acceptance/README.md
+      - docs/verification/story28-closeout-audit.json
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/50#pullrequestreview-5903466335
+      fix_verification:
+      - 主线一次贯通验收195内部断言通过；新增量待C复核，不标done
   3-1-学生获得可靠的有效报名或候补结果:
     story_id: '3.1'
     title: 学生获得可靠的有效报名或候补结果
@@ -1273,3 +1276,21 @@ event_cancellation_local_preparation:
   delivery_scope: B-side-preparation-for-C-review
   pr35_synced_main: a4c29ced43f5be1b077064c50b3b4e32afd583a8
   closure_regression: 22/22
+
+# 历史local_preparation记录保留；当前Story2.8收尾以本节和development_status为准。
+event_cancellation_final_acceptance:
+  updated: '2026-11-14'
+  owner: B
+  reviewer: C
+  status: review
+  baseline_main: e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15
+  production_registration_adapter_installed: true
+  personal_query_on_main: true
+  prior_pr50_approved: true
+  main_acceptance_run: eb8afb71f637
+  acceptance_batches: 1
+  internal_assertions: 195
+  failed_assertions: 0
+  final_increment_c_review: pending
+  evidence: docs/verification/B-story28-main-acceptance/README.md
+  excluded_later_stories: ['3.2', '3.5', '3.6']

@@ -1,0 +1,89 @@
+[
+  {
+    "body": {
+      "items": [
+        {
+          "eventId": "2",
+          "title": "Visible control",
+          "clubName": "Story28 acceptance",
+          "startsAt": "2090-01-03T00:00:00.000Z",
+          "location": "Room",
+          "deadline": "2090-01-02T00:00:00.000Z",
+          "eventStatus": "PUBLISHED",
+          "registrationStatus": "OPEN"
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "totalElements": 1,
+      "totalPages": 1,
+      "evaluatedAt": "2026-11-14T13:10:49.884Z"
+    },
+    "path": "/api/student/events",
+    "name": "list",
+    "status": 200
+  },
+  {
+    "body": {
+      "items": [],
+      "page": 0,
+      "size": 20,
+      "totalElements": 0,
+      "totalPages": 0,
+      "evaluatedAt": "2026-11-14T13:10:49.892Z"
+    },
+    "path": "/api/student/events?keyword=Story28%20target%20unique",
+    "name": "target-search",
+    "status": 200
+  },
+  {
+    "body": {
+      "items": [
+        {
+          "eventId": "2",
+          "title": "Visible control",
+          "clubName": "Story28 acceptance",
+          "startsAt": "2090-01-03T00:00:00.000Z",
+          "location": "Room",
+          "deadline": "2090-01-02T00:00:00.000Z",
+          "eventStatus": "PUBLISHED",
+          "registrationStatus": "OPEN"
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "totalElements": 1,
+      "totalPages": 1,
+      "evaluatedAt": "2026-11-14T13:10:49.897Z"
+    },
+    "path": "/api/student/events?keyword=Story28%20acceptance",
+    "name": "club-search",
+    "status": 200
+  },
+  {
+    "body": {
+      "code": "RESOURCE_NOT_FOUND"
+    },
+    "name": "target-detail",
+    "status": 404
+  },
+  {
+    "body": {
+      "eventId": "2",
+      "title": "Visible control",
+      "content": "Public content",
+      "clubName": "Story28 acceptance",
+      "startsAt": "2090-01-03T00:00:00.000Z",
+      "location": "Room",
+      "deadline": "2090-01-02T00:00:00.000Z",
+      "eventStatus": "PUBLISHED",
+      "capacity": 2,
+      "occupiedCount": 0,
+      "remainingCapacity": 2,
+      "registrationStatus": "OPEN",
+      "evaluatedAt": "2026-11-14T13:10:49.910Z"
+    },
+    "name": "control-detail",
+    "status": 200
+  }
+]

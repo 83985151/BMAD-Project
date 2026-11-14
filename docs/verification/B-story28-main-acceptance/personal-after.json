@@ -1,0 +1,107 @@
+[
+  {
+    "userId": "4",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "1",
+        "eventId": "1",
+        "round": "1",
+        "version": "2",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    "label": "s28_1"
+  },
+  {
+    "userId": "5",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "2",
+        "eventId": "1",
+        "round": "1",
+        "version": "2",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    "label": "s28_2"
+  },
+  {
+    "userId": "6",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "3",
+        "eventId": "1",
+        "round": "3",
+        "version": "8",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    "label": "s28_3"
+  },
+  {
+    "userId": "7",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "4",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "CANCELLED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    "label": "s28_4"
+  },
+  {
+    "userId": "8",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_ABSENT",
+      "data": null
+    },
+    "label": "s28_6"
+  },
+  {
+    "userId": "9",
+    "cacheControl": "no-store",
+    "status": 200,
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "5",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": "场地取消，联调公开原因😀"
+      }
+    },
+    "label": "s28_7"
+  }
+]
