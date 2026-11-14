@@ -1,0 +1,82 @@
+{
+  "baseline": "832b7ff0c4f2a284ab8427710729272e09d20a44",
+  "preparedAt": "2026-11-14T01:15:14.4087654+08:00",
+  "executor": "B",
+  "technicalEvidenceOnly": true,
+  "CReviewReceived": false,
+  "httpAssertionCount": 108,
+  "mysqlSuiteTests": 8,
+  "bootAssertionCount": 19,
+  "doNotAddRepeatedRuns": true,
+  "cases": [
+    {
+      "execution": "PASS",
+      "review": "PENDING_C",
+      "id": "S01",
+      "evidence": [
+        "evidence/http-checks.json",
+        "evidence/s01-before.json",
+        "evidence/s01-after.json",
+        "evidence/s01-new-histories.json"
+      ]
+    },
+    {
+      "execution": "PASS",
+      "review": "PENDING_C",
+      "limitation": "Before/after equality asserted during execution; individual repeat raw responses not separately retained",
+      "id": "S03",
+      "evidence": [
+        "evidence/http-checks.json",
+        "source/production-http.ps1.txt"
+      ]
+    },
+    {
+      "execution": "PASS",
+      "review": "PENDING_C",
+      "id": "Q01.public",
+      "evidence": [
+        "evidence/http-checks.json",
+        "source/production-http.ps1.txt"
+      ]
+    },
+    {
+      "execution": "BLOCKED",
+      "review": "NOT_COMPLETE",
+      "id": "Q01",
+      "reason": "Personal registration result HTTP is unavailable; public subcase is separately verified"
+    },
+    {
+      "execution": "PARTIAL",
+      "review": "PENDING_C_COVERAGE",
+      "id": "R03",
+      "missing": [
+        "Per-record version/history fields under concurrency",
+        "All-field request association snapshots under concurrency",
+        "Original history and student cancellation preservation assertions under concurrency"
+      ],
+      "evidence": [
+        "evidence/r03-r04-lock-waits.json",
+        "source/EventCancellationProductionMySqlTest.java.txt"
+      ]
+    },
+    {
+      "execution": "PARTIAL",
+      "review": "PENDING_C_COVERAGE",
+      "id": "R04",
+      "missing": [
+        "Before/after full snapshots proving rejected capacity writes zero data",
+        "Per-record version/history fields and full request associations under concurrency"
+      ],
+      "evidence": [
+        "evidence/r03-r04-lock-waits.json",
+        "source/EventCancellationProductionMySqlTest.java.txt"
+      ]
+    }
+  ],
+  "wholeStoryStatus": "in-progress",
+  "jointAcceptanceComplete": false,
+  "CFirstGroupEvidenceReceived": true,
+  "CFirstGroupEvidenceCommit": "8f5f12a633d745c38c120a0ff202cdb89eb57879",
+  "CFirstGroupReview": "PARTIAL_VERIFIED_REASON_ENCODING_EVIDENCE_PENDING",
+  "PublishedEvidenceDoesNotImplyApproval": true
+}
