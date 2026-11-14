@@ -361,7 +361,7 @@
   "delivery": {
     "stage": "FINAL_INCREMENT_READY_FOR_C_REVIEW",
     "newBusinessTestsRun": true,
-    "publication": "本轮本地完成，未推送或创建PR",
+    "publication": "用户已明确授权推送并创建集中收尾PR，不自动合并",
     "storyStatus": "review"
   },
   "thisBatch": {
