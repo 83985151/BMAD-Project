@@ -3,7 +3,7 @@
   "main": "b468371b810d51adca5665023e19b035185a9738",
   "type": "existing-evidence-audit-with-targeted-local-supplement",
   "newBusinessTestExecutions": 14,
-  "wholeStoryStatus": "review",
+  "wholeStoryStatus": "done",
   "matrixIsNotAutomaticDoneGate": true,
   "source": "Story2.8 AC1-6 plus integration runbook; later-story interfaces retain declared scope",
   "reviews": [
@@ -46,6 +46,16 @@
       "commit": "8cc3f56c24745e518489c65b3ef87210052451c2",
       "mergeCommit": "e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15",
       "scope": "PR50集中补证；不代替本次主线贯通增量评审"
+    },
+    {
+      "pr": 51,
+      "kind": "reviewer-comment",
+      "author": "sdrvtrh",
+      "url": "https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688",
+      "state": "AC_ACCEPTED_DONE_CONDITIONS_CONFIRMED",
+      "commit": "244de02b0eac0da4ee40c38e9e6c7aca94b425c1",
+      "statusSyncIncrementReview": "PENDING",
+      "formalPrApproval": "PENDING"
     }
   ],
   "cases": [
@@ -165,26 +175,26 @@
     },
     {
       "id": "Q01",
-      "evidenceAssessment": "PASS_PERSONAL_MAIN_PENDING_C",
+      "evidenceAssessment": "PASS_PERSONAL_MAIN_C_SIGNED",
       "evidence": [
         "docs/verification/B-story28-joint-handoff/evidence/http-checks.json",
         "docs/verification/B-story28-q01-q02/README.md",
         "docs/verification/B-story28-main-acceptance/README.md"
       ],
       "scopeAndLimit": "PR33/PR50已合并主线的一次真实取消、本人结果/公开原因及读取权限隔离通过；195条内部断言不扩大计数。完整本人页面/名单/导出为后续故事范围。",
-      "remainingAction": "C仅复核本次主线贯通增量；跨社团名单接口未提供，不标通过，留Story3.5。",
+      "remainingAction": "PR51已获C确认主线证据及六条AC充分；仅核对done状态同步，跨社团名单留Story3.5且不标通过。",
       "previousEvidenceAssessmentBeforeMainAcceptance": "PASS_SCOPED_ISOLATED"
     },
     {
       "id": "Q02",
-      "evidenceAssessment": "PASS_PERSONAL_MAIN_PENDING_C_ROSTER_FUTURE",
+      "evidenceAssessment": "PASS_PERSONAL_MAIN_C_SIGNED_ROSTER_FUTURE",
       "evidence": [
         "docs/verification/B-story28-q01-q02/README.md",
         "docs/verification/B-story28-closeout/rejected-reads/rejected-http.json",
         "docs/verification/B-story28-main-acceptance/README.md"
       ],
       "scopeAndLimit": "PR33/PR50已合并主线的一次真实取消、本人结果/公开原因及读取权限隔离通过；195条内部断言不扩大计数。完整本人页面/名单/导出为后续故事范围。",
-      "remainingAction": "C仅复核本次主线贯通增量；跨社团名单接口未提供，不标通过，留Story3.5。",
+      "remainingAction": "PR51已获C确认主线证据及六条AC充分；仅核对done状态同步，跨社团名单留Story3.5且不标通过。",
       "previousEvidenceAssessmentBeforeMainAcceptance": "PARTIAL_PERSONAL_SIGNED_ROSTER_BLOCKED"
     },
     {
@@ -359,10 +369,10 @@
     "oldFormalReviewIsNotCurrentAuthorizationBlock": true
   },
   "delivery": {
-    "stage": "FINAL_INCREMENT_READY_FOR_C_REVIEW",
+    "stage": "DONE_STATUS_SYNC_AWAITING_PR_APPROVAL",
     "newBusinessTestsRun": true,
     "publication": "用户已明确授权推送并创建集中收尾PR，不自动合并",
-    "storyStatus": "review"
+    "storyStatus": "done"
   },
   "thisBatch": {
     "mainSuiteMethods": 14,
@@ -407,8 +417,12 @@
     "batches": 1,
     "internalAssertions": 195,
     "failures": 0,
-    "review": "PENDING_FINAL_INCREMENT",
+    "review": "AC_ACCEPTED_BY_C_PR51",
     "evidence": "docs/verification/B-story28-main-acceptance/README.md",
-    "formalStoryDone": false
+    "formalStoryDone": true,
+    "completionComment": "https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688",
+    "statusSyncIncrementReview": "PENDING",
+    "formalPrApproval": "PENDING",
+    "additionalTestsRunForStatusSync": false
   }
 }

@@ -2,7 +2,7 @@
 story_id: '2.8'
 epic: 2
 title: 管理员填写原因下架已发布活动
-status: review
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -94,7 +94,7 @@ So that 活动取消时所有参与者获得一致结果且处理过程可追踪
 - [x] 测试空原因、角色、非法状态、竞争和回滚（既有批准及PR50集中补证）。
 - [x] 与 C 固定下架/报名的事务先后边界（共同活动锁、同事务及R01–R07证据）。
 - [x] C评审已合并交付，B修复并保留下架验证步骤（PR50最终批准）。
-- [ ] C一次复核本次合并主线贯通增量及最终AC映射，通过后B统一更新故事/sprint为done。
+- [x] C已复核主线贯通及六条AC并确认done条件（[PR51评论](https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688)）；B按意见统一同步done，状态增量仍待正式批准合并。
 
 ## 交付与评审要求
 
@@ -150,4 +150,4 @@ PR33和PR50已合并，固定主线e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15。C�
 | AC5 | PR50已批准精确竞争和故障回滚，复用原证据不重跑；主线真实C失效同事务成功 |
 | AC6 | 有效/转正/候补统一失效及版本+1，旧取消/旧失效不动，队列不变、无递补 |
 
-逐项原文和证据见 [最终核对](../../../../docs/verification/story28-closeout-audit.md) 与 [主线证据](../../../../docs/verification/B-story28-main-acceptance/README.md)。U01/U02只保留已签认恢复分支，不宣称全部组合；完整本人列表/历史页面、跨社团名单、导出留Story3.2/3.5/3.6，不扩大本故事，也不伪记缺失接口通过。完整故事当前转review，待C对新增主线贯通和AC收口集中复核，未标done；不修改其他故事状态。
+逐项原文和证据见 [最终核对](../../../../docs/verification/story28-closeout-audit.md) 与 [主线证据](../../../../docs/verification/B-story28-main-acceptance/README.md)。U01/U02只保留已签认恢复分支，不宣称全部组合；完整本人列表/历史页面、跨社团名单、导出留Story3.2/3.5/3.6，不扩大本故事，也不伪记缺失接口通过。C现已复核 `244de02b0eac0da4ee40c38e9e6c7aca94b425c1`，明确主线证据和六条AC充分，Story2.8具备done条件。B依 [PR51意见](https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688) 统一将故事/sprint及当前说明更新done。本次不补测；状态同步增量待C核对后正式批准合并，不修改其他故事状态、不扩大完整NFR及后续故事范围。

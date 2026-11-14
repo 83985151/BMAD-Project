@@ -2,7 +2,7 @@
 
 固定主线 `e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15`，运行 `eb8afb71f637`。一次定向贯通批次通过195条内部断言，失败0；不是195个新增验收用例。未重跑PR33的42项或PR50的14项并发/回滚套件。实际结果见 [summary.json](summary.json)，当前范围见 [results.json](results.json)；[构建日志](build-log.txt)与[Boot迁移日志](boot-log.txt)保留原文，常规编译插件/Flyway兼容提示不冒称不存在。
 
-PR50已由C在 `8cc3f56c24745e518489c65b3ef87210052451c2` 正式APPROVED并合并，见 [批准回执](pr50-review-receipt.json)。原归档的PENDING_C继续作为历史执行状态保存，当前索引登记其正式批准。本次新增主线贯通材料仍待C最终增量复核；完整故事当前为review，尚未标done。
+PR50已由C在 `8cc3f56c24745e518489c65b3ef87210052451c2` 正式APPROVED并合并，见 [批准回执](pr50-review-receipt.json)。原归档的PENDING_C继续作为历史执行状态保存，当前索引登记其正式批准。C已在PR51复核 `244de02b0eac0da4ee40c38e9e6c7aca94b425c1`，确认主线证据及六条AC充分、Story2.8具备done条件，见 [完成条件回执](pr51-completion-receipt.json)。当前故事已按该意见统一更新为done；PR51尚未合并，状态同步增量及正式PR批准仍待C核对。此次仅同步状态，不补测，不扩大完整NFR及后续故事范围。
 
 ## 实际链路
 
@@ -27,3 +27,5 @@ PR50已由C在 `8cc3f56c24745e518489c65b3ef87210052451c2` 正式APPROVED并合�
 本批验证的是主线指定活动/me数据接口。完整“我的报名”列表/历史页面、跨社团名单、Excel分别留Story3.2/3.5/3.6，缺少的接口不伪记PASS，也不扩大Story2.8验收范围。U01/U02沿用已签认的限定恢复分支，不冒充全部断网/存储/会话组合；项目级P95不在本批计通过。逐文件字节校验见 [manifest.json](manifest.json)。
 
 内部审查11项修复及最后静态复核见 [internal-review.md](internal-review.md)，没有延期项；该内部审查不代替C的正式最终复核。
+
+当前完成状态由C的PR51评论及本目录results.json登记。summary.json、原样运行器/打包器及历史日志继续保留执行时review/PENDING_C状态；打包器复现的是初始执行证据，后续正式评审状态以当前索引和回执为准，不改写测试结果。

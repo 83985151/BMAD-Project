@@ -50,7 +50,7 @@ development_status:
   2-5-学生查看活动详情与权威状态: review
   2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
   2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
-  2-8-管理员填写原因下架已发布活动: review
+  2-8-管理员填写原因下架已发布活动: done
   epic-2-retrospective: optional
 
   epic-3: backlog
@@ -456,9 +456,8 @@ story_metadata:
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
     open_questions: []
-    blocking_items:
-    - C-FINAL-INCREMENT-REVIEW
-    readiness: final-main-acceptance-awaiting-c-review
+    blocking_items: []
+    readiness: done
     evidence:
       commits:
       - e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15 (PR50 merged main acceptance baseline)
@@ -466,9 +465,10 @@ story_metadata:
       - docs/verification/B-story28-main-acceptance/README.md
       - docs/verification/story28-closeout-audit.json
       reviews:
+      - https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688 (C确认六条AC及done条件，状态同步增量待批准合并)
       - https://github.com/83985151/BMAD-Project/pull/50#pullrequestreview-5903466335
       fix_verification:
-      - 主线一次贯通验收195内部断言通过；新增量待C复核，不标done
+      - 主线一次贯通195内部断言通过，C已确认done条件；此次仅同步状态，无需补测
   3-1-学生获得可靠的有效报名或候补结果:
     story_id: '3.1'
     title: 学生获得可靠的有效报名或候补结果
@@ -1282,7 +1282,7 @@ event_cancellation_final_acceptance:
   updated: '2026-11-14'
   owner: B
   reviewer: C
-  status: review
+  status: done
   baseline_main: e2b5e22eac5a2c20a8ab02f7d404ce48c5de1e15
   production_registration_adapter_installed: true
   personal_query_on_main: true
@@ -1291,6 +1291,11 @@ event_cancellation_final_acceptance:
   acceptance_batches: 1
   internal_assertions: 195
   failed_assertions: 0
-  final_increment_c_review: pending
+  final_increment_c_review: ac-accepted-done-conditions-confirmed
+  completion_comment: https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688
+  reviewed_commit: 244de02b0eac0da4ee40c38e9e6c7aca94b425c1
+  status_sync_increment_review: pending
+  formal_pr_approval: pending
+  additional_tests_for_status_sync: false
   evidence: docs/verification/B-story28-main-acceptance/README.md
   excluded_later_stories: ['3.2', '3.5', '3.6']

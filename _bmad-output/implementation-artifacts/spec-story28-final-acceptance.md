@@ -27,4 +27,4 @@ route: oneshot
 
 ## Review Triage Log
 
-11项均判medium并修复，无延期：固定基线绑定、死Session分支、搜索total、详情字段、本人时间、活动审计、失败摘要、分阶段清理诊断、可重现脱敏打包、执行时状态，以及最终残留异常归档。逐项依据见docs/verification/B-story28-main-acceptance/internal-review.md；独立静态最终复核未发现新增阻断。done仅指本次验收/收尾材料工作项，完整Story2.8为review，待C正式最终复核；用户后续已授权推送并创建集中收尾PR，不自动合并。
+11项均判medium并修复，无延期：固定基线绑定、死Session分支、搜索total、详情字段、本人时间、活动审计、失败摘要、分阶段清理诊断、可重现脱敏打包、执行时状态，以及最终残留异常归档。逐项依据见docs/verification/B-story28-main-acceptance/internal-review.md；独立静态最终复核未发现新增阻断。done仅指本次验收/收尾材料工作项，C已在PR51确认完整Story2.8具备done条件，现统一同步done；状态增量待正式批准合并，不自动合并。完成依据：https://github.com/83985151/BMAD-Project/pull/51#issuecomment-6878474688。

@@ -67,6 +67,11 @@
       "bytes": 525
     },
     {
+      "path": "pr51-completion-receipt.json",
+      "sha256": "518331278621a3fae9d079c3b0b58b0cf16c865dd4b2bf4fee5134ed992c24e1",
+      "bytes": 841
+    },
+    {
       "path": "public-after.json",
       "sha256": "68df3b25db5c4125777f81f1a5f8ee92933a3e5303225987b91b191e8ca97d15",
       "bytes": 2251
@@ -78,8 +83,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "3f2f0c3337c4ebd6fb7445bd3589a3d229ad4ad5d7e8105ab08eb91a3ad6ae09",
-      "bytes": 5073
+      "sha256": "38c84b291401a2b4fd1ec6b08c328b5bfc800629eb1136f0f088aeab0ccc7db1",
+      "bytes": 5647
     },
     {
       "path": "reason-hex.json",
@@ -103,8 +108,8 @@
     },
     {
       "path": "results.json",
-      "sha256": "5d8247ce84b00bceaf0170503f41c0d6f4c826412edc61e3a3c6f607f9f18ef8",
-      "bytes": 1026
+      "sha256": "76c6fe3cf9f787697f32c6e4d5bb29be69789cffe23959b8e919e7ea84649581",
+      "bytes": 1282
     },
     {
       "path": "runner.ps1.txt",
