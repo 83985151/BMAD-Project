@@ -1,0 +1,41 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "file": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "file": "after.json",
+      "sha256": "6b33e6a2943796e74ce2c7d438ac0db7412a616b651c28ddb53eb97e3f0b5a35"
+    },
+    {
+      "file": "before.json",
+      "sha256": "bfa5a5b746a70b1d7324c29f9dd6cefd43591f4d0fbb3110103d4ddf8d68e135"
+    },
+    {
+      "file": "browser-result.json",
+      "sha256": "6e2d14f3e73f45cbab71f3409e243fa45df2826cc29446d0ff80a9b7b4474d54"
+    },
+    {
+      "file": "new-histories.json",
+      "sha256": "4b8c0f03d2e43a50976642093508c073c4ebe26eabf5f3b9a6a01fa188a36aa2"
+    },
+    {
+      "file": "README.md",
+      "sha256": "b1e25d6a0f0ee696499a601dafc510cd478d0c95df7bab67c2d25510e28b25e4"
+    },
+    {
+      "file": "summary.json",
+      "sha256": "49d6870c5a6268ec541f9afa521343380c833dab885e49b5355343dbd7473631"
+    },
+    {
+      "file": "U01-unknown.png",
+      "sha256": "45e16fb4a0d7522f201eacd0eaccb7348260b15b1ac37bb2dc278a6447b774a2"
+    },
+    {
+      "file": "U01-verified.png",
+      "sha256": "0363c3eb1793e48103e73632208b834e472d5d2a12870d513f34849e562de4f2"
+    }
+  ]
+}

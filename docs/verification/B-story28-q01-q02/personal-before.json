@@ -1,0 +1,107 @@
+[
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "1",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EFFECTIVE",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      }
+    },
+    "userId": "4",
+    "label": "s28_1",
+    "status": 200
+  },
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "2",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "PROMOTED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      }
+    },
+    "userId": "5",
+    "label": "s28_2",
+    "status": 200
+  },
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "3",
+        "eventId": "1",
+        "round": "3",
+        "version": "7",
+        "participationState": "WAITLISTED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": 1,
+        "publicCancellationReason": null
+      }
+    },
+    "userId": "6",
+    "label": "s28_3",
+    "status": 200
+  },
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "4",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "CANCELLED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      }
+    },
+    "userId": "7",
+    "label": "s28_4",
+    "status": 200
+  },
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_ABSENT",
+      "data": null
+    },
+    "userId": "8",
+    "label": "s28_6",
+    "status": 200
+  },
+  {
+    "cacheControl": "no-store",
+    "body": {
+      "code": "REGISTRATION_CURRENT",
+      "data": {
+        "registrationId": "5",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EVENT_INVALIDATED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      }
+    },
+    "userId": "9",
+    "label": "s28_7",
+    "status": 200
+  }
+]
