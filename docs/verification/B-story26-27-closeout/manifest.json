@@ -1,0 +1,113 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "d6b925a4e485fed09314aa53188d702b3bc531da8647fae8509686053332f9d5",
+      "bytes": 141,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "after-closed-expansion.json",
+      "sha256": "e767a94f7a3545bc3e53a514f7d6cc996c5bdceaab797a2ca0a20d90ec0e5096",
+      "bytes": 1890,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "after-closure.json",
+      "sha256": "d883ec7200e6e4f05735e3c0db870ef2222fa01c8b2e96353684cdce2bc9ca22",
+      "bytes": 1890,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "after-expansion.json",
+      "sha256": "6cd29213f93d129704827c9a334397f547233d86c5c66c4a16d9807e109e6c9d",
+      "bytes": 1890,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "before.json",
+      "sha256": "a8f2c031a2da169ae0a0ce3a26e65a3b9e19b350004a8673a929fe178d4e8ad9",
+      "bytes": 1783,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "boot-log.txt",
+      "sha256": "80673e362d5d21d6e773c2c52aed22810b90680f943521074d65a33721476dd6",
+      "bytes": 6890,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "build-log.txt",
+      "sha256": "e6033b6a0ed4b3a3d30c98bc12b8a864dab395d376c0280b6c3a59b3d2701baa",
+      "bytes": 2762,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "exporter.ps1.txt",
+      "sha256": "a428e0f22a4c6abc647e85328025a1b323db6fb345ae3082e30e682e794c2f7b",
+      "bytes": 7257,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "final.json",
+      "sha256": "d883ec7200e6e4f05735e3c0db870ef2222fa01c8b2e96353684cdce2bc9ca22",
+      "bytes": 1890,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "http-results.json",
+      "sha256": "03f802c170e74c7336ea15a65b682696e59108bd87494053ee31ce51a6c8e1f2",
+      "bytes": 9944,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "identities.json",
+      "sha256": "8a359774af29200587d2ddb0aa7e060cbfa0957d2f61be917c22d86caf68e48a",
+      "bytes": 554,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "prior-reviews.json",
+      "sha256": "b6c74aba0db1c25fd2517794f8fcaa9e0a965c58562ac67363fd41b73573429c",
+      "bytes": 17162,
+      "kind": "maintained-commentary"
+    },
+    {
+      "path": "promotion-history.json",
+      "sha256": "a4d86cab24d07a8c9bef8e6ab953cc0df1d599cff7b8a9535caa0d143c21ccc8",
+      "bytes": 269,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "promotion-time.json",
+      "sha256": "dde2f8d223953b525ec72f8161341ad3da312a6ddfe1c793b010dd965e5de1af",
+      "bytes": 206,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "README.md",
+      "sha256": "092d4f9a6e9920cc3b4486430e69b0714f32597d27a804cef5bdf442181c2fc7",
+      "bytes": 8051,
+      "kind": "maintained-commentary"
+    },
+    {
+      "path": "results.json",
+      "sha256": "76a1242a7c132d5fa56ffffca5fd8ad691bb8ba08c1311d5adcc2c3ba77a876d",
+      "bytes": 730,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "runner.ps1.txt",
+      "sha256": "bf0afe5a8b2ab93a31a3cd0e6495ae87b1ea6db867bbda46cfb79d45963a44d3",
+      "bytes": 38659,
+      "kind": "generated-run-artifact"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "f4737df4a408bded26db00e47bd80a86438d519e5b935546dc60d015e8542855",
+      "bytes": 37805,
+      "kind": "generated-run-artifact"
+    }
+  ]
+}

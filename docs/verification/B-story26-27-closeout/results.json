@@ -1,0 +1,24 @@
+{
+  "baselineMain": "f71beeed881e59abfd43eed4a1422f8adb606a16",
+  "sourceRevision": "f71beeed881e59abfd43eed4a1422f8adb606a16",
+  "run": "eb1b2a779bb0",
+  "acceptanceBatches": 1,
+  "internalChecks": 120,
+  "passed": 120,
+  "failed": 0,
+  "execution": "PASS",
+  "formalCReview": "PENDING",
+  "productionCodeChanged": false,
+  "migrationsChanged": false,
+  "priorSuiteRerun": false,
+  "storyStatuses": {
+    "2-6": "in-progress",
+    "2-7": "in-progress"
+  },
+  "studentCancellationVerified": false,
+  "reapplyHttpVerified": false,
+  "environmentRestored": true,
+  "processCleanupCompleted": true,
+  "ownedResidue": 0,
+  "exporterSha256": "A428E0F22A4C6ABC647E85328025A1B323DB6FB345AE3082E30E682E794C2F7B"
+}

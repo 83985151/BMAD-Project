@@ -48,8 +48,8 @@ development_status:
   2-3-管理员审核通过或驳回活动: done
   2-4-学生浏览和搜索已发布活动: in-progress
   2-5-学生查看活动详情与权威状态: review
-  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
-  2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
+  2-6-负责人按规则修改已发布活动与容量: in-progress # PR34/40已合并，主线容量/关闭贯通通过，待C集中最终AC签认
+  2-7-负责人手动关闭本社团活动报名: in-progress # PR35已合并，公开关闭/首次拒绝贯通通过；待C最终签认，学生取消留3.3
   2-8-管理员填写原因下架已发布活动: done
   epic-2-retrospective: optional
 
@@ -388,7 +388,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-6-edit-published-capacity.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户授权B主导容量与关闭集中收尾，C为最终评审人
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -399,16 +399,17 @@ story_metadata:
     - 2-5-学生查看活动详情与权威状态
     open_questions: [] # 容量关闭/截止资格已确认；不关闭项目全部Q-06
     blocking_items:
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: b-preparation-awaiting-c-review-and-production-integration
+    - C-final-ac-review
+    readiness: main-http-mysql-verified-awaiting-final-c-acceptance
     evidence:
       commits: []
       tests:
       - docs/verification/event-capacity-preparation.md
       - docs/verification/event-capacity-preparation.json
-      reviews: []
+      - docs/verification/B-story26-27-closeout/README.md
+      - docs/verification/B-story26-27-closeout/summary.json
+      reviews:
+      - docs/verification/B-story26-27-closeout/prior-reviews.json
       fix_verification: []
   2-7-负责人手动关闭本社团活动报名:
     story_id: '2.7'
@@ -416,7 +417,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 用户授权B独立实现并在验证后提交PR，C正式评审待完成
+    owner_confirmation: 用户授权B主导容量与关闭集中收尾，C为最终评审人
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -424,22 +425,19 @@ story_metadata:
     depends_on:
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # 关闭源状态及重复资格已确认，不关闭项目其他Q-06
     blocking_items:
-    - C-review
-    - Student-query-closure-integration
-    - C-cancellation-promotion-integration
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: b-preparation-awaiting-c-review-and-student-integration
+    - C-final-ac-review
+    readiness: main-http-mysql-verified-awaiting-final-c-acceptance
     evidence:
       commits: []
       tests:
       - docs/verification/event-registration-closure.md
       - docs/verification/event-registration-closure.json
-      reviews: []
+      - docs/verification/B-story26-27-closeout/README.md
+      - docs/verification/B-story26-27-closeout/summary.json
+      reviews:
+      - docs/verification/B-story26-27-closeout/prior-reviews.json
       fix_verification: []
   2-8-管理员填写原因下架已发布活动:
     story_id: '2.8'
@@ -1193,6 +1191,7 @@ student_event_query_contract:
   note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
 
 event_capacity_pr_preparation:
+  historical_snapshot: true
   updated: '2026-11-12'
   owner: B
   reviewer: C
@@ -1207,6 +1206,7 @@ event_capacity_pr_preparation:
   evidence: docs/verification/event-capacity-preparation.md
 
 event_registration_closure_pr_preparation:
+  historical_snapshot: true
   updated: '2026-11-12'
   owner: B
   reviewer: C
@@ -1222,6 +1222,7 @@ event_registration_closure_pr_preparation:
   evidence: docs/verification/event-registration-closure.md
 
 pr35_main_sync:
+  historical_snapshot: true
   updated: 2026-11-13
   main: 4791e6c
   reason: PR34合并后的共享文件冲突
@@ -1299,3 +1300,21 @@ event_cancellation_final_acceptance:
   additional_tests_for_status_sync: false
   evidence: docs/verification/B-story28-main-acceptance/README.md
   excluded_later_stories: ['3.2', '3.5', '3.6']
+
+event_capacity_closure_closeout:
+  updated: '2026-11-14'
+  owner: B
+  reviewer: C
+  baseline_main: f71beeed881e59abfd43eed4a1422f8adb606a16
+  production_capacity_adapter_installed: true
+  main_capacity_fifo_http_verified: true
+  main_public_closure_http_verified: true
+  main_first_registration_closed_refusal_verified: true
+  legal_current_round_retry_zero_writes_verified: true
+  reapply_http_verified: false
+  student_cancellation_promotion_verified: false
+  prior_reviewed_lock_rollback_proofs_reused: true
+  current_story_statuses: in-progress
+  final_c_ac_review: pending
+  evidence: docs/verification/B-story26-27-closeout/README.md
+  status_policy: C最终签认后在同一PR同步done，不预填完成，不扩大后续故事或NFR
