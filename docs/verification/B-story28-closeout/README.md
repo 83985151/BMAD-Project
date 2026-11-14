@@ -1,6 +1,6 @@
 # B｜Story2.8 集中收尾补证
 
-本批作为一次集中补证交付，正式评审状态为 `PENDING_C`，完整 Story2.8 仍为 `in-progress`。没有修改生产代码、接口或 V1–V9 迁移，本批不执行 PR33 合并。PR33 在隔离执行时为 Draft；2026-11-14 复核时已转为非草稿（Ready for review），仍 open、未合并，HEAD 为 `6a55d547f354bfbd33f3f2639fbf00d850c1951b`。当前状态见 [PR33](https://github.com/83985151/BMAD-Project/pull/33)，以下执行版本及原始证据继续保留。
+本批作为一次集中补证交付，正式评审状态为 `PENDING_C`，完整 Story2.8 仍为 `in-progress`。没有修改生产代码、接口或 V1–V9 迁移，本批不执行 PR33 合并。PR33 在隔离执行时为 Draft；2026-11-14 复核时已由 C（sdrvtrh）合并，状态为 closed/merged，合并提交为 `72db280436d005403474c6f661c972a81bfedeeb`，原 HEAD 为 `6a55d547f354bfbd33f3f2639fbf00d850c1951b`。当前状态见 [PR33](https://github.com/83985151/BMAD-Project/pull/33)，以下执行版本及原始证据继续保留。
 
 ## 两个实际执行版本
 
@@ -9,7 +9,7 @@
 | 取消收尾 | main `b468371b810d51adca5665023e19b035185a9738` 加本批测试/运行器增量；运行 `3a167ce68a9a` | 14 个 JUnit 方法通过，0 失败、错误、跳过；全新源码副本构建；前后源码集合及 SHA256 一致 |
 | 本人查询拒绝响应 | 已获准的隔离集成 `66dbb87b6a726bbf6e10141cb300a3a909236d4a`，仅运行器补充响应断言；运行 `23a700389c33` | 146 个内部断言通过；仅补既有 Q01/Q02 限定批次，不计为146个新验收用例 |
 
-第二批仍使用原获准父提交 main `13fdbd66b071bcfb3f686648f52a9a8ed4879c7b` 与 PR33 `6a55d547f354bfbd33f3f2639fbf00d850c1951b`。经 Git 对照，main 从 13fdbd6 到 b468371 的 `backend/src/main`、`backend/pom.xml`、`frontend/src` 无变化。不能把隔离查询接口表述成已交付 main。没有重跑 PR33 的42项专项，也不重新累计双方既有重复执行。
+第二批仍使用原获准父提交 main `13fdbd66b071bcfb3f686648f52a9a8ed4879c7b` 与 PR33 `6a55d547f354bfbd33f3f2639fbf00d850c1951b`。经 Git 对照，main 从 13fdbd6 到 b468371 的 `backend/src/main`、`backend/pom.xml`、`frontend/src` 无变化。上述为历史执行基线；PR33 现已合并到 main，但本批隔离结果不冒充合并后新一轮实测。没有重跑 PR33 的42项专项，也不重新累计双方既有重复执行。
 
 ## 覆盖与证据入口
 
@@ -46,7 +46,7 @@ F02 复用 C 已有第二条当前记录更新故障与完整回滚证据，不�
 
 取消收尾运行：`pwsh -NoProfile -File scripts/Test-EventCancellationCloseout.ps1 -MySqlHome <MySQL8.4目录> -Offline`。测试源码为 `backend/src/test/java/cn/edu/club/event/EventCancellationCloseoutMySqlTest.java`；实际逐文件哈希、14项套件结果、6条锁等待及清理结果见 [summary.json](summary.json)，原始输出见 [maven-output.txt](maven-output.txt)。
 
-本人查询运行器的原样副本见 [runner.ps1.txt](rejected-reads/runner.ps1.txt)，其 SHA256 绑定在 [summary.json](rejected-reads/summary.json) 的 sourceFiles 中；仅可放入上述获准隔离集成的 scripts 目录重现，不能放到 main 后声称接口存在。
+本人查询运行器的原样副本见 [runner.ps1.txt](rejected-reads/runner.ps1.txt)，其 SHA256 绑定在 [summary.json](rejected-reads/summary.json) 的 sourceFiles 中；本批仅在上述获准隔离集成的 scripts 目录执行；PR33 合并后 main 已包含该接口，但本文件不据此宣称已在合并后 main 重跑该运行器。
 
 两个批次均在独立随机目录/端口运行，关闭本次应用及 MySQL 后核对环境恢复、源码哈希和本轮进程残留0，没有使用或重置日常开发库。本机 JDK17 的 AF_UNIX 管道连接失败，通过仅限测试 JVM 的 JDK TCP 回环回退解决；未改机器全局配置。前期启动或测试工具失败不计为通过，最终成功运行才归档。
 
