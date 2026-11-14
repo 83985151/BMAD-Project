@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "sha256": "79D5BE01CB75466BF3DEE8E2A68778CCCA9C30498073758C9C143C8F31F09A0D",
+      "file": "frontend/src/App.vue"
+    },
+    {
+      "sha256": "8DED5EC46D9F0CEEAF0F67CFE2AD6DCD06738B7D80A811CACBAE2711E573414A",
+      "file": "frontend/src/components/StudentEventBrowser.vue"
+    },
+    {
+      "sha256": "0B9CCA2C8DD794AFF08CB648C94C49E1BC27FEED3F87540778E2104BA3BF909B",
+      "file": "frontend/src/components/StudentEventDetail.vue"
+    },
+    {
+      "sha256": "5AAACD0A6BA126CB5EB3484AC7CE54A24680554EE23D6C02A0930750E4CE84B5",
+      "file": "frontend/src/components/StudentRegistration.vue"
+    },
+    {
+      "sha256": "67AB7BE1D6384F95F03E35B641FC502B0D3176ED744CC1FED0911EDF680B9878",
+      "file": "frontend/src/components/StudentRegistration.test.js"
+    },
+    {
+      "sha256": "65701D320C170F30943E7671958AEC0A813EBD3100A152B008741087CCAC01EF",
+      "file": "frontend/src/components/StudentEventDetail.test.js"
+    }
+  ],
+  "scope": "Vitest jsdom components and Vite build, not browser E2E",
+  "build": "PASS",
+  "tests": 25,
+  "servicesStarted": false,
+  "testFiles": 4,
+  "newRegistrationTests": 9,
+  "baseline": "72db280436d005403474c6f661c972a81bfedeeb",
+  "failures": 0
+}

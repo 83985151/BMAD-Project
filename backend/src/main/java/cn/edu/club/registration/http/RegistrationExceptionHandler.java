@@ -25,7 +25,7 @@ public class RegistrationExceptionHandler {
     @ExceptionHandler({RegistrationInput.Invalid.class, HttpMessageNotReadableException.class})
     ResponseEntity<?> invalid() {
         var body = error("INVALID_REGISTRATION_INPUT", "报名请求格式不正确");
-        body.put("fieldErrors", Map.of("request", "仅允许合法requestId和expectedState=ABSENT"));
+        body.put("fieldErrors", Map.of("request", "仅允许requestId及合法首次或重报前置条件；重报须携带字符串expectedRound、expectedVersion"));
         return ResponseEntity.badRequest().body(body);
     }
     @ExceptionHandler({HttpMediaTypeNotSupportedException.class, RegistrationInput.UnsupportedMedia.class})

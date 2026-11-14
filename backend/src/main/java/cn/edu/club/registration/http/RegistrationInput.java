@@ -24,13 +24,23 @@ final class RegistrationInput {
     static Request request(byte[] bytes) {
         try (var parser = JSON.createParser(bytes)) {
             JsonNode body = JSON.readTree(parser);
-            if (body == null || !body.isObject() || body.size() != 2 || parser.nextToken() != null
+            if (body == null || !body.isObject() || parser.nextToken() != null
                     || !body.has("requestId") || !body.get("requestId").isTextual()
-                    || !body.has("expectedState") || !body.get("expectedState").isTextual()
-                    || !"ABSENT".equals(body.get("expectedState").textValue())) throw new Invalid();
+                    || !body.has("expectedState") || !body.get("expectedState").isTextual()) throw new Invalid();
             String id = body.get("requestId").textValue();
             JdbcRegistrationRepository.requestBytes(id);
-            return new Request(id, Preconditions.absent());
+            String state = body.get("expectedState").textValue();
+            if ("ABSENT".equals(state) && body.size() == 2)
+                return new Request(id, Preconditions.absent());
+            if ("CANCELLED".equals(state) && body.size() == 4
+                    && body.has("expectedRound") && body.has("expectedVersion"))
+                return new Request(id, Preconditions.cancelled(positiveBigint(body.get("expectedRound")), positiveBigint(body.get("expectedVersion"))));
+            throw new Invalid();
         } catch (IOException | IllegalArgumentException ex) { throw new Invalid(); }
+    }
+    private static long positiveBigint(JsonNode value) {
+        if (!value.isTextual() || !value.textValue().matches("[1-9][0-9]*")) throw new Invalid();
+        try { return Long.parseLong(value.textValue()); }
+        catch (NumberFormatException ex) { throw new Invalid(); }
     }
 }

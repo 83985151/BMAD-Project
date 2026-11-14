@@ -1,7 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import StudentEventDetail from './StudentEventDetail.vue'
-const props=defineProps({request:{type:Function,required:true}})
+const props=defineProps({userId:{type:String,default:''},request:{type:Function,required:true}})
 const items=ref([]),keyword=ref(''),committedKeyword=ref(''),page=ref(0),size=ref(20),totalPages=ref(0),totalElements=ref(0)
 const busy=ref(false),error=ref(''),loaded=ref(false),evaluatedAt=ref('')
 const lastRequest=ref({page:0,keyword:''})
@@ -31,7 +31,7 @@ defineExpose({load})
 </script>
 
 <template>
- <StudentEventDetail v-if="selectedEventId" :event-id="selectedEventId" :request="request" @back="closeDetail" />
+ <StudentEventDetail v-if="selectedEventId" :event-id="selectedEventId" :user-id="userId" :request="request" @back="closeDetail" />
  <section v-else aria-labelledby="student-events-title">
   <h2 id="student-events-title">浏览活动</h2>
   <form role="search" @submit.prevent="search">

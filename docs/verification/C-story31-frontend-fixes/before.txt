@@ -1,0 +1,51 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/Story31Independent.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-registration-reapply/frontend
+
+ ❯ src/components/Story31Independent.test.js (2 tests | 2 failed) 504ms
+   × late pre-submit detail cannot replace post-submit authoritative count 145ms
+   × shared-session account switch must not render B personal result under A identity 357ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/Story31Independent.test.js > late pre-submit detail cannot replace post-submit authoritative count
+AssertionError: expected '0' to be '1' // Object.is equality
+
+Expected: "1"
+Received: "0"
+
+ ❯ src/components/Story31Independent.test.js:20:36
+     18|  expect(w.findAll('dd')[5].text()).toBe('1')
+     19|  finishOld(snapshot(0));await flushPromises()
+     20|  expect(w.findAll('dd')[5].text()).toBe('1')
+       |                                    ^
+     21|  w.unmount()
+     22| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/Story31Independent.test.js > shared-session account switch must not render B personal result under A identity
+AssertionError: expected '社团活动报名与名额管理社团活动系统登录成功studentA（学生）账号与身…' not to contain '当前候补位置 17'
+
+Expected: "当前候补位置 17"
+Received: "社团活动报名与名额管理社团活动系统登录成功studentA（学生）账号与身份当前权限：学生退出登录event返回活动列表content社团club地点room开始时间2090-01-03 08:00:00（Asia/Shanghai）报名截止2090-01-02 08:00:00（Asia/Shanghai）活动容量2有效报名人数0剩余名额2报名状态可报名状态计算时间：2026-11-14 08:00:00（Asia/Shanghai）本人报名结果候补中，当前候补位置 17（读取时快照）报名／候补核实本人结果当前页面不会使用模拟名额或伪造登录结果代替业务功能。"
+
+ ❯ src/components/Story31Independent.test.js:40:23
+     38|  serverUser='11' // another tab switched the browser's shared authenti…
+     39|  await w.findAll('button').find(b=>b.text()==='核实本人结果').trigger('click…
+     40|  expect(w.text()).not.toContain('当前候补位置 17')
+       |                       ^
+     41|  w.unmount();vi.unstubAllGlobals()
+     42| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  23:50:26
+   Duration  2.28s (transform 470ms, setup 0ms, import 301ms, tests 504ms, environment 1.25s)
+
