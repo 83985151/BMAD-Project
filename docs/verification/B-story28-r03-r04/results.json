@@ -1,0 +1,27 @@
+{
+  "baseline": "889d2a3106130657631090c0d4d5689ea9c6921c",
+  "run": "c80ec4fa4b99",
+  "cases": [
+    {
+      "execution": "PASS",
+      "review": "PENDING_C",
+      "id": "R03",
+      "evidence": "R03.json"
+    },
+    {
+      "execution": "PASS",
+      "review": "PENDING_C",
+      "id": "R04",
+      "evidence": "R04.json"
+    }
+  ],
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "isolatedInstanceStopped": true,
+  "environmentRestored": true,
+  "independentOwnedProcessResidue": 0,
+  "wholeStoryStatus": "in-progress",
+  "historicalEvidence": "PR45 PARTIAL evidence retained unchanged"
+}
