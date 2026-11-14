@@ -110,9 +110,21 @@ try {
       throw '验证过程中源码发生变化，拒绝生成成功证据。'
     }
   }
+  $sourceHead = git -C $repoRoot rev-parse HEAD
+  if ($LASTEXITCODE -ne 0) { throw '无法读取实际源码HEAD。' }
+  $pendingMerge = git -C $repoRoot rev-parse --verify --quiet MERGE_HEAD
+  if ($LASTEXITCODE -eq 0) {
+    $integrationMain = $pendingMerge
+    $mergeParents = @($sourceHead, $pendingMerge)
+    $verificationTree = 'uncommitted merge integration; baseline is pre-merge HEAD'
+  } else {
+    $integrationMain = $sourceHead
+    $mergeParents = @($sourceHead)
+    $verificationTree = 'current working tree; baseline is current HEAD'
+  }
   $summary = [pscustomobject]@{
     date=(Get-Date -Format o); scope='首次报名HTTP、真实Session/CSRF及本人结果查询；全应用与最新迁移链本地隔离验证，非CI或完整Story3.1/NFR验收'
-    baseline=(git -C $repoRoot rev-parse HEAD); mysqlVersion=$version.Out.Trim(); database=$database
+    baseline=$sourceHead; integrationMain=$integrationMain; mergeParents=$mergeParents; verificationTree=$verificationTree; mysqlVersion=$version.Out.Trim(); database=$database
     freshIsolatedInstance=$true; existingDevelopmentDatabaseTouched=$false
     suite=$suite.name; tests=[int]$suite.tests; failures=[int]$suite.failures; errors=[int]$suite.errors; skipped=[int]$suite.skipped
     migrations=$hashes; verificationSources=$verificationSources

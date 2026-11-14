@@ -40,6 +40,7 @@ class RegistrationHttpMySqlTest {
     static final AtomicBoolean SAW_UNCOMMITTED_WRITE = new AtomicBoolean();
     @LocalServerPort int port;
     @Autowired JdbcTemplate jdbc;
+    @Autowired org.springframework.context.ApplicationContext context;
 
     @DynamicPropertySource static void database(DynamicPropertyRegistry properties) {
         String url = System.getenv("REGISTRATION_HTTP_TEST_URL");
@@ -75,13 +76,16 @@ class RegistrationHttpMySqlTest {
     @BeforeEach void seed() {
         FAIL_PROJECTION.set(false); SAW_UNCOMMITTED_WRITE.set(false);
         for (String table : List.of("registration_request", "registration_history", "registration_current", "registration_queue",
-                "event_review_history", "club_event", "club_organizer", "club", "app_user")) jdbc.update("DELETE FROM " + table);
+                "event_cancellation_history", "event_review_history", "club_event", "club_organizer", "club", "app_user")) jdbc.update("DELETE FROM " + table);
         for (int i = 101; i <= 104; i++) user(i, "STUDENT");
         user(201, "ADMIN"); user(202, "CLUB_MANAGER");
         jdbc.update("INSERT INTO club(club_id,name) VALUES (7,'HTTP隔离社团')");
         jdbc.update("INSERT INTO club_event(event_id,club_id,lifecycle,deadline,capacity) VALUES (1,7,'PUBLISHED','2030-01-02',1)");
-        assertEquals(7, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success=true AND version IS NOT NULL", Integer.class));
-        assertEquals("7", jdbc.queryForObject("SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history", String.class));
+        assertEquals(9, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success=true AND version IS NOT NULL", Integer.class));
+        assertEquals("9", jdbc.queryForObject("SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history", String.class));
+        assertEquals(List.of("1","2","3","4","5","6","7","8","9"), jdbc.queryForList("SELECT version FROM flyway_schema_history WHERE success=true AND version IS NOT NULL ORDER BY installed_rank",String.class));
+        assertEquals(1,context.getBeansOfType(cn.edu.club.event.RegistrationCapacitySupport.class).size());
+        assertEquals(1,context.getBeansOfType(cn.edu.club.event.EventCancellationRegistrationPort.class).size());
     }
     void user(long id, String role) {
         jdbc.update("INSERT INTO app_user(user_id,username,password_hash,role_code) VALUES (?,?,?,?)", id, "http" + id, HASH, role);

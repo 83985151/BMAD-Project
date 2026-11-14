@@ -1,0 +1,90 @@
+$ErrorActionPreference='Stop'
+$repo=Split-Path $PSScriptRoot -Parent
+. (Join-Path $repo 'scripts/Local-Dev.Common.ps1')
+$rt=Get-Content (Join-Path $repo '.local/mysql/runtime.json') -Raw|ConvertFrom-Json
+$run=Join-Path $repo ('.local/story28-boot-preflight/'+[guid]::NewGuid().ToString('N').Substring(0,12))
+[void](New-Item -ItemType Directory -Path $run)
+$data=Join-Path $run 'data';$config=Join-Path $run 'my.ini'
+function Port { $l=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);try{$l.Start();$l.LocalEndpoint.Port}finally{$l.Stop()} }
+$dbPort=Port;do{$apiPort=Port}while($apiPort -eq $dbPort)
+$mysql=$null;$backend=$null;$rootSecret='';$dbSecret=$null
+$prior=@{};foreach($k in @('DB_URL','DB_USERNAME','DB_PASSWORD','MYSQL_PWD')){$prior[$k]=[Environment]::GetEnvironmentVariable($k,'Process')}
+$checks=[Collections.Generic.List[object]]::new()
+function Check($name,$ok){$checks.Add([pscustomobject]@{name=$name;passed=[bool]$ok});if(-not $ok){throw "Check failed: $name"};Write-Host "PASS: $name"}
+$failure=$null;$clean=$false
+try {
+ @"
+[mysqld]
+basedir="$($rt.Home.Replace('\','/'))"
+datadir="$($data.Replace('\','/'))"
+port=$dbPort
+bind-address=127.0.0.1
+mysqlx=OFF
+log-error="$((Join-Path $run 'mysql.log').Replace('\','/'))"
+"@|Set-Content -LiteralPath $config -Encoding utf8
+ $runtime=[pscustomobject]@{Home=$rt.Home;Port=$dbPort}
+ $env:MYSQL_PWD=$null
+ $init=Invoke-PrivateNative -Executable (Join-Path $rt.Home 'bin/mysqld.exe') -Arguments @("--defaults-file=$config",'--initialize-insecure')
+ Check 'new-isolated-mysql-initialized' ($init.ExitCode -eq 0)
+ $mysql=Start-Process -FilePath (Join-Path $rt.Home 'bin/mysqld.exe') -ArgumentList @("--defaults-file=`"$config`"") -WindowStyle Hidden -PassThru
+ for($i=0;$i -lt 120 -and -not(Test-LocalPort $dbPort);$i++){Start-Sleep -Milliseconds 200}
+ $actual=Invoke-LocalSql $runtime 'root' '' 'SELECT @@datadir;'
+ Check 'isolated-datadir-confirmed' ([IO.Path]::GetFullPath($actual).TrimEnd('\','/') -ieq [IO.Path]::GetFullPath($data).TrimEnd('\','/'))
+ $rootSecret=New-LocalPassword;$dbSecret=New-LocalPassword
+ [void](Invoke-LocalSql $runtime 'root' '' "ALTER USER 'root'@'localhost' IDENTIFIED BY '$rootSecret'; CREATE DATABASE club_events; CREATE USER 'boot_check'@'127.0.0.1' IDENTIFIED BY '$dbSecret'; GRANT ALL ON club_events.* TO 'boot_check'@'127.0.0.1';")
+ Check 'application-schema-empty-before-boot' ((Invoke-LocalSql $runtime 'boot_check' $dbSecret "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='club_events';") -ceq '0')
+ $env:DB_URL="jdbc:mysql://127.0.0.1:$dbPort/club_events?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true"
+ $env:DB_USERNAME='boot_check';$env:DB_PASSWORD=$dbSecret
+ $source=Get-Content (Join-Path $repo '.local/story28-production-http/b6bb9ea34c6b/http-summary.json') -Raw|ConvertFrom-Json
+ $jar=Join-Path $repo '.local/story28-production-http/b6bb9ea34c6b/build-source/backend/target/club-event-api-0.1.0-SNAPSHOT.jar'
+ Check 'exact-reviewed-jar-reused' ((Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash -ceq $source.artifactSha256)
+ Check 'exact-reviewed-source-revision' ($source.revision -ceq (git rev-parse HEAD).Trim())
+ $java=$source.javaExecutable
+ $javaTemp=Join-Path $run 'java-tmp';[void](New-Item -ItemType Directory -Path $javaTemp)
+ $backend=Start-Process -FilePath $java -ArgumentList @("-Djava.io.tmpdir=`"$javaTemp`"","-Djdk.net.unixdomain.tmpdir=`"$javaTemp`"",'-jar',"`"$jar`"","--server.port=$apiPort") -WindowStyle Hidden -PassThru -WorkingDirectory $repo -RedirectStandardOutput (Join-Path $run 'backend.log') -RedirectStandardError (Join-Path $run 'backend-error.log')
+ $ready=$false
+ for($i=0;$i -lt 120;$i++){
+  try{if((Invoke-RestMethod "http://127.0.0.1:$apiPort/api/system/health" -TimeoutSec 2).status -eq 'UP'){$ready=$true;break}}catch{}
+  $backend.Refresh();if($backend.HasExited){break};Start-Sleep -Milliseconds 250
+ }
+ Check 'boot-starts-with-production-adapter-on-empty-schema' $ready
+ $versions=Invoke-LocalSql $runtime 'boot_check' $dbSecret 'USE club_events; SELECT GROUP_CONCAT(version ORDER BY installed_rank) FROM flyway_schema_history WHERE success=1;'
+ Check 'boot-auto-migrated-v1-through-v9' ($versions -ceq '1,2,3,4,5,6,7,8,9')
+ Check 'boot-created-structured-audit-columns' ((Invoke-LocalSql $runtime 'boot_check' $dbSecret "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='club_events' AND table_name='registration_history' AND column_name IN ('executor_type','trigger_source');") -ceq '2')
+ $log=Get-Content (Join-Path $run 'backend.log') -Raw
+ Check 'boot-log-confirms-nine-applied-migrations' ($log -match 'Successfully applied 9 migrations')
+ Check 'no-account-initializer-was-run' ((Invoke-LocalSql $runtime 'boot_check' $dbSecret 'USE club_events; SELECT COUNT(*) FROM app_user;') -ceq '0')
+ # Test-only boot failure fixtures on this new empty isolated database.
+ $backend.Kill();Check 'positive-boot-exited-before-preflight-negatives' ($backend.WaitForExit(10000))
+ $hash='$2a$10$'+('A'*53)
+ [void](Invoke-LocalSql $runtime 'boot_check' $dbSecret "USE club_events; INSERT INTO app_user(user_id,username,password_hash,role_code) VALUES(1,'fixture_student','$hash','STUDENT'); INSERT INTO club(club_id,name) VALUES(1,'preflight fixture'); INSERT INTO club_event(event_id,club_id,lifecycle,deadline,capacity) VALUES(1,1,'CANCELLED','2030-01-01',2); INSERT INTO registration_current(event_id,user_id,round_no,version_no,state,registered_at) VALUES(1,1,1,1,'EFFECTIVE','2030-01-01');")
+ $before=Invoke-LocalSql $runtime 'boot_check' $dbSecret 'USE club_events; SELECT * FROM club_event; SELECT * FROM registration_current; SELECT * FROM registration_history; SELECT * FROM event_cancellation_history;'
+ function StartNegative([string]$name){
+   $script:negativeLog=Join-Path $run ($name+'.log')
+   $script:backend=Start-Process -FilePath $java -ArgumentList @("-Djava.io.tmpdir=`"$javaTemp`"","-Djdk.net.unixdomain.tmpdir=`"$javaTemp`"",'-jar',"`"$jar`"","--server.port=$apiPort") -WindowStyle Hidden -PassThru -WorkingDirectory $repo -RedirectStandardOutput $negativeLog -RedirectStandardError (Join-Path $run ($name+'-error.log'))
+   Check "$name-exits-within-deadline" ($backend.WaitForExit(45000));$backend.Refresh()
+   Check "$name-nonzero-exit" ($backend.ExitCode -ne 0)
+   $raw=[IO.File]::ReadAllBytes($negativeLog)
+   return ([Text.Encoding]::UTF8.GetString($raw)+[Text.Encoding]::GetEncoding(936).GetString($raw))
+ }
+ $log=StartNegative 'residual-preflight'
+ Check 'residual-boot-reason-explicit' ($log.Contains('已取消活动存在参与残留'))
+ Check 'residual-boot-data-unchanged' ((Invoke-LocalSql $runtime 'boot_check' $dbSecret 'USE club_events; SELECT * FROM club_event; SELECT * FROM registration_current; SELECT * FROM registration_history; SELECT * FROM event_cancellation_history;') -ceq $before)
+ [void](Invoke-LocalSql $runtime 'boot_check' $dbSecret 'USE club_events; DELETE FROM registration_current; DELETE FROM club_event; DELETE FROM club; DELETE FROM app_user; SET FOREIGN_KEY_CHECKS=0; DROP TABLE registration_current; SET FOREIGN_KEY_CHECKS=1;')
+ $log=StartNegative 'missing-registration-table'
+ Check 'missing-table-boot-reason-explicit' ($log -match 'registration_current' -and $log -match "doesn't exist")
+ Check 'missing-table-not-silently-recreated' ((Invoke-LocalSql $runtime 'boot_check' $dbSecret "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='club_events' AND table_name='registration_current';") -ceq '0')
+}catch{$failure=$_;throw}finally{
+ try {
+  try{if($backend){$backend.Refresh();if(-not $backend.HasExited){$backend.Kill();if(-not $backend.WaitForExit(10000)){throw 'Backend did not exit'}}}}
+  finally{if($mysql){$mysql.Refresh();if(-not $mysql.HasExited){$stop=Invoke-PrivateNative -Executable (Join-Path $rt.Home 'bin/mysqladmin.exe') -Arguments @('--no-defaults','--protocol=TCP','--host=127.0.0.1',"--port=$dbPort",'--user=root','shutdown') -Password $rootSecret;if($stop.ExitCode -ne 0 -or -not $mysql.WaitForExit(10000)){throw 'MySQL did not shut down'}}}}
+  $live=@(Get-CimInstance Win32_Process|Where-Object {$_.Name -in @('java.exe','mysqld.exe') -and $_.CommandLine -and ($_.CommandLine.Contains($config) -or ($backend -and $_.ProcessId -eq $backend.Id))})
+  if($live.Count -gt 0 -or (Test-LocalPort $dbPort) -or (Test-LocalPort $apiPort)){throw 'Independent cleanup check failed'}
+  $clean=$true
+ }finally{
+  Restore-ProcessEnvironmentSnapshot -Snapshot $prior
+  [pscustomobject]@{date=(Get-Date -Format o);revision=(git rev-parse HEAD).Trim();checks=$checks;cleanupCompleted=$clean;environmentRestored=$true;accountInitializerUsed=$false;existingDatabaseTouched=$false;sourceJar=$jar;error=if($failure){$failure.Exception.Message}else{$null}}|ConvertTo-Json -Depth 6|Set-Content -Encoding utf8 (Join-Path $run 'summary.json')
+  $rootSecret=$null;$dbSecret=$null
+ }
+}
+Write-Host "Story28 boot/preflight verification completed: $run"

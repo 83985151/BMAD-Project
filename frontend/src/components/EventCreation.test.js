@@ -23,6 +23,19 @@ test('invalid fields stop POST and Unicode character limits permit emoji',async(
  await fill(w);await w.get('[name="title"]').setValue('😀'.repeat(101));await w.get('form').trigger('submit');await flushPromises();expect(request).toHaveBeenCalledTimes(1)
  await w.get('[name="title"]').setValue('\u0085'+'😀'.repeat(100)+'\u0085');await w.get('[name="capacity"]').setValue('1.5');await w.get('form').trigger('submit');await flushPromises();expect(request).toHaveBeenCalledTimes(1)
 })
+test('selecting a cancelled result displays its public reason as plain text with line breaks',async()=>{
+ const reason='场地不可用\n<script>window.cancelReasonExecuted=true</script><img src=x onerror="window.cancelReasonExecuted=true">'
+ const cancelled={...event,lifecycle:'CANCELLED',publicCancellationReason:reason}
+ const request=vi.fn(async url=>url.endsWith('/events')?[cancelled]:{event:cancelled,latestOutcome:null})
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises()
+ expect(w.find('[data-testid="public-cancellation-reason"]').exists()).toBe(false)
+ await w.get('li button').trigger('click');await flushPromises()
+ expect(request).toHaveBeenLastCalledWith(`/api/manager/events/${event.eventId}/review-result`)
+ const shown=w.get('[data-testid="public-cancellation-reason"]')
+ expect(shown.element.textContent).toBe('公开取消原因：'+reason);expect(shown.element.style.whiteSpace).toBe('pre-wrap')
+ expect(shown.find('script').exists()).toBe(false);expect(shown.find('img').exists()).toBe(false);expect(window.cancelReasonExecuted).toBeUndefined()
+ expect(w.get('[aria-label="活动结果"]').text()).toContain('状态：已取消');w.unmount()
+})
 test('server field rejection preserves all input',async()=>{
  const request=vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(Object.assign(new Error('截止无效'),{status:400,fieldErrors:{deadline:'必须晚于服务器时间'}}))
  const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await fill(w);await w.get('form').trigger('submit');await flushPromises()
@@ -119,6 +132,17 @@ test('editor saved result updates parent list and selected detail',async()=>{
  const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.get('li button').trigger('click');await flushPromises()
  const editor=w.get('[aria-label="编辑待审核活动"]');await editor.findAll('button').find(b=>b.text()==='编辑待审核活动').trigger('click');await flushPromises();await editor.get('[name="title"]').setValue(after.title)
  await editor.get('form').trigger('submit');await flushPromises();expect(w.get('li button').text()).toContain(after.title);expect(w.get('[aria-label="活动结果"] h3').text()).toBe(after.title);expect(w.get('[aria-label="活动结果"]').text()).toContain('容量：5');w.unmount()
+})
+
+
+test('published capacity save updates selected detail and list through parent without core edits', async () => {
+ const published={...event,lifecycle:'PUBLISHED',registrationClosed:false,editToken:'"one"'}
+ const saved={...published,capacity:5,editToken:'"two"'}
+ const snapshot=e=>({event:e,registrationCapacityReady:true,occupied:2,remaining:e.capacity-2,adjustable:true})
+ const request=vi.fn(async(url,options)=>options?.method==='PATCH'?snapshot(saved):url.endsWith('/capacity')?snapshot(published):url.endsWith('/events')?[published]:url.endsWith('/review-result')?{event:published,latestOutcome:{action:'APPROVE',opinion:'审核意见保留'}}:published)
+ const w=mount(EventCreation,{props:{userId:'7',request}});await flushPromises();await w.findAll('li button')[0].trigger('click');await flushPromises()
+ expect(w.get('article').text()).toContain('审核意见保留');const section=w.get('[aria-label="容量调整"]');await section.get('input').setValue('5');await section.get('form').trigger('submit');await section.findAll('button').find(b=>b.text().includes('确认保存容量')).trigger('click');await flushPromises()
+ expect(w.get('article').text()).toContain('容量：5');expect(w.get('article').text()).toContain('容量已保存');expect(w.get('article').text()).toContain('审核意见保留');expect(request.mock.calls.filter(([,o])=>o?.method==='PUT')).toHaveLength(0);w.unmount()
 })
 
 test.each(['success','unknown'])('rejected selection shows latest opinion and %s resubmit updates same ID only after acknowledgement',async mode=>{

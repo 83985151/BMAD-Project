@@ -7,8 +7,12 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
 
-@RestControllerAdvice(assignableTypes = {ManagerEventController.class, AdminEventReviewController.class})
+@RestControllerAdvice(assignableTypes = {ManagerEventController.class, AdminEventReviewController.class, EventRegistrationClosureController.class, EventCancellationController.class})
 public class EventCreationExceptionHandler {
+    @ExceptionHandler(EventCancellationFailure.class)
+    public ResponseEntity<?> cancellation(EventCancellationFailure failure) {
+        return ResponseEntity.status(409).body(Map.of("code",failure.code(),"message",failure.getMessage()));
+    }
     @ExceptionHandler(PendingEventConflict.class)
     public ResponseEntity<?> stale(PendingEventConflict failure) {
         return ResponseEntity.status(409).body(Map.of("code", "EVENT_CONFLICT", "message", failure.getMessage()));

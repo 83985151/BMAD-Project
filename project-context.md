@@ -128,3 +128,35 @@ Story 2.1 由 B 负责实现、C 负责评审。PR [#20](https://github.com/8398
 C 最终复核确认三个并发场景的等待连接、持锁连接、目标表和 PRIMARY 主键锁依赖证据准确；活动创建专项 17/17、环境恢复 26/26 通过。此前实施验证还记录隔离 MySQL 17/17、真实 Session/CSRF HTTP 47/47、普通后端 134 通过和 56 项环境条件跳过，以及已验证的前端 39/39 和生产构建。最终评审未重新运行 HTTP、前端或完整后端回归，跳过项不计为通过。详细记录见 `docs/verification/event-creation-checks.md`。
 
 PR #20 未升级长期日常开发数据库；Story 2.1 完成不等于所有成员本机数据库均已应用 V6，也不代表完整报名链路或项目级 NFR 已完成。
+
+
+## Story 2.6 B侧本地准备（2026-11-11）
+
+按用户批准的独立spec实现负责人容量GET/PATCH `/api/manager/events/{eventId}/capacity`，本轮仍为in-progress。请求仅capacity和If-Match，响应含活动快照、registrationCapacityReady、occupied/remaining及adjustable；缺少唯一协作适配器时人数为null、所有写入409 REGISTRATION_CAPACITY_NOT_READY。当前没有C生产适配器，不能把测试SQL夹具当成C真实联调。
+
+沿用A身份/CSRF、活动→用户/归属→社团锁、实际非只读READ_COMMITTED连接和UTC毫秒；归属先于停用反馈，仅PUBLISHED且now<deadline、社团启用才可调额。容量为正INT且不低于锁内真实占额（含PROMOTED）；关闭后可调额但不递补、不重开，开放扩容才调用候选同事务协作端口。候选occupied/promoteWaitlisted签名仍待C核对；未改变原报名生产逻辑、旧迁移、日常数据库、2.4/2.5或PR26审核代码。
+
+接口本地候选契约、真实执行证据及缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)。本轮未推送/创建PR，不宣称C已评审、真实C集成或完整Story2.6完成。
+
+### PR26同步（2026-11-11）
+
+PR26审核/重提已合并至main a6365a2，当前容量功能分支已同步，Story2.3记录done、2.6仍in-progress。保留review-result及容量组件，容量快照更新不清除已显示审核意见。当前容量23/23、审核22/22、前端133/133及构建通过；普通后端174通过/118环境跳过；环境恢复29通过。无C生产适配器，未推送/PR，未更新日常库。
+
+### PR32同步及B侧准备评审（2026-11-12）
+
+用户已授权推送Story2.6并创建供C评审的PR，取代此前仅本地限制。容量分支已同步main 06c8943，包含PR29/31/32；A学生列表/详情实现已合入，真实容量变更后的查询联调仍待完成。本次容量23/23与8组精确等待、前端139/139及构建、普通后端184通过/121条件跳过、环境恢复29/29。无C生产容量适配器，真实递补/历史及C评审仍待；完整Story2.6维持in-progress，不夹带2.7/2.8、不改旧迁移或日常库。此前审核专项结果不算本次重跑。
+
+## Story 2.7 B侧关闭准备提交评审（2026-11-12）
+
+用户已授权同步并提交Story2.7 PR，由B（谭园园）实现、C评审。独立分支feat/B-close-registration已合入main 06c8943（含PR29/31/32），不依赖或混入2.6/2.8实现。沿用Session/CSRF及负责人归属校验，仅在社团启用、PUBLISHED且锁后now<deadline时首次关闭；合法已关闭重复截止后仍只读成功，取消/未知状态拒绝，不能重开。活动→用户/归属→社团锁，仅更新关闭标识，保留数据和历史，无新迁移。
+
+本次关闭22/22与10组精确等待、前端133/133及构建、普通后端183通过/121条件跳过、环境恢复29/29。真实首次报名与关闭串行已验证；A查询实现已合入，但关闭后的完整公开查询、学生取消/禁止递补、真实HTTP、视觉和NFR仍未验收，完整Story2.7保持in-progress。验证记录为docs/verification/event-registration-closure.md及JSON，不宣称C已评审，不操作日常库。
+
+
+## Story 2.8 B侧准备提交评审（2026-11-13，历史快照）
+
+用户已授权同步PR35后的main a4c29ced43f5be1b077064c50b3b4e32afd583a8并在复测通过后推送PR，覆盖早前仅本地限制。管理员取消沿用Session/CSRF、活动先锁、同事务失效端口与专用审计；公开原因1–1000 Unicode码点，重复取消保留原结果。无唯一C生产适配器时首次409零写入，B不直接改报名表。V8取消审计及原因列扩展为待A/C协调提案，不回写V1–V7；本轮未操作日常库。取消21/21、关闭22/22、容量23/23、审核22/22、前端192/192及构建、普通后端202通过/146条件跳过、HTTP拒绝边界120/120、环境清理54/54通过。完整故事仍in-progress，C生产失效/本人结果/名单/导出、成功取消HTTP、NFR及正式C评审待完成。最新证据见docs/verification/event-cancellation-preparation.{md,json}。
+
+### 当前决定补记：A确认V8及历史取消规则（2026-11-13）
+
+A已正式将V8分配给Story2.8（PR37不占迁移版本），仅扩公开原因列500→1000及新增追加式取消审计，每活动最多一条，V1–V7不改。旧CANCELLED缺审计时保留原活动、原因、审核/报名记录，不虚构回填，允许cancellation detail为空；这不构成本次B准备PR阻断。B本机3307/club_events旧CANCELLED只读核查0条仅代表该库，不外推其他库。V8不改任何报名数据；C生产适配器启用前只读检查已取消活动是否残留EFFECTIVE/PROMOTED/WAITLISTED，有则先独立、可审计治理，不伪造历史、不改学生主动取消、不递补。完整Story2.8仍in-progress；本次仅同步文字及SQL文件头，不重跑全量测试，具体规则见docs/design/event-cancellation-contract.md。

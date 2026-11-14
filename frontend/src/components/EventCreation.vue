@@ -1,5 +1,7 @@
 <script setup>
 import EventEditor from './EventEditor.vue'
+import EventRegistrationClosure from './EventRegistrationClosure.vue'
+import EventCapacity from './EventCapacity.vue'
 import EventResubmit from './EventResubmit.vue'
 import { reactive, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
 const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true } })
@@ -93,9 +95,16 @@ async function submit() {
     } else { message.value = e.message || '提交未成功，请检查输入。'; focusError() }
   } finally { clearTimeout(timeout); controller = null; if (submission === submissionGeneration) busy.value = false }
 }
+function closureUpdated(event) {
+  if (!selected.value || selected.value.eventId !== event.eventId || selected.value.clubId !== event.clubId) return
+  edited({ ...event, latestOutcome: selected.value.latestOutcome })
+}
 function edited(event) {
   ++detailGeneration; ++listGeneration; loading.value = false
   selected.value = event; events.value = events.value.map(current => current.eventId === event.eventId ? event : current)
+}
+function capacityUpdated(event) {
+  edited({ ...selected.value, ...event })
 }
 function newActivity() {
   if (!checked.value) return
@@ -132,10 +141,13 @@ onBeforeUnmount(() => { active = false; ++listGeneration; ++detailGeneration; co
     <article v-if="selected" aria-label="活动结果">
       <h3>{{ selected.title || '历史活动' }}</h3>
       <p>活动标识：{{ selected.eventId }}；社团标识：{{ selected.clubId }}；状态：{{ status(selected.lifecycle) }}</p>
+      <p v-if="selected.lifecycle === 'CANCELLED' && selected.publicCancellationReason" style="white-space: pre-wrap" data-testid="public-cancellation-reason">公开取消原因：{{ selected.publicCancellationReason }}</p>
       <p style="white-space: pre-wrap">{{ selected.content }}</p>
       <p>地点：{{ selected.location }}；容量：{{ selected.capacity }}</p>
       <p>北京时间 — 截止：{{ beijingTime(selected.deadline) }}；开始：{{ beijingTime(selected.startsAt) }}；创建：{{ beijingTime(selected.createdAt) }}</p>
+      <EventCapacity :key="`capacity:${selected.eventId}`" :event="selected" :user-id="userId" :request="request" @saved="capacityUpdated" @verified="capacityUpdated" />
       <p v-if="selected.latestOutcome" style="white-space: pre-wrap">处理结果：{{ selected.latestOutcome.action }}；意见：{{ selected.latestOutcome.opinion }}</p>
+      <EventRegistrationClosure :key="`${userId}:${selected.clubId}:${selected.eventId}`" :event="selected" :user-id="userId" :request="request" @saved="closureUpdated" @verified="closureUpdated" />
       <EventResubmit v-if="selected.lifecycle === 'REJECTED'" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
       <EventEditor :key="selected.eventId" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
     </article>

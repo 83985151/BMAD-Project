@@ -1,6 +1,16 @@
 # C｜Story 3.1｜首次报名HTTP入口及本人结果查询
 
-## 基线与实现
+
+## 2026-11-14 PR33本地恢复同步（当前）
+
+工作区F:/BMAD-C-evidence，原任务分支feat/C-registration-http-first。原本地HEAD为13743c8e41cf0fd5ff5d3877a1d2b8be38f90f12；已实际整合最新main 889d2a3106130657631090c0d4d5689ea9c6921c，并解决README冲突，保留主线条目和本HTTP入口。本轮按用户要求不创建提交，工作区处于冲突已解决的未提交合并状态；摘要分别记录baseline、integrationMain、mergeParents和源码哈希，不将HEAD伪写为已提交集成版本。
+
+最终隔离实例c_registration_http_87170119fa87，2026-11-14T11:32:40.7543627+08:00：42项通过，0失败、错误、跳过，BUILD SUCCESS。真实Boot应用、MySQL8.4.13从空库实际应用V1–V9，真实学生登录、Session/CSRF和HTTP专项保留；精确迁移链断言已更新，实际上下文容量与取消完整生产端口各唯一。V8审计清理顺序已适配，没有修改业务规则或迁移。100项源码/配置/迁移运行前后哈希一致，实例停止、环境恢复及清理检查通过。脚本可如实记录未提交合并和普通工作区两种元数据情况。
+
+旧V1–V7原始两份证据逐字保存在本地历史目录 `docs/verification/C-registration-http-first-history/b05253c/`（未跟踪、不纳入本次提交，仅供本地溯源；远端历史可查原提交 b05253c），当前[原始日志](verification/C-registration-http-first/maven-output.txt)与[摘要](verification/C-registration-http-first/summary.json)来自本次真实执行。原stash中的13743c8复测证据没有恢复或覆盖，仍保留。多轮相同专项复测仍是42项，不累计测试数量；本地验证非CI。独立增量复核未发现明确阻塞，未发现须修改生产业务代码的问题。
+
+PR33继续Draft，本轮未提交推送、未转Ready或发布评论。2.5/2.6/2.7/2.8剩余故事验收仍由B协调；完整故事完成不能由适配器共存和42项推导。未执行新的容量/关闭/取消入口与本人HTTP跨模块联合矩阵，也不把既有状态SQL夹具或body丢弃恢复当真实断网。无重报、页面、取消学生入口或请求体上限扩展，完整Story3.1不标完成。
+## 原交付基线与实现（历史）
 
 基线 `4580ebcef28ec655d534eda98238d80dc22339b7`，分支 `feat/C-registration-http-first`。最新main通过PR #29包含最终契约 `e6eac5c`（祖先检查通过），实施依据为[已合并HTTP契约](design/registration-http-first-draft.md)。当前改动未提交、未推送，待用户查看及A正式评审。
 
@@ -10,7 +20,7 @@
 - 公开ID/轮次/版本为十进制字符串，UTC时间固定毫秒格式；waitlistPosition只统计该活动当前WAITLISTED的排序位置，不暴露持久键，不把历史或取消记录计入。POST/GET响应字段一致，位置仅是本次读取时快照。专用no-store过滤器覆盖正常响应及到达控制器前的安全错误，身份相关全局机制保持不变。
 - 错误映射、冲突码顺序和恢复语义沿用契约；局部错误处理不输出SQL、凭据或内部决策对象；未知生命周期及其他500在服务端记录随机diagnosticId、异常类型及代码栈，不记录异常message/SQL参数/请求体/requestId。请求恢复仅在同一学生、同一活动条件下用原请求确认；客户端换账号后的停止自动恢复/用户确认不在本无页面切片实现。
 
-## 真实本地隔离验证
+## 原V1–V7验证（历史）
 
 ```powershell
 ./scripts/Test-RegistrationHttp.ps1 -MySqlHome 'C:/Program Files/MySQL/MySQL Server 8.4' -Offline

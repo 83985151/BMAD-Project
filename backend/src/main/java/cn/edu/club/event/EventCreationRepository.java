@@ -36,8 +36,48 @@ public class EventCreationRepository {
     public List<Event> pendingQueue(long afterId) {
         return jdbc.query(SELECT + " WHERE lifecycle='PENDING_REVIEW' AND event_id>? ORDER BY event_id LIMIT 100", this::map, afterId);
     }
+    public List<Event> publishedQueue(long afterId) {
+        return jdbc.query(SELECT + " WHERE lifecycle='PUBLISHED' AND event_id>? ORDER BY event_id LIMIT 100", this::map, afterId);
+    }
+    /** Verify both Spring's transaction metadata and the actual data-source connection. */
+    public long requireWriteTransaction() {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+                || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(jdbc.getDataSource())
+                || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+                || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                    org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("Requires writable READ_COMMITTED activity transaction");
+        return jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Long>) connection -> {
+            if(connection.getAutoCommit() || connection.getTransactionIsolation()!=java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("Activity connection is not enlisted");
+            try(var statement=connection.createStatement();var result=statement.executeQuery("SELECT CONNECTION_ID()")) {
+                result.next(); return result.getLong(1);
+            }
+        });
+    }
     public Optional<Event> lock(long eventId) {
+        requireWriteTransaction();
         return jdbc.query(SELECT + " WHERE event_id=? FOR UPDATE", this::map, eventId).stream().findFirst();
+    }
+    /** Same data-source transaction guard as the registration activity lock. */
+    public void requireClosureTransaction() {
+        var ds=jdbc.getDataSource();
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+                || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(ds)
+                || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+                || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                    org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("关闭报名必须加入非只读 READ_COMMITTED 活动数据源事务");
+        jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Void>) connection -> {
+            if(connection.getAutoCommit() || connection.getTransactionIsolation()!=java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("活动数据源连接未加入关闭事务");
+            return null;
+        });
+    }
+    public void closeRegistration(long eventId) {
+        requireClosureTransaction();
+        int changed=jdbc.update("UPDATE club_event SET registration_closed=TRUE WHERE event_id=? AND registration_closed=FALSE",eventId);
+        if(changed!=1) throw new IllegalStateException("Locked event closure changed unexpectedly");
     }
     public void update(long eventId, EventCreationInput input) {
         int changed = jdbc.update("UPDATE club_event SET title=?,content=?,location=?,capacity=?,deadline=?,starts_at=? WHERE event_id=?",
@@ -45,6 +85,24 @@ public class EventCreationRepository {
             LocalDateTime.ofInstant(input.deadline(), ZoneOffset.UTC),
             LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC), eventId);
         if (changed != 1) throw new IllegalStateException("Locked event disappeared");
+    }
+    /** Capacity collaboration must use the event datasource's actual owning transaction. */
+    public void requireCapacityTransaction() {
+        if (!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()
+            || !org.springframework.transaction.support.TransactionSynchronizationManager.hasResource(jdbc.getDataSource())
+            || org.springframework.transaction.support.TransactionSynchronizationManager.isCurrentTransactionReadOnly()
+            || !Integer.valueOf(java.sql.Connection.TRANSACTION_READ_COMMITTED).equals(
+                org.springframework.transaction.support.TransactionSynchronizationManager.getCurrentTransactionIsolationLevel()))
+            throw new org.springframework.transaction.IllegalTransactionStateException("容量操作须加入非只读READ_COMMITTED活动数据源事务");
+        jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Void>) connection -> {
+            if (connection.getAutoCommit() || connection.getTransactionIsolation() != java.sql.Connection.TRANSACTION_READ_COMMITTED)
+                throw new org.springframework.transaction.IllegalTransactionStateException("容量连接未加入要求的事务");
+            return null;
+        });
+    }
+    public void updateCapacity(long eventId, int capacity) {
+        if (jdbc.update("UPDATE club_event SET capacity=? WHERE event_id=?", capacity, eventId) != 1)
+            throw new IllegalStateException("Locked event disappeared");
     }
     public Optional<Event> find(long eventId, long clubId) {
         return jdbc.query(SELECT + " WHERE event_id=? AND club_id=?", this::map, eventId, clubId).stream().findFirst();

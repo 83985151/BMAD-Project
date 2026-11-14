@@ -167,7 +167,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 ## 接续工作
 
-A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3 已通过 PR #15 合入 main，评审状态仍按 sprint-status.yaml 跟踪。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
+A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3、2.2 已分别通过 C 对最终提交的正式批准并随 PR #15、#23 合入 main，状态同步为 done，证据及边界见[交付收尾记录](docs/verification/B-story-1.3-2.2-closeout.md)。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
 
 规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
 
@@ -202,7 +202,7 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 ./scripts/Test-ClubManagement.ps1 -MySqlHome '本机MySQL8.4程序目录' -Offline
 ```
 
-脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证进度见docs/verification/club-management-storage-checks.json及故事记录。C正式交叉评审尚待，Story1.3处于review等待评审。
+脚本使用随机端口和新目录，关闭本次实例，不操作日常3307数据库；包含V1–V5、名称/归属并发、事务回滚、统一范围授权、迁移后ID/hash/status及正式角色不变的检查。MVC测试验证管理员接口授权、CSRF及字符串ID，不能代替真实登录HTTP证据。验证记录见docs/verification/club-management-storage-checks.json及故事记录。PR15最终55a1d7d已获C正式批准并合并，Story1.3为done；负责人业务HTTP全链路的验证边界继续保留。
 
 
 真实登录HTTP验证（先按README打包后端，再运行；使用随机端口和独立数据库/凭据组，不改日常数据库）：
@@ -296,7 +296,7 @@ PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的
 
 接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
 
-验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。本地实现待C正式评审，不能据此视为完整NFR通过。
+验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。PR23最终79a12ec已获C正式批准并合并，Story2.2为done；C最终复核未重跑真实HTTP，完整NFR仍未据此视为通过。
 
 
 ### Story 2.3：管理员审核与负责人驳回重提
@@ -324,7 +324,70 @@ npm.cmd test
 npm.cmd run build
 ```
 
-结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；Story2.3保持review待C，仅保存本地提交，暂不推送。
+结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；PR26已于2026-11-11合并到main，合并提交a6365a2，Story2.3同步为done，不代表真实报名集成或完整NFR通过。
+
+### Story 2.6：容量调整B侧本地准备
+
+负责人从创建结果选中已发布活动，可读取独立容量快照并调整。服务器仅允许当前本社团负责人、社团启用、已发布且锁后未截止；手动关闭后可以合法调额但不递补、不重开。核心字段保持锁定。
+
+`GET/PATCH /api/manager/events/{eventId}/capacity`；PATCH仅接受capacity正整数及If-Match，沿用Session/CSRF。当前没有C生产协作适配器：页面明示未就绪，占额/剩余为“未取得”，接口拒绝所有容量写入（409 REGISTRATION_CAPACITY_NOT_READY）。本地测试适配器不会进入生产环境。
+
+隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
+
+本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器及C正式评审仍待完成；PR26、PR31和PR32已同步，不宣称完整Story2.6已完成。
+
+
+### Story 2.7：负责人手动关闭报名（本地准备）
+
+负责人选择本社团活动，先“核实／刷新关闭结果”，再确认关闭。首次要求已发布、社团启用及服务器锁后 now < deadline；关闭后保留活动、报名、候补和历史，禁止新增及自动转正，首版不提供重新开放。合法重复关闭只读返回已关闭，截止后仍成功；取消/未知状态不能绕过资格。
+
+GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
+
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码；已同步PR32后的main，独立提交C评审，不依赖2.6。2026-11-13为解决PR35冲突同步已合并PR34的main，保留主线容量入口，未带入2.8。A详情实现已合入，关闭后的学生展示联调及真实取消/递补仍待验证，完整Story2.7保持in-progress。
+### Story 2.5：学生查看活动详情与权威状态
+
+学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。
+
+详情中的有效占额仅统计 `EFFECTIVE` 和 `PROMOTED`，剩余名额由后端按 `max(0, capacity - occupiedCount)` 计算。状态优先级为已截止、手动关闭、满额、开放。停用社团已有的公开活动仍可查看。本故事没有新增迁移，也没有修改活动或报名写服务。
+
+复现命令（Maven 使用项目内指定配置）：
+
+```powershell
+C:\Users\lenovo\Documents\Codex\apache-maven-3.9.9\bin\mvn.cmd -gs tools\maven-central-settings.xml -s tools\maven-central-settings.xml -f backend\pom.xml test
+cd frontend
+npm.cmd test -- --run --maxWorkers=1
+npm.cmd run build
+```
+
+隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
+
+### Story 2.8：管理员取消活动（B 侧准备，提交 C 评审）
+
+管理员“活动取消”入口可选择已发布活动，填写公开原因并确认永久取消及全部当前报名失效。GET `/api/admin/event-cancellations?afterId=0`、GET `/{eventId}` 和 POST `/{eventId}/cancel`（相同前缀），POST只接收 `{"reason":"公开原因"}`，须保持Session/CSRF并用If-Match原样带回详情cancellationToken。公开原因去Unicode首尾空白后1–1000码点，以纯文本展示。已取消的合法重复请求返回原结果，不覆盖原原因。
+
+**当前未安装 C 生产报名失效适配器，首次取消将明确409拒绝且零写入。** B不会只改活动状态，也不将测试夹具装入生产。V8已由A确认分配给Story2.8，V1–V7未改，本次未升级日常数据库。C已完成代码复核且未发现代码阻断，待本次文字同步后正式批准；完整报名、本人历史及联合验收仍待完成，Story2.8保持in-progress。
+
+```powershell
+./scripts/Test-EventCancellation.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline
+```
+
+脚本新建随机端口隔离实例，只关闭其创建的进程；原始日志保留.local。页面网络/超时结果未知时先显式核实，不自动重放且不跨账号恢复。协作、错误和事务边界见[取消契约](docs/design/event-cancellation-contract.md)，实际测试、环境跳过及剩余边界见[取消准备验证](docs/verification/event-cancellation-preparation.md)。本轮仅本地开发，未提交、推送或发PR。
+
+V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从旧VARCHAR(500)扩为VARCHAR(1000)，并新增只追加的取消审计；V3及其他旧迁移不改。真实MySQL的1000中文/emoji完整保存和1001拒绝是既有验证结果，本次未重跑。
+
+2026-11-13 A明确决定：迁移前CANCELLED记录保持原状态、公开原因及既有审核/报名数据；没有V8审计时允许cancellation detail为空，不补造操作者、取消时间、原因或快照。B本机3307/club_events只读核查旧CANCELLED为0，仅代表该库。其他库的差异不阻断本次B准备PR；C生产适配器启用前须只读检查取消活动下是否残留EFFECTIVE/PROMOTED/WAITLISTED，若有则先做独立、可审计治理，V8不改报名数据、不触发递补。详见[取消契约](docs/design/event-cancellation-contract.md)；此前带日期的提案表述仅为历史。
+
+2026-11-12接续修复完成，最新main 06c8943独立整合副本取消17/17、审核22/22、前端137/137及构建、普通后端181通过/118条件跳过、环境恢复29/29通过。实际分支已备份并快进同一main，恢复的B源码/测试与已验证副本哈希一致，修改仍未提交；不推送、不发PR，C生产接入及正式交叉评审未完成，完整故事仍in-progress。详情与当前源码摘要见取消准备验证末节。
+
+
+2026-11-13接续：已同步PR34主线4791e6c，保留容量入口，未提前合入仍open的PR35。取消21/21（含容量/取消双向竞争，共5组精确活动锁等待）、容量23/23、审核22/22、前端最终168/168及构建、普通后端192通过/134条件跳过、环境恢复32/32通过。取消页补中文状态和原因Unicode码点计数，负责人已授权取消结果显示纯文本公开原因。A公开查询MVC+真实MySQL已验证，真实Session HTTP与C生产失效/本人结果仍待；完整故事in-progress，未提交/推送，详细证据见取消准备验证最新章节。
+
+
+取消真实HTTP安全边界验证：`./scripts/Test-EventCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>' -MavenRepository '<本机缓存>' -Offline`。每轮复制并核验当前生产源码，在全新隔离构建目录打包；使用新MySQL和真实JDK进程，不操作日常库。2026-11-13最终独立120/120及清理/环境故障51/51通过，覆盖真实Session/CSRF、角色/伪造身份拒绝、C依赖未就绪409零业务写入、停用撤销及登出。成功取消/C生产失效及本人结果仍未验收，完整故事in-progress；详见取消准备验证最新HTTP章节。
+
+
+2026-11-13提交评审同步：用户已授权推送并发PR，覆盖上述早期仅本地限制。已同步PR35合并后的main a4c29ce，复测取消21/21、关闭22/22、容量23/23、审核22/22、前端192/192及构建、普通后端202通过/146条件跳过、真实HTTP拒绝边界120/120、环境与清理54/54通过。仍没有C生产取消适配器；完整故事in-progress。V8以迁移提案供A/C协调，位于正常Flyway目录，本分支启动会执行至配置库；本轮仅新隔离库验证，日常库未升级。
+
 ### 首次报名 HTTP 切片
 
 首次报名及本人当前结果查询的接口、隔离验证命令与边界见[接入说明](docs/registration-http-first-integration.md)。该切片不代表完整Story 3.1完成。

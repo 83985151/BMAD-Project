@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: 11-11-2026
+last_updated: '2026-11-13'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -38,19 +38,19 @@ development_status:
   epic-1: in-progress
   1-1-三类用户在可运行工程中完成登录: done
   1-2-按角色与资源归属限制访问: done
-  1-3-管理员维护社团及负责人归属: review
+  1-3-管理员维护社团及负责人归属: done
   1-4-管理员维护三类账号状态: done
   epic-1-retrospective: optional
 
   epic-2: in-progress
   2-1-负责人创建活动并提交待审核: done
-  2-2-负责人修改本社团待审核活动: review
+  2-2-负责人修改本社团待审核活动: done
   2-3-管理员审核通过或驳回活动: done
   2-4-学生浏览和搜索已发布活动: in-progress
-  2-5-学生查看活动详情与权威状态: backlog
-  2-6-负责人按规则修改已发布活动与容量: backlog
-  2-7-负责人手动关闭本社团活动报名: backlog
-  2-8-管理员填写原因下架已发布活动: backlog
+  2-5-学生查看活动详情与权威状态: review
+  2-6-负责人按规则修改已发布活动与容量: in-progress # B侧准备提交C评审；真实C生产容量协作待完成
+  2-7-负责人手动关闭本社团活动报名: in-progress # B侧准备提交C评审；公开查询与取消/递补链路未验收
+  2-8-管理员填写原因下架已发布活动: in-progress
   epic-2-retrospective: optional
 
   epic-3: backlog
@@ -200,20 +200,23 @@ story_metadata:
     - 1-1-三类用户在可运行工程中完成登录
     - 1-2-按角色与资源归属限制访问
     open_questions: []
-    blocking_items:
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: implementation-awaiting-verification-and-C-review
+    blocking_items: []
+    readiness: done
+    readiness_note: PR15最终提交已获C批准并合并；负责人业务HTTP与完整NFR边界见B-story-1.3-2.2-closeout.md
     decision_record: docs/design/club-management-contract.md
-    pending_dependencies:
-    - C正式交叉评审与修复复核
+    pending_dependencies: []
     evidence:
-      commits: []
+      commits:
+      - 55a1d7d3f6cb0724f675201b2d87848b90417887 (PR15 final reviewed commit)
+      - 58a44cc8e7912a8c0c712f57c1bb23f1789f3390 (PR15 merge commit)
       tests:
       - docs/verification/club-management-storage-checks.json
-      reviews: []
-      fix_verification: []
+      - docs/verification/club-management-http-checks.json
+      - docs/verification/B-story-1.3-2.2-closeout.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/15#pullrequestreview-5842365938
+      fix_verification:
+      - C复核最终55a1d7d，环境恢复专项20项通过；沿用此前业务审查及独立复现，保留负责人业务HTTP验证边界
   1-4-管理员维护三类账号状态:
     story_id: '1.4'
     title: 管理员维护三类账号状态
@@ -277,7 +280,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-2-edit-pending-event.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户授权B实施；PR23最终提交已获C批准并合并
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -286,17 +289,21 @@ story_metadata:
     - 2-1-负责人创建活动并提交待审核
     open_questions:
     - 'Q-06'
-    blocking_items:
-    - 'Q-06'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    blocking_items: []
+    readiness: done
+    readiness_note: 仅收尾PR23已交付的PENDING_REVIEW编辑范围；Q-06范围外条款与完整NFR不计为本故事已验收
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 79a12ecd4c48cf6ec28d19e196d1296c3291922e (PR23 final reviewed commit)
+      - 2036e54aa90ca1d2b2267c564b307dc5cf6ca996 (PR23 merge commit)
+      tests:
+      - docs/verification/pending-event-edit-checks.md
+      - docs/verification/pending-event-edit-checks.json
+      - docs/verification/B-story-1.3-2.2-closeout.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/23#pullrequestreview-5855496787
+      fix_verification:
+      - C独立执行后端专项32、前端66、跨时区44、环境恢复26及构建；MySQL确认9条精确锁等待，C本轮未重跑真实HTTP
   2-3-管理员审核通过或驳回活动:
     story_id: '2.3'
     title: 管理员审核通过或驳回活动
@@ -390,17 +397,17 @@ story_metadata:
     - 2-2-负责人修改本社团待审核活动
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # 容量关闭/截止资格已确认；不关闭项目全部Q-06
     blocking_items:
-    - 'Q-06'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: b-preparation-awaiting-c-review-and-production-integration
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-capacity-preparation.md
+      - docs/verification/event-capacity-preparation.json
       reviews: []
       fix_verification: []
   2-7-负责人手动关闭本社团活动报名:
@@ -409,7 +416,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md
     proposed_sprint: 1
     proposed_owner: B
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: 用户授权B独立实现并在验证后提交PR，C正式评审待完成
     reviewer: C
     proposed_priority: P0
     priority_confirmed: false
@@ -420,14 +427,18 @@ story_metadata:
     open_questions:
     - 'Q-06'
     blocking_items:
-    - 'Q-06'
+    - C-review
+    - Student-query-closure-integration
+    - C-cancellation-promotion-integration
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
-    readiness: has-open-questions
+    readiness: b-preparation-awaiting-c-review-and-student-integration
     evidence:
       commits: []
-      tests: []
+      tests:
+      - docs/verification/event-registration-closure.md
+      - docs/verification/event-registration-closure.json
       reviews: []
       fix_verification: []
   2-8-管理员填写原因下架已发布活动:
@@ -1169,11 +1180,96 @@ event_creation_pr20_merge:
 
 
 student_event_query_contract:
-  updated: 2026-11-11
+  updated: 2026-11-12
   owner: A
   reviewer: B
   document: docs/design/student-event-query-contract.md
-  branch: docs/A-story-24-25-contract-sync
-  implementation_started: false
+  branch: feat/A-student-event-detail
+  implementation_started: true
   performance_executed: false
-  note: "2.4/2.5接口契约已明确；故事保持backlog，准备度ready-for-dev。"
+  note: "PR31/32已合并，列表/搜索及详情实现已在main；本次同步不擅自提高2.4/2.5状态，P95尚未执行。"
+
+event_capacity_pr_preparation:
+  updated: '2026-11-12'
+  owner: B
+  reviewer: C
+  branch: feat/B-capacity-adjustment
+  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
+  scope: B侧容量接口、页面、协作端口及测试准备，提交C交叉评审
+  full_story_status: in-progress
+  production_c_adapter_installed: false
+  production_registration_integration_verified: false
+  public_query_capacity_change_integration_verified: false
+  formal_c_review_approved: false
+  evidence: docs/verification/event-capacity-preparation.md
+
+event_registration_closure_pr_preparation:
+  updated: '2026-11-12'
+  owner: B
+  reviewer: C
+  branch: feat/B-close-registration
+  synced_main: 06c89434c58ef875a94649c9952c6b20123a517e
+  depends_on_story_2_6: false
+  scope: B侧关闭接口、页面及测试准备，独立提交C交叉评审
+  full_story_status: in-progress
+  true_first_registration_serialization_verified: true
+  student_cancellation_promotion_integration_verified: false
+  public_query_closure_integration_verified: false
+  formal_c_review_approved: false
+  evidence: docs/verification/event-registration-closure.md
+
+pr35_main_sync:
+  updated: 2026-11-13
+  main: 4791e6c
+  reason: PR34合并后的共享文件冲突
+  previous_c_approved_head: 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d
+  new_head_c_review_pending: true
+  closure: 22/22
+  capacity_regression: 23/23
+  frontend: 163/163 and build passed
+  backend: 194 passed, 133 environment skips, 0 failures/errors
+  environment_restore: 32/32
+  full_story_status: in-progress
+
+event_cancellation_local_preparation:
+  updated: '2026-11-13'
+  owner: B
+  reviewer: C
+  status: in-progress
+  branch: feat/B-take-down-event
+  spec: _bmad-output/implementation-artifacts/spec-2-8-take-down-event-preparation.md
+  evidence: docs/verification/event-cancellation-preparation.md
+  production_registration_adapter_installed: false
+  actual_registration_integration_verified: false
+  public_query_http_integration_verified: false
+  migration_v8: allocated-by-A-to-story-2.8
+  migration_v8_confirmation_date: '2026-11-13'
+  legacy_cancelled_policy: preserve-existing-data-without-fabricated-audit-backfill
+  local_legacy_cancelled_count: 0
+  local_legacy_check_scope: '127.0.0.1:3307/club_events only; other databases not inferred'
+  production_adapter_preflight: read-only-check-for-active-registrations-under-cancelled-events
+  development_database_migrated: false
+  formal_member_review_approved: false
+  b_side_pending_fixes_completed: true
+  current_worktree_main_compatibility_verified: true
+  compatibility_main: a4c29ced43f5be1b077064c50b3b4e32afd583a8
+  source_branch_main_merge_completed: true
+  public_query_mvc_mysql_integration_verified: true
+  final_cancellation_suite: '21/21 (MVC8 + MySQL13), 5 exact lock waits'
+  final_frontend: '192/192 and build passed'
+  final_backend: '202 passed, 146 environment skips, 0 failures/errors'
+  final_environment_restore: '54/54 (eight scripts plus cleanup fault scenarios)'
+  pr34_main_sync_verified: true
+  capacity_cancellation_lock_orders_verified: true
+  capacity_regression: 23/23
+  review_regression: 22/22
+  pr35_main_sync_pending_merge: false
+  real_session_csrf_rejection_http_verified: true
+  cancellation_http_rejection_checks: 120/120
+  cancellation_http_evidence_run: 0af555426e2d
+  successful_cancellation_http_verified: false
+  independent_test_process_residue: 0
+  submission_authorized: true
+  delivery_scope: B-side-preparation-for-C-review
+  pr35_synced_main: a4c29ced43f5be1b077064c50b3b4e32afd583a8
+  closure_regression: 22/22
