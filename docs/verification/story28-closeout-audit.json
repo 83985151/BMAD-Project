@@ -160,7 +160,7 @@
         "docs/verification/B-story28-q01-q02/README.md"
       ],
       "scopeAndLimit": "公开隐藏HTTP及获准隔离集成本人当前结果已完成；C已签认限定子项。main未包含PR33查询入口",
-      "remainingAction": "最终收尾明确隔离验收和主线可用能力，不能自行将Draft合并"
+      "remainingAction": "最终收尾明确隔离验收和主线可用能力；PR33当前已转非草稿、尚未合并，本批不执行其合并"
     },
     {
       "id": "Q02",
@@ -331,7 +331,7 @@
   "authorizedPersonalIntegration": "66dbb87b6a726bbf6e10141cb300a3a909236d4a",
   "priorPr33ReviewResolution": {
     "state": "ACCEPTED_BY_A_LATER_EXPLICIT_DECISION",
-    "source": "User-provided later A decision on PR33, recorded in conversation; isolated integration authorized, PR33 remains Draft",
+    "source": "User-provided later A decision on PR33, recorded in conversation; isolated integration authorized; PR33 was Draft at that historical decision and execution",
     "oldFormalReviewIsNotCurrentAuthorizationBlock": true
   },
   "delivery": {
@@ -360,5 +360,15 @@
     "deferred": 0,
     "staticRecheck": "no new blocking findings",
     "evidence": "docs/verification/B-story28-closeout/internal-review.md"
+  },
+  "currentPr33Status": {
+    "checkedDate": "2026-11-14",
+    "url": "https://github.com/83985151/BMAD-Project/pull/33",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "head": "6a55d547f354bfbd33f3f2639fbf00d850c1951b",
+    "historicalExecutionStatusRetained": true,
+    "changesToHistoricalTestEvidence": false
   }
 }

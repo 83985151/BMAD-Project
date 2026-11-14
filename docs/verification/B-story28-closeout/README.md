@@ -1,6 +1,6 @@
 # B｜Story2.8 集中收尾补证
 
-本批作为一次集中补证交付，正式评审状态为 `PENDING_C`，完整 Story2.8 仍为 `in-progress`。没有修改生产代码、接口或 V1–V9 迁移，也未合并 PR33。
+本批作为一次集中补证交付，正式评审状态为 `PENDING_C`，完整 Story2.8 仍为 `in-progress`。没有修改生产代码、接口或 V1–V9 迁移，本批不执行 PR33 合并。PR33 在隔离执行时为 Draft；2026-11-14 复核时已转为非草稿（Ready for review），仍 open、未合并，HEAD 为 `6a55d547f354bfbd33f3f2639fbf00d850c1951b`。当前状态见 [PR33](https://github.com/83985151/BMAD-Project/pull/33)，以下执行版本及原始证据继续保留。
 
 ## 两个实际执行版本
 

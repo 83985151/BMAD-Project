@@ -68,8 +68,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "23df15a6a6f2e3158bd40c1e3b2d8696c2bc5a56a3203ab712bc174556c312d5",
-      "bytes": 6974
+      "sha256": "d25bacc3ff682f10c8de86369428cb6241aa57a6bfdfb8bde00cb05d7f2186b7",
+      "bytes": 7282
     },
     {
       "path": "rejected-reads/after.json",
