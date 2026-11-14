@@ -1,0 +1,108 @@
+{
+  "case": "U01",
+  "execution": "PASS",
+  "review": "PENDING_C",
+  "scenario": "已提交后响应丢失，刷新并显式核实",
+  "checks": [
+    {
+      "name": "输入样本中文及补充平面字符无损",
+      "passed": true
+    },
+    {
+      "name": "代理收到真实取消200",
+      "passed": true
+    },
+    {
+      "name": "丢弃响应前独立GET成功",
+      "passed": true
+    },
+    {
+      "name": "丢弃前确认事务已提交",
+      "passed": true
+    },
+    {
+      "name": "独立读取保持真实管理员及原原因",
+      "passed": true
+    },
+    {
+      "name": "响应丢失后只发送一次取消",
+      "passed": true
+    },
+    {
+      "name": "未知结果禁止直接再提交",
+      "passed": true
+    },
+    {
+      "name": "当前输入保留",
+      "passed": true
+    },
+    {
+      "name": "恢复标记保留",
+      "passed": true
+    },
+    {
+      "name": "刷新不自动读取详情",
+      "passed": true
+    },
+    {
+      "name": "刷新后仍保留恢复标记",
+      "passed": true
+    },
+    {
+      "name": "显式点击触发真实详情GET",
+      "passed": true
+    },
+    {
+      "name": "刷新及核实没有自动重放",
+      "passed": true
+    },
+    {
+      "name": "页面读取已取消的权威结果",
+      "passed": true
+    },
+    {
+      "name": "已取消后不提供再次提交入口",
+      "passed": true
+    },
+    {
+      "name": "只读取未确认时不清理标记",
+      "passed": true
+    },
+    {
+      "name": "人工确认后清除恢复标记",
+      "passed": true
+    },
+    {
+      "name": "浏览器无未处理脚本错误",
+      "passed": true
+    }
+  ],
+  "posts": 1,
+  "committed": {
+    "event": {
+      "eventId": "1",
+      "lifecycle": "CANCELLED",
+      "publicCancellationReason": "网络响应丢失，场地不可用😀"
+    },
+    "cancellation": {
+      "cancellationId": "1",
+      "actorUserId": "3",
+      "cancelledAt": "2026-11-14T04:09:16.818Z",
+      "publicReason": "网络响应丢失，场地不可用😀"
+    }
+  },
+  "authoritativeResult": {
+    "event": {
+      "eventId": "1",
+      "lifecycle": "CANCELLED",
+      "publicCancellationReason": "网络响应丢失，场地不可用😀"
+    },
+    "cancellation": {
+      "cancellationId": "1",
+      "actorUserId": "3",
+      "cancelledAt": "2026-11-14T04:09:16.818Z",
+      "publicReason": "网络响应丢失，场地不可用😀"
+    }
+  },
+  "wholeStoryStatus": "in-progress"
+}
