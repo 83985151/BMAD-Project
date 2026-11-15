@@ -326,24 +326,26 @@ npm.cmd run build
 
 结果与限制见 [活动审核验证记录](docs/verification/event-review-checks.md)；PR26已于2026-11-11合并到main，合并提交a6365a2，Story2.3同步为done，不代表真实报名集成或完整NFR通过。
 
-### Story 2.6：容量调整B侧本地准备
+集中贯通命令：`./scripts/Test-EventCapacityClosureAcceptance.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；一批实际验收，原值七表快照、HTTP、哈希及清理记录统一归档。旧专项结果不重复累计；本地验收不冒充 CI 或完整 NFR。
+
+### Story 2.6：容量调整与真实容量协作
 
 负责人从创建结果选中已发布活动，可读取独立容量快照并调整。服务器仅允许当前本社团负责人、社团启用、已发布且锁后未截止；手动关闭后可以合法调额但不递补、不重开。核心字段保持锁定。
 
-`GET/PATCH /api/manager/events/{eventId}/capacity`；PATCH仅接受capacity正整数及If-Match，沿用Session/CSRF。当前没有C生产协作适配器：页面明示未就绪，占额/剩余为“未取得”，接口拒绝所有容量写入（409 REGISTRATION_CAPACITY_NOT_READY）。本地测试适配器不会进入生产环境。
+`GET/PATCH /api/manager/events/{eventId}/capacity`；PATCH仅接受capacity正整数及If-Match，沿用Session/CSRF。PR40 的 C 生产适配器已合并，返回真实 EFFECTIVE/PROMOTED 占额，开放期扩容在同一事务按持久 wait_seq 转正并保存 PROMOTE 审计。缺失/多个适配器仍拒绝写入，不以未知人数冒充零。
 
 隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
 
-本轮仅B侧实现和本地验证；C候选契约待核对，真实C适配器及C正式评审仍待完成；PR26、PR31和PR32已同步，不宣称完整Story2.6已完成。
+PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与关闭组合已真实 HTTP/MySQL 验证；[联合收尾证据](docs/verification/B-story26-27-closeout/README.md)列出十条 AC、旧签认证据和后续边界。C 在 PR52 已确认2.6具备完成条件，本次单独同步为 done；2.7 保持 in-progress，明确缺 AC2 本人取消资格判断实现及证据，见[当前状态记录](docs/verification/story26-27-closeout-status.json)。文档增量待 C 核对，不宣称PR已合并。
 
 
-### Story 2.7：负责人手动关闭报名（本地准备）
+### Story 2.7：负责人手动关闭报名
 
 负责人选择本社团活动，先“核实／刷新关闭结果”，再确认关闭。首次要求已发布、社团启用及服务器锁后 now < deadline；关闭后保留活动、报名、候补和历史，禁止新增及自动转正，首版不提供重新开放。合法重复关闭只读返回已关闭，截止后仍成功；取消/未知状态不能绕过资格。
 
 GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
 
-隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。本次无新迁移、未修改日常库或C生产源码；已同步PR32后的main，独立提交C评审，不依赖2.6。2026-11-13为解决PR35冲突同步已合并PR34的main，保留主线容量入口，未带入2.8。A详情实现已合入，关闭后的学生展示联调及真实取消/递补仍待验证，完整Story2.7保持in-progress。
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。PR35 已合并且最终增量获 C 确认。最新主线已验证关闭后的公开列表/详情仍可见、真实首次报名拒绝、合法同轮重试只读、重复关闭和关闭后调额不递补。C 已接受现有证据，但2.7的 AC2 本人取消资格判断仍缺实现及证据，因此保持 in-progress。完整学生主动取消及递补由后续3.3/3.4承接，本PR不提前实现，也不据此掩盖2.7自身AC2缺口。
 ### Story 2.5：学生查看活动详情与权威状态
 
 学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。

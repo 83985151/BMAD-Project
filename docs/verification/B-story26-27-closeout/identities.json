@@ -1,0 +1,37 @@
+[
+  {
+    "label": "s267_1",
+    "userId": "4",
+    "role": "STUDENT"
+  },
+  {
+    "label": "s267_2",
+    "userId": "5",
+    "role": "STUDENT"
+  },
+  {
+    "label": "s267_3",
+    "userId": "6",
+    "role": "STUDENT"
+  },
+  {
+    "label": "s267_4",
+    "userId": "7",
+    "role": "STUDENT"
+  },
+  {
+    "label": "s267_5",
+    "userId": "8",
+    "role": "STUDENT"
+  },
+  {
+    "label": "admin",
+    "userId": "3",
+    "role": "ADMIN"
+  },
+  {
+    "label": "manager",
+    "userId": "2",
+    "role": "CLUB_MANAGER"
+  }
+]

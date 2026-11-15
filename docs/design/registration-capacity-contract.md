@@ -1,9 +1,17 @@
 ---
 title: C｜Story 2.6／3.4｜容量协作内部服务契约
-status: confirmed-contract-production-integration-pending
-updated: 2026-11-13
+status: production-integrated-story26-done-story34-pending
+updated: 2026-11-15
 ---
 # C容量协作内部服务契约
+
+## 当前实施状态（2026-11-15）
+
+PR37 契约已合并，PR40 的 RegistrationCapacityService、FIFO 及结构化 PROMOTE 审计已生产接入，并获 A/B 批准。新增字段已由 V9 承接，V8 用于活动取消；V1–V9 均不可回写，本批不新增迁移。主线 f71beee 的真实 Session/CSRF 容量与关闭贯通见[联合证据](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；2.7 仍缺 AC2 本人取消资格判断实现及证据并保持 in-progress。3.4及完整NFR不随2.6完成，状态增量待 C 核对。
+
+以下 PR34/37 的固定提交、提案编号冲突及当时未生产接入描述属于历史来源；不再表示当前仍缺适配器或 V9 未分配。学生取消来源为后续3.3/3.4预留，本轮未实测真实学生取消/递补，完整后续故事和 NFR 状态不变。
+
+## PR37 冻结契约与历史来源（保留原文）
 
 ## 基线、用途与确认来源
 
@@ -30,7 +38,7 @@ B侧端口为`int occupied(long eventId)`和`int promoteWaitlisted(long eventId,
 
 B当前仅在恰有一个适配器时认为就绪；缺失/多个时写入拒绝，未知占额不得默认零。不能注册只有统计、转正为空操作的适配器冒充整体就绪。
 
-## B在PR34协作回复已确认的约定（C生产接入未完成）
+## B在PR34协作回复已确认的约定（当时 C 生产接入未完成）
 
 同容量请求必须完成身份、归属、社团、生命周期、截止、If-Match、适配器就绪和真实占额校验后，才只读no-op：不更新容量、不递补、不写历史、不增版本。这里“只读”指无业务写入，仍允许必要行锁，并非readOnly事务。
 
@@ -56,4 +64,4 @@ B在上述回复第5项已给出接入基础c039223、正式合入依赖PR34先�
 
 技术切片独立验证不等于完整故事完成：2.6仍需真实生产接入及查询联调；3.1合法重报仍未完成；3.3还需真实本人取消、幂等和取消递补；3.4还需取消/容量竞争及活动取消原子失效等集成。不得绕过3.3依赖声称3.4完成。本文件不实现HTTP、页面、取消、重报、递补或迁移，不修改故事状态。B已提供上述分支隔离安排；具体实施排期和后续基线变化仍按实际协调记录核对。
 
-当前远程main的sprint-status.yaml记录：2.6为in-progress，3.1、3.3、3.4为backlog。A/B回复中的完整故事未完成边界予以保留，但不将其泛称in-progress用于覆盖尚未开工的故事；本PR不修改状态文件。
+PR37 当时远程main的sprint-status.yaml记录：2.6为in-progress，3.1、3.3、3.4为backlog。A/B回复中的完整故事未完成边界予以保留，但不将其泛称in-progress用于覆盖尚未开工的故事；本PR不修改状态文件。

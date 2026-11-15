@@ -1,0 +1,14 @@
+{
+  "id": 4,
+  "to": "PROMOTED",
+  "from": "WAITLISTED",
+  "time": "2026-11-14 14:49:45.481000",
+  "wait": 9,
+  "actor": "2",
+  "round": 3,
+  "action": "PROMOTE",
+  "reason": null,
+  "source": "CAPACITY_INCREASE",
+  "version": 8,
+  "executor": "SYSTEM"
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "pr": 34,
+    "head": "c03922328acc671e9cbd307d20e0649efca2f3f3",
+    "merged": true,
+    "merge": "4791e6ce19d0ebb70751589c09508bfebaba2c0e",
+    "mergedAt": "2026-11-12T16:38:00Z",
+    "reviews": [
+      {
+        "author": "sdrvtrh",
+        "state": "APPROVED",
+        "commit": "c03922328acc671e9cbd307d20e0649efca2f3f3",
+        "url": "https://github.com/83985151/BMAD-Project/pull/34#pullrequestreview-5877658073",
+        "body": "C｜PR #34 独立评审｜Story 2.6 容量调整 B 侧准备\n\n审查版本：\n- Head：c03922328acc671e9cbd307d20e0649efca2f3f3\n- Base：06c89434c58ef875a94649c9952c6b20123a517e\n\nC 本次独立验证：\n- 容量专项23项通过：真实MySQL12项、MVC10项、无适配器上下文MVC1项，失败、错误、跳过均为0。\n- 8组精确锁等待验证通过。\n- 受影响前端3个文件、55项测试通过。\n- 前端生产构建通过。\n- 环境恢复专项29项通过，本次测试MySQL/Java进程残留为0。\n- 未重复作者全部后端和前端回归。\n\n已核对无唯一C适配器时拒绝容量写入，未知占额不按0处理；实时角色和归属、社团状态、关闭及截止边界、容量下限、共同活动行锁和事务回滚符合本次准备约定。未发现阻止本准备切片合并的问题。\n\nC已核对RegistrationCapacitySupport候选接口，可作为后续生产对接基础。本次不包含C生产适配器；真实占额统计、候补递补、队列顺序、轮次和历史联动及原子回滚，仍须由C后续独立实现与验证。接入前容量写入继续保持拒绝状态，测试SQL适配器不代表生产递补已经完成。\n\n批准仅覆盖本PR的B侧准备交付。容量变化后的学生展示、真实取消/递补、真实Session/CSRF HTTP全链路及完整NFR尚未验收，完整Story2.6继续保持in-progress，不能标为done。\n\n本次独立报告、摘要及原始日志由C本地保存，后续统一归档。本意见不自动覆盖后续head变更；若提交变化，需要复核增量。"
+      }
+    ],
+    "comments": [
+      {
+        "author": "sdrvtrh",
+        "url": "https://github.com/83985151/BMAD-Project/pull/34#issuecomment-6828952175",
+        "body": "C｜容量生产接入准备核对\n\n此前Approve仍仅覆盖本PR的B侧准备切片，不代表生产容量协作或完整Story2.6完成。\n\nC已检查现有报名代码：\n- 真实occupied统计可复用JdbcRegistrationRepository，按EFFECTIVE＋PROMOTED计数。\n- 生产候补递补服务尚未实现，不能注册“统计可用但递补为空操作”的适配器。\n- 接入完成前继续保留无完整适配器拒绝写入的保护。\n\n建议先确认以下内部协作契约，再独立实施C技术切片：\n\n1. 端口与事务\n采用RegistrationCapacitySupport的occupied(eventId)和promoteWaitlisted(eventId, decisionTime)作为接入基础。两者加入B已开启的同数据源、非只读READ_COMMITTED事务，不另开事务、不异步提交。B先锁活动；请确认完整锁顺序及双方事务校验责任。\n\n2. 同容量请求\n建议在权限、状态、截止及快照校验通过后按no-op成功，不触发递补。该项仍需明确确认，不能仅以当前代码作为团队决定。\n\n3. 递补历史\nC按当前WAITLISTED的持久wait_seq顺序更新原记录为PROMOTED，保留原报名轮次，不新增REGISTER请求关联，当前状态与PROMOTE历史同事务提交。\n请共同确认系统动作的操作者表示、触发来源，以及当前版本和历史版本的对应约定。\n\n4. decisionTime\n建议由B取得必要锁后读取服务器时间。请确认C调用阶段是否可能等待额外锁，以及如何保证截止判断不使用等待前时间。\n\n5. 接入基线与并行安排\n请提供C实施使用的固定提交，并说明PR #33与容量分支的共同基线处理，以及2.7/2.8的并行修改安排。\n\n上述事项明确后，C计划独立实现“容量协作内部服务”技术切片，验证真实递补顺序、轮次与历史、容量和报名整体回滚、首次报名竞争及查询结果一致性。该切片不新增取消、重报或HTTP入口，也不把2.6、3.1、3.4直接标为完成。\n\n本轮仅完成代码与依赖梳理，未实现生产接入或执行新的验证。请B先反馈以上契约及接入安排；其中业务或审计语义需要A决定的部分，请明确交A确认。"
+      },
+      {
+        "author": "Ran0615",
+        "url": "https://github.com/83985151/BMAD-Project/pull/34#issuecomment-6829425215",
+        "body": "谢谢复核。我确认本次 Approve 仅覆盖 PR34 的 B 侧准备，完整 Story2.6 继续保持 in-progress。针对你提出的事项，我这边确认：\r\n1. 端口与事务：同意以 RegistrationCapacitySupport 两个方法为接入基础。B 的锁序是活动行→负责人用户→归属行→社团共享锁，之后进入 C 的报名记录。C 按稳定顺序锁记录，加入同数据源、同连接的非只读 READ_COMMITTED 事务，不另开事务、不异步提交，异常外抛并整体回滚。\r\n2. 同容量请求：我同意在权限、归属、社团、状态、截止、快照、唯一完整适配器及真实占额校验全部通过后，按只读 no-op 成功，不递补、不写历史、不增版本；不能绕过适配器未就绪保护。\r\n3. 递补历史：同意按持久 wait_seq 顺序将原 WAITLISTED 记录更新为 PROMOTED，保留轮次和原 REGISTER 关联，状态与历史同事务提交。版本递增及历史对应关系我建议一起固定；系统操作者、触发来源等审计语义请 A 确认后定稿，不把 V4 允许 NULL 当作已经确认。\r\n4. decisionTime：B 在取得自身必要锁后读取时间；如果 C 随后还需等锁，必须取得全部必要锁后重新读取服务器时间、重检资格。跨过截止时应让容量、报名和历史整体回滚，不能只停止递补却提交新容量。后续补真实等锁跨截止测试。\r\n5. 基线与并行安排：容量内部服务可以先固定基于 PR34 的 c039223 开发，正式合入依赖 PR34 先合并。PR33 后续也同步同一集成主线，再验证首次报名竞争。2.7 保持独立 PR35，2.8 保持本地准备，不混入本次容量切片。\r\n接入完成前继续保留写入拒绝，不安装空递补适配器。后续先完成容量内部服务及真实回滚、竞争和查询一致性验证，不直接把 2.6、3.1、3.4 标为完成。我会配合 B 侧集成调整。"
+      },
+      {
+        "author": "sdrvtrh",
+        "url": "https://github.com/83985151/BMAD-Project/pull/34#issuecomment-6829658764",
+        "body": "PR #34可按已批准的B侧准备范围处理合并，不等待C生产接入。可合并"
+      }
+    ]
+  },
+  {
+    "pr": 35,
+    "head": "0475ddbb0ee8f5aa51201758b2e4392b6008c34c",
+    "merged": true,
+    "merge": "a4c29ced43f5be1b077064c50b3b4e32afd583a8",
+    "mergedAt": "2026-11-13T04:40:25Z",
+    "reviews": [
+      {
+        "author": "sdrvtrh",
+        "state": "APPROVED",
+        "commit": "2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d",
+        "url": "https://github.com/83985151/BMAD-Project/pull/35#pullrequestreview-5877028787",
+        "body": "C｜PR #35 复核｜Story 2.7 关闭报名准备切片\r\n\r\n提交前重新核实 PR open、未合并，head 为 2cbfd6955ce90f9890ebffa35d6f7ae7ce7c5d6d，与独立被测版本一致。\r\n\r\nC独立复现关闭专项22项通过（真实隔离MySQL12、MVC10），10组精确锁等待通过，相关前端30项及构建通过。未发现阻止本准备切片合并的问题。C对本PR交付提交APPROVE。\r\n\r\n批准范围仅为本PR限定准备切片。真实取消/递补、学生公开展示、真实Session/CSRF HTTP全链路及完整NFR尚未验收；测试夹具不等于完整业务链路，完整Story2.7不能标为done。本评审不执行合并，也不自动覆盖后续head变更。\r\n\r\nC独立证据PR：https://github.com/83985151/BMAD-Project/pull/36\r\n固定提交证据入口：https://github.com/83985151/BMAD-Project/blob/2b38d0c09133abdab56a3d15bd9a193e80b2cb16/docs/verification/C-pr35-evidence.md\r\n入口包含报告、摘要、必要脱敏原始日志及Git blob哈希清单。本次发布未重复运行测试。"
+      }
+    ],
+    "comments": [
+      {
+        "author": "Ran0615",
+        "url": "https://github.com/83985151/BMAD-Project/pull/35#issuecomment-6830126729",
+        "body": "我已同步 PR34 合并后的 main，解决 PR35 的冲突，保留容量调整和关闭报名两边功能，相关回归均通过。麻烦你针对新增提交0475ddb 看一下冲突解决部分，不需要重跑之前的全量验证，确认后就可以合并啦。"
+      },
+      {
+        "author": "sdrvtrh",
+        "url": "https://github.com/83985151/BMAD-Project/pull/35#issuecomment-6844187950",
+        "body": "C已完成0475ddb增量复核，冲突解决正确，容量与关闭功能均保留，相关测试通过。未发现阻断问题，可以合并。"
+      }
+    ]
+  },
+  {
+    "pr": 37,
+    "head": "1ca7efff24edf721ae4e3bc6e2737930e7e37f9a",
+    "merged": true,
+    "merge": "b6cc2c699f1a3bb97a2f4d0be028bb4cb5767f5c",
+    "mergedAt": "2026-11-13T06:12:22Z",
+    "reviews": [
+      {
+        "author": "83985151",
+        "state": "CHANGES_REQUESTED",
+        "commit": "55049fbfe60b61648e15c7503f075dd8ffb968f3",
+        "url": "https://github.com/83985151/BMAD-Project/pull/37#pullrequestreview-5885946882",
+        "body": "A 的最终决定如下，按此执行，不再往返征求确认。\n\n一、审计语义与字段映射\n1. 执行主体：系统。自动转正历史的 action 固定为 PROMOTE，executor_type 固定为 SYSTEM。\n2. 真实触发者：operator_user_id 保存发起本次上游操作的已认证用户 ID。容量扩容触发时保存已认证社团负责人 user_id；学生取消触发时保存该学生 user_id。这两类触发均不得写 NULL。\n3. 触发来源：新增独立结构化字段 trigger_source。容量扩容触发填写 CAPACITY_INCREASE；学生取消触发填写 STUDENT_CANCEL。不得把来源塞进自由文本 reason。\n4. reason 仅保留为可选的人类可读说明，不承载执行主体、触发者或触发来源。没有已认证自然人触发的真正系统自主动作，operator_user_id 才允许为 NULL。\n5. V4 已执行迁移不得回写。由后续新增 V5 迁移补充 executor_type、trigger_source 及约束；本 PR 只需把以上语义和字段映射写入契约，不在本 PR 实施迁移或生产代码。\n\n二、版本与历史\nB 已明确接受该方案，文档应从“待确认提案”改为“已确认约定”：每次真实 WAITLISTED→PROMOTED，保留原 registration_id、round 和 REGISTER 请求关联，报名 version 加 1，并在同一事务追加且仅追加一条对应 PROMOTE 历史，记录 from_state、to_state、round_no、version_after。无实际转正时，不增加报名记录 version，也不写 PROMOTE 历史；但没有候补时，合法扩容仍可保存。同容量请求在完成全部资格、快照、适配器和占额校验后按 no-op 成功。事务回滚不得留下容量、报名状态、version 或历史的部分变化。\n\n三、文档同步\n1. PR34 已于 2026-11-12 合并，合并提交为 4791e6ce19d0ebb70751589c09508bfebaba2c0e。更新文档中的“PR34仍 open/未合并”“PR34未合并期间”等过期表述；保留 c03922328acc671e9cbd307d20e0649efca2f3f3 作为原评审源码快照，不要把它写成当前 main。\n2. 文档基线更新为本 PR 当前 main 基线 4791e6ce19d0ebb70751589c09508bfebaba2c0e。\n3. 保留生产 C 适配器、真实 MySQL 容量—递补联调尚未完成，以及完整 Story 2.6/3.4 仍为 in-progress 的边界；不得把本契约文档合并等同于生产接入完成。\n\n以上是 A 的明确决定。请按上述内容一次性修正文档并更新提交，再提交复核；无需再向 A 提问。"
+      }
+    ],
+    "comments": [
+      {
+        "author": "Ran0615",
+        "url": "https://github.com/83985151/BMAD-Project/pull/37#issuecomment-6843029549",
+        "body": "我核对了文档，与我在 PR34 的协作回复一致。B 侧确认如下：\r\n1. 我负责活动权限、归属、社团状态、生命周期、截止、容量及快照检查；C 负责真实占额、候补转正和报名历史。同数据源、同连接、同事务，异常整体回滚；额外等锁后重新读取服务器时间，跨截止时连同容量变化一起回滚。\r\n2. 我明确接受版本与历史提案：真实 WAITLISTED→PROMOTED 保留原记录、round 和 REGISTER 关联，version 加 1，追加一条对应 PROMOTE 历史，记录前后状态及新版本；无真实转正不增加报名版本或转正历史，事务回滚不留下本次变化。\r\n3. 请补清一句：上述“无转正不增版本和历史”针对报名记录；没有候补时，合法扩容仍可保存。同容量请求才是在全部校验通过后按 no-op 成功。\r\n4. 系统动作主体、真实触发者及扩容来源的审计语义继续请 A 确认，之后再固定字段映射，不提前用 NULL 或 reason 自由文本代替协议。\r\n5. PR34 现在已经合并，请更新当前状态说明；保留 c039223 作为原评审依据，生产接入前再同步当时最新主线并固定基线。\r\n缺少唯一完整生产适配器时继续拒绝容量写入。我会配合后续 B 侧接入调整；请据此更新文档，待 A 确认审计语义并复核后再合并。生产实现与真实 MySQL 验证另行完成，完整故事保持 in-progress。"
+      },
+      {
+        "author": "sdrvtrh",
+        "url": "https://github.com/83985151/BMAD-Project/pull/37#issuecomment-6844313067",
+        "body": "已按A/B意见更新契约，提交为1ca7eff。审计、版本历史及回滚约定已落实；迁移编号改为由B协调未占用的新版本。\n\n本次仅修改文档，请A/B复核，无问题即可合并。生产接入与真实MySQL验证后续实施。"
+      },
+      {
+        "author": "Ran0615",
+        "url": "https://github.com/83985151/BMAD-Project/pull/37#issuecomment-6844755282",
+        "body": "我已复核1ca7eff，B侧协作责任、锁与事务、时间重检、版本历史及no-op约定均与我的确认一致，审计字段也已按A的决定落实，本轮无新增修改意见。后续生产接入前再同步最新main并协调迁移编号；PR38中的V8目前仍是提案。本次只确认文档，不代表生产接入或真实MySQL验收完成，请A完成当前提交的正式复核后再合并。"
+      }
+    ]
+  },
+  {
+    "pr": 40,
+    "head": "b8c12403720a8651d5c3e35e6c1bfeeeb5b30dd0",
+    "merged": true,
+    "merge": "e48a5162d0a175e3655f44a8005e5351fc0bfab1",
+    "mergedAt": "2026-11-13T16:50:46Z",
+    "reviews": [
+      {
+        "author": "83985151",
+        "state": "APPROVED",
+        "commit": "b8c12403720a8651d5c3e35e6c1bfeeeb5b30dd0",
+        "url": "https://github.com/83985151/BMAD-Project/pull/40#pullrequestreview-5893034496",
+        "body": "已按 PR37 已确认契约及本次提交 b8c1240 完成评审。结论：**Approve，本PR容量技术切片可以合并。**\n\n核对结论：\n- 容量适配器加入 B 的非只读 READ_COMMITTED 外层事务；锁序为活动、负责人/社团、候补记录，候补锁后重新读取活动状态和服务器时间。\n- 占额只统计 EFFECTIVE/PROMOTED；候补按持久 wait_seq FIFO 转正，保留 registration_id、round 和原 REGISTER 关联，version 递增，并在同一事务写入 PROMOTE 审计，记录 SYSTEM、CAPACITY_INCREASE 及真实负责人。\n- 容量、报名状态、版本和历史写入失败，以及候补锁等待期间跨越截止时间，均由外层事务整体回滚。\n- V9 仅追加审计字段及约束，未回写 V1–V8。随附隔离 MySQL 专项为 4/4 通过；5 项纯逻辑测试由提交说明报告通过。\n\n验收边界同时明确：本PR不包含活动取消失效适配器；PR33 首次报名竞争、真实 HTTP/Session/CSRF 联调、真实 Boot 启动迁移顺序及残留拒绝分支尚未由本次提交的证据完成验证。当前提交也没有对应的 GitHub Actions 运行结果。因此，本次批准仅针对容量协作技术切片，不代表 Story 2.6、3.1 或 3.4 完成；后续功能须按各自 PR 单独验收。"
+      },
+      {
+        "author": "Ran0615",
+        "state": "APPROVED",
+        "commit": "b8c12403720a8651d5c3e35e6c1bfeeeb5b30dd0",
+        "url": "https://github.com/83985151/BMAD-Project/pull/40#pullrequestreview-5893091836",
+        "body": ""
+      }
+    ],
+    "comments": [
+      {
+        "author": "Ran0615",
+        "url": "https://github.com/83985151/BMAD-Project/pull/40#issuecomment-6855776486",
+        "body": "我已核对 b8c1240，B 侧容量端口、事务协作及 V9 迁移范围未发现阻断问题，独立专项及补充 HTTP／Boot 验证均通过。请 A 继续完成正式实现与审计评审。活动取消失效适配器仍未包含，完整故事状态不变。"
+      }
+    ]
+  }
+]

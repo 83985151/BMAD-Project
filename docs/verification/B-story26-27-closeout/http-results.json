@@ -1,0 +1,353 @@
+[
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 2,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": false,
+        "publicCancellationReason": null
+      },
+      "registrationCapacityReady": true,
+      "occupied": 2,
+      "remaining": 0,
+      "adjustable": true
+    },
+    "label": "capacity-before",
+    "status": 200
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": false,
+        "publicCancellationReason": null
+      },
+      "registrationCapacityReady": true,
+      "occupied": 3,
+      "remaining": 0,
+      "adjustable": true
+    },
+    "label": "open-expansion",
+    "status": 200
+  },
+  {
+    "body": {
+      "eventId": "1",
+      "title": "容量与关闭主线贯通",
+      "content": "Public content",
+      "clubName": "容量关闭验收",
+      "startsAt": "2090-01-03T00:00:00.000Z",
+      "location": "Room",
+      "deadline": "2090-01-02T00:00:00.000Z",
+      "eventStatus": "PUBLISHED",
+      "capacity": 3,
+      "occupiedCount": 3,
+      "remainingCapacity": 0,
+      "registrationStatus": "FULL",
+      "evaluatedAt": "2026-11-14T14:49:48.211Z"
+    },
+    "label": "expanded-public-detail",
+    "status": 200
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": false,
+        "publicCancellationReason": null
+      },
+      "registrationCapacityReady": true,
+      "occupied": 3,
+      "remaining": 0,
+      "adjustable": true
+    },
+    "label": "same-capacity-noop",
+    "status": 200
+  },
+  {
+    "body": {
+      "message": "容量不能小于最新真实占额（含已转正者）：3",
+      "code": "INVALID_CAPACITY_INPUT",
+      "fieldErrors": {
+        "capacity": "容量不能小于最新真实占额（含已转正者）：3"
+      }
+    },
+    "label": "below-occupied-refused",
+    "status": 400
+  },
+  {
+    "body": {
+      "message": "仅允许提交capacity，不允许修改核心字段、身份、归属或状态",
+      "code": "INVALID_CAPACITY_INPUT",
+      "fieldErrors": {
+        "request": "仅允许提交capacity，不允许修改核心字段、身份、归属或状态"
+      }
+    },
+    "label": "core-field-smuggling-refused",
+    "status": 400
+  },
+  {
+    "body": {
+      "code": "EVENT_CAPACITY_CONFLICT",
+      "message": "活动快照已变更或缺失，请核实后重新确认。"
+    },
+    "label": "capacity-stale-token",
+    "status": 409
+  },
+  {
+    "body": {
+      "code": "ACCESS_DENIED"
+    },
+    "label": "student-capacity-write",
+    "status": 403
+  },
+  {
+    "body": {
+      "code": "ACCESS_DENIED"
+    },
+    "label": "capacity-missing-csrf",
+    "status": 403
+  },
+  {
+    "body": {
+      "code": "ACCESS_DENIED"
+    },
+    "label": "closure-student-write",
+    "status": 403
+  },
+  {
+    "body": {
+      "code": "ACCESS_DENIED"
+    },
+    "label": "closure-missing-csrf",
+    "status": 403
+  },
+  {
+    "body": {
+      "message": "关闭报名仅接受空对象，不允许指定身份、状态或其他字段",
+      "code": "INVALID_EVENT_INPUT",
+      "fieldErrors": {
+        "request": "关闭报名仅接受空对象，不允许指定身份、状态或其他字段"
+      }
+    },
+    "label": "closure-forged-reopen-field",
+    "status": 400
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": true,
+        "publicCancellationReason": null
+      },
+      "eligible": false,
+      "code": "REGISTRATION_CLOSED",
+      "message": "报名已关闭，已有记录保留，首版不提供重新开放。"
+    },
+    "label": "close-success",
+    "status": 200
+  },
+  {
+    "body": {
+      "eventId": "1",
+      "title": "容量与关闭主线贯通",
+      "content": "Public content",
+      "clubName": "容量关闭验收",
+      "startsAt": "2090-01-03T00:00:00.000Z",
+      "location": "Room",
+      "deadline": "2090-01-02T00:00:00.000Z",
+      "eventStatus": "PUBLISHED",
+      "capacity": 3,
+      "occupiedCount": 3,
+      "remainingCapacity": 0,
+      "registrationStatus": "MANUALLY_CLOSED",
+      "evaluatedAt": "2026-11-14T14:50:00.920Z"
+    },
+    "label": "closed-public-detail",
+    "status": 200
+  },
+  {
+    "body": {
+      "items": [
+        {
+          "eventId": "1",
+          "title": "容量与关闭主线贯通",
+          "clubName": "容量关闭验收",
+          "startsAt": "2090-01-03T00:00:00.000Z",
+          "location": "Room",
+          "deadline": "2090-01-02T00:00:00.000Z",
+          "eventStatus": "PUBLISHED",
+          "registrationStatus": "MANUALLY_CLOSED"
+        },
+        {
+          "eventId": "2",
+          "title": "公开对照活动",
+          "clubName": "容量关闭验收",
+          "startsAt": "2090-01-03T00:00:00.000Z",
+          "location": "Room",
+          "deadline": "2090-01-02T00:00:00.000Z",
+          "eventStatus": "PUBLISHED",
+          "registrationStatus": "OPEN"
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "totalElements": 2,
+      "totalPages": 1,
+      "evaluatedAt": "2026-11-14T14:50:01.904Z"
+    },
+    "label": "closed-public-search",
+    "status": 200
+  },
+  {
+    "body": {
+      "code": "REGISTRATION_CLOSED",
+      "data": null,
+      "message": "报名未新增，请核实当前结果"
+    },
+    "label": "closed-first-refusal",
+    "status": 409
+  },
+  {
+    "body": {
+      "code": "REGISTRATION_EXISTS",
+      "data": {
+        "registrationId": "3",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "WAITLISTED",
+        "registeredAt": "2030-01-01T00:00:00.000Z",
+        "waitlistPosition": 1,
+        "publicCancellationReason": null
+      }
+    },
+    "label": "closed-legal-current-round-retry",
+    "status": 200
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": true,
+        "publicCancellationReason": null
+      },
+      "eligible": false,
+      "code": "REGISTRATION_CLOSED",
+      "message": "报名已关闭，已有记录保留，首版不提供重新开放。"
+    },
+    "label": "closed-repeat-with-original-token",
+    "status": 200
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 5,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": true,
+        "publicCancellationReason": null
+      },
+      "registrationCapacityReady": true,
+      "occupied": 3,
+      "remaining": 2,
+      "adjustable": true
+    },
+    "label": "closed-expansion",
+    "status": 200
+  },
+  {
+    "body": {
+      "eventId": "1",
+      "title": "容量与关闭主线贯通",
+      "content": "Public content",
+      "clubName": "容量关闭验收",
+      "startsAt": "2090-01-03T00:00:00.000Z",
+      "location": "Room",
+      "deadline": "2090-01-02T00:00:00.000Z",
+      "eventStatus": "PUBLISHED",
+      "capacity": 5,
+      "occupiedCount": 3,
+      "remainingCapacity": 2,
+      "registrationStatus": "MANUALLY_CLOSED",
+      "evaluatedAt": "2026-11-14T14:50:06.848Z"
+    },
+    "label": "closed-expanded-public-detail",
+    "status": 200
+  },
+  {
+    "body": {
+      "event": {
+        "eventId": "1",
+        "clubId": "1",
+        "title": "容量与关闭主线贯通",
+        "content": "Public content",
+        "location": "Room",
+        "startsAt": "2090-01-03T00:00:00Z",
+        "deadline": "2090-01-02T00:00:00Z",
+        "capacity": 3,
+        "createdAt": "2026-11-14T14:49:43.081Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": true,
+        "publicCancellationReason": null
+      },
+      "registrationCapacityReady": true,
+      "occupied": 3,
+      "remaining": 0,
+      "adjustable": true
+    },
+    "label": "closed-valid-shrink-to-occupied",
+    "status": 200
+  }
+]
