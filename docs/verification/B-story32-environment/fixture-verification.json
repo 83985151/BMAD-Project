@@ -1,0 +1,21 @@
+{
+  "credentialMatches": 16,
+  "fullCapacity": 2,
+  "migrations": 9,
+  "expectedNewPosition": 3,
+  "scope": "B侧隔离准备核验，不是C功能验收或Q14",
+  "highWater": 10,
+  "accounts": 12,
+  "jarSHA256": "2b7c372537ffd905179a80e46b9efd3df3f144193ed10009ec7bfee1a0a394da",
+  "q14": "NOT_RUN",
+  "checkedAt": "2026-11-15T16:47:04.7457777+08:00",
+  "openCapacity": 3,
+  "sourceSHA": "25a34da041bf7386f58dece5ec2ff2b835c829bf",
+  "occupied": 2,
+  "priorAccountLoginHistory": "NOT_OBSERVED",
+  "thisToolPerformedHttpLogin": false,
+  "waitSeq": [
+    3,
+    8
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "name": "real-boot-health",
+      "passed": true
+    },
+    {
+      "name": "Start-refused",
+      "passed": true
+    },
+    {
+      "name": "duplicate-start-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "Reset-refused",
+      "passed": true
+    },
+    {
+      "name": "live-reset-refusal-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "verification-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "Verify-refused",
+      "passed": true
+    },
+    {
+      "name": "invalid-fixture-rejection-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "pre-reset-evidence-preserved",
+      "passed": true
+    },
+    {
+      "name": "Reset-refused",
+      "passed": true
+    },
+    {
+      "name": "repeat-prepare-refuses-overwrite",
+      "passed": true
+    },
+    {
+      "name": "process-environment-restored",
+      "passed": true
+    },
+    {
+      "name": "independent-process-residue-zero",
+      "passed": true
+    }
+  ],
+  "completed": true,
+  "scope": "B环境工具自检，非ID-D1功能测试或真实学生计时",
+  "at": "2026-11-15T16:47:07.1251732+08:00",
+  "q14": "NOT_RUN"
+}

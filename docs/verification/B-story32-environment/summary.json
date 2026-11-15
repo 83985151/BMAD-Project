@@ -1,0 +1,40 @@
+{
+  "scope": "B侧Story3.2隔离环境准备；不是ID-D1功能验收、Q14测量或故事完成",
+  "sourceSHA": "25a34da041bf7386f58dece5ec2ff2b835c829bf",
+  "jarSHA256": "2b7c372537ffd905179a80e46b9efd3df3f144193ed10009ec7bfee1a0a394da",
+  "localEnvironment": "q14-ready-03",
+  "preparation": "READY_STOPPED",
+  "mysql": "8.4.13",
+  "java": "17.0.18",
+  "maven": "3.9.2",
+  "migrations": 9,
+  "timedAccountsCreated": 12,
+  "seedAccounts": 4,
+  "independentRandomPasswords": true,
+  "dpapiLocalOnly": true,
+  "toolPerformedHttpLogin": false,
+  "priorLoginHistory": "NOT_OBSERVED",
+  "testChecks": 13,
+  "open": {
+    "capacity": 3,
+    "waitlisted": 0,
+    "occupied": 0
+  },
+  "full": {
+    "waitSeq": [
+      3,
+      8
+    ],
+    "capacity": 2,
+    "waitlisted": 2,
+    "occupied": 2,
+    "highWater": 10
+  },
+  "ownedProcessResidue": 0,
+  "finalCIntegration": false,
+  "idD1FunctionalTests": "NOT_RUN_BY_B",
+  "q14": "NOT_RUN",
+  "reproducibleCommand": "scripts/Test-Story32Environment.ps1 -Name <prepared-isolated-name>",
+  "retainedPrivateFailure": "First q14-ready-01 Boot startup failed with inherited long TEMP; fixed to short local TEMP and retained original logs. Final q14-ready-03 Prepare succeeded.",
+  "recordedAt": "2026-11-15T16:48:49.7743933+08:00"
+}

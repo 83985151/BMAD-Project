@@ -1,0 +1,582 @@
+{
+  "sourceSHA": "25a34da041bf7386f58dece5ec2ff2b835c829bf",
+  "archiveSHA256": "2cd9cfa30999da783097713160b8b434e762bfbcd0ef47b2327fc7447bd9263d",
+  "files": [
+    {
+      "sha256": "9969880ec1f8853925d69b134bf702324349a913424d805e81eedd35e69bdd4e",
+      "path": "backend/.env.example"
+    },
+    {
+      "sha256": "53ea2387c1832f16fd236a89dd5d2c12a37e3b7da3bb29c14b1c37ccf906ae5c",
+      "path": "backend/pom.xml"
+    },
+    {
+      "sha256": "4cb6d845c34e6b4bbe900f3ba28b00cef612c427704d3fd3050547573443c997",
+      "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java"
+    },
+    {
+      "sha256": "8ef9f70ed0865f9c0859bd43b5f68ce788017c8dcd7091e88b01833fba7b3a80",
+      "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java"
+    },
+    {
+      "sha256": "f7d5a89c48c5ee85283efefbc3f0c80e738df1fc3dd3c8f0b4615c1ca63a97a3",
+      "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java"
+    },
+    {
+      "sha256": "a78d802571b84be3940277256267cbfcd5d9bac4d4c5a36f3369e4abf36cc390",
+      "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java"
+    },
+    {
+      "sha256": "79e04973257cd3a1b25277b3b4327171693d7ab02bc99cbac41f666b25acb20a",
+      "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java"
+    },
+    {
+      "sha256": "47f15c49b84d1d22ab438397919fecf996f7c3e8c0ae71706f6f1d24d8c79583",
+      "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java"
+    },
+    {
+      "sha256": "a392c0267eef3c86727d8bc66ee885cabe454e22aaf3e914dbb4adc343c18255",
+      "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java"
+    },
+    {
+      "sha256": "8219bab519d65885b58491f118457e33156f553b7dfa9c5cd7c9f710770c6ec1",
+      "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java"
+    },
+    {
+      "sha256": "3b4cef756ce5c0d0196551f6cd358079fb65ccf529350536a7cbcf1e3b6baa9f",
+      "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java"
+    },
+    {
+      "sha256": "6c82eb2b49ea309c80c3b6b0f5c5bb350859a695c426829763297bf9a7afe06b",
+      "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java"
+    },
+    {
+      "sha256": "0746ab206e6d7bde490fa810d2aeed6b43e40b6965500edbf58475746b098c27",
+      "path": "backend/src/main/java/cn/edu/club/club/ClubService.java"
+    },
+    {
+      "sha256": "0da0495e4b8633626822b4a51f32083340165373c6d8c4e3b396fbf1e2488212",
+      "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java"
+    },
+    {
+      "sha256": "8bfa0f392e7ec4ebb3358785ab09b92d6bb2e8e058445fdddd6f50e8711904ba",
+      "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java"
+    },
+    {
+      "sha256": "1a4adf2c70e83d91c8398ceae3f783be8b9e28f2d59f0f00da38b2958c5b75cc",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationController.java"
+    },
+    {
+      "sha256": "99bd3b7add97a9c2f440464c7598802be4540826cee62ffd99180062085c8166",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationFailure.java"
+    },
+    {
+      "sha256": "932e93dc7c102b69a0e33e6b57d5d56173aa7b077f836ec7ae9fba18677b92dc",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRegistrationPort.java"
+    },
+    {
+      "sha256": "552d9ac1d8d68c0f80c195fd71ea8ba4d9e1efd261418bdb79dcc0f5226fe695",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java"
+    },
+    {
+      "sha256": "76be3b2a893f87c858364d88bc3d59de741bc08e991b9f8b60a1acf24656df02",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationService.java"
+    },
+    {
+      "sha256": "4d00fbc6fef117ce2d0a786461b88dbbfe0012606e37facaeed29be46dbaa1b5",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityController.java"
+    },
+    {
+      "sha256": "8be7614b0d6a61714ea8b98e37966b4f2b1ddc887a8b6cd00397f4aac91bf7c2",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityExceptionHandler.java"
+    },
+    {
+      "sha256": "9f6da1394567b8bd8365bd16a7ceb128fcb4c6daffe4864b4c5d296c8006986d",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityInput.java"
+    },
+    {
+      "sha256": "3023851c59c307664a2f3983b4f9f5c64edd8abcfbe24868f5a2386ad85a45ce",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityService.java"
+    },
+    {
+      "sha256": "6ee2c5cb3c60301f30155a4d854256c4d38c11178a258236fc948b17ffaf4d2c",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java"
+    },
+    {
+      "sha256": "41f6004295dac57ac6a6ebf4310ee699a7cce4484a4f83d46eb876b59d25636f",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java"
+    },
+    {
+      "sha256": "8cba917467533344e7d67af4af6477582271f2f82126b81477ff326cba5b1491",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java"
+    },
+    {
+      "sha256": "2db103114f3781410dab18cd5ab2d47b3c14057e57267c1aa4632522c8c72dfb",
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java"
+    },
+    {
+      "sha256": "4b97282ed4da521453a0db2fa9f9a88016a4162b95aa92f1eb47f1b17af9be5c",
+      "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java"
+    },
+    {
+      "sha256": "724678f39431c1dcfb62a5cecccdb49957fcc0719adb83096f9e475fe8d58bcf",
+      "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java"
+    },
+    {
+      "sha256": "7c10c64669d4633e96d54f0ffd827b6c514a2f143e0f0979fe82f155cc69aeba",
+      "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java"
+    },
+    {
+      "sha256": "8c0aa4168c3fccccbd4686568329ed664e366570e98e2d4c4bbda98a284d9639",
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java"
+    },
+    {
+      "sha256": "045f8166c6a94a7dd2d487c660093f1bbd94ed953fdb3d382fa8a8ee29e3d3cf",
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureController.java"
+    },
+    {
+      "sha256": "0d580885d4762a1d0b451a442aaa5b2c11b68036598692fda745cf1400ab1891",
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureService.java"
+    },
+    {
+      "sha256": "4225b5c70e3965c09f66031683a7a861a59057282621f1e9320ade6b3c047e1f",
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java"
+    },
+    {
+      "sha256": "59f4f290ca0db504e60dfa4b01dee97c08a38e3b1c74f1cd4391ea58aec6406d",
+      "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java"
+    },
+    {
+      "sha256": "cfe6f97befbedd7193ab2189d64ca95125de9872de11270e7bf71390fdbfc179",
+      "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java"
+    },
+    {
+      "sha256": "76f4c79e19551e7b939c87b2129ae7e0573e0f9dc8ac9e6215e957d655894526",
+      "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java"
+    },
+    {
+      "sha256": "c130818b50a5a80c0c245fb38e93868f7521af8b098750e9488bab5555675eb7",
+      "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java"
+    },
+    {
+      "sha256": "890789332d5a68bfe3e90294c93ed63138d16946af40b5a103a40215c2625f42",
+      "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java"
+    },
+    {
+      "sha256": "4258ae83040c7200b1904ff9c07262aa694da7c6bfa7de783c15b09cc98490ff",
+      "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java"
+    },
+    {
+      "sha256": "a90395c6d92c0f01249956b6d4004e2b8f7fd74c3de0e84bc2e09406c06d2523",
+      "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java"
+    },
+    {
+      "sha256": "e6349d211e1d615b5861e1f42cbb3720e9eb07b8a68b5c526f379c8a36117e02",
+      "path": "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java"
+    },
+    {
+      "sha256": "a5b7e7402c2e0d5d1032d2e6fea4c0ba941bfe9bb852f6c9a1da9f501555edd9",
+      "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java"
+    },
+    {
+      "sha256": "5896844daa966f27e4ece3bba5e0fa03b447dbf950297bd1d7c191e410a6fdf2",
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java"
+    },
+    {
+      "sha256": "002331e925e69a9eb9ecbc556bf721375ef73e6936a6ce20db1b02186a6d2032",
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryExceptionHandler.java"
+    },
+    {
+      "sha256": "70350f0f03925399741086b4f8fa89e1f1865631b768f0062e88be213e8445c1",
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryFailure.java"
+    },
+    {
+      "sha256": "b87d76a89fc9a290eaa03a83ecd163a13e8451b8da52cd09379a1a55e1796796",
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java"
+    },
+    {
+      "sha256": "381a89ad49408e61a91b04a5cdb242bb4e4a028324d33e488ce0142a5c7f9702",
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java"
+    },
+    {
+      "sha256": "0218e768cdb9e2dcd1098192faa1608e3b01da267dfe14787faf5967bd170f0b",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/EventRegistrationInvalidationService.java"
+    },
+    {
+      "sha256": "568f7b833366bf8ac369f311c6799b6b0d6d8a74f05fa394b85709d6e72b4085",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationCapacityService.java"
+    },
+    {
+      "sha256": "a8f46cbac6b409cecac8d9942363a55d17d8ba7ef93f7975a3c789ac44f62797",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationHttpService.java"
+    },
+    {
+      "sha256": "af850efac89b8e910423e196068300c26e898c73bc474e8bea91a9b17972cca0",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationView.java"
+    },
+    {
+      "sha256": "cd09c07779f1c36855bedded339111087921b5a9a73f62712fd4a87b42b5b60a",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java"
+    },
+    {
+      "sha256": "10101fd8daea71730243cb6dbe39bad8657279d9ea8fe2c4ced8667bab23d25a",
+      "path": "backend/src/main/java/cn/edu/club/registration/application/StudentCancellationEligibilityService.java"
+    },
+    {
+      "sha256": "84eb4b4c2f408b0c338acfa58dec6f3250f674ca55926fcb86c0e36ffabfa5b7",
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/CapacityPromotionPlan.java"
+    },
+    {
+      "sha256": "e3a92299ce810df7b11b7808215fd9bfb05ca4d340820e282844d2752c44546e",
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/EventInvalidationPlan.java"
+    },
+    {
+      "sha256": "5ad2c29716eae2233b1da0e713ec47bb204ae68987a0b8a859d1024c6f532957",
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java"
+    },
+    {
+      "sha256": "4cd6f21b8ac51fa02b8e9a1e180af6b0565526263b564da302022cdb1f4042b6",
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java"
+    },
+    {
+      "sha256": "2cbdfa56a6293637ef410fb5457abd38525e321eb489ec5f6edf4664dabe48b3",
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java"
+    },
+    {
+      "sha256": "a4aa730f1ce26a8e94b74454e26f49621721571659c602a6ace793a03adc13f5",
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationController.java"
+    },
+    {
+      "sha256": "8e812f1e71da5e7f2b8f709fdad36e33546ecdc8f47e3f380f39552099be3b2b",
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationExceptionHandler.java"
+    },
+    {
+      "sha256": "47eb32a819a1e5ff0580c9af0bd14ffbe16055a4e0e78349ff6fd21176f16eaa",
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationInput.java"
+    },
+    {
+      "sha256": "19f36cbd341ebba0c47facfe707b382a81cf6d1c2c12aed794b054431041c11b",
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java"
+    },
+    {
+      "sha256": "7451b519eca446c47acd4bea483faee5e26ea61c39b71a63364c28ed23e394c2",
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityPromotionRepository.java"
+    },
+    {
+      "sha256": "b3d83cce095a7e8a016493fef11f81e53047da891c1681f2575e464c0a7715da",
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityWaitlistReader.java"
+    },
+    {
+      "sha256": "bac5565b043402c7e590d4a06ff70a9424d26f3d60884bfb13292eb0543bd6b4",
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/EventInvalidationReader.java"
+    },
+    {
+      "sha256": "27e3cf5729333712a1b37133bc5e5df8c2237b0f623b99f32b1ffff9d0c36c2f",
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java"
+    },
+    {
+      "sha256": "2b6b5687c98be199c0b074e24bee8551c2be7693a18d3af0dcaa92e40428f730",
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/RegistrationViewRepository.java"
+    },
+    {
+      "sha256": "54396db6b8161dbb73338dbfb80bd1da263d6eac732b0d5961799ded34d1c739",
+      "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java"
+    },
+    {
+      "sha256": "32b20380c2a12924fa3ad4517bd1ac1269453fdcd065bcabe27823610316ee8b",
+      "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java"
+    },
+    {
+      "sha256": "0560148350ef9500875a71cfdf680ee00ee7e50390e335240b8597229c1c1435",
+      "path": "backend/src/main/java/cn/edu/club/security/AuthController.java"
+    },
+    {
+      "sha256": "c1eef1ddcdde80d1e76511a61ab63a4397be7abdb22da67f0808f63431936dbd",
+      "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java"
+    },
+    {
+      "sha256": "04ece05aef11e52c273af9440472fe1e360327d29dcd480a48a95788dee39335",
+      "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java"
+    },
+    {
+      "sha256": "fe554026b3b91e6945eb5d197d8c9a6a68dea4470c0ae1db3d4ddb418cbc0054",
+      "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java"
+    },
+    {
+      "sha256": "ce2d2914e5496667f6d98ee622caad5e3cfaec2245739b55b6e9c2cd05711201",
+      "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java"
+    },
+    {
+      "sha256": "1b1dcc1d480c7b11c69f248459c2244cd8f64d3033e5fcda5e411b2d598cdeac",
+      "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java"
+    },
+    {
+      "sha256": "7f85ff257fd9cafb468b3f560884a1ce627b057cffb3e44f2109fe587aa86913",
+      "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java"
+    },
+    {
+      "sha256": "f1922d57989e8861a261dfb4d5d6a30abc4d3928edf5ba96d04870e0f1f30655",
+      "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java"
+    },
+    {
+      "sha256": "58f80d44068b3fe4d83d53f3fb7e6836dfd5880bda96042be6e1c0072d9c6948",
+      "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java"
+    },
+    {
+      "sha256": "f63de581d752cf0ff5100d4edf47346ccf32edbbd6780499db7d1633db33a1b9",
+      "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java"
+    },
+    {
+      "sha256": "17adeb2acf8e2261c6d712238eda35591306f269c5c31e534c565f60bd186902",
+      "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java"
+    },
+    {
+      "sha256": "8522e87c635f7074070d7130e3708c178a28f04870c9005631f8d80b38434ed5",
+      "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java"
+    },
+    {
+      "sha256": "292c97c3a7357ab20b3a28075332e79c98c1bebfa8924e4017b376cdb53dc0d7",
+      "path": "backend/src/main/java/cn/edu/club/security/UserRole.java"
+    },
+    {
+      "sha256": "0acce7a96ea730c8f5dc27b1a8b5fcfb5499973ce406829d6c4f082418e4fd3c",
+      "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java"
+    },
+    {
+      "sha256": "8e9688c9738d5b042805a3d5095e1e14e1beae860ae60cb0be0b4412a7e0a72a",
+      "path": "backend/src/main/java/cn/edu/club/system/SystemController.java"
+    },
+    {
+      "sha256": "f18af2be0be0ae9c28fc85f22b94f545cfda92287d3adbf09361cf181f0b737f",
+      "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java"
+    },
+    {
+      "sha256": "d7dca590a29f26eaed897e202242f5d4adf38a0d56ddeae308fc3ec4d04b26c0",
+      "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java"
+    },
+    {
+      "sha256": "da0d5aba8209801d1a68bbd70300306a941f434f62a288748ef0c4e16f4f935e",
+      "path": "backend/src/main/resources/application.yml"
+    },
+    {
+      "sha256": "143e09781912572c9f24ffd82b1e28b1f20c5a5105928b7e5c9815a6d7212e65",
+      "path": "backend/src/main/resources/db/migration/V1__baseline.sql"
+    },
+    {
+      "sha256": "a9f2731d87761bcefa502a3aed42292779ecc481ae848c414ca81b52181c7cad",
+      "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql"
+    },
+    {
+      "sha256": "567d804b13d1dc3d18e724c2f4c3898b1e6b564e127bf340c982d24470dd1d6e",
+      "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql"
+    },
+    {
+      "sha256": "37c2b3905a36d2fa2413bd4c40ec11eadebcadf9bbcef79483c6a346e22d4890",
+      "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql"
+    },
+    {
+      "sha256": "7f16905bd34d1e8b8025ec7dfc1b8962ee2ed2b1e636b3d79b576af0061e459d",
+      "path": "backend/src/main/resources/db/migration/V5__club_management.sql"
+    },
+    {
+      "sha256": "b6472bda648c1d0c2b940783ac5c8e87a5d89fe1b5a02d83d3c346f98eccee4a",
+      "path": "backend/src/main/resources/db/migration/V6__event_creation.sql"
+    },
+    {
+      "sha256": "1244be35646356221b6559675fe12f7b195eaed3971293db61a1ef2082d3fbb3",
+      "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql"
+    },
+    {
+      "sha256": "8b16accdf06afb1a91a0daca2ccf18c9c59655a090720f32c77412390731b013",
+      "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql"
+    },
+    {
+      "sha256": "094bff28f3a7fcd3655b29691c55f218563d4095f9d7c240f6a1b23787689c88",
+      "path": "backend/src/main/resources/db/migration/V9__registration_promotion_audit.sql"
+    },
+    {
+      "sha256": "fcd15039591bf85719d9a9fe44b962d7fd285673c4421bacd763fbe2583be33d",
+      "path": "backend/src/test/java/cn/edu/club/account/AccountAdministrationServiceTest.java"
+    },
+    {
+      "sha256": "d069677d65f18622b0716753283fa5b855be3bf62145008cdae9ac5acb280655",
+      "path": "backend/src/test/java/cn/edu/club/account/AccountDatabaseMySqlTest.java"
+    },
+    {
+      "sha256": "43ebb9cac6bfdc55572505fb45023ec787f4d94036c1b114105eb48294808d72",
+      "path": "backend/src/test/java/cn/edu/club/club/ClubAdminMvcTest.java"
+    },
+    {
+      "sha256": "7f1f2844e3d2953aa516ec50d2c1bf2ece932ba55e6492c3eaea366b4a884672",
+      "path": "backend/src/test/java/cn/edu/club/club/ClubManagementMySqlTest.java"
+    },
+    {
+      "sha256": "0f76f13c6c86b83ffba2d0362831c06a8e8071a0fc901b3f1d8f106155f21fe9",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCancellationCapacityRaceMySqlTest.java"
+    },
+    {
+      "sha256": "735e515e42f33093d2150c84ee2b3171a7b6aa1ac962095b8a6277fa166414c0",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCancellationCloseoutMySqlTest.java"
+    },
+    {
+      "sha256": "5dea2486dd978c3ed82d8be1c46fe60b65b48ba02e7342f88bbe92f2b28286e7",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCancellationMvcTest.java"
+    },
+    {
+      "sha256": "ec6b6a226941a48a08562641894a7f50bba70764deec9b40a8d33d164f254aa7",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCancellationMySqlTest.java"
+    },
+    {
+      "sha256": "219a56d40472cc0141e901265f8039260bdf601fac1e8f4a8e91eefd1233e2ec",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCancellationProductionMySqlTest.java"
+    },
+    {
+      "sha256": "49206e94789471a8f84c50b5b9af395af9093999a021db9b9e190452d9bf6bdf",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCapacityMvcTest.java"
+    },
+    {
+      "sha256": "0faa7a7fa4146891dc92f9f748f766953892fc6a6329d6c3e1950c688b5b4262",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCapacityMySqlTest.java"
+    },
+    {
+      "sha256": "7c13adf3de8c62cfc2e2ce9fd7056111b513afa95e55d44fb78d3875ec330404",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCapacityNotReadyMvcTest.java"
+    },
+    {
+      "sha256": "6a0cf3c85d628bc8e7ed97015699931658495675df12d28b98a31f5cac010955",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCreationInputTest.java"
+    },
+    {
+      "sha256": "2512837204705b66d15de4e60479a75c8ea7ac05441d382ea922e34871568088",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCreationMvcTest.java"
+    },
+    {
+      "sha256": "7f9561f106a22703e619821e55fb90e3c0c105de75bff116dcb85ff68831a7da",
+      "path": "backend/src/test/java/cn/edu/club/event/EventCreationMySqlTest.java"
+    },
+    {
+      "sha256": "61850517f618466e660057bcd09950803f77e083ab45fd3b5f554c50e8a2db14",
+      "path": "backend/src/test/java/cn/edu/club/event/EventLifecycleRegistrationPolicyTest.java"
+    },
+    {
+      "sha256": "68a615bda1d43375babad80585d53cb0ea35f592f17b0c0b665865ac6b06dcdf",
+      "path": "backend/src/test/java/cn/edu/club/event/EventLifecycleTest.java"
+    },
+    {
+      "sha256": "4672a3c12894b9fcb056fce5d117c03bd1504ed9eee7196b9b94573efe7fa02a",
+      "path": "backend/src/test/java/cn/edu/club/event/EventLockMySqlTest.java"
+    },
+    {
+      "sha256": "b870d5e83bb4feb18014d2a484d8eaa5374fff584293843ea41318271522f3b8",
+      "path": "backend/src/test/java/cn/edu/club/event/EventRegistrationClosureMvcTest.java"
+    },
+    {
+      "sha256": "902e124e215c1ea22fc10d10e7f135775c118e3c6c58c16ea3eebdfa1c3ce638",
+      "path": "backend/src/test/java/cn/edu/club/event/EventRegistrationClosureMySqlTest.java"
+    },
+    {
+      "sha256": "cb01c28e571686e609f2ae2bf4737e246b8b68f2c8485a93067c33bb001c02c6",
+      "path": "backend/src/test/java/cn/edu/club/event/EventReviewMvcTest.java"
+    },
+    {
+      "sha256": "736c1d84b5f8b37b46ef57483805209e0b2447deaae7dac6ccfc61a576895f66",
+      "path": "backend/src/test/java/cn/edu/club/event/EventReviewMySqlTest.java"
+    },
+    {
+      "sha256": "b74b67c1785068b8c432fce353a7b57281e6f22dd0df12187b640e1e3defb5e7",
+      "path": "backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java"
+    },
+    {
+      "sha256": "a7508b22c8468515cb45adc8a6885e839efdd3d61535b7d94f74d5f54b357398",
+      "path": "backend/src/test/java/cn/edu/club/event/PendingEventEditMvcTest.java"
+    },
+    {
+      "sha256": "30caacf50cf7c90b2ec53475cc9a017a72734d114366f0f666e0267101f14a7a",
+      "path": "backend/src/test/java/cn/edu/club/event/RegistrationCapacityMySqlTest.java"
+    },
+    {
+      "sha256": "77957b862a683488f58861dac3d73615a24a9c89a319e8eec1f26593ed80b587",
+      "path": "backend/src/test/java/cn/edu/club/event/StudentCancellationEligibilityMySqlTest.java"
+    },
+    {
+      "sha256": "cb1a0efd7b3c4001b342b6c781a4d18c51dabded65b4ba1f9b3954cd1e35508f",
+      "path": "backend/src/test/java/cn/edu/club/event/StudentEventQueryMvcTest.java"
+    },
+    {
+      "sha256": "f36d814efe1ba8cd300374a0c199c693b6abbc2b97c5efef1ed22c26c5d7020e",
+      "path": "backend/src/test/java/cn/edu/club/event/StudentEventQueryMySqlTest.java"
+    },
+    {
+      "sha256": "6b21ba5e97bf98dc7f220ab5a4829c9793d08825f0950335c481812169524035",
+      "path": "backend/src/test/java/cn/edu/club/registration/CapacityPromotionPlanTest.java"
+    },
+    {
+      "sha256": "5aa3a94622a093731c4572e6d7b28c9f200052d477429263533ca3b5825284b9",
+      "path": "backend/src/test/java/cn/edu/club/registration/domain/RegistrationDecisionPolicyTest.java"
+    },
+    {
+      "sha256": "dae0f873276be9e8db0ed4f120bb541aca7b0739a6889b5b4eeb63773efa5302",
+      "path": "backend/src/test/java/cn/edu/club/registration/EventInvalidationPlanTest.java"
+    },
+    {
+      "sha256": "29089cce7f8f9075fd74ec7e05b0a5ead8637620208d54aa67ac02207f2e9123",
+      "path": "backend/src/test/java/cn/edu/club/registration/EventInvalidationReaderMySqlTest.java"
+    },
+    {
+      "sha256": "32dd438ae1a1ff9d3668add421712f25bd744196bc9952533ffa39248dd918bb",
+      "path": "backend/src/test/java/cn/edu/club/registration/RegistrationHttpMySqlTest.java"
+    },
+    {
+      "sha256": "5754ddc9171ddf5ede3384dc32b85edbb13febd201566646972486ec88a71ec2",
+      "path": "backend/src/test/java/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest.java"
+    },
+    {
+      "sha256": "a6e251c803e691e1efede8ee5282a081f86da65c35fb18450b08e2d2b5f8d2ba",
+      "path": "backend/src/test/java/cn/edu/club/registration/RegistrationReapplyMySqlTest.java"
+    },
+    {
+      "sha256": "556bfe91d14f2f4b4bb4098758964fd72c1a064286d1af6974cf8a870f0823f9",
+      "path": "backend/src/test/java/cn/edu/club/registration/RegistrationStorageMySqlTest.java"
+    },
+    {
+      "sha256": "69afaebedf61b88eb1e29a4600087081e619b6181d4115a7856a6eb60543019b",
+      "path": "backend/src/test/java/cn/edu/club/registration/RegistrationWriteMySqlTest.java"
+    },
+    {
+      "sha256": "e05fe9b9e07932adb4f35b59a3b54ff1f3774e277f53be340d2d61c1a3ec74bb",
+      "path": "backend/src/test/java/cn/edu/club/security/AuthControllerTest.java"
+    },
+    {
+      "sha256": "a35aa6ff0cd057a48fb8e15c274869bf9bf0653cc37e75620dd24742cefc8a9f",
+      "path": "backend/src/test/java/cn/edu/club/security/SecurityAccessMvcTest.java"
+    },
+    {
+      "sha256": "c7684c07616a6ccb46c78e4baf5773de8940138e3887e912d12ec1211b0f21e8",
+      "path": "backend/src/test/java/cn/edu/club/security/SecurityFoundationTest.java"
+    },
+    {
+      "sha256": "b6c77f6e3146c487c385c77ef3670392a18fb34bd12e34c61bc45fd2df797c35",
+      "path": "backend/src/test/java/cn/edu/club/security/SessionRegistryCleanupListenerTest.java"
+    },
+    {
+      "sha256": "c2826ae59ed5e37b3ab39c464ea4c39e8a1eab3bee28c1b822a73db317f6c706",
+      "path": "backend/src/test/java/cn/edu/club/system/SystemControllerTest.java"
+    },
+    {
+      "sha256": "2bf1f03cc1aa249c142057caace60209d148291902719b96ac07c6ce0a0a2442",
+      "path": "backend/src/test/java/cn/edu/club/time/BusinessTimeTest.java"
+    },
+    {
+      "sha256": "292a4747afc53fab1212107fe1161e405510ca2a0a54d726540a7faf4d3ece77",
+      "path": "scripts/Initialize-DevAccounts.ps1"
+    },
+    {
+      "sha256": "d28dbfda62c492196c19ae5b38231a4e0c1bafc9053cb8ebc8d3cb69f71b972d",
+      "path": "scripts/Local-Dev.Common.ps1"
+    },
+    {
+      "sha256": "47c67221f432905a0065d56624cb6fe65b5dfb679291f946a6741e29698b2d69",
+      "path": "tools/maven-central-settings.xml"
+    }
+  ]
+}

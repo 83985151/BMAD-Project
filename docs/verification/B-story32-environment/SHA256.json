@@ -1,0 +1,26 @@
+[
+  {
+    "file": ".gitattributes",
+    "sha256": "5bb9fb3c036954054e63d7512798819ec1dbda5b23388ad6fcaa5d8d43031672"
+  },
+  {
+    "file": "boot-readiness.json",
+    "sha256": "aac223a6f5472c4c2edf82f16ce1352e1efc616e7a0d3b629dba9fccf9b818b8"
+  },
+  {
+    "file": "fixture-verification.json",
+    "sha256": "c8e79d0d3d71e4d8fb8e6bdb4e1a46a2bb66b3c041722f098609b594e92b4112"
+  },
+  {
+    "file": "source-manifest.json",
+    "sha256": "b7049aecaec565ae3be04a04d5eed4706d158e6a3d8eadd061e7204819956786"
+  },
+  {
+    "file": "summary.json",
+    "sha256": "4a63c9e72d380fd984bde99a0cf07cd8288aae39221def680b7b882dab5b0529"
+  },
+  {
+    "file": "tool-checks.json",
+    "sha256": "c8c910358e79d18620c540d92c882f624696f456da485a146817820a7b7bbaea"
+  }
+]
