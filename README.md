@@ -336,7 +336,7 @@ npm.cmd run build
 
 隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
 
-PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与关闭组合已真实 HTTP/MySQL 验证；[联合收尾证据](docs/verification/B-story26-27-closeout/README.md)列出十条 AC、旧签认证据和后续边界。2.6/2.7 均待 C 集中最终签认，不提前标 done。
+PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与关闭组合已真实 HTTP/MySQL 验证；[联合收尾证据](docs/verification/B-story26-27-closeout/README.md)列出十条 AC、旧签认证据和后续边界。C 在 PR52 已确认2.6具备完成条件，本次单独同步为 done；2.7 保持 in-progress，明确缺 AC2 本人取消资格判断实现及证据，见[当前状态记录](docs/verification/story26-27-closeout-status.json)。文档增量待 C 核对，不宣称PR已合并。
 
 
 ### Story 2.7：负责人手动关闭报名
@@ -345,7 +345,7 @@ PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与�
 
 GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
 
-隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。PR35 已合并且最终增量获 C 确认。最新主线已验证关闭后的公开列表/详情仍可见、真实首次报名拒绝、合法同轮重试只读、重复关闭和关闭后调额不递补。学生主动取消及取消递补由后续3.3/3.4承接，本批不计通过；最终 AC 待 C 集中签认。
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。PR35 已合并且最终增量获 C 确认。最新主线已验证关闭后的公开列表/详情仍可见、真实首次报名拒绝、合法同轮重试只读、重复关闭和关闭后调额不递补。C 已接受现有证据，但2.7的 AC2 本人取消资格判断仍缺实现及证据，因此保持 in-progress。完整学生主动取消及递补由后续3.3/3.4承接，本PR不提前实现，也不据此掩盖2.7自身AC2缺口。
 ### Story 2.5：学生查看活动详情与权威状态
 
 学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。

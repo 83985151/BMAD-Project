@@ -1,0 +1,37 @@
+{
+  "updated": "2026-11-15",
+  "pr": 52,
+  "reviewedCommit": "28cd490d1c5fde02f0065a477976a1d95f24317c",
+  "review": {
+    "date": "2026-11-14T15:29:41Z",
+    "author": "sdrvtrh",
+    "url": "https://github.com/83985151/BMAD-Project/pull/52#issuecomment-6879745842",
+    "body": "C已复核28cd490，证据可接受，Story2.6具备done条件；Story2.7仍缺AC2要求的本人取消资格判断实现及证据。\n\n目前暂不建议合并。请将2.6单独收口，2.7保留in-progress及该具体缺口，修正两故事统一done的口径。文档更新后可合并，不要求本PR提前实现完整学生取消或递补。"
+  },
+  "stories": {
+    "2.6": {
+      "status": "done",
+      "contentReview": "AC_ACCEPTED_BY_C",
+      "remainingAcceptanceGap": null
+    },
+    "2.7": {
+      "status": "in-progress",
+      "contentReview": "EVIDENCE_ACCEPTED_WITH_AC2_GAP",
+      "remainingAcceptanceGap": "AC2本人取消资格判断实现及证据缺失；当前只有规则与活动锁快照契约，不计该分支通过。"
+    }
+  },
+  "statusSyncIncrementReview": "PENDING_C",
+  "formalPrApproval": "NOT_CLAIMED",
+  "merged": false,
+  "productionCodeChanged": false,
+  "migrationsChanged": false,
+  "businessTestsRerun": false,
+  "executionEvidence": "B-story26-27-closeout/summary.json",
+  "historicalExecutionStatusesPreserved": true,
+  "scopeExclusions": [
+    "完整学生主动取消事务/HTTP",
+    "学生取消后的递补",
+    "完整Story3.3/3.4",
+    "完整NFR/P95"
+  ]
+}

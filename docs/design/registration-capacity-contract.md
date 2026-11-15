@@ -1,13 +1,13 @@
 ---
 title: C｜Story 2.6／3.4｜容量协作内部服务契约
-status: production-integrated-final-acceptance-review-pending
-updated: 2026-11-14
+status: production-integrated-story26-done-story34-pending
+updated: 2026-11-15
 ---
 # C容量协作内部服务契约
 
-## 当前实施状态（2026-11-14）
+## 当前实施状态（2026-11-15）
 
-PR37 契约已合并，PR40 的 RegistrationCapacityService、FIFO 及结构化 PROMOTE 审计已生产接入，并获 A/B 批准。新增字段已由 V9 承接，V8 用于活动取消；V1–V9 均不可回写，本批不新增迁移。主线 f71beee 的真实 Session/CSRF 容量与关闭贯通见[联合证据](../verification/B-story26-27-closeout/README.md)，最终故事 AC 待 C 集中签认。
+PR37 契约已合并，PR40 的 RegistrationCapacityService、FIFO 及结构化 PROMOTE 审计已生产接入，并获 A/B 批准。新增字段已由 V9 承接，V8 用于活动取消；V1–V9 均不可回写，本批不新增迁移。主线 f71beee 的真实 Session/CSRF 容量与关闭贯通见[联合证据](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；2.7 仍缺 AC2 本人取消资格判断实现及证据并保持 in-progress。3.4及完整NFR不随2.6完成，状态增量待 C 核对。
 
 以下 PR34/37 的固定提交、提案编号冲突及当时未生产接入描述属于历史来源；不再表示当前仍缺适配器或 V9 未分配。学生取消来源为后续3.3/3.4预留，本轮未实测真实学生取消/递补，完整后续故事和 NFR 状态不变。
 
