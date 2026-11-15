@@ -361,7 +361,7 @@ npm.cmd test -- --run --maxWorkers=1
 npm.cmd run build
 ```
 
-隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条数据下列表、搜索、详情各100次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收。
+隔离 MySQL 功能测试使用 `./scripts/Test-StudentEventQueryMySql.ps1`。脚本创建并最终删除本机随机命名的 `a_student_event_<12位十六进制>` 数据库，测试进程仍会校验 URL 范围，并把脱敏摘要保存到忽略目录 `.local/verification/`。脚本会精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；成功和受控异常路径可用 `./scripts/Test-StudentEventQueryEnvironmentRestore.ps1` 复核。真实结果见 [Story 2.5 验证记录](docs/verification/story-2-5-student-event-detail-checks.md)。约1000条活动下列表、搜索、空报名详情各100次真实HTTP已由C执行并归档；本批另补非空详情100次，P95为5.1591ms，详见[查询故事集中验收](docs/verification/B-query-stories-closeout/README.md)。旧执行记录不改写为本轮新跑。
 
 ### Story 2.8：管理员取消活动（done，PR51状态同步待批准合并）
 
@@ -393,3 +393,9 @@ V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从�
 ### 首次报名 HTTP 切片
 
 首次报名及本人当前结果查询的接口、隔离验证命令与边界见[接入说明](docs/registration-http-first-integration.md)。该切片不代表完整Story 3.1完成。
+
+### Story2.4 / 2.5 / 3.1 集中验收交接（2026-11-15）
+
+PR31/32/53均已合并，原评审与既有测试直接复用。Story2.4补齐1366×900、375×812、320×740真实Edge视口检查（接口受控夹具）；Story2.5补齐真实Boot/MySQL非空详情100次采样，失败0、P95=5.1591ms、七表零写入，清理更正与原记录保留。用户转述C完成Story3.1 AC1–AC7核对，B已统一登记来源；A对PR53的批准保持切片范围，不扩大为整故事done。三条故事与sprint当前统一review，待集中最终验收，见[AC映射及证据入口](docs/verification/B-query-stories-closeout/README.md)。
+
+PR51/52/54均已合并，Story2.6/2.7/2.8继续done；旧章节“状态增量待批准”属于合并前时点，不是当前阻断。后续学生取消/递补、本人列表/历史、名单/导出及完整NFR范围保持。

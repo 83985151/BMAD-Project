@@ -1,0 +1,114 @@
+{
+  "scope": "Shared copy removes capacity event.editToken; raw private bytes retained",
+  "responses": [
+    {
+      "body": {
+        "code": "REGISTRATION_CREATED",
+        "data": {
+          "registrationId": "1",
+          "eventId": "1",
+          "round": "1",
+          "version": "1",
+          "participationState": "EFFECTIVE",
+          "registeredAt": "2026-11-15T04:17:04.522Z",
+          "waitlistPosition": null,
+          "publicCancellationReason": null
+        }
+      },
+      "label": "registration-1",
+      "status": 201
+    },
+    {
+      "body": {
+        "code": "REGISTRATION_CREATED",
+        "data": {
+          "registrationId": "2",
+          "eventId": "1",
+          "round": "1",
+          "version": "1",
+          "participationState": "EFFECTIVE",
+          "registeredAt": "2026-11-15T04:17:04.628Z",
+          "waitlistPosition": null,
+          "publicCancellationReason": null
+        }
+      },
+      "label": "registration-2",
+      "status": 201
+    },
+    {
+      "body": {
+        "code": "REGISTRATION_CREATED",
+        "data": {
+          "registrationId": "3",
+          "eventId": "1",
+          "round": "1",
+          "version": "1",
+          "participationState": "WAITLISTED",
+          "registeredAt": "2026-11-15T04:17:04.704Z",
+          "waitlistPosition": 1,
+          "publicCancellationReason": null
+        }
+      },
+      "label": "registration-3",
+      "status": 201
+    },
+    {
+      "body": {
+        "event": {
+          "eventId": "1",
+          "clubId": "1",
+          "title": "Activity 1",
+          "content": "Controlled nonempty performance dataset",
+          "location": "Room",
+          "startsAt": "2090-01-02T00:00:00Z",
+          "deadline": "2090-01-01T00:00:00Z",
+          "capacity": 3,
+          "createdAt": "2026-11-15T04:17:03.112Z",
+          "lifecycle": "PUBLISHED",
+          "registrationClosed": false,
+          "publicCancellationReason": null
+        },
+        "registrationCapacityReady": true,
+        "occupied": 3,
+        "remaining": 0,
+        "adjustable": true
+      },
+      "label": "capacity-promotion",
+      "status": 200
+    },
+    {
+      "body": {
+        "code": "REGISTRATION_CREATED",
+        "data": {
+          "registrationId": "4",
+          "eventId": "1",
+          "round": "1",
+          "version": "1",
+          "participationState": "WAITLISTED",
+          "registeredAt": "2026-11-15T04:17:04.831Z",
+          "waitlistPosition": 1,
+          "publicCancellationReason": null
+        }
+      },
+      "label": "registration-4",
+      "status": 201
+    },
+    {
+      "body": {
+        "code": "REGISTRATION_CREATED",
+        "data": {
+          "registrationId": "5",
+          "eventId": "1",
+          "round": "1",
+          "version": "1",
+          "participationState": "WAITLISTED",
+          "registeredAt": "2026-11-15T04:17:04.91Z",
+          "waitlistPosition": 2,
+          "publicCancellationReason": null
+        }
+      },
+      "label": "registration-5",
+      "status": 201
+    }
+  ]
+}

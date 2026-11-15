@@ -1,0 +1,29 @@
+$ErrorActionPreference='Stop'
+$proof=(Get-Content -Raw .local/story25-nonempty-current.txt).Trim()
+$config=Join-Path $proof 'my.ini'
+$expected=(Resolve-Path -LiteralPath $config).Path
+$existing=@(Get-CimInstance Win32_Process -Filter "Name='mysqld.exe' OR Name='java.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Contains($proof)})
+$closed=@()
+foreach($process in $existing){
+ if($process.Name -ne 'mysqld.exe' -or -not $process.CommandLine.Contains($expected)){throw 'Unexpected owned process; inspect before cleanup'}
+ $again=Get-CimInstance Win32_Process -Filter "ProcessId=$($process.ProcessId)"
+ if(-not $again -or $again.CreationDate -ne $process.CreationDate -or $again.CommandLine -cne $process.CommandLine){throw 'Process identity changed'}
+ Stop-Process -Id $process.ProcessId -Force
+ $live=Get-Process -Id $process.ProcessId -ErrorAction SilentlyContinue
+ if($live){[void]$live.WaitForExit(10000)}
+ $closed+=@{pid=$process.ProcessId;parentPid=$process.ParentProcessId;startedAt=$process.CreationDate;configurationMatched=$true}
+}
+$remaining=@(Get-CimInstance Win32_Process -Filter "Name='mysqld.exe' OR Name='java.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Contains($proof)})
+if($remaining.Count){throw 'Owned process residue remains'}
+Copy-Item -LiteralPath (Join-Path $proof 'cleanup.json') -Destination (Join-Path $proof 'cleanup-launcher-only-original.json')
+Copy-Item -LiteralPath (Join-Path $proof 'summary.json') -Destination (Join-Path $proof 'summary-before-independent-cleanup.json')
+$cleanup=Get-Content -Raw (Join-Path $proof 'cleanup.json')|ConvertFrom-Json
+$cleanup|Add-Member -NotePropertyName independentOwnedProcessResidue -NotePropertyValue 0
+$cleanup|Add-Member -NotePropertyName additionalChildProcessesClosed -NotePropertyValue $closed
+$cleanup|Add-Member -NotePropertyName note -NotePropertyValue 'Initial launcher-only exit check missed a MySQL child; independent check found and closed exact configuration-matched child. Original records retained; samples not rerun.'
+$cleanup|ConvertTo-Json -Depth 6|Set-Content -Encoding utf8 (Join-Path $proof 'cleanup.json')
+$summary=Get-Content -Raw (Join-Path $proof 'summary.json')|ConvertFrom-Json
+$summary.cleanup=$cleanup
+$summary|Add-Member -NotePropertyName cleanupVerifiedAt -NotePropertyValue ([DateTimeOffset]::Now.ToString('o'))
+$summary|ConvertTo-Json -Depth 12|Set-Content -Encoding utf8 (Join-Path $proof 'summary.json')
+Write-Output "Independent owned process residue: 0; additional exact-matched children stopped: $($closed.Count)"

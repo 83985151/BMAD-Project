@@ -1,0 +1,236 @@
+{
+  "algorithm": "SHA256",
+  "scope": "Exact shared file bytes; excludes manifest itself",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 76,
+      "sha256": "0233c5f17032a5750fd626b0701f419b311a3f19c106bf7d6941e4dc37dfcdaf"
+    },
+    {
+      "path": "prior-evidence-validation.json",
+      "bytes": 1519,
+      "sha256": "7b73bfb43ad95580165a35e12830f00c3f4e92ca70926301123538d6c4dfded2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9050,
+      "sha256": "2c9bb26eaaec904c0349ef1034d1b69f9901572f0e7b0a0736b2612a750cfe8b"
+    },
+    {
+      "path": "review-receipts.json",
+      "bytes": 12771,
+      "sha256": "aed866af10de866b0911912abda378eb52e68ae075c6bfbc76a80b92087db4c6"
+    },
+    {
+      "path": "story24-viewport/browser-output.txt",
+      "bytes": 563,
+      "sha256": "32d99804678384d2f2e3292defbe83923f0f230c03246bfc16c6976533443143"
+    },
+    {
+      "path": "story24-viewport/browser-script.cjs.txt",
+      "bytes": 7662,
+      "sha256": "8b3854750a4acea97a4fa480c25161e97d4fd3be6873d26bdad7a8614626840c"
+    },
+    {
+      "path": "story24-viewport/cleanup.json",
+      "bytes": 133,
+      "sha256": "4450518c2bddef9ff468b079610ce04ecddea539ed28e4cb25280b8de9a3f0e9"
+    },
+    {
+      "path": "story24-viewport/execution-notes.md",
+      "bytes": 3552,
+      "sha256": "26de0cd0439a39d7814280a58069cbb79e6820619220ac9147146f3042c99130"
+    },
+    {
+      "path": "story24-viewport/results/1366-empty.png",
+      "bytes": 37388,
+      "sha256": "b9d89429bd338aa61713174d4379db311ddfce13513e920e1b158a167cefcb25"
+    },
+    {
+      "path": "story24-viewport/results/1366-error.png",
+      "bytes": 39254,
+      "sha256": "c99200c82661915002e02783cb751f8929eb4bd5d814b1558fda2bb337f0a186"
+    },
+    {
+      "path": "story24-viewport/results/1366-list.png",
+      "bytes": 79310,
+      "sha256": "04d9a940fcefb7e7695c7357e41f12f4d25ace770b1be10c4fbc7e4cf37432e9"
+    },
+    {
+      "path": "story24-viewport/results/1366-loading.png",
+      "bytes": 38571,
+      "sha256": "b5d05ca42168fa37ad1435d2e24c00a52c13d2536be09f7d5ca8f25ab1645f3b"
+    },
+    {
+      "path": "story24-viewport/results/1366-retry-success.png",
+      "bytes": 78371,
+      "sha256": "4866cfe6e5a4412caf1b9a50bc5941d57e064d01d76abb76ffa483684926ef24"
+    },
+    {
+      "path": "story24-viewport/results/1366-search-page2.png",
+      "bytes": 77504,
+      "sha256": "76126f385c621b4e97a58ac342f58fb44be27f75504f1b6824d01102235ac753"
+    },
+    {
+      "path": "story24-viewport/results/320-empty.png",
+      "bytes": 29436,
+      "sha256": "362a865d14d5445aa617a5f1fd0bf4f2825226761847d16e4e496fc4c5554396"
+    },
+    {
+      "path": "story24-viewport/results/320-error.png",
+      "bytes": 30867,
+      "sha256": "5d6982ddf5dea93436e700d48657759b959e3a36d218658bf388a9d8d7b35f6f"
+    },
+    {
+      "path": "story24-viewport/results/320-list.png",
+      "bytes": 67549,
+      "sha256": "2a6e574d5fb5c1f9c1b09d859decf775c7a2b3eb74c8b6caf1183531313a7b25"
+    },
+    {
+      "path": "story24-viewport/results/320-loading.png",
+      "bytes": 30350,
+      "sha256": "cae1b5e06beaddf48cd716e3a96d502f17cb3c0769887a8267799d1435dfbe66"
+    },
+    {
+      "path": "story24-viewport/results/320-retry-success.png",
+      "bytes": 66567,
+      "sha256": "e3c7126c099d27132284f4f2c025b23b1418edcd2904022f6b4b63012faa89aa"
+    },
+    {
+      "path": "story24-viewport/results/320-search-page2.png",
+      "bytes": 65718,
+      "sha256": "ed734d85c598f2c4cf36465dd2b98258014a16b0b3a29ffd3117db3ccfb8a7df"
+    },
+    {
+      "path": "story24-viewport/results/375-empty.png",
+      "bytes": 29996,
+      "sha256": "5771f099dd4c0a73c265a74f745912b6d7ec92255a533cc3e813c58502c9fe4e"
+    },
+    {
+      "path": "story24-viewport/results/375-error.png",
+      "bytes": 31460,
+      "sha256": "2c921a92d0b6343caa16634727a73091c261afda3af110dce8113b2b2d80d47a"
+    },
+    {
+      "path": "story24-viewport/results/375-list.png",
+      "bytes": 68563,
+      "sha256": "51a68810faa0b7d8c27dc744f72bc689cf88965b496e9ea45aacc5dbd91e1242"
+    },
+    {
+      "path": "story24-viewport/results/375-loading.png",
+      "bytes": 30933,
+      "sha256": "f1dd3feaba57793814aa62bd3a1bf5f3201ba6a00e6c69d968b80bca994c57b5"
+    },
+    {
+      "path": "story24-viewport/results/375-retry-success.png",
+      "bytes": 67562,
+      "sha256": "3d76405b2579b8c0c19106d5b159202cae718eda8f0d664fef45468a9a7ffcdb"
+    },
+    {
+      "path": "story24-viewport/results/375-search-page2.png",
+      "bytes": 66708,
+      "sha256": "1b8083ebceca58efb276cc43a78a72ceaab0eda8dbca2fb5959d8e3d63f85b46"
+    },
+    {
+      "path": "story24-viewport/results/summary.json",
+      "bytes": 20619,
+      "sha256": "b4bc19b743743b64bb2a86601ae39c3922f1fee30d56411a78f7a4e2e5a023f5"
+    },
+    {
+      "path": "story24-viewport/runner.ps1.txt",
+      "bytes": 1670,
+      "sha256": "d5a16e8c9e52eaaf21617cf933f204d65e0b130a59dd7051447146d7e47d096b"
+    },
+    {
+      "path": "story24-viewport/source-manifest.json",
+      "bytes": 6003,
+      "sha256": "c6ee779ccfabcb9efbf3f5e190753ad884edf3ace512f2d734ead87b188e63da"
+    },
+    {
+      "path": "story25-nonempty/after.json",
+      "bytes": 172397,
+      "sha256": "556cda01630a76f52d8e525bc89b68ce36d81fe0388010f2bd5f43958015b957"
+    },
+    {
+      "path": "story25-nonempty/before.json",
+      "bytes": 172397,
+      "sha256": "556cda01630a76f52d8e525bc89b68ce36d81fe0388010f2bd5f43958015b957"
+    },
+    {
+      "path": "story25-nonempty/boot-error.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "story25-nonempty/boot.log",
+      "bytes": 4535,
+      "sha256": "1b94a589153d2334b1800c2f234dbb4e2ca9d15e02b3385661665ab11c1dd352"
+    },
+    {
+      "path": "story25-nonempty/build.log",
+      "bytes": 2613,
+      "sha256": "0faa89b0b6a3bef41f1b5688ebc6e76597d60b039ae3a7efea645195f2db0d90"
+    },
+    {
+      "path": "story25-nonempty/cleanup-finalizer.ps1.txt",
+      "bytes": 2546,
+      "sha256": "54b10588104ebee145a0d4a532218c9ed13fdbb44699de462216e943737b5663"
+    },
+    {
+      "path": "story25-nonempty/cleanup-launcher-only-original.json",
+      "bytes": 123,
+      "sha256": "77bb09a6ccb196da7fa388ced94913498a6e5aa5e234ff3d3fe0f5cdeb8eec98"
+    },
+    {
+      "path": "story25-nonempty/cleanup.json",
+      "bytes": 546,
+      "sha256": "49e92180a5ed753fd7a6efc1715da55f5cfa11c9c540ed955076fe4f30b9f1b5"
+    },
+    {
+      "path": "story25-nonempty/initial-build-failure/build.log",
+      "bytes": 1693,
+      "sha256": "f17e8d368b5365dfeadaa87a3abf48c67f85a0dfc140ba71f13a94bfd505c9a4"
+    },
+    {
+      "path": "story25-nonempty/initial-build-failure/cleanup.json",
+      "bytes": 123,
+      "sha256": "f074566185995452a98a828591a29893488ab0cf1ad1075d66c284b87fc8141a"
+    },
+    {
+      "path": "story25-nonempty/initial-build-failure/failure.json",
+      "bytes": 129,
+      "sha256": "b92c9e6fa04400b93168c78fca6369c498b947743a0e83eb8be0281b8907893d"
+    },
+    {
+      "path": "story25-nonempty/README.md",
+      "bytes": 4247,
+      "sha256": "6fd555d51bc7101c24c23678bcc40063ebd8c9b6e3244da697d3403b66d2526e"
+    },
+    {
+      "path": "story25-nonempty/requests.jsonl",
+      "bytes": 25475,
+      "sha256": "5d6c7dfd2d86c1446006af2c1ac28607e1fc33fb546b6880dee0053228c34416"
+    },
+    {
+      "path": "story25-nonempty/runner.ps1.txt",
+      "bytes": 13946,
+      "sha256": "6826d868f2c032ae81ba4e78b3455c177fa96482c6c6afc835868204d69e1ab3"
+    },
+    {
+      "path": "story25-nonempty/setup-http-results.json",
+      "bytes": 3154,
+      "sha256": "a81d88fb941d339f6427dd1798716d52b8cd381a71960eaa2bd28cd343723d03"
+    },
+    {
+      "path": "story25-nonempty/source-manifest.json",
+      "bytes": 20965,
+      "sha256": "4a296c576a9f6b3ad4b368efdf7bb2aeac1f3763acd8931e91440203e0e32381"
+    },
+    {
+      "path": "story25-nonempty/summary.json",
+      "bytes": 3602,
+      "sha256": "a95b7e5ad7193e22fc827ad185f7433c179d272c03083aa86b7f72ecd059a2cb"
+    }
+  ]
+}
