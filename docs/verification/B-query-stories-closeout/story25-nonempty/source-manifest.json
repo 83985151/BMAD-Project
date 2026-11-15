@@ -1,0 +1,505 @@
+{
+  "main": "18af6db2b3fd588b969e21356e0aa3a99f6f378c",
+  "files": [
+    {
+      "path": "backend/pom.xml",
+      "bytes": 2348,
+      "sha256": "9ccbd99aca3327aac25708e424de594edea81ef426971259fb0ec711e479c023"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+      "bytes": 320,
+      "sha256": "7a80b77317dabfd452ecb7f66551892a43d54f654f43cf2ec718132d56c8d879"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationController.java",
+      "bytes": 945,
+      "sha256": "8805db16de07ae0294a0ceb063ffe5b777dd19a719cdd753a343496640b70a64"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/AccountAdministrationService.java",
+      "bytes": 2614,
+      "sha256": "4cc93747e81383f135bfceca5ba347e65dbcac45e3951eb841fdd5982585f1d2"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+      "bytes": 2372,
+      "sha256": "8c66d1a62f20898247bef5c1fe3e3b50fb19ee87dfc8d57f15a27716e6f5469a"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+      "bytes": 159,
+      "sha256": "20f6eb44f21baaa22d1a66c2ffe07fa65a3a2e40176e3b0948a11beee723902b"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/DevelopmentAccounts.java",
+      "bytes": 2763,
+      "sha256": "4e8dc950600b0778fdadd8b1c0ece7aa5bdf8e93bc5364ee31fd4e3394f257c9"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/account/InitializeDevelopmentAccounts.java",
+      "bytes": 2145,
+      "sha256": "edb8b9e1a669fcb247b1a805874c3827a1bfe4e71f91b683a5d409a98daa3351"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/club/ClubAdminController.java",
+      "bytes": 3066,
+      "sha256": "4f90e34b339f73c88bc70366e54956f211bbdeb6edac09656bbc718bd375dd22"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/club/ClubExceptionHandler.java",
+      "bytes": 1058,
+      "sha256": "04a81ee61b7fa8761a3f264374f6aac82a0159b69f7db166909646b982128583"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/club/ClubFailure.java",
+      "bytes": 782,
+      "sha256": "d724787dfbcddd634b5cad516fb867ec2c2669f6382f6b8bfd10499515d28df9"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/club/ClubRepository.java",
+      "bytes": 3789,
+      "sha256": "7d3d77a984438ad91aacfac705d3f8c5f411fcdd608347ebd85fb58d012770ee"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/club/ClubService.java",
+      "bytes": 5378,
+      "sha256": "70b8e1c65b48261606621d41a9dfff6f59fce6d3ebe938581ddd2e552d8280f0"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/AdminEventReviewController.java",
+      "bytes": 1635,
+      "sha256": "1bb6ae5751e0175218294e1f96a2bf4e09c3ade770a3e9efb33646f16d11bc50"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationController.java",
+      "bytes": 2073,
+      "sha256": "9ea71e740f205494a165adf71c1eb0bb9c1175a7446b5ef0c0a782a258ae3469"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationFailure.java",
+      "bytes": 268,
+      "sha256": "98c9768370e3f6c187b41a7f16cf10fc1ea51418271db58ee69fd0e94d2b0c8a"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRegistrationPort.java",
+      "bytes": 727,
+      "sha256": "ca60b1514995a9c26c4dfc2c6eb9a9c06cfad51566e46e19b74d4ca688757822"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationRepository.java",
+      "bytes": 1880,
+      "sha256": "3cbe2e69388b8b46825a22fffa421c518c4e141a825b3ad5d1f861a3312a5d66"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCancellationService.java",
+      "bytes": 5413,
+      "sha256": "ad9e7d7e9bc019b888929c4bc014e5c33d4bc3ff37291bac13cf170f2c325afe"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityController.java",
+      "bytes": 1100,
+      "sha256": "01384d993a4613f5c2fe8064081055892afee5b41292fb880dc6c9a35b582269"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityExceptionHandler.java",
+      "bytes": 1735,
+      "sha256": "1be363a2a0675d714f79c94f20bd128691b31bdf63ff48d1705353e657ee3afe"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityInput.java",
+      "bytes": 846,
+      "sha256": "4d9d063b7b7be2f2fa05858819e37b4728d10981e68f22663d4d4df4116fe7ce"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCapacityService.java",
+      "bytes": 5876,
+      "sha256": "e1b44d21461a8318bcb82494d50eae5c428a9cbbb74c58fabe6c5bb22d4285ff"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationExceptionHandler.java",
+      "bytes": 2074,
+      "sha256": "fc68adbe74cffa993c546e61976a32182be025877ed98cc0f220e95992dd616d"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationInput.java",
+      "bytes": 3389,
+      "sha256": "64ad2aa3ea2b904e71fae302482dda76896e13b30a6cd1ddcb3f06abc02f6f07"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationRepository.java",
+      "bytes": 8835,
+      "sha256": "517a60bde3a5934f974e272565aa394c4502a102ad4d77a9ad9ea776665a880d"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventCreationService.java",
+      "bytes": 2733,
+      "sha256": "59d503bcac3bc1e0bfede662706d51c4f86f4ed514e759878d720a38fc64b66c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventInputFailure.java",
+      "bytes": 346,
+      "sha256": "12bfca7e775b76b46cfb752e05b54e239601a05e38f11f938f733e05ff0b252d"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventLifecycle.java",
+      "bytes": 1336,
+      "sha256": "691019e4066b6a486a9f420a4f8fdac9e4c99ba05b094dc572710224effd7cb5"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventNotFoundException.java",
+      "bytes": 263,
+      "sha256": "b1a08132ebfa2a0b3df1d25ab8723b860187a1fad2006d8d9297f28a691633e7"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationAccess.java",
+      "bytes": 217,
+      "sha256": "1e12b865ea21cd0c16dae1580d03b8683883ae7763c2d1dd393bdf97cf76d27d"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureController.java",
+      "bytes": 1529,
+      "sha256": "a9acfd425ee722e716ee14181b947cbc5b5afe2e18ec146f6521c2490a873447"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationClosureService.java",
+      "bytes": 3957,
+      "sha256": "e5198324f591a7313814eab1e8fbddb6728820c345b0cd8a0d443b0befd0bea0"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventRegistrationStateException.java",
+      "bytes": 583,
+      "sha256": "7085cf7fac9aef65f828bee6cfd8d205a8e1d5f31b0dcbc5a0fbd6128f604f35"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventReviewRepository.java",
+      "bytes": 2201,
+      "sha256": "d12b2b285a08adcc1f0709bdfba752698136d98409bba80288ff45b82976d408"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/EventReviewService.java",
+      "bytes": 6557,
+      "sha256": "92667cf4c67763f0e308e1d1999edcb71f4fa43eb783b9c73c2e53869779726f"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/JdbcEventRegistrationAccess.java",
+      "bytes": 3348,
+      "sha256": "104947d130250870bf2ebcb9b81c4ce464a1419dd7a4d45087aa9b8cc541073b"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/LockedEvent.java",
+      "bytes": 347,
+      "sha256": "f1092c2c59b8f91d0215bc2822a65d888b23317df1e35e5f1e2c3ba74f189e26"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/ManagerEventController.java",
+      "bytes": 3126,
+      "sha256": "ea5d037f7d26140c13c6ebf3205819d7c13c88059f253e023b570341635eea63"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/PendingEventConflict.java",
+      "bytes": 165,
+      "sha256": "5010efba7e868db9105eb73945a45bc776ed95a6c243a7a4e3dee3364de333f6"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/PendingEventEditService.java",
+      "bytes": 3847,
+      "sha256": "007b762085bcee0bc8f3684005e4150fab6aacb9feb9839fd7d49c419f93f15e"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/RegistrationCapacitySupport.java",
+      "bytes": 796,
+      "sha256": "df633891c5c8ba0686c433ff46e2c033e205c3da7d30febd597c5bb2ce23ca4e"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/RejectedEventResubmitService.java",
+      "bytes": 2222,
+      "sha256": "9ae92864ee9504c2fe9c3d63dbeec4cf201f3d9c9340183fbb77313a857498b3"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java",
+      "bytes": 1115,
+      "sha256": "09ab328ad073026421c345c839cfebe214ad8751345beb9c1101fabf0d27cac7"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryExceptionHandler.java",
+      "bytes": 548,
+      "sha256": "9f0d55a50a81957926e66c9998cc99f7103e144c37ddd7dd15595a0dee8853de"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryFailure.java",
+      "bytes": 377,
+      "sha256": "6a3b57ccd4ba84902f3275e75aef4b106190da8659c146c0a16df8540ad21c19"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java",
+      "bytes": 3996,
+      "sha256": "e7c9dbdecf866857ff00e3fa99248090689a6174185310fd2ef4cb9d2b1ef15c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java",
+      "bytes": 4448,
+      "sha256": "b4847aaf5613d8aed1ed99a4e0ead3ba34e1554b6d7a654479be01a3c423c205"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/EventRegistrationInvalidationService.java",
+      "bytes": 3796,
+      "sha256": "7a00d744ee16b274b71eed14247e89bd9acca633e1683c2e26afbee473f7b4e4"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationCapacityService.java",
+      "bytes": 3352,
+      "sha256": "9ca19f47da340024508ed6fb5217036c4ece01889f59fa3eabc3c56fa3339563"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationHttpService.java",
+      "bytes": 4354,
+      "sha256": "2bdfd783ccd91bbfccb24feb1c4b166fd8997bbea24a2d9c8616ae2c71767fc9"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationView.java",
+      "bytes": 379,
+      "sha256": "ef5aecf73d25d6f2efcbbf334baa4cc590accab5827637cb9150c49b14605c4c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/RegistrationWriteService.java",
+      "bytes": 4759,
+      "sha256": "0a42638c3d81a634f5a41b4d688b9253725515532160e7787828d3e53a9b5c73"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/application/StudentCancellationEligibilityService.java",
+      "bytes": 2556,
+      "sha256": "2161e3a8f1776e804e9e11ddb566493b66884da92ecac26a72b928f384f94664"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/CapacityPromotionPlan.java",
+      "bytes": 2064,
+      "sha256": "2e3939a33177170a00841b4266e86a91b0e3b70a24f367f38a436f9e77e30d7e"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/EventInvalidationPlan.java",
+      "bytes": 1022,
+      "sha256": "62294b356a555fd36fd561f851924b8b76e8eb2ed26f9001be8c20a1e646fd52"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecision.java",
+      "bytes": 1283,
+      "sha256": "da938cf7c2765cca2b48433c7cd31fd9a1b0400717c2473b416569ab6c56f241"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationDecisionPolicy.java",
+      "bytes": 5001,
+      "sha256": "27e092be4d2c0616ce0e392b5052da2ac41805f7c90ba55deb0cfc455526c797"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/domain/RegistrationFacts.java",
+      "bytes": 6632,
+      "sha256": "e136ee4d3a22691b39f82a4129cb7414f2e0cb235f4361aed3ccade189d1a336"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationController.java",
+      "bytes": 3152,
+      "sha256": "48b909b74602eb84c69dc08e5d5aff88a7d80baefdc7db5d852790785a5904d6"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationExceptionHandler.java",
+      "bytes": 3983,
+      "sha256": "5d47782b2bd38d5310048078ca4894d9ecf53e7fb404af79cb8736647eb28fb5"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationInput.java",
+      "bytes": 2496,
+      "sha256": "2ae80f629ec04aeb324bd908f4a5b9907db6a6a3d98bbaed72d3ba53d63770f8"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "bytes": 1099,
+      "sha256": "fa9b0dc2ff4c771a0393b94cc05f2b9b2536953ecad9817a673be8189e62f41c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityPromotionRepository.java",
+      "bytes": 1546,
+      "sha256": "bb0ab59e3f94a497d2e8344381f80cc9dc5203464665b6ce1d6ec2992e8ef3f2"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityWaitlistReader.java",
+      "bytes": 1593,
+      "sha256": "5001414ae06758bb9b45d85db64accf12e3842fad4beed4d73955e2755b3bd57"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/EventInvalidationReader.java",
+      "bytes": 2679,
+      "sha256": "496b268c4ea12168f70a38a14088a8cc033224fe178f422988cdeb6bd2c56c95"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/JdbcRegistrationRepository.java",
+      "bytes": 7965,
+      "sha256": "f28f51577a8c345be85f843cb1479395f9626312b9692f942de9b7f41b9884e4"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/registration/persistence/RegistrationViewRepository.java",
+      "bytes": 2312,
+      "sha256": "5e786b96dd9ac63869984f2227b35c4419c1df6cc88b628f7f9d3eb7b647cc19"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+      "bytes": 1447,
+      "sha256": "33ce1d0aea40e7061d1930e0faacc5557e23ad320347f8e097bdc4a266e6638c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+      "bytes": 299,
+      "sha256": "8d5686f3fa8939a0187b5bc0e76a00e6dff523d82a53962465211050833f5612"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+      "bytes": 6004,
+      "sha256": "dc600bd36853ef0252325066516bfbe4308287b1f501e97afaf48ef31536d23c"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+      "bytes": 1408,
+      "sha256": "ee1d1d03b05db8001be92223d5326152f36b553fe2f997014ab8a65e8c286f86"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+      "bytes": 138,
+      "sha256": "30dbcea131691723b6b71685045abd1166c22585096a2cd85046ce7bb1f0d376"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+      "bytes": 551,
+      "sha256": "4477601654bc90ec49ebf9a229aed26cf7f27777fba642f663b7812bf369fe54"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+      "bytes": 832,
+      "sha256": "8be24d1e3fd43ebda6aedebe542c938f794c115f95f7e5bb7b97506327ccfb1f"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+      "bytes": 1026,
+      "sha256": "16c76768a25df04be418231909fd589f4655039583f5a3e600c68d4def24eabb"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+      "bytes": 1339,
+      "sha256": "72aee6414769e70ed296ced93b6f5ef8205031a615fe9be9a36b1cf6f5c4dea3"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+      "bytes": 171,
+      "sha256": "ee53c6e34b14c977f88c2ede43fa48c70dc8e5726eb294d1296f44a0af2f1b54"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+      "bytes": 3429,
+      "sha256": "38c3d83d55bd9c9f345303b4925dcae12e7d2e029e73f4850244361ed03ef358"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+      "bytes": 1615,
+      "sha256": "3906dbc3e0ef3f175788c56764bd89d892a81eda526d926e1d1cf71d78cc2ee3"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+      "bytes": 504,
+      "sha256": "629cdb8942d2f542963c04287aa06b6f8981aa512874770639cbeb9b5914e258"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+      "bytes": 1133,
+      "sha256": "e9af44ea1597a5080a520ce11aa2cd33a4e91ce7fe4d5a58a5ceda4ad37965b9"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+      "bytes": 300,
+      "sha256": "3d58d565c6c9c068606d1f2b3288823052c078bfb2e1e7906b4c59cccf683bcd"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+      "bytes": 562,
+      "sha256": "4cf5f54502901ee408828f45b725bc732ccd43586bdf6ea8634288f37d0e6c9d"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+      "bytes": 779,
+      "sha256": "9b723eb7ae9c389046da37364368e308ee0b7a6bce2e1853ee396b022e9891df"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+      "bytes": 573,
+      "sha256": "4d1222c5ca4a5a2f0c45f626b18dd1673e9bb64357b8076e838a2537fc98c692"
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+      "bytes": 414,
+      "sha256": "941d45051013e92408183fecd8a037502fc08caae08714a92e5ce3b5bb98574b"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "bytes": 514,
+      "sha256": "033a006eb58387e735b439460bd79be7442e50cdb848a75cdc9cd7b27411c9b0"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+      "bytes": 132,
+      "sha256": "1bec44092ad70ddbdbb1dff0bc932056a04cd8fcfe6eb7c7ddcaefb5d0a26661"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+      "bytes": 1591,
+      "sha256": "470050bd5eebf4e4425d40647efb8b018a2f21c14060ef3cf89b6efd3d3fcb5e"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+      "bytes": 909,
+      "sha256": "7920d50ec7f17f0784ac0b45ff655d9718eae9f99b80c0ce7525340bd393f778"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+      "bytes": 8310,
+      "sha256": "b131e8252dcdb2e26b28d1bd89f628bd0d9f8cbb89442bbabaee56396b053f92"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+      "bytes": 1810,
+      "sha256": "96f9442ca4928c92a5efd43a2568c72561b0dc326cc7f5a1e2e2ec3ed0bf991c"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+      "bytes": 384,
+      "sha256": "15d2cad479f7f22c14716a213fb6ffff03436077807adba7f0983def761d338a"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+      "bytes": 823,
+      "sha256": "367e29602a48464e4d187d2fdadc697c5b9afa208d82a334059e52d3e83914dc"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql",
+      "bytes": 1228,
+      "sha256": "1df0abd4e08b851d03a2e2ef428486a0d8bbb1538cc8c3bb98c7dffcc3f750d8"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__registration_promotion_audit.sql",
+      "bytes": 1213,
+      "sha256": "2b13680a8b2504de152853d8cb909637556861e28ff8f5e37f2fb72128ed4b50"
+    },
+    {
+      "path": "scripts/Initialize-DevAccounts.ps1",
+      "bytes": 5201,
+      "sha256": "670c5acb51fb7929e1c976a2665196577112c2df54b1d3d4bd59d5fa5e202587"
+    },
+    {
+      "path": "scripts/Local-Dev.Common.ps1",
+      "bytes": 4672,
+      "sha256": "46145fe13ad9545191fc44ed52e9ff741895342afcd8d99ceb97eb42c9870072"
+    },
+    {
+      "path": "tools/maven-central-settings.xml",
+      "bytes": 366,
+      "sha256": "5fa8ef308dc49738f3b405c707cfecc30db3d0e27ea38831aad970e719db3cfc"
+    }
+  ]
+}

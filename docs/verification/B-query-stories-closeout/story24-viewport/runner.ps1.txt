@@ -1,0 +1,23 @@
+$ErrorActionPreference='Stop'
+$root=Join-Path (Split-Path $PSScriptRoot -Parent) '.local/story24-viewport'
+$node=(Get-Command node).Source
+$listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
+$listener.Start();$port=$listener.LocalEndpoint.Port;$listener.Stop()
+$vite=(Resolve-Path frontend/node_modules/vite/bin/vite.js).Path
+$source=Join-Path $root 'source/frontend'
+$server=$null
+try{
+ $server=Start-Process -FilePath $node -ArgumentList @($vite,$source,'--config',(Join-Path $source 'vite.config.mjs'),'--host','127.0.0.1','--port',"$port",'--strictPort') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $root 'vite.log') -RedirectStandardError (Join-Path $root 'vite-error.log')
+ $started=$server.StartTime
+ $ready=$false
+ for($i=0;$i -lt 30;$i++){try{$r=Invoke-WebRequest "http://127.0.0.1:$port/" -TimeoutSec 2;if($r.StatusCode -eq 200){$ready=$true;break}}catch{};Start-Sleep -Milliseconds 250}
+ if(-not $ready){throw '隔离Vite未就绪'}
+ & $node (Join-Path $root 'check.cjs') "$port" *> (Join-Path $root 'browser-output.txt')
+ $code=$LASTEXITCODE
+ Get-Content (Join-Path $root 'browser-output.txt')
+ if($code -ne 0){throw "浏览器检查未通过，退出码$code"}
+}finally{
+ $stopped=$true
+ if($server){$p=Get-Process -Id $server.Id -ErrorAction SilentlyContinue;if($p -and $p.StartTime -eq $started){Stop-Process -Id $p.Id -Force};$stopped=$null -eq (Get-Process -Id $server.Id -ErrorAction SilentlyContinue)}
+ @{viteStopped=$stopped;pid=if($server){$server.Id}else{$null};port=$port;dailyDatabaseTouched=$false;productionFilesChanged=$false}|ConvertTo-Json|Set-Content -Encoding utf8 (Join-Path $root 'cleanup.json')
+}

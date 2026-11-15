@@ -1,0 +1,96 @@
+{
+  "source": "Read-only GitHub REST snapshots; original reviewer statements preserved",
+  "prs": [
+    {
+      "reviews": [
+        {
+          "body": "",
+          "commit": "26866040247b52d44b8472797ea3c09049433312",
+          "url": "https://github.com/83985151/BMAD-Project/pull/31#pullrequestreview-5860936511",
+          "author": "Ran0615",
+          "state": "APPROVED"
+        }
+      ],
+      "body": "## Story 2.4：学生浏览和搜索已发布活动\n\n### 已实现\n- 新增 `GET /api/student/events`，仅允许 STUDENT 访问；未登录 401，其他角色 403。\n- 支持 keyword、page、size 校验，标题/社团名不区分大小写包含搜索，`%`、`_`、反斜杠按字面处理。\n- 仅返回字段完整的 PUBLISHED 活动；停用社团的既有已发布活动仍可见。\n- 通过聚合查询统计 EFFECTIVE/PROMOTED 占额，统一按请求时点计算 DEADLINE_REACHED / MANUALLY_CLOSED / FULL / OPEN。\n- 固定 startsAt、deadline、evaluatedAt 为 UTC、三位毫秒格式。\n- 新增学生浏览页面：搜索、分页、加载/空结果/错误/重试状态；失败时清除旧列表。\n- 未实现 Story 2.5，未修改活动/审核/报名写服务，未新增迁移。\n\n### 已执行验证\n- 后端完整 Maven 回归：退出码 0。\n- Story 2.4 MVC：7 项通过。\n- 前端完整回归：105 项通过。\n- 修订后学生组件：2 项通过；认证反馈：9 项通过。\n- Vite 生产构建通过。\n- 本机 MySQL 8.4.13：生产聚合 SQL 在最新迁移结构上 PREPARE 成功。\n\n### 明确未宣称通过\n- 约1000条混合数据下，列表与搜索各100次真实 HTTP 串行请求及最近秩 P95 尚未执行。\n- 真实 MySQL 混合生命周期、停用社团、字面通配符和全部报名状态组合的隔离自动化脚本尚待补齐。\n\n详细记录：`docs/verification/A-story-2-4-results.md`\n\n请 B 按 A → B 流程复核。此 PR 暂不合并。",
+      "comments": [
+        {
+          "body": "我已在 AI 辅助下核对提交 4923076，并独立重跑 MVC 7项、前端105项及构建，均通过。现有权限、状态优先级和查询方向未发现明显偏差，但有两项页面问题请修正：\r\n1. 活动开始和截止时间请显式按 Asia/Shanghai 展示，避免受浏览器本地时区影响，并补跨时区测试。\r\n2. 请区分搜索框草稿和已提交关键词，翻页沿用已提交条件；重试也应复用失败请求的关键词及页码，并补回归。\r\n真实 MySQL 数据组合与约定负载下的 P95 仍保留待验证，PREPARE 成功不能替代这些检查。本轮暂不 Approve，请修订后通知我复核。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/31#issuecomment-6799081055",
+          "author": "Ran0615"
+        },
+        {
+          "body": "已按本轮评审修复并推送提交 `2686604`：\n\n1. 活动开始与截止时间改为显式使用 `Asia/Shanghai` 格式化，不再依赖浏览器本地时区；新增 America/New_York 设备时区下仍显示上海时间的回归测试。\n2. 搜索框草稿与已提交关键词已分离：翻页只复用已提交条件；失败请求保存关键词和页码快照，重试不会被后来输入的草稿污染。回归覆盖失败发生在第2页后，修改输入草稿再重试，仍请求原关键词和 page=1。\n\n验证：\n- 学生浏览组件：3/3 通过\n- 前端完整回归：106/106 通过\n- Vite 生产构建通过\n\n真实 MySQL 数据组合及约定负载 P95 仍按原说明保留待验证，未表述为通过。请 B 复核。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/31#issuecomment-6799337584",
+          "author": "83985151"
+        },
+        {
+          "body": "我已在 AI 辅助下复核提交 2686604，确认上海时区展示、已提交搜索条件翻页及失败请求快照重试均已修正。独立重跑前端 106 项测试及生产构建，全部通过，未发现新的阻塞问题。\r\n我对本次修订没有异议。真实 MySQL 数据组合和约定负载下的 P95 继续保留为待验证，本次评审不将其视为已经通过。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/31#issuecomment-6799520182",
+          "author": "Ran0615"
+        }
+      ],
+      "title": "feat: Story 2.4 学生浏览和搜索已发布活动",
+      "head": "26866040247b52d44b8472797ea3c09049433312",
+      "merged": true,
+      "number": 31,
+      "mergeCommit": "0bfccab94520017c8dfafee48d3ed3bfe943545f"
+    },
+    {
+      "reviews": [],
+      "body": "## 实现内容\n\n- 新增 `GET /api/student/events/{eventId}`，仅允许 STUDENT，隐藏/不存在/非法 ID 统一返回 404。\n- 使用单条聚合查询返回完整活动、社团与真实有效占额；仅统计 EFFECTIVE/PROMOTED，停用社团的已发布活动仍可查看。\n- 复用列表状态口径：DEADLINE_REACHED → MANUALLY_CLOSED → FULL → OPEN；后端计算剩余名额并返回服务端 evaluatedAt。\n- 新增学生活动详情页面；完整展示内容、容量、占额、剩余名额与后端权威状态，时间显式按 Asia/Shanghai 展示。\n- 从搜索/分页列表进入详情再返回时保留已提交关键词、页码和列表数据。\n- 新增 MVC、隔离 MySQL、前端交互测试，以及可创建/清理随机测试库的复现脚本和验证文档。\n\n## 实际验证\n\n- 后端完整回归：282 项，失败 0、错误 0、跳过 109（条件 MySQL 组默认跳过）。\n- Story 2.5 MVC：10/10 通过。\n- Story 2.5 隔离 MySQL 8.4：3/3 通过，失败/跳过均为 0；脚本创建并清理随机库。\n- 前端完整测试：109/109 通过。\n- 前端生产构建：通过。\n\n## 验收边界\n\n- 约 1000 条混合数据下列表、搜索、详情各 100 次真实 HTTP P95 尚未执行，保留给 A、B、C 联合验收；本 PR 不把 PREPARE、MockMvc 或构建结果写成性能通过。\n- Story 2.4 继续保持 in-progress，未因本 PR 标记完成。\n- 未新增数据库迁移，未修改 B 的活动写入服务或 C 的报名写入服务。\n\n请 B（Ran0615）按 A → B 流程评审；本 PR 暂不合并。",
+      "comments": [
+        {
+          "body": "我已在 AI 辅助下复核提交 5f9450e，独立重跑 MVC 10 项、前端 109 项及生产构建，均通过；详情权限、可见性、占额统计和返回列表逻辑未发现明确阻塞问题。\r\n请补一项脚本修正：Test-StudentEventQueryMySql.ps1 应保存并恢复调用前的四个 STUDENT_EVENT_* 变量及 MYSQL_PWD，原本不存在的变量才删除，并补充成功、异常退出后的恢复检查。\r\n本轮未独立重跑真实 MySQL 和 P95，不将其记为通过。请修订后通知我复核。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/32#issuecomment-6819382277",
+          "author": "Ran0615"
+        },
+        {
+          "body": "已按复核意见修订并推送提交 `2458fd4`：\n\n- `Test-StudentEventQueryMySql.ps1` 现在保存并精确恢复调用前四个 `STUDENT_EVENT_*` 变量及 `MYSQL_PWD`；原本不存在的变量恢复为不存在，空串和已有值保持原样。\n- 数据库清理改为嵌套 `finally`，即使清理异常也会恢复环境；已有测试异常优先保留，不被清理错误覆盖。\n- 新增 `Test-StudentEventQueryEnvironmentRestore.ps1`，实际覆盖成功和受控异常路径。\n- MySQL 摘要版本改为执行时查询 `SELECT VERSION()`，不再硬编码。\n\n实际复测：环境恢复 10/10，通过；成功路径真实 MySQL 3/3，通过；后端完整回归 282 项（0 失败、0 错误、109 条件跳过）；前端生产构建通过。前端全量本轮有 1 个 worker 启动超时，已将该文件单独重跑 19/19 通过，其余 90/90 通过。本轮未运行 P95，未将其记为通过。请 B 继续复核。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/32#issuecomment-6821301736",
+          "author": "83985151"
+        },
+        {
+          "body": "已复核 2458fd4，环境恢复 10/10、真实 MySQL 3/3 通过；补充清理失败检查也通过，确认环境恢复及原异常保留正确。本次修订复核通过，无需继续修改。P95 仍保留后续联合验收。",
+          "url": "https://github.com/83985151/BMAD-Project/pull/32#issuecomment-6825816205",
+          "author": "Ran0615"
+        }
+      ],
+      "title": "Story 2.5：学生查看活动详情与权威状态",
+      "head": "2458fd499154a2ec606fc359ccd73ad0ee70d789",
+      "merged": true,
+      "number": 32,
+      "mergeCommit": "06c89434c58ef875a94649c9952c6b20123a517e"
+    },
+    {
+      "reviews": [
+        {
+          "state": "APPROVED",
+          "body": "**A 的最终评审结论：批准本 PR（APPROVE）。当前提交未发现影响项目正常编译、启动或本次报名/重报流程运行的阻断问题。无需再向 A 核对或等待 A 二次确认。**\n\n我已按当前提交 `9942beaf747ab57f96dac32db0f47b3935c71b57` 核对代码和验证证据：\n\n1. **后端接口：** 首次报名仍严格接受 `ABSENT` 两字段；重报严格接受 `CANCELLED` 四字段，轮次和版本使用正 BIGINT 字符串。非法字段、类型和前置条件在进入业务事务前拒绝。\n2. **事务与业务：** 复用既有真实学生身份、Session/CSRF、报名事务和结果投影；重报成功、幂等重复、过期请求拒绝及投影失败回滚均有 HTTP/MySQL 测试覆盖。\n3. **学生端页面：** 已接入活动详情、报名/候补/重报、本人结果、名额刷新及原请求恢复保护；身份核对、未知结果不自动重复提交等处理符合本次切片范围。\n4. **验证结果：** 后端 MySQL HTTP 专项 10 项通过（0 失败、0 错误、0 跳过，BUILD SUCCESS）；前端修复后 31 项通过；Vite 生产构建通过。测试实际使用独立 MySQL 8.4 实例并应用 V1–V9。\n\n**非阻断边界：** 前端验证为 jsdom 组件测试，尚未覆盖真实浏览器端到端；真实学生取消后重报仍由 Story 3.3 承接。本次批准仅针对 PR #53 当前交付，不代表完整 Story 3.1 已完成，不应据此将 Story 标记为 done。\n\n结论：当前 PR 可以通过，C 可继续后续工作，不必再为本次已确认的接口字段、页面接线和评审结论反复找 A 核对。",
+          "author": "83985151",
+          "commit": "9942beaf747ab57f96dac32db0f47b3935c71b57",
+          "url": "https://github.com/83985151/BMAD-Project/pull/53#pullrequestreview-5905809492"
+        }
+      ],
+      "body": "补齐Story3.1重报HTTP接线，以及学生详情的报名／候补／重报入口、结果反馈、名额刷新和原请求恢复保护。复用已有内部事务、容量与活动失效服务。\n\n评审提交：9942beaf747ab57f96dac32db0f47b3935c71b57。\n\n验证：\n- 开发验证：真实Boot、Session/CSRF、隔离MySQL HTTP专项10项通过，实际V1–V9；修复后前端31项及生产构建通过。\n- C独立复核：两项前端阻断已关闭，相关31项、补充5项及构建通过，无新增阻断。\n- AC4复用固定版本首次竞争证据；后端证据对应源码未变，未重复运行。\n\n边界：前端为jsdom组件验证，未做真实浏览器与Boot完整E2E；重报使用已取消记录夹具，真实取消→重报由Story3.3承接。本次不含完整我的报名、学生取消接口、名单或导出，Story3.1暂不标done。\n\n[交付记录与AC映射](https://github.com/83985151/BMAD-Project/blob/9942beaf747ab57f96dac32db0f47b3935c71b57/docs/story31-registration-local-results.md)\n[独立复核摘要](https://github.com/83985151/BMAD-Project/blob/9942beaf747ab57f96dac32db0f47b3935c71b57/docs/verification/C-story31-frontend-fixes/independent-review-summary.json)\n\n请A评审当前提交。",
+      "number": 53,
+      "state": "closed",
+      "merged": true,
+      "comments": [
+        {
+          "body": null,
+          "author": null,
+          "url": null
+        }
+      ],
+      "mergeCommit": "56745f9b4e796323c449dc50c4a99287bedaa052",
+      "head": "9942beaf747ab57f96dac32db0f47b3935c71b57"
+    }
+  ],
+  "story31OwnerClosure": {
+    "sourceKind": "user-relayed-C-statement",
+    "statement": "Story3.1已通过PR53合并，C完成AC1–AC7收尾核对，无新增实现或补测缺口。请B统一登记验收结论及证据索引。",
+    "formalWholeStoryApprovalClaimed": false,
+    "corroboratingPlan": "https://github.com/83985151/BMAD-Project/blob/a404450e30c60366bfcf624ad2f82bd2d0d137a0/docs/design/story32-query-acceptance-draft.md",
+    "note": "Plan records handoff context, not a new A approval; whole-story decision remains separate from PR53 slice approval."
+  }
+}

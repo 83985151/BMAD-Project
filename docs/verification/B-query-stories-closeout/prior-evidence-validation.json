@@ -1,0 +1,49 @@
+{
+  "checkedMain": "18af6db2b3fd588b969e21356e0aa3a99f6f378c",
+  "scope": "Existing evidence validation only; no business tests or sampling rerun",
+  "performanceBaseline": "2b31b1413b0f834ba67132075017e09932e41465",
+  "groups": [
+    {
+      "group": "list",
+      "samples": 100,
+      "failures": 0,
+      "recomputedP95Ms": 16.0402
+    },
+    {
+      "group": "search",
+      "samples": 100,
+      "failures": 0,
+      "recomputedP95Ms": 12.2726
+    },
+    {
+      "group": "detail",
+      "samples": 100,
+      "failures": 0,
+      "recomputedP95Ms": 5.848
+    }
+  ],
+  "performanceArtifactManifestEntriesValidated": 4,
+  "querySourceComparison": [
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryRepository.java",
+      "unchangedSincePerformanceRun": true
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryService.java",
+      "unchangedSincePerformanceRun": true
+    },
+    {
+      "path": "backend/src/main/java/cn/edu/club/event/StudentEventQueryController.java",
+      "unchangedSincePerformanceRun": true
+    }
+  ],
+  "doNotInfer": "Unlocated evidence is not proof no person has executed it; not a confirmed production defect; no story auto-done.",
+  "unlocatedEvidenceAtInitialAudit": [
+    "Story2.4 AC5 actual desktop/narrow viewport measurements",
+    "Epic3 nonempty-registration detail performance measurements"
+  ],
+  "subsequentlySupplemented": [
+    "story24-viewport/results/summary.json",
+    "story25-nonempty/summary.json"
+  ]
+}

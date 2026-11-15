@@ -1,0 +1,166 @@
+{
+  "main": "18af6db2b3fd588b969e21356e0aa3a99f6f378c",
+  "files": [
+    {
+      "path": "frontend/index.html",
+      "sha256": "73c805e9cf8654c5082ba387f7fc38e915e437f38a1ee631fefa2ce87b1def3b",
+      "bytes": 281
+    },
+    {
+      "path": "frontend/src/App.vue",
+      "sha256": "d3ea7a02461f8367d386092c9fd1f242d1b95c495bd45880976d9ff0877aea1b",
+      "bytes": 8206
+    },
+    {
+      "path": "frontend/src/auth-feedback.js",
+      "sha256": "be8437d69ed8c95738bc4056ae75fd27e43cb916fd29274bf7c6a1e94b6e21d8",
+      "bytes": 286
+    },
+    {
+      "path": "frontend/src/auth-feedback.test.js",
+      "sha256": "0d337479311d26dcee66d207b65771da65b4154f2d4301f94e4760c4fab2c64e",
+      "bytes": 4920
+    },
+    {
+      "path": "frontend/src/cancellation-app.test.js",
+      "sha256": "cd5e65ff8f683cb3a89603b3f47a84aa8e5f68c389676f12cc3e36bb19337941",
+      "bytes": 5156
+    },
+    {
+      "path": "frontend/src/club-app.test.js",
+      "sha256": "3b551c22682cf69d5f1239dfe614ae5ccf3bb928a682384bba17ffb1159cb2f9",
+      "bytes": 4084
+    },
+    {
+      "path": "frontend/src/components/ClubManagement.test.js",
+      "sha256": "587d142fcba392625639b15de0f8a83c1e738452f875c251befd92921f30f6b6",
+      "bytes": 6690
+    },
+    {
+      "path": "frontend/src/components/ClubManagement.vue",
+      "sha256": "c66dccd5d2bc0df435f20b509ad6bded6497c74f075b548e2290d384e49f5ee9",
+      "bytes": 5049
+    },
+    {
+      "path": "frontend/src/components/EventCancellation.test.js",
+      "sha256": "2e2c1c7a8bb2a9ba7d019619622b1402f3df0123fa4a89682bb7581493235ca0",
+      "bytes": 16690
+    },
+    {
+      "path": "frontend/src/components/EventCancellation.vue",
+      "sha256": "82060fb801eaf256dbebe54d511c90b6730a11660e190b0cc0e7beb95986d9c4",
+      "bytes": 10120
+    },
+    {
+      "path": "frontend/src/components/EventCapacity.test.js",
+      "sha256": "97322d195def0187a0a71c58245f6d40782ee4094360e62d59314b552dfff19f",
+      "bytes": 14054
+    },
+    {
+      "path": "frontend/src/components/EventCapacity.vue",
+      "sha256": "b10e68ec180e73970ee2f32b14274efdf63540f575b44660669b5f29cf56f9c8",
+      "bytes": 9146
+    },
+    {
+      "path": "frontend/src/components/EventCreation.test.js",
+      "sha256": "dcc052c5117712bfaf1af208e33ad48416e81620712427e1c667c017446522b2",
+      "bytes": 17721
+    },
+    {
+      "path": "frontend/src/components/EventCreation.vue",
+      "sha256": "01dceef3ce2473d5d869dea54d2fc890052d67228540ade8f0aef52d522f7c11",
+      "bytes": 12799
+    },
+    {
+      "path": "frontend/src/components/EventEditor.test.js",
+      "sha256": "cbd989afd5a905b50393e3d4d8951703b726bed76a9da5a9364b907c4246091c",
+      "bytes": 11946
+    },
+    {
+      "path": "frontend/src/components/EventEditor.vue",
+      "sha256": "187bb9d8bb0028e0f81eaa61a401ccbb72f70b6de6708261fc8a69901ca3bddc",
+      "bytes": 11316
+    },
+    {
+      "path": "frontend/src/components/EventRegistrationClosure.test.js",
+      "sha256": "47e30caa2a0c25a6741215a05707b014c999e7d4d8859c1e616abc256915a32d",
+      "bytes": 8867
+    },
+    {
+      "path": "frontend/src/components/EventRegistrationClosure.vue",
+      "sha256": "e1bb8fb5550f19ae97998532b20115a28c1765438cd822765e5be33bd50d7424",
+      "bytes": 5087
+    },
+    {
+      "path": "frontend/src/components/EventResubmit.test.js",
+      "sha256": "1cea3f3bff0d8760dbb5ec1bd4eee77a72cba48705fe58800abc3e784bccfc54",
+      "bytes": 12402
+    },
+    {
+      "path": "frontend/src/components/EventResubmit.vue",
+      "sha256": "6ad5205e0ad0d19db103a5ac75ef58ac164dcd1be2586fb7139ccab67abfe6aa",
+      "bytes": 11698
+    },
+    {
+      "path": "frontend/src/components/EventReview.test.js",
+      "sha256": "f5496925b37ee11eae0910c275d13ae6a9bedceb03319aa9e3a9b646976e8b13",
+      "bytes": 10313
+    },
+    {
+      "path": "frontend/src/components/EventReview.vue",
+      "sha256": "7a61bf73b0927ef126b683be4ad51ff29d6c9cc074ebd8de889b6db42d5445c4",
+      "bytes": 8956
+    },
+    {
+      "path": "frontend/src/components/Story31Independent.test.js",
+      "sha256": "4e4d55976ab3929eecf1beea4e3ca16965be426bab055c11bea115b751fab5a5",
+      "bytes": 2609
+    },
+    {
+      "path": "frontend/src/components/StudentEventBrowser.test.js",
+      "sha256": "e2553a9392948bd8b92fe1d8b769f52a639af56157a7c8f708f2bc1b0cc2d6c6",
+      "bytes": 4614
+    },
+    {
+      "path": "frontend/src/components/StudentEventBrowser.vue",
+      "sha256": "cd2e991a8699ab1e2bcf659526fec819b0e7bf10b746ae226bc56e0d6621bde4",
+      "bytes": 3886
+    },
+    {
+      "path": "frontend/src/components/StudentEventDetail.test.js",
+      "sha256": "290f64372f1da4c49a262b1ef5f1e9d7223cf76787f008a476de6afe5cee5c69",
+      "bytes": 4106
+    },
+    {
+      "path": "frontend/src/components/StudentEventDetail.vue",
+      "sha256": "8b6a9dcb14ee8be8100ac79f6888fa7ec74ebc2174ed89c89750eaf2666fa1ee",
+      "bytes": 3013
+    },
+    {
+      "path": "frontend/src/components/StudentRegistration.test.js",
+      "sha256": "30b696b47393485309b700afbfe46fc22304594f851e39e8112f2992d3d622b9",
+      "bytes": 6228
+    },
+    {
+      "path": "frontend/src/components/StudentRegistration.vue",
+      "sha256": "31ea67cc85d1868cd7c89dcc6f6e4f282abe1c376bb8f8edcbcf97012649971f",
+      "bytes": 6143
+    },
+    {
+      "path": "frontend/src/event-app.test.js",
+      "sha256": "25a5dc88f2d5f65fffa88dc7874b2133a07a7080433d40a9d5b960a9d399e4d6",
+      "bytes": 7739
+    },
+    {
+      "path": "frontend/src/main.js",
+      "sha256": "0d42fb6bb74a51d647f20a0cd2bcdcc7b89b146f4cdfbf6f1f7b640e7e036119",
+      "bytes": 111
+    },
+    {
+      "path": "frontend/src/style.css",
+      "sha256": "fedb42137758e59b81bd17f38244db56d0934516303e185924d6d412dba689ce",
+      "bytes": 922
+    }
+  ],
+  "scope": "Unmodified main App and production CSS in real Edge; isolated browser API fixtures; no real authentication/backend/database test"
+}

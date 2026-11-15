@@ -1,0 +1,796 @@
+{
+  "startedAt": "2026-11-15T04:03:44.823Z",
+  "main": "18af6db2b3fd588b969e21356e0aa3a99f6f378c",
+  "scope": "Unmodified main App and production CSS in real Edge; isolated browser API fixtures; no real authentication/backend/database test",
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1366,
+        "height": 900
+      },
+      "checks": [
+        {
+          "name": "loading-feedback",
+          "passed": true,
+          "detail": {
+            "width": 1366,
+            "height": 900,
+            "dpr": 1,
+            "documentWidth": 1366,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索中…",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "list-fields-and-controls",
+          "passed": true,
+          "detail": {
+            "width": 1366,
+            "height": 900,
+            "dpr": 1,
+            "documentWidth": 1366,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 351,
+                "right": 455,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 367,
+                "right": 471,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 303,
+                "right": 391,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 467.546875,
+                "right": 555.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "search-pagination-committed-keyword",
+          "passed": true,
+          "detail": {
+            "width": 1366,
+            "height": 900,
+            "dpr": 1,
+            "documentWidth": 1366,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 351,
+                "right": 455,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 351,
+                "right": 455,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 303,
+                "right": 391,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 467.546875,
+                "right": 555.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "empty-distinct-from-failure",
+          "passed": true,
+          "detail": {
+            "width": 1366,
+            "height": 900,
+            "dpr": 1,
+            "documentWidth": 1366,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "failure-clear-stale-and-retry",
+          "passed": true,
+          "detail": {
+            "width": 1366,
+            "height": 900,
+            "dpr": 1,
+            "documentWidth": 1366,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 303,
+                "right": 663,
+                "width": 360,
+                "height": 47.1875
+              }
+            ]
+          }
+        }
+      ],
+      "screenshots": [
+        "1366-loading.png",
+        "1366-list.png",
+        "1366-search-page2.png",
+        "1366-empty.png",
+        "1366-error.png",
+        "1366-retry-success.png"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "checks": [
+        {
+          "name": "loading-feedback",
+          "passed": true,
+          "detail": {
+            "width": 375,
+            "height": 812,
+            "dpr": 1,
+            "documentWidth": 375,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索中…",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "list-fields-and-controls",
+          "passed": true,
+          "detail": {
+            "width": 375,
+            "height": 812,
+            "dpr": 1,
+            "documentWidth": 375,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 88,
+                "right": 192,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 24,
+                "right": 112,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 188.546875,
+                "right": 276.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "search-pagination-committed-keyword",
+          "passed": true,
+          "detail": {
+            "width": 375,
+            "height": 812,
+            "dpr": 1,
+            "documentWidth": 375,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 24,
+                "right": 112,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 188.546875,
+                "right": 276.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "empty-distinct-from-failure",
+          "passed": true,
+          "detail": {
+            "width": 375,
+            "height": 812,
+            "dpr": 1,
+            "documentWidth": 375,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "failure-clear-stale-and-retry",
+          "passed": true,
+          "detail": {
+            "width": 375,
+            "height": 812,
+            "dpr": 1,
+            "documentWidth": 375,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 351,
+                "width": 327,
+                "height": 47.1875
+              }
+            ]
+          }
+        }
+      ],
+      "screenshots": [
+        "375-loading.png",
+        "375-list.png",
+        "375-search-page2.png",
+        "375-empty.png",
+        "375-error.png",
+        "375-retry-success.png"
+      ]
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "checks": [
+        {
+          "name": "loading-feedback",
+          "passed": true,
+          "detail": {
+            "width": 320,
+            "height": 740,
+            "dpr": 1,
+            "documentWidth": 320,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索中…",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "list-fields-and-controls",
+          "passed": true,
+          "detail": {
+            "width": 320,
+            "height": 740,
+            "dpr": 1,
+            "documentWidth": 320,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 88,
+                "right": 192,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 24,
+                "right": 112,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 188.546875,
+                "right": 276.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "search-pagination-committed-keyword",
+          "passed": true,
+          "detail": {
+            "width": 320,
+            "height": 740,
+            "dpr": 1,
+            "documentWidth": 320,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "查看详情",
+                "left": 72,
+                "right": 176,
+                "width": 104,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "上一页",
+                "left": 24,
+                "right": 112,
+                "width": 88,
+                "height": 47.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "下一页",
+                "left": 188.546875,
+                "right": 276.546875,
+                "width": 88,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "empty-distinct-from-failure",
+          "passed": true,
+          "detail": {
+            "width": 320,
+            "height": 740,
+            "dpr": 1,
+            "documentWidth": 320,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 47.1875
+              }
+            ]
+          }
+        },
+        {
+          "name": "failure-clear-stale-and-retry",
+          "passed": true,
+          "detail": {
+            "width": 320,
+            "height": 740,
+            "dpr": 1,
+            "documentWidth": 320,
+            "controls": [
+              {
+                "tag": "INPUT",
+                "text": "",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 49.1875
+              },
+              {
+                "tag": "BUTTON",
+                "text": "搜索",
+                "left": 24,
+                "right": 296,
+                "width": 272,
+                "height": 47.1875
+              }
+            ]
+          }
+        }
+      ],
+      "screenshots": [
+        "320-loading.png",
+        "320-list.png",
+        "320-search-page2.png",
+        "320-empty.png",
+        "320-error.png",
+        "320-retry-success.png"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/auth/csrf"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=1&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E6%97%A0%E5%8C%B9%E9%85%8D"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 1366,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/auth/csrf"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=1&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E6%97%A0%E5%8C%B9%E9%85%8D"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 375,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/auth/csrf"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/auth/me"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=1&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E6%97%A0%E5%8C%B9%E9%85%8D"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    },
+    {
+      "viewport": 320,
+      "method": "GET",
+      "path": "/api/student/events?page=0&size=20&keyword=%E5%85%AC%E7%9B%8A"
+    }
+  ],
+  "businessWrites": 0,
+  "browser": "157.0.4341.46",
+  "headless": true,
+  "browserClosed": true,
+  "finishedAt": "2026-11-15T04:03:48.976Z",
+  "passed": true
+}

@@ -1,0 +1,16 @@
+{
+  "backendStopped": true,
+  "environmentRestored": true,
+  "dailyDatabaseTouched": false,
+  "mysqlStopped": true,
+  "independentOwnedProcessResidue": 0,
+  "additionalChildProcessesClosed": [
+    {
+      "pid": 21032,
+      "configurationMatched": true,
+      "startedAt": "2026-11-15T12:16:47.710679+08:00",
+      "parentPid": 5128
+    }
+  ],
+  "note": "Initial launcher-only exit check missed a MySQL child; independent check found and closed exact configuration-matched child. Original records retained; samples not rerun."
+}

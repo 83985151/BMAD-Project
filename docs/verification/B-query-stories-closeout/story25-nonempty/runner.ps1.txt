@@ -1,0 +1,122 @@
+#requires -Version 7.5
+$ErrorActionPreference='Stop'
+$repo=(Get-Location).Path
+$proof=Get-Content -Raw .local/story25-nonempty-current.txt
+$source=Join-Path $proof 'build-source'
+. (Join-Path $source 'scripts/Local-Dev.Common.ps1')
+$manifest=Get-Content -Raw (Join-Path $proof 'source-manifest.json')|ConvertFrom-Json
+$prior=@{};foreach($k in @('DB_URL','DB_USERNAME','DB_PASSWORD','MYSQL_PWD','JAVA_HOME','PATH','TEMP','TMP','MAVEN_OPTS')){$prior[$k]=[Environment]::GetEnvironmentVariable($k,'Process')}
+$mysql=$null;$backend=$null;$rootSecret=$null;$appSecret=$null;$failure=$null;$success=$false
+$owned=@{};$checks=[Collections.Generic.List[object]]::new();$rows=[Collections.Generic.List[object]]::new();$sessions=@{};$setupResponses=[Collections.Generic.List[object]]::new()
+function Check($name,[bool]$ok){$checks.Add(@{name=$name;passed=$ok});if(-not $ok){throw "Check failed: $name"};Write-Output "PASS $name"}
+function Port{$l=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0);try{$l.Start();$l.LocalEndpoint.Port}finally{$l.Stop()}}
+function VerifySources{foreach($f in $manifest.files){$p=Join-Path $source $f.path;if((Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant() -cne $f.sha256){throw "Source changed: $($f.path)"}}}
+function Sql($q){Invoke-LocalSql $runtime 'club_dev' $appSecret ("USE club_events; "+$q)}
+function Http($path,$method='GET',$session=$null,$headers=@{},$body=''){
+ if($session){[void]$session.Headers.Remove('X-CSRF-TOKEN');[void]$session.Headers.Remove('If-Match')}
+ $a=@{Uri=$base+$path;Method=$method;SkipHttpErrorCheck=$true;TimeoutSec=10;Headers=$headers};if($session){$a.WebSession=$session};if($body){$a.Body=$body;$a.ContentType='application/json'};Invoke-WebRequest @a
+}
+function Login($username,$password){
+ $s=[Microsoft.PowerShell.Commands.WebRequestSession]::new();$token=((Http '/api/auth/csrf' 'GET' $s).Content|ConvertFrom-Json).token
+ $r=Http '/api/auth/login' 'POST' $s @{'X-CSRF-TOKEN'=$token} (@{username=$username;password=$password}|ConvertTo-Json -Compress)
+ if($r.StatusCode -ne 200){throw 'Test login failed'};$identity=$r.Content|ConvertFrom-Json
+ $token=((Http '/api/auth/csrf' 'GET' $s).Content|ConvertFrom-Json).token
+ @{web=$s;token=$token;identity=$identity}
+}
+function Snapshot($name){
+ $s=[ordered]@{}
+ foreach($t in @('club_event','registration_current','registration_history','registration_request','registration_queue','event_cancellation_history','event_review_history')){
+  $order=switch($t){'club_event'{'event_id'} 'registration_current'{'registration_id'} 'registration_history'{'history_id'} 'registration_request'{'user_id,event_id,action,request_id'} 'registration_queue'{'event_id'} 'event_cancellation_history'{'cancellation_id'} 'event_review_history'{'review_id'}}
+  $s[$t]=Sql "SELECT * FROM $t ORDER BY $order;"
+ }
+ $j=ConvertTo-Json -InputObject $s -Depth 5 -Compress
+ [IO.File]::WriteAllText((Join-Path $proof "$name.json"),$j,[Text.UTF8Encoding]::new($false));return $j
+}
+try{
+ VerifySources
+ $env:JAVA_HOME='C:/Program Files/Java/jdk-17.0.18';$env:PATH="$env:JAVA_HOME/bin;"+$prior.PATH
+ $tmp=Join-Path $proof 'java-tmp';[void](New-Item -ItemType Directory $tmp);$env:TEMP=$tmp;$env:TMP=$tmp
+ $env:MAVEN_OPTS='-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8'
+ $settings=Join-Path $source 'tools/maven-central-settings.xml'
+ & mvn.cmd -o --batch-mode --no-transfer-progress -gs $settings -s $settings -f (Join-Path $source 'backend/pom.xml') '-Dmaven.test.skip=true' package *> (Join-Path $proof 'build.log')
+ if($LASTEXITCODE -ne 0){throw 'Fresh main source build failed; see build.log'}
+ VerifySources;Write-Output 'PASS fresh-main-source-build'
+ $jar=Join-Path $source 'backend/target/club-event-api-0.1.0-SNAPSHOT.jar';$jarHash=(Get-FileHash $jar -Algorithm SHA256).Hash
+ $mysqlHome='C:/Users/Administrator/Documents/Codex/2026-10-28/3090-a100/work/mysql-runtime/mysql-8.4.13-winx64'
+ $dbPort=Port;do{$apiPort=Port}while($apiPort -eq $dbPort)
+ $runtime=@{Home=$mysqlHome;Port=$dbPort};$data=Join-Path $proof 'data';$config=Join-Path $proof 'my.ini'
+ if(Test-Path $data){throw 'Refuse existing datadir'}
+ $cfg="[mysqld]`nbasedir=`"$mysqlHome`"`ndatadir=`"$($data.Replace('\','/'))`"`nport=$dbPort`nbind-address=127.0.0.1`nmysqlx=OFF`nskip-log-bin`nlog-error=`"$((Join-Path $proof 'mysql.log').Replace('\','/'))`"`n"
+ [IO.File]::WriteAllText($config,$cfg,[Text.UTF8Encoding]::new($false))
+ $env:MYSQL_PWD=$null
+ $init=Invoke-PrivateNative (Join-Path $mysqlHome 'bin/mysqld.exe') @("--defaults-file=$config",'--initialize-insecure');if($init.ExitCode -ne 0){throw 'Isolated MySQL initialize failed'}
+ $mysql=Start-Process (Join-Path $mysqlHome 'bin/mysqld.exe') -ArgumentList @("--defaults-file=`"$config`"") -WindowStyle Hidden -PassThru;$owned.mysqlStart=$mysql.StartTime
+ for($i=0;$i -lt 100 -and -not (Test-LocalPort $dbPort);$i++){Start-Sleep -Milliseconds 200}
+ $actual=Invoke-LocalSql $runtime 'root' '' 'SELECT @@datadir;'
+ Check 'isolated-datadir-exact' ([IO.Path]::GetFullPath($actual).TrimEnd('\','/') -eq [IO.Path]::GetFullPath($data).TrimEnd('\','/'))
+ $rootSecret=New-LocalPassword;$appSecret=New-LocalPassword
+ [void](Invoke-LocalSql $runtime 'root' '' "ALTER USER 'root'@'localhost' IDENTIFIED BY '$rootSecret'; CREATE DATABASE club_events; CREATE USER 'club_dev'@'127.0.0.1' IDENTIFIED BY '$appSecret'; GRANT ALL ON club_events.* TO 'club_dev'@'127.0.0.1';")
+ $env:DB_URL="jdbc:mysql://127.0.0.1:$dbPort/club_events?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true";$env:DB_USERNAME='club_dev';$env:DB_PASSWORD=$appSecret
+ & (Join-Path $source 'scripts/Initialize-DevAccounts.ps1') -SkipBuild -GeneratePasswords -CredentialSet 'story25-nonempty' *> (Join-Path $proof 'initialize.log')
+ $backend=Start-Process (Join-Path $env:JAVA_HOME 'bin/java.exe') -ArgumentList @('-jar',"`"$jar`"","--server.port=$apiPort") -WorkingDirectory $source -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $proof 'boot.log') -RedirectStandardError (Join-Path $proof 'boot-error.log');$owned.backendStart=$backend.StartTime
+ $base="http://127.0.0.1:$apiPort";$ready=$false
+ for($i=0;$i -lt 100;$i++){try{if((Invoke-RestMethod "$base/api/system/health" -TimeoutSec 2).status -eq 'UP'){$ready=$true;break}}catch{};if($backend.HasExited){throw 'Backend exited'};Start-Sleep -Milliseconds 250}
+ Check 'boot-real-database-up' $ready
+ $migrationCount=[int](Sql 'SELECT COUNT(*) FROM flyway_schema_history WHERE success=1;');Check 'V1-through-V9-applied' ($migrationCount -eq 9)
+ [void](Sql "INSERT INTO club(name,status) VALUES ('Nonempty Performance Club','ACTIVE'); INSERT INTO club_organizer(user_id,club_id) SELECT user_id,1 FROM app_user WHERE username='dev_manager';")
+ $values=for($i=1;$i -le 1000;$i++){$state=if($i -le 800){'PUBLISHED'}else{'PENDING_REVIEW'};$capacity=if($i -eq 1){2}else{50};"(1,'$state',0,'2090-01-01 00:00:00',$capacity,'Activity $i','Controlled nonempty performance dataset','Room','2090-01-02 00:00:00',UTC_TIMESTAMP(3))"}
+ [void](Sql ('INSERT INTO club_event(club_id,lifecycle,registration_closed,deadline,capacity,title,content,location,starts_at,created_at) VALUES '+($values -join ',')+';'))
+ for($i=1;$i -le 7;$i++){[void](Sql "INSERT INTO app_user(username,password_hash,role_code) SELECT 'perf_student_$i',password_hash,'STUDENT' FROM app_user WHERE username='dev_student';")}
+ $credentialRoot=Join-Path $source '.local/credentials/dev-accounts/story25-nonempty'
+ $studentSecret=Get-PlainCredential (Join-Path $credentialRoot 'student.xml');$managerSecret=Get-PlainCredential (Join-Path $credentialRoot 'manager.xml')
+ $manager=Login 'dev_manager' $managerSecret;Check 'trusted-manager-role' ($manager.identity.role -eq 'CLUB_MANAGER')
+ for($i=1;$i -le 5;$i++){
+  $s=Login "perf_student_$i" $studentSecret;Check "trusted-student-$i-role" ($s.identity.role -eq 'STUDENT');$sessions[$i]=$s
+  $r=Http '/api/events/1/registrations' 'POST' $s.web @{'X-CSRF-TOKEN'=$s.token} (@{requestId="nonempty-perf-$i";expectedState='ABSENT'}|ConvertTo-Json -Compress)
+  $v=$r.Content|ConvertFrom-Json;Check "real-registration-$i" ($r.StatusCode -eq 201)
+  $setupResponses.Add(@{label="registration-$i";status=[int]$r.StatusCode;body=$v})
+  if($i -eq 3){
+   $snapshot=(Http '/api/manager/events/1/capacity' 'GET' $manager.web).Content|ConvertFrom-Json
+   $token=$snapshot.event.editToken
+   if(-not $token){$token=$snapshot.snapshotToken}
+   $r=Http '/api/manager/events/1/capacity' 'PATCH' $manager.web @{'X-CSRF-TOKEN'=$manager.token;'If-Match'=$token} '{"capacity":3}'
+   Check 'real-capacity-promotion' ($r.StatusCode -eq 200);$setupResponses.Add(@{label='capacity-promotion';status=[int]$r.StatusCode;body=($r.Content|ConvertFrom-Json)})
+  }
+ }
+ # Two negative-state SQL fixtures; do not claim a real student cancellation or activity cancellation action.
+ [void](Sql "INSERT INTO registration_current(event_id,user_id,round_no,version_no,state,registered_at) SELECT 1,user_id,1,2,CASE WHEN username='perf_student_6' THEN 'CANCELLED' ELSE 'EVENT_INVALIDATED' END,UTC_TIMESTAMP(3) FROM app_user WHERE username IN ('perf_student_6','perf_student_7');")
+ $states=Sql 'SELECT state,COUNT(*) FROM registration_current WHERE event_id=1 GROUP BY state ORDER BY state;'
+ Check 'five-states-expected' ($states -match "EFFECTIVE\s+2" -and $states -match "PROMOTED\s+1" -and $states -match "WAITLISTED\s+2" -and $states -match "CANCELLED\s+1" -and $states -match "EVENT_INVALIDATED\s+1")
+ $student=$sessions[1];$detailPath='/api/student/events/1'
+ $pre=Http $detailPath 'GET' $student.web;$v=$pre.Content|ConvertFrom-Json
+ Check 'nonempty-detail-occupancy-before-sampling' ($pre.StatusCode -eq 200 -and $v.occupiedCount -eq 3 -and $v.capacity -eq 3 -and $v.remainingCapacity -eq 0 -and $v.registrationStatus -eq 'FULL')
+ $baselineSnapshot=Snapshot 'before';$clockFrequency=[Diagnostics.Stopwatch]::Frequency
+ for($i=1;$i -le 100;$i++){
+  $start=[Diagnostics.Stopwatch]::GetTimestamp();$status=$null;$failureType=$null;$ok=$false;$body=$null
+  try{$r=Http $detailPath 'GET' $student.web;$end=[Diagnostics.Stopwatch]::GetTimestamp();$status=[int]$r.StatusCode;$body=$r.Content|ConvertFrom-Json;$ok=$status -eq 200 -and $body.eventId -eq '1' -and $body.capacity -eq 3 -and $body.occupiedCount -eq 3 -and $body.remainingCapacity -eq 0 -and $body.registrationStatus -eq 'FULL';if(-not $ok){$failureType='HTTP_OR_SEMANTIC_FAILURE'}}catch{$end=[Diagnostics.Stopwatch]::GetTimestamp();$failureType=$_.Exception.GetType().Name}
+  $rows.Add(@{group='nonempty-detail';sequence=$i;path=$detailPath;plannedTicks=$start;sentTicks=$start;receivedTicks=$end;elapsedMs=($end-$start)*1000.0/$clockFrequency;status=$status;success=$ok;failure=$failureType;occupiedCount=if($body){$body.occupiedCount}else{$null};remainingCapacity=if($body){$body.remainingCapacity}else{$null}})
+ }
+ $after=Snapshot 'after';Check 'seven-tables-zero-writes' ($baselineSnapshot -ceq $after)
+ VerifySources;Check 'main-source-stable-after-run' $true
+ $ordered=@($rows|ForEach-Object{if($_.success){$_.elapsedMs}else{[double]::PositiveInfinity}}|Sort-Object);$p95=$ordered[94];$fails=@($rows|Where-Object {-not $_.success}).Count
+ Check '100-complete-successful-samples' ($rows.Count -eq 100 -and $fails -eq 0);Check 'nonempty-detail-P95-at-most-2000ms' ($p95 -le 2000)
+ $rows|ForEach-Object{$_|ConvertTo-Json -Compress}|Set-Content -Encoding utf8 (Join-Path $proof 'requests.jsonl')
+ $setupResponses|ConvertTo-Json -Depth 15|Set-Content -Encoding utf8 (Join-Path $proof 'setup-http-results.json')
+ $summary=@{main=$manifest.main;scope='Story2.5 Epic3 nonempty detail integration performance; 100 serial real HTTP requests, loopback, no full NFR claim';group='nonempty-detail';activities=1000;published=800;pendingReview=200;currentRecords=7;currentStates=$states;effectiveViaHttp=2;promotedViaProductionCapacityService=1;waitlistedViaHttp=2;sqlFixtureCancelled=1;sqlFixtureInvalidated=1;expectedOccupied=3;capacity=3;remaining=0;samples=100;failures=$fails;p95Ms=$p95;p95Rank=95;thresholdMs=2000;timeoutSeconds=10;specialWarmup=$false;preflightRequestExcluded=$true;stopwatchFrequency=$clockFrequency;jarSha256=$jarHash;migrations=$migrationCount;mysqlVersion=(Sql 'SELECT VERSION();');jdk='17.0.18';checks=$checks;dailyDatabaseTouched=$false;auth='real database student login and Session; CSRF for setup writes';fullStudentCancellationImplementedOrTested=$false}
+ $success=$true
+}catch{
+ $failure=$_.Exception.Message
+ @{error=$failure;checks=$checks;samplesRecorded=$rows.Count;success=$false}|ConvertTo-Json -Depth 7|Set-Content -Encoding utf8 (Join-Path $proof 'failure.json')
+ if($rows.Count){$rows|ForEach-Object{$_|ConvertTo-Json -Compress}|Set-Content -Encoding utf8 (Join-Path $proof 'requests-incomplete.jsonl')}
+ Write-Output "FAILED $failure"
+}finally{
+ foreach($kind in @('backend','mysql')){
+  $p=if($kind -eq 'backend'){$backend}else{$mysql}
+  if($p -and -not $p.HasExited){$live=Get-Process -Id $p.Id -ErrorAction SilentlyContinue;if($live -and $live.StartTime -eq $owned["${kind}Start"]){Stop-Process -Id $p.Id -Force;[void]$p.WaitForExit(10000)}}
+ }
+ Restore-ProcessEnvironmentSnapshot -Snapshot $prior
+ $cleanup=@{backendStopped=($null -eq $backend -or $backend.HasExited);mysqlStopped=($null -eq $mysql -or $mysql.HasExited);environmentRestored=$true;dailyDatabaseTouched=$false}
+ $cleanup|ConvertTo-Json|Set-Content -Encoding utf8 (Join-Path $proof 'cleanup.json')
+ $rootSecret=$null;$appSecret=$null;$studentSecret=$null;$managerSecret=$null;$sessions.Clear()
+}
+if($success -and $cleanup.backendStopped -and $cleanup.mysqlStopped){$summary.cleanup=$cleanup;$summary.finishedAt=[DateTimeOffset]::Now.ToString('o');$summary.execution='PASS';$summary|ConvertTo-Json -Depth 10|Set-Content -Encoding utf8 (Join-Path $proof 'summary.json');Write-Output "PASS final P95=$p95 ms; proof=$proof"}else{throw "Nonempty performance not passed: $failure"}

@@ -46,15 +46,15 @@ development_status:
   2-1-负责人创建活动并提交待审核: done
   2-2-负责人修改本社团待审核活动: done
   2-3-管理员审核通过或驳回活动: done
-  2-4-学生浏览和搜索已发布活动: in-progress
-  2-5-学生查看活动详情与权威状态: review
-  2-6-负责人按规则修改已发布活动与容量: done # C在PR52确认具备done条件，文档状态增量待核对
-  2-7-负责人手动关闭本社团活动报名: done # C在PR54确认done条件；仅状态文字增量待核对批准
+  2-4-学生浏览和搜索已发布活动: review # 实现及集中证据已准备，整故事最终验收待核对
+  2-5-学生查看活动详情与权威状态: review # 实现及集中证据已准备，整故事最终验收待核对
+  2-6-负责人按规则修改已发布活动与容量: done # PR52已合并，既有完成结论保持
+  2-7-负责人手动关闭本社团活动报名: done # PR54已合并，既有完成结论保持
   2-8-管理员填写原因下架已发布活动: done
   epic-2-retrospective: optional
 
-  epic-3: backlog
-  3-1-学生获得可靠的有效报名或候补结果: backlog
+  epic-3: in-progress
+  3-1-学生获得可靠的有效报名或候补结果: review # 实现及集中证据已准备，整故事最终验收待核对
   3-2-学生查看本人报名和历史状态: backlog
   3-3-学生取消报名并自动释放或递补名额: backlog
   3-4-负责人调整容量后保持报名和候补一致: backlog
@@ -341,47 +341,63 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-4-browse-search-events.md
     proposed_sprint: 1
     proposed_owner: A
-    owner_confirmation: "A 已确认负责；B 按 A→B 分工评审（2026-11-11）"
+    owner_confirmation: A 已确认负责；B 按 A→B 分工评审（2026-11-11）
     reviewer: B
     proposed_priority: P0
     priority_confirmed: false
-    estimate:
+    estimate: null
     depends_on:
     - 1-2-按角色与资源归属限制访问
     - 2-3-管理员审核通过或驳回活动
     open_questions: []
     blocking_items: []
-    readiness: ready-for-dev
+    readiness: review
     contract: docs/design/student-event-query-contract.md
-    readiness_note: "列表/搜索接口契约、可见性、分页、状态和性能条件已明确；开发及测试尚未开始"
+    readiness_note: 实现及既有评审已完成，本批补证和AC索引待集中最终验收，不重复开工、不提前done
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 0bfccab94520017c8dfafee48d3ed3bfe943545f (PR31 merge)
+      tests:
+      - docs/verification/A-story-2-4-results.md
+      - docs/verification/C-query-performance/report.md
+      - docs/verification/B-query-stories-closeout/story24-viewport/results/summary.json
+      - docs/verification/B-query-stories-closeout/README.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/31#pullrequestreview-5860936511
+      - docs/verification/B-query-stories-closeout/review-receipts.json
+      fix_verification:
+      - 本批仅整理与补证，未重跑已签认旧专项；整故事批准不预填
   2-5-学生查看活动详情与权威状态:
     story_id: '2.5'
     title: 学生查看活动详情与权威状态
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/2-5-event-details.md
     proposed_sprint: 1
     proposed_owner: A
-    owner_confirmation: "A 已确认负责；B 按 A→B 分工评审（2026-11-11）"
+    owner_confirmation: A 已确认负责；B 按 A→B 分工评审（2026-11-11）
     reviewer: B
     proposed_priority: P0
     priority_confirmed: false
-    estimate:
+    estimate: null
     depends_on:
     - 2-4-学生浏览和搜索已发布活动
     open_questions: []
     blocking_items: []
-    readiness: ready-for-dev
+    readiness: review
     contract: docs/design/student-event-query-contract.md
-    readiness_note: "只读详情接口、人数口径和状态优先级已明确；Q-06其他生命周期边界不阻塞本故事范围；实际开发依赖2.4完成"
+    readiness_note: 实现及既有评审已完成，本批补证和AC索引待集中最终验收，不重复开工、不提前done
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 06c89434c58ef875a94649c9952c6b20123a517e (PR32 merge)
+      tests:
+      - docs/verification/story-2-5-student-event-detail-checks.md
+      - docs/verification/C-query-performance/report.md
+      - docs/verification/B-query-stories-closeout/story25-nonempty/summary.json
+      - docs/verification/B-query-stories-closeout/README.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/32#issuecomment-6825816205
+      - docs/verification/B-query-stories-closeout/review-receipts.json
+      fix_verification:
+      - 本批仅整理与补证，未重跑已签认旧专项；整故事批准不预填
   2-6-负责人按规则修改已发布活动与容量:
     story_id: '2.6'
     title: 负责人按规则修改已发布活动与容量
@@ -479,11 +495,11 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-1-register-and-waitlist.md
     proposed_sprint: 2
     proposed_owner: C
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: C已通过PR33/49/53交付，用户转述C完成AC1–AC7核对；B统一登记
     reviewer: A
     proposed_priority: P0
     priority_confirmed: false
-    estimate:
+    estimate: null
     depends_on:
     - 1-2-按角色与资源归属限制访问
     - 2-3-管理员审核通过或驳回活动
@@ -492,22 +508,25 @@ story_metadata:
     - 2-7-负责人手动关闭本社团活动报名
     - 2-8-管理员填写原因下架已发布活动
     open_questions:
-    - 'Q-06'
-    - 'Q-11'
-    - 'Q-13'
-    blocking_items:
-    - 'Q-06'
-    - 'Q-11'
-    - 'Q-13'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    - Q-06
+    - Q-13
+    blocking_items: []
+    readiness: review
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 56745f9b4e796323c449dc50c4a99287bedaa052 (PR53 merge)
+      tests:
+      - docs/story31-registration-local-results.md
+      - docs/verification/C-registration-reapply-http/summary.json
+      - docs/verification/C-story31-frontend-fixes/independent-review-summary.json
+      - docs/verification/B-query-stories-closeout/README.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/53#pullrequestreview-5905809492 (slice approval only)
+      - docs/verification/B-query-stories-closeout/review-receipts.json
+      fix_verification:
+      - 本批仅整理与补证，未重跑已签认旧专项；整故事批准不预填
+    readiness_note: 实现及既有评审已完成，本批补证和AC索引待集中最终验收，不重复开工、不提前done
+    question_scope_note: Q-11已有确认；项目其他Q-06/Q-13保留范围，不重复审批本切片既定字段/排序方向
   3-2-学生查看本人报名和历史状态:
     story_id: '3.2'
     title: 学生查看本人报名和历史状态
@@ -1357,3 +1376,14 @@ story27_cancellation_eligibility:
   migrations_changed: false
   evidence: docs/verification/B-story27-cancellation-eligibility/README.md
   note: C已复核7eb4aa0并确认Story2.7具备done条件；本PR同步done，文字增量待C核对批准，无需补测，不扩大3.3/3.4或完整NFR
+
+query_stories_consolidated_acceptance:
+  updated: '2026-11-15'
+  baseline: 18af6db2b3fd588b969e21356e0aa3a99f6f378c
+  owner: B
+  status: review
+  stories: ['2.4', '2.5', '3.1']
+  evidence: docs/verification/B-query-stories-closeout/README.md
+  story31_owner_ac_conclusion_source: user-relayed-C-statement
+  whole_story_approval_claimed: false
+  production_or_migrations_changed: false

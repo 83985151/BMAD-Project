@@ -1,0 +1,139 @@
+{
+  "finishedAt": "2026-11-15T12:17:07.707655+08:00",
+  "sqlFixtureInvalidated": 1,
+  "p95Ms": 5.1591,
+  "scope": "Story2.5 Epic3 nonempty detail integration performance; 100 serial real HTTP requests, loopback, no full NFR claim",
+  "jarSha256": "2E34AFB091F607BA50A0ED05466826DDF74529039A9C35E681CB23839E155DA4",
+  "promotedViaProductionCapacityService": 1,
+  "samples": 100,
+  "effectiveViaHttp": 2,
+  "auth": "real database student login and Session; CSRF for setup writes",
+  "checks": [
+    {
+      "passed": true,
+      "name": "isolated-datadir-exact"
+    },
+    {
+      "passed": true,
+      "name": "boot-real-database-up"
+    },
+    {
+      "passed": true,
+      "name": "V1-through-V9-applied"
+    },
+    {
+      "passed": true,
+      "name": "trusted-manager-role"
+    },
+    {
+      "passed": true,
+      "name": "trusted-student-1-role"
+    },
+    {
+      "passed": true,
+      "name": "real-registration-1"
+    },
+    {
+      "passed": true,
+      "name": "trusted-student-2-role"
+    },
+    {
+      "passed": true,
+      "name": "real-registration-2"
+    },
+    {
+      "passed": true,
+      "name": "trusted-student-3-role"
+    },
+    {
+      "passed": true,
+      "name": "real-registration-3"
+    },
+    {
+      "passed": true,
+      "name": "real-capacity-promotion"
+    },
+    {
+      "passed": true,
+      "name": "trusted-student-4-role"
+    },
+    {
+      "passed": true,
+      "name": "real-registration-4"
+    },
+    {
+      "passed": true,
+      "name": "trusted-student-5-role"
+    },
+    {
+      "passed": true,
+      "name": "real-registration-5"
+    },
+    {
+      "passed": true,
+      "name": "five-states-expected"
+    },
+    {
+      "passed": true,
+      "name": "nonempty-detail-occupancy-before-sampling"
+    },
+    {
+      "passed": true,
+      "name": "seven-tables-zero-writes"
+    },
+    {
+      "passed": true,
+      "name": "main-source-stable-after-run"
+    },
+    {
+      "passed": true,
+      "name": "100-complete-successful-samples"
+    },
+    {
+      "passed": true,
+      "name": "nonempty-detail-P95-at-most-2000ms"
+    }
+  ],
+  "timeoutSeconds": 10,
+  "activities": 1000,
+  "waitlistedViaHttp": 2,
+  "pendingReview": 200,
+  "execution": "PASS",
+  "migrations": 9,
+  "dailyDatabaseTouched": false,
+  "fullStudentCancellationImplementedOrTested": false,
+  "capacity": 3,
+  "mysqlVersion": "8.4.13",
+  "main": "18af6db2b3fd588b969e21356e0aa3a99f6f378c",
+  "thresholdMs": 2000,
+  "preflightRequestExcluded": true,
+  "group": "nonempty-detail",
+  "p95Rank": 95,
+  "expectedOccupied": 3,
+  "remaining": 0,
+  "failures": 0,
+  "currentStates": "CANCELLED\t1\r\nEFFECTIVE\t2\r\nEVENT_INVALIDATED\t1\r\nPROMOTED\t1\r\nWAITLISTED\t2",
+  "cleanup": {
+    "backendStopped": true,
+    "environmentRestored": true,
+    "dailyDatabaseTouched": false,
+    "mysqlStopped": true,
+    "independentOwnedProcessResidue": 0,
+    "additionalChildProcessesClosed": [
+      {
+        "pid": 21032,
+        "configurationMatched": true,
+        "startedAt": "2026-11-15T12:16:47.710679+08:00",
+        "parentPid": 5128
+      }
+    ],
+    "note": "Initial launcher-only exit check missed a MySQL child; independent check found and closed exact configuration-matched child. Original records retained; samples not rerun."
+  },
+  "stopwatchFrequency": 10000000,
+  "specialWarmup": false,
+  "published": 800,
+  "jdk": "17.0.18",
+  "currentRecords": 7,
+  "sqlFixtureCancelled": 1,
+  "cleanupVerifiedAt": "2026-11-15T12:21:42.7794102+08:00"
+}

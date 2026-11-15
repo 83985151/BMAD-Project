@@ -1,0 +1,47 @@
+const {chromium}=require('../ui-browser-tools/node_modules/playwright-core');
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const root=__dirname,out=path.join(root,'results');fs.mkdirSync(out,{recursive:true});
+const source=JSON.parse(fs.readFileSync(path.join(root,'source-manifest.json'),'utf8'));
+const result={startedAt:new Date().toISOString(),main:source.main,scope:source.scope,viewports:[],pageErrors:[],requests:[],businessWrites:0};
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+const item=(id,title='社团活动：桌面与窄屏浏览验收')=>({eventId:String(id),title,clubName:'校园文化与志愿服务社团',startsAt:'2090-01-03T00:00:00.000Z',location:'学生中心二楼多功能教室',deadline:'2090-01-02T00:00:00.000Z',eventStatus:'PUBLISHED',registrationStatus:id===2?'FULL':'OPEN'});
+const pageData=(page=0,empty=false)=>({items:empty?[]:[item(page*2+1),item(page*2+2,'校园交流与公益实践活动')],page,size:20,totalPages:empty?0:2,totalElements:empty?0:22,evaluatedAt:'2026-11-15T08:00:00.123Z'});
+let browser;
+async function geometry(page){return page.evaluate(()=>{const targets=[...document.querySelectorAll('form input,form button,article button,nav[aria-label="活动分页"] button')];return {width:innerWidth,height:innerHeight,dpr:devicePixelRatio,documentWidth:document.documentElement.scrollWidth,controls:targets.map(e=>{const b=e.getBoundingClientRect();return {tag:e.tagName,text:e.textContent.trim(),left:b.left,right:b.right,width:b.width,height:b.height}})}})}
+async function capture(page,name){await page.screenshot({path:path.join(out,name+'.png'),fullPage:true})}
+async function checkLayout(page){const g=await geometry(page);assert(g.documentWidth<=g.width,'页面水平溢出 '+JSON.stringify(g));for(const c of g.controls)assert(c.left>=0&&c.right<=g.width&&c.width>0&&c.height>0,'控件超出视口 '+JSON.stringify(c));return g}
+(async()=>{
+ try{
+  for(const e of source.files){const b=fs.readFileSync(path.join(root,'source',e.path));assert(crypto.createHash('sha256').update(b).digest('hex')===e.sha256,'源文件变化 '+e.path)}
+  browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});result.browser=await browser.version();result.headless=true;
+  for(const viewport of [{width:1366,height:900},{width:375,height:812},{width:320,height:740}]){
+   const context=await browser.newContext({viewport,deviceScaleFactor:1,locale:'zh-CN',timezoneId:'Asia/Shanghai'});const page=await context.newPage();page.setDefaultTimeout(12000);
+   const vr={viewport,checks:[],screenshots:[]};result.viewports.push(vr);let pending=null,hold=true,fail=false;
+   page.on('pageerror',e=>result.pageErrors.push(e.message));
+   const shot=async name=>{const f=viewport.width+'-'+name;await capture(page,f);vr.screenshots.push(f+'.png')};
+   const check=async(name,fn)=>{try{const detail=await fn();vr.checks.push({name,passed:true,detail});console.log('PASS '+viewport.width+' '+name)}catch(e){vr.checks.push({name,passed:false,error:e.message});console.log('FAIL '+viewport.width+' '+name+': '+e.message);await shot('failure-'+vr.checks.length)}};
+   await page.route('**/api/**',async route=>{
+    const req=route.request(),u=new URL(req.url());result.requests.push({viewport:viewport.width,method:req.method(),path:u.pathname+u.search});
+    if(req.method()!=='GET'){result.businessWrites++;return route.fulfill({status:405,body:'writes not permitted'})}
+    const json=(obj,status=200)=>route.fulfill({status,contentType:'application/json; charset=utf-8',body:JSON.stringify(obj)});
+    if(u.pathname==='/api/auth/csrf')return json({token:'local-browser-fixture-only'});
+    if(u.pathname==='/api/auth/me')return json({userId:'9001',username:'viewport_fixture',role:'STUDENT',accountStatus:'ACTIVE'});
+    if(u.pathname==='/api/student/events'){
+     if(hold){await new Promise(resolve=>{pending=resolve});hold=false;pending=null}
+     if(fail)return json({code:'TEST_ERROR',message:'验收夹具：活动加载失败，请重试。'},503);
+     return json(pageData(Number(u.searchParams.get('page')||0),u.searchParams.get('keyword')==='无匹配'));
+    }
+    return json({code:'NOT_IN_VISUAL_SCOPE'},404);
+   });
+   await page.goto('http://127.0.0.1:'+process.argv[2]+'/',{waitUntil:'domcontentloaded'});
+   const search=()=>page.getByRole('search'),input=()=>search().getByRole('textbox'),button=n=>page.getByRole('button',{name:n,exact:true});
+   await check('loading-feedback',async()=>{await page.getByText('活动加载中…',{exact:true}).waitFor();assert(await button('搜索中…').isDisabled(),'加载时搜索未禁用');assert(await page.locator('article').count()===0,'加载时残留列表');await shot('loading');return checkLayout(page)});
+   if(pending)pending();
+   await check('list-fields-and-controls',async()=>{await page.locator('article').first().waitFor();assert(await page.locator('article').count()===2,'列表数量');const text=await page.locator('article').first().innerText();for(const v of ['社团活动','校园文化','学生中心','2090-01-03 08:00:00','报名截止','可报名'])assert(text.includes(v),'缺字段 '+v);await shot('list');return checkLayout(page)});
+   await check('search-pagination-committed-keyword',async()=>{await input().fill('公益');await button('搜索').click();await page.getByText('第 1 / 2 页',{exact:true}).waitFor();await input().fill('未提交草稿');await button('下一页').click();await page.getByText('第 2 / 2 页',{exact:true}).waitFor();const last=result.requests.filter(r=>r.viewport===viewport.width&&r.path.startsWith('/api/student/events')).at(-1);const u=new URL('http://local'+last.path);assert(u.searchParams.get('keyword')==='公益'&&u.searchParams.get('page')==='1','翻页未沿用提交条件');await shot('search-page2');return checkLayout(page)});
+   await check('empty-distinct-from-failure',async()=>{await input().fill('无匹配');await button('搜索').click();await page.getByText('没有找到符合条件的活动。',{exact:true}).waitFor();assert(await page.locator('article').count()===0,'空结果仍有旧活动');assert(await page.getByRole('alert').count()===0,'空结果有错误');await shot('empty');return checkLayout(page)});
+   await check('failure-clear-stale-and-retry',async()=>{fail=true;await input().fill('公益');await button('搜索').click();await page.getByRole('alert').filter({hasText:'验收夹具'}).waitFor();assert(await page.locator('article').count()===0,'错误残留旧列表');assert(await page.getByText('没有找到符合条件的活动。',{exact:true}).count()===0,'错误冒充空结果');await shot('error');const g=await checkLayout(page);await input().fill('之后输入但未提交');fail=false;await button('重试').click();await page.locator('article').first().waitFor();const last=result.requests.filter(r=>r.viewport===viewport.width&&r.path.startsWith('/api/student/events')).at(-1);assert(new URL('http://local'+last.path).searchParams.get('keyword')==='公益','重试被草稿污染');await shot('retry-success');return g});
+   await context.close();
+  }
+ }catch(e){result.fatal=String(e.stack||e);console.error(e)}finally{if(browser){await browser.close();result.browserClosed=true}result.finishedAt=new Date().toISOString();result.passed=!result.fatal&&result.pageErrors.length===0&&result.businessWrites===0&&result.viewports.length===3&&result.viewports.every(v=>v.checks.length===5&&v.checks.every(c=>c.passed));fs.writeFileSync(path.join(out,'summary.json'),JSON.stringify(result,null,2));process.exitCode=result.passed?0:1}
+})();
