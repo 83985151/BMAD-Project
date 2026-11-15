@@ -1,0 +1,59 @@
+{
+  "productionAggregateSHA256": "A930EE0FE256BB79D7E0DA4921C29855C67D9E4F50878BFBAEAE4D41FDA80BBA",
+  "productionSources": [
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/application/MyRegistrationsService.java",
+      "sha256": "58FEB84F0CC561982EEF93D567799E1C7A7E86015B76D1C201E96C8A6F3251D0"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/MyRegistrationsController.java",
+      "sha256": "82D3B16CEBAA2D38660D40F5ADB277E280E3D86DD9BDA0F89A3861B0484B2D3C"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/MyRegistrationsExceptionHandler.java",
+      "sha256": "CCCE8B648A4CC3A547EE0D3D6C62F9408731792AA4B45B47D179C0C25FF0F021"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "sha256": "BE16B96ED81EED35B8C797E9E9BF98EBE2E499E0D5EB2ACFA10E03FE417172F5"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/MyRegistrationsRepository.java",
+      "sha256": "6A0261C091F6D5AE5DD4A5A98ECFDB5E431F950F068DA2C044EC0203099C1B49"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+      "sha256": "CE0B1BF6CF981799083B53E18891D82294B3CC1F012A50E63BBCA76AC94047EB"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+      "sha256": "60125838C99203DA22616B166A3EF3761A7CB47B6D12EF15B0E0DB9B848682A8"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/LoginAuthentication.java",
+      "sha256": "179916067378A8B1AE488D5A4CD9E7F034AF8694992BFB54A0E4BBD87E76508E"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+      "sha256": "20DAC03ACEFAE02895BF81F5FE0FDF708ED65400EB7D5800BD8D8D3EED6E844B"
+    },
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "377161612D089B9D6FE9117BBE699D0E579B75F4BE6A589F249252F1419F0FE9"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "3CB768A439271C09DA4278FC3D6F1685A5066C78E2994A60DD42C8084160B29A"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.vue",
+      "sha256": "D7ACF731337F92C5EDACDEA81BB660F234915BC09DC41B3F8579BB710C6DBAC5"
+    }
+  ],
+  "httpExecutions": 20,
+  "httpFailures": 0,
+  "frontendExecutions": 39,
+  "frontendFailures": 0,
+  "build": "PASS",
+  "runnerArchive": "failed: copy has no Git metadata; tests passed"
+}

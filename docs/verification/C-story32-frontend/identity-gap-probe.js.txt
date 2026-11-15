@@ -1,0 +1,18 @@
+// @vitest-environment jsdom
+import {test,expect} from 'vitest'
+import {mount,flushPromises} from '@vue/test-utils'
+import Component from '../src/components/MyRegistrations.vue'
+// 缺口复现：通过代表漏洞确已复现，不代表产品验收通过。
+test('S32-IDENTITY-ABA: before/after A cannot bind the intervening B response',async()=>{
+ let authenticatedUser='A';let finish
+ const request=async url=>{
+  if(url==='/api/auth/me')return {userId:authenticatedUser,role:'STUDENT'}
+  authenticatedUser='B'
+  const response={data:{items:[{registrationId:'22',eventTitle:'B_PRIVATE_SENTINEL',participationState:'CANCELLED',round:'1',registeredAt:'2030-01-01T00:00:00.000Z'}],page:0,totalElements:1,totalPages:1}}
+  return new Promise(resolve=>finish=()=>{authenticatedUser='A';resolve(response)})
+ }
+ const w=mount(Component,{props:{userId:'A',request}});await flushPromises();finish();await flushPromises()
+ expect(w.text()).toContain('B_PRIVATE_SENTINEL')
+ expect(w.emitted('identity-changed')).toBeUndefined()
+ w.unmount()
+})

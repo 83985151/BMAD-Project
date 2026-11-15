@@ -1,0 +1,69 @@
+
+> club-event-web@0.1.0 test
+> vitest run --reporter=verbose src/components/MyRegistrations.test.js src/components/StudentRegistration.test.js src/components/StudentEventDetail.test.js src/my-registrations-app.test.js src/event-app.test.js src/club-app.test.js src/cancellation-app.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-registration-reapply/frontend
+
+ ✓ src/components/StudentRegistration.test.js > success refresh EFFECTIVE 54ms
+ ✓ src/components/StudentRegistration.test.js > success refresh WAITLISTED 8ms
+ ✓ src/components/StudentRegistration.test.js > reapply uses authoritative strings 8ms
+ ✓ src/components/StudentRegistration.test.js > unknown read cannot create 6ms
+ ✓ src/components/StudentRegistration.test.js > different account stops stored intent 5ms
+ ✓ src/components/StudentRegistration.test.js > unknown result verifies before same-body retry 9ms
+ ✓ src/components/StudentRegistration.test.js > business failure refreshes and reports explicit reason 6ms
+ ✓ src/components/StudentEventDetail.test.js > shows authoritative fields and Shanghai time without local qualification logic 80ms
+ ✓ src/components/StudentRegistration.test.js > same account remount reads snapshot without automatic POST 6ms
+ ✓ src/components/StudentRegistration.test.js > verification in flight disables retry and late result after unmount is ignored 8ms
+ ✓ src/components/StudentRegistration.test.js > session changes while personal GET is in flight clears all recovery 7ms
+ ✓ src/components/StudentRegistration.test.js > failed verification retains unknown original intent without replay 12ms
+ ✓ src/components/StudentEventDetail.test.js > distinguishes 404, retries transient failure and returns 36ms
+ ✓ src/components/StudentEventDetail.test.js > registration change refreshes authoritative detail counts 21ms
+ ✓ src/components/StudentEventDetail.test.js > event switch rejects old failure and keeps new authoritative detail 8ms
+ ✓ src/components/StudentEventDetail.test.js > detail unmount ignores a late successful response 5ms
+ ✓ src/components/MyRegistrations.test.js > shows latest current row, snapshot position and own history without writing 114ms
+ ✓ src/components/MyRegistrations.test.js > empty list differs from transport failure and retry 20ms
+ ✓ src/components/MyRegistrations.test.js > list pages and filter use server totals; explicit refresh returns first page 28ms
+ ✓ src/components/MyRegistrations.test.js > history pagination and absent legacy history remain separate from current 22ms
+ ✓ src/components/MyRegistrations.test.js > cancelled activity and student cancellation have distinct causes and no write buttons 13ms
+ ✓ src/components/MyRegistrations.test.js > refresh replaces dynamic position with promoted status 8ms
+ ✓ src/components/MyRegistrations.test.js > changed real Session before reading blocks and clears old recovery 8ms
+ ✓ src/components/MyRegistrations.test.js > account changes while GET is in flight; foreign result never appears 14ms
+ ✓ src/components/MyRegistrations.test.js > late old success and error cannot replace latest filter result or loading state 9ms
+ ✓ src/components/MyRegistrations.test.js > late failure does not erase new response and unmount ignores result 19ms
+ ✓ src/components/MyRegistrations.test.js > prop identity change invalidates old request even if old server returns 6ms
+ ✓ src/components/MyRegistrations.test.js > 401 and detail404 do not masquerade as empty list 8ms
+ ✓ src/components/MyRegistrations.test.js > returning focus revalidates actual Session and clears idle old-account records 7ms
+ ✓ src/components/MyRegistrations.test.js > empty stale page with positive total offers first-page refresh 7ms
+ ✓ src/event-app.test.js > manager 401 expiration clears form and never replays POST 75ms
+ ✓ src/club-app.test.js > real child creates with the session token and shows refreshed persisted row 71ms
+ ✓ src/my-registrations-app.test.js > student menu opens own list; cross-tab identity change removes old context 120ms
+ ✓ src/club-app.test.js > expired 401 stays visible after child unmount and relogins with fresh token 48ms
+ ✓ src/club-app.test.js > expired 403 stays visible after child unmount and relogins with fresh token 39ms
+ ✓ src/club-app.test.js > authenticated 403 refreshes token without replaying the write 21ms
+ ✓ src/club-app.test.js > non-authentication errors without a server message use club feedback 21ms
+ ✓ src/event-app.test.js > manager 403 expiration clears form and never replays POST 27ms
+ ✓ src/event-app.test.js > App forwards POST fieldErrors to adjacent accessible feedback, preserves input and never replays 28ms
+ ✓ src/cancellation-app.test.js > cancellation forwards CSRF and snapshot, handles 200 without replay 142ms
+ ✓ src/cancellation-app.test.js > cancellation forwards CSRF and snapshot, handles 401 without replay 33ms
+ ✓ src/cancellation-app.test.js > cancellation forwards CSRF and snapshot, handles 403 without replay 27ms
+ ✓ src/cancellation-app.test.js > late old-account fetch cannot clear the new identity or recover the old intent 23ms
+ ✓ src/cancellation-app.test.js > late old-account body cannot clear the new identity or recover the old intent 20ms
+ ✓ src/cancellation-app.test.js > late same-account prior-session 'fetch'/401 cannot replace or clear renewed identity 19ms
+ ✓ src/cancellation-app.test.js > late same-account prior-session 'body'/401 cannot replace or clear renewed identity 24ms
+ ✓ src/cancellation-app.test.js > late same-account prior-session 'body'/200 cannot replace or clear renewed identity 16ms
+ ✓ src/event-app.test.js > App forwards If-Match with current CSRF for PUT 200 and never replays 76ms
+ ✓ src/event-app.test.js > App forwards If-Match with current CSRF for PUT 401 and never replays 20ms
+ ✓ src/event-app.test.js > App forwards If-Match with current CSRF for PUT 403 and never replays 18ms
+ ✓ src/event-app.test.js > closure forwards actual headers and empty body, preserves opinion or clears identity on 200 23ms
+ ✓ src/event-app.test.js > closure forwards actual headers and empty body, preserves opinion or clears identity on 401 25ms
+ ✓ src/event-app.test.js > closure forwards actual headers and empty body, preserves opinion or clears identity on 403 19ms
+ ✓ src/event-app.test.js > App forwards capacity PATCH token and CSRF 200, clears expired identity without replay 22ms
+ ✓ src/event-app.test.js > App forwards capacity PATCH token and CSRF 401, clears expired identity without replay 17ms
+ ✓ src/event-app.test.js > App forwards capacity PATCH token and CSRF 403, clears expired identity without replay 16ms
+
+ Test Files  7 passed (7)
+      Tests  56 passed (56)
+   Start at  13:29:56
+   Duration  2.35s (transform 2.34s, setup 0ms, import 4.22s, tests 1.56s, environment 6.89s)
+

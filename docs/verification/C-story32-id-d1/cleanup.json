@@ -1,0 +1,9 @@
+{
+  "bootJvmPid": 9036,
+  "bootJvmExited": true,
+  "exactConfigMySqlProcessesRemaining": 0,
+  "mysqlPid": 25288,
+  "isolatedPortClosed": true,
+  "environmentRestored": true,
+  "scope": "仅本轮拥有的Boot/MySQL，未停止其他进程"
+}

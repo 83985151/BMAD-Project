@@ -1,0 +1,5 @@
+import {test,expect} from 'vitest'
+import {withAuthContext,authContextOf,isAuthContextRead} from './auth-context.js'
+test('metadata is internal and leaves business DTO JSON unchanged',()=>{const dto={data:{items:[]}};const original=JSON.stringify(dto);expect(withAuthContext(dto,'a'.repeat(43))).toBe(dto);expect(authContextOf(dto)).toBe('a'.repeat(43));expect(JSON.stringify(dto)).toBe(original);expect(Object.keys(dto)).toEqual(['data'])})
+test.each([undefined,null,'','short','a'.repeat(44),'a'.repeat(42)+'=','a'.repeat(42)+' ','a'.repeat(43)+',b'])('missing/illegal header rejected: %s',value=>{expect(()=>withAuthContext({},value)).toThrow();expect(authContextOf({authContext:'a'.repeat(43)})).toBeUndefined()})
+test('scope stays limited to the three approved GETs',()=>{for(const url of ['/api/auth/me','/api/registrations/me?page=1','/api/registrations/me/11?historySize=20'])expect(isAuthContextRead(url)).toBe(true);for(const url of ['/api/auth/login','/api/auth/csrf','/api/events/1/registrations/me','/api/student/events'])expect(isAuthContextRead(url)).toBe(false);expect(isAuthContextRead('/api/registrations/me','POST')).toBe(false)})

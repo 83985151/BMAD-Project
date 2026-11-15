@@ -403,3 +403,9 @@ PR51/52/54均已合并，Story2.6/2.7/2.8继续done；旧章节“状态增量�
 ### 查询故事最终签认与下一步（2026-11-15）
 
 PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story2.4/2.5为done，Epic2的2.1–2.8均已完成。可选回顾及完整NFR不据此标完成。Story3.1保持review：C已正式说明无新增实现/补测缺口，整故事最终验收仍归A，不重复审批PR53已确认接口。当前依据见[最终签认记录](docs/verification/B-query-stories-closeout/final-signoff.json)，上方PR56交付时“统一review”保留时点意义。Story3.2的S32-D2已获A/B技术核对并允许C独立开发，B的环境交接见[准备说明](docs/testing/B-story32-environment-handoff.md)；真实学生计时仍待实际前置条件落实。
+
+### Story3.2 本人报名查询（本地实施，尚未最终验收）
+
+学生菜单新增“我的报名”，跨活动列表及本人详情/轮次历史只读；接口为`GET /api/registrations/me`和`GET /api/registrations/me/{registrationId}`，保留既有单活动本人查询。新增专项使用隔离MySQL：`pwsh -NoProfile -File scripts/Test-MyRegistrationsHttp.ps1 -MySqlHome <MySQL8.4目录>`；Maven沿用项目双-gs/-s，不操作日常库。
+
+结果、AC映射、源码哈希和边界见[本地交付记录](docs/story32-my-registrations-local-results.md)。Q-14真实学生计时NOT_RUN；A/B已批准ID-D1，由C统一实现，A整体评审；A→B→A响应归属缺口独立复核已通过，待A正式评审，不声明Story3.2已完成。

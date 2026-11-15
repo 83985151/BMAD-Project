@@ -2,7 +2,7 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import App from './App.vue'
-const response=(status,body={})=>({ok:status>=200&&status<300,status,json:async()=>body})
+const response=(status,body={})=>({ok:status>=200&&status<300,status,headers:new Headers({'X-Auth-Context':'a'.repeat(43)}),json:async()=>body})
 afterEach(()=>{vi.unstubAllGlobals();sessionStorage.clear()})
 test.each([401,403])('manager %s expiration clears form and never replays POST',async status=>{
  let expired=false,writes=0

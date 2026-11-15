@@ -2,7 +2,7 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import App from './App.vue'
-const response=(status,body={})=>({ok:status>=200&&status<300,status,json:async()=>body})
+const response=(status,body={})=>({ok:status>=200&&status<300,status,headers:new Headers({'X-Auth-Context':'a'.repeat(43)}),json:async()=>body})
 afterEach(()=>vi.unstubAllGlobals())
 function setup(failure) {
  let token='first-token', expired=false, rows=[]

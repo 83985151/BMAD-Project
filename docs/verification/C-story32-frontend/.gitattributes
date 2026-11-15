@@ -1,0 +1,2 @@
+# 原始工具输出保留字节与尾空白，不改写证据。
+*-output.txt -text -whitespace

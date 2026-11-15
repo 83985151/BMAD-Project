@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "conclusionSource": "用户本轮明确告知Story3.2及ID-D1独立复核通过，S32-ID-01关闭，无其他技术交付阻断；非A正式团队评审或整故事done",
+  "s32Id01": "CLOSED",
+  "productionAggregateSHA256": "A930EE0FE256BB79D7E0DA4921C29855C67D9E4F50878BFBAEAE4D41FDA80BBA",
+  "developmentVerification": {
+    "httpExecutions": 20,
+    "httpMethods": 18,
+    "authenticationRegressionExecutions": 34,
+    "frontendExecutions": 80,
+    "build": "PASS",
+    "source": "summary.json"
+  },
+  "independentVerification": {
+    "httpExecutions": 20,
+    "httpMethods": 18,
+    "frontendExecutions": 39,
+    "build": "PASS",
+    "source": "independent-source-hashes.json",
+    "countsSource": "独立源码哈希文件及用户本轮提供的18方法口径"
+  },
+  "runner": {
+    "productTests": "PASS",
+    "fullWorkflow": "NOT_COMPLETED",
+    "archive": "FAILED_AFTER_TESTS",
+    "reason": "独立副本无Git元数据，在测试通过后的基线归档步骤退出；不得描述为运行器全流程通过",
+    "testsRerunForArchivalFailure": false
+  },
+  "independentCleanup": {
+    "exactOwnedProcessesRemaining": 0,
+    "mysqlPortListening": false,
+    "environment": "隔离子PowerShell已退出，父环境未改变",
+    "source": "independent-cleanup.json",
+    "verification": "另行核实，不以运行器归档成功推断"
+  },
+  "remainingBoundaries": {
+    "q14": "NOT_RUN",
+    "realBrowserCrossTabE2E": "NOT_RUN",
+    "runningViteProxy": "NOT_RUN",
+    "naturalSessionTimeoutWait": "NOT_RUN"
+  },
+  "reviewRoles": "独立复核已通过；后续A整体正式评审，B不额外评审；未创建PR或发布消息",
+  "importedEvidence": [
+    {
+      "file": "independent-source-hashes.json",
+      "sha256": "E0AD5A1AE61A47EBDFD3E36A3C5B1F69A70F3D9DA25931ACECA77850307A40D8"
+    },
+    {
+      "file": "independent-cleanup.json",
+      "sha256": "75B3A814D1FE1425BC6279287A2146AA667FA6CC387E83563846E44444534F0C"
+    }
+  ]
+}
