@@ -42,12 +42,12 @@ development_status:
   1-4-管理员维护三类账号状态: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done # 2.1–2.8全部done；未将可选回顾或完整NFR标完成
   2-1-负责人创建活动并提交待审核: done
   2-2-负责人修改本社团待审核活动: done
   2-3-管理员审核通过或驳回活动: done
-  2-4-学生浏览和搜索已发布活动: review # 实现及集中证据已准备，整故事最终验收待核对
-  2-5-学生查看活动详情与权威状态: review # 实现及集中证据已准备，整故事最终验收待核对
+  2-4-学生浏览和搜索已发布活动: done # PR56补证已获C接受，B完成最终签认
+  2-5-学生查看活动详情与权威状态: done # PR56补证已获C接受，B完成最终签认
   2-6-负责人按规则修改已发布活动与容量: done # PR52已合并，既有完成结论保持
   2-7-负责人手动关闭本社团活动报名: done # PR54已合并，既有完成结论保持
   2-8-管理员填写原因下架已发布活动: done
@@ -351,9 +351,9 @@ story_metadata:
     - 2-3-管理员审核通过或驳回活动
     open_questions: []
     blocking_items: []
-    readiness: review
+    readiness: done
     contract: docs/design/student-event-query-contract.md
-    readiness_note: 实现及既有评审已完成，本批补证和AC索引待集中最终验收，不重复开工、不提前done
+    readiness_note: 原实现及新增补证已通过核对，B按A→B分工完成最终签认；完整NFR及后续故事边界保持
     evidence:
       commits:
       - 0bfccab94520017c8dfafee48d3ed3bfe943545f (PR31 merge)
@@ -365,8 +365,10 @@ story_metadata:
       reviews:
       - https://github.com/83985151/BMAD-Project/pull/31#pullrequestreview-5860936511
       - docs/verification/B-query-stories-closeout/review-receipts.json
+      - https://github.com/83985151/BMAD-Project/pull/56#pullrequestreview-5909193909
+      - docs/verification/B-query-stories-closeout/final-signoff.json
       fix_verification:
-      - 本批仅整理与补证，未重跑已签认旧专项；整故事批准不预填
+      - PR56已合并，C核对证据及非空P95通过，B完成最终签认；本次仅登记，不补测
   2-5-学生查看活动详情与权威状态:
     story_id: '2.5'
     title: 学生查看活动详情与权威状态
@@ -382,9 +384,9 @@ story_metadata:
     - 2-4-学生浏览和搜索已发布活动
     open_questions: []
     blocking_items: []
-    readiness: review
+    readiness: done
     contract: docs/design/student-event-query-contract.md
-    readiness_note: 实现及既有评审已完成，本批补证和AC索引待集中最终验收，不重复开工、不提前done
+    readiness_note: 原实现及新增补证已通过核对，B按A→B分工完成最终签认；完整NFR及后续故事边界保持
     evidence:
       commits:
       - 06c89434c58ef875a94649c9952c6b20123a517e (PR32 merge)
@@ -396,8 +398,10 @@ story_metadata:
       reviews:
       - https://github.com/83985151/BMAD-Project/pull/32#issuecomment-6825816205
       - docs/verification/B-query-stories-closeout/review-receipts.json
+      - https://github.com/83985151/BMAD-Project/pull/56#pullrequestreview-5909193909
+      - docs/verification/B-query-stories-closeout/final-signoff.json
       fix_verification:
-      - 本批仅整理与补证，未重跑已签认旧专项；整故事批准不预填
+      - PR56已合并，C核对证据及非空P95通过，B完成最终签认；本次仅登记，不补测
   2-6-负责人按规则修改已发布活动与容量:
     story_id: '2.6'
     title: 负责人按规则修改已发布活动与容量
@@ -1378,6 +1382,7 @@ story27_cancellation_eligibility:
   note: C已复核7eb4aa0并确认Story2.7具备done条件；本PR同步done，文字增量待C核对批准，无需补测，不扩大3.3/3.4或完整NFR
 
 query_stories_consolidated_acceptance:
+  historical_snapshot: true # PR56交付时点；当前最终签认见query_stories_final_signoff
   updated: '2026-11-15'
   baseline: 18af6db2b3fd588b969e21356e0aa3a99f6f378c
   owner: B
@@ -1387,3 +1392,15 @@ query_stories_consolidated_acceptance:
   story31_owner_ac_conclusion_source: user-relayed-C-statement
   whole_story_approval_claimed: false
   production_or_migrations_changed: false
+
+query_stories_final_signoff:
+  updated: '2026-11-15'
+  pr56_merge: f253c4ea5354a55e6b76e0ef01ad689fa97f7c68
+  reviewer: B
+  story_2_4: done
+  story_2_5: done
+  story_3_1: review
+  story_3_1_final_acceptance_owner: A
+  implementation_or_retest_gap_reported_by_C: false
+  evidence: docs/verification/B-query-stories-closeout/final-signoff.json
+  full_NFR_or_later_stories_completed: false

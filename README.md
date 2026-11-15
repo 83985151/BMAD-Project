@@ -399,3 +399,7 @@ V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从�
 PR31/32/53均已合并，原评审与既有测试直接复用。Story2.4补齐1366×900、375×812、320×740真实Edge视口检查（接口受控夹具）；Story2.5补齐真实Boot/MySQL非空详情100次采样，失败0、P95=5.1591ms、七表零写入，清理更正与原记录保留。用户转述C完成Story3.1 AC1–AC7核对，B已统一登记来源；A对PR53的批准保持切片范围，不扩大为整故事done。三条故事与sprint当前统一review，待集中最终验收，见[AC映射及证据入口](docs/verification/B-query-stories-closeout/README.md)。
 
 PR51/52/54均已合并，Story2.6/2.7/2.8继续done；旧章节“状态增量待批准”属于合并前时点，不是当前阻断。后续学生取消/递补、本人列表/历史、名单/导出及完整NFR范围保持。
+
+### 查询故事最终签认与下一步（2026-11-15）
+
+PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story2.4/2.5为done，Epic2的2.1–2.8均已完成。可选回顾及完整NFR不据此标完成。Story3.1保持review：C已正式说明无新增实现/补测缺口，整故事最终验收仍归A，不重复审批PR53已确认接口。当前依据见[最终签认记录](docs/verification/B-query-stories-closeout/final-signoff.json)，上方PR56交付时“统一review”保留时点意义。Story3.2的S32-D2已获A/B技术核对并允许C独立开发，B的环境交接见[准备说明](docs/testing/B-story32-environment-handoff.md)；真实学生计时仍待实际前置条件落实。
