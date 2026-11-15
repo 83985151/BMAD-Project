@@ -7,7 +7,7 @@ updated: 2026-11-15
 
 ## 当前状态（2026-11-15）
 
-B 容量接口/页面、PR37 契约及 PR40 C 生产适配器已合并；唯一适配器就绪时采用真实占额和 FIFO 转正。V9 已正式分配并落地。主线容量/关闭真实 HTTP/MySQL 贯通已通过，详见[联合收尾与 AC](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；2.7 仍缺 AC2 本人取消资格判断实现及证据并保持 in-progress。状态增量待 C 核对。后续学生取消/递补和完整 NFR 不计通过。
+B 容量接口/页面、PR37 契约及 PR40 C 生产适配器已合并；唯一适配器就绪时采用真实占额和 FIFO 转正。V9 已正式分配并落地。主线容量/关闭真实 HTTP/MySQL 贯通已通过，详见[联合收尾与 AC](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；PR52已合并，原AC2缺口保留为历史；PR54已补齐资格服务和真实MySQL专项，C复核7eb4aa0后确认2.7具备done条件，当前同步done，见[AC2证据](../verification/B-story27-cancellation-eligibility/README.md)。本PR状态文字增量待 C 核对批准，无需补测。后续学生取消/递补和完整 NFR 不计通过。
 
 ## 原准备方案及带日期接续（历史）
 

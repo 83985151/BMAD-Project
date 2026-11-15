@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-11-13'
+last_updated: '2026-11-15'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -49,7 +49,7 @@ development_status:
   2-4-学生浏览和搜索已发布活动: in-progress
   2-5-学生查看活动详情与权威状态: review
   2-6-负责人按规则修改已发布活动与容量: done # C在PR52确认具备done条件，文档状态增量待核对
-  2-7-负责人手动关闭本社团活动报名: in-progress # C接受现有证据；AC2本人取消资格判断仍缺实现及证据
+  2-7-负责人手动关闭本社团活动报名: done # C在PR54确认done条件；仅状态文字增量待核对批准
   2-8-管理员填写原因下架已发布活动: done
   epic-2-retrospective: optional
 
@@ -426,20 +426,25 @@ story_metadata:
     - 2-3-管理员审核通过或驳回活动
     - 2-5-学生查看活动详情与权威状态
     open_questions: [] # 关闭源状态及重复资格已确认，不关闭项目其他Q-06
-    blocking_items:
-    - AC2-own-cancellation-eligibility-implementation-and-evidence
-    readiness: in-progress-ac2-cancellation-eligibility-gap
+    blocking_items: []
+    readiness: done
     evidence:
-      commits: []
+      commits:
+      - 50b1334aaf1ae311e6d3841df294165417d593ce (AC2 implementation and MySQL evidence)
+      - 7eb4aa093f8f8089f2c2d198a3e5d690ff751550 (C-reviewed delivery)
       tests:
       - docs/verification/event-registration-closure.md
       - docs/verification/event-registration-closure.json
       - docs/verification/B-story26-27-closeout/README.md
       - docs/verification/B-story26-27-closeout/summary.json
+      - docs/verification/B-story27-cancellation-eligibility/README.md
+      - docs/verification/B-story27-cancellation-eligibility/summary.json
       reviews:
       - docs/verification/B-story26-27-closeout/prior-reviews.json
       - docs/verification/story26-27-closeout-status.json
-      fix_verification: []
+      - https://github.com/83985151/BMAD-Project/pull/54#issuecomment-6888493879 (C确认done条件，状态文字增量待批准)
+      fix_verification:
+      - C已接受11项MySQL及4条精确等待证据；仅同步done及当前说明，无需补测
   2-8-管理员填写原因下架已发布活动:
     story_id: '2.8'
     title: 管理员填写原因下架已发布活动
@@ -1303,6 +1308,7 @@ event_cancellation_final_acceptance:
   excluded_later_stories: ['3.2', '3.5', '3.6']
 
 event_capacity_closure_closeout:
+  historical_snapshot: true # PR52评审及状态同步时点；2.7当前done及C签认见下方专节
   updated: '2026-11-15'
   owner: B
   reviewer: C
@@ -1326,3 +1332,28 @@ event_capacity_closure_closeout:
   review_evidence: docs/verification/story26-27-closeout-status.json
   evidence: docs/verification/B-story26-27-closeout/README.md
   status_policy: 仅2.6按C结论单独done；2.7保留AC2缺口和in-progress，不要求本PR提前实现完整学生取消或递补，不扩大后续故事或NFR
+
+story27_cancellation_eligibility:
+  updated: '2026-11-15'
+  owner: B
+  reviewer: C
+  baseline: 0adbba4e67d4c22f2d1ac3de7a8d0bb5caf4c64f
+  branch: codex/b-story27-cancellation-eligibility
+  status: done
+  candidate_implementation: StudentCancellationEligibilityService.evaluate(eventId)
+  mysql_tests: 11
+  failures: 0
+  errors: 0
+  skipped: 0
+  exact_activity_lock_waits: 4
+  seven_table_zero_writes_verified: true
+  joins_outer_transaction_verified: true
+  formal_c_review: accepted
+  review_url: https://github.com/83985151/BMAD-Project/pull/54#issuecomment-6888493879
+  status_increment_review: pending
+  pr52_merged_commit: eb50edb072964d7901c1d5abb8ad23f0eab6e1ee
+  full_student_cancellation_mutation_or_http: false
+  promotion_implemented: false
+  migrations_changed: false
+  evidence: docs/verification/B-story27-cancellation-eligibility/README.md
+  note: C已复核7eb4aa0并确认Story2.7具备done条件；本PR同步done，文字增量待C核对批准，无需补测，不扩大3.3/3.4或完整NFR

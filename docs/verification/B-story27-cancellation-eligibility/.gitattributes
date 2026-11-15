@@ -1,0 +1,4 @@
+* -text whitespace=cr-at-eol
+runner.ps1.txt -whitespace
+build-log.txt -whitespace
+test-log.txt -whitespace

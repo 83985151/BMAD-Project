@@ -1,0 +1,767 @@
+[
+  {
+    "state": "EFFECTIVE",
+    "beforeClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": false,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        }
+      ]
+    },
+    "afterClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        }
+      ]
+    }
+  },
+  {
+    "state": "PROMOTED",
+    "beforeClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 4,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": false,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 4,
+          "event_id": 4,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "PROMOTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 4,
+          "registration_id": 4,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "PROMOTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 4,
+          "action": "REGISTER",
+          "request_id": "666978747572652d34",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 4,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        },
+        {
+          "event_id": 4,
+          "last_seq": 77
+        }
+      ]
+    },
+    "afterClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 4,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 4,
+          "event_id": 4,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "PROMOTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 4,
+          "registration_id": 4,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "PROMOTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 4,
+          "action": "REGISTER",
+          "request_id": "666978747572652d34",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 4,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        },
+        {
+          "event_id": 4,
+          "last_seq": 77
+        }
+      ]
+    }
+  },
+  {
+    "state": "WAITLISTED",
+    "beforeClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 4,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 5,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": false,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 4,
+          "event_id": 4,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "PROMOTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 5,
+          "event_id": 5,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "WAITLISTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 4,
+          "registration_id": 4,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "PROMOTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 5,
+          "registration_id": 5,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "WAITLISTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 4,
+          "action": "REGISTER",
+          "request_id": "666978747572652d34",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 4,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 5,
+          "action": "REGISTER",
+          "request_id": "666978747572652d35",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 5,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        },
+        {
+          "event_id": 4,
+          "last_seq": 77
+        },
+        {
+          "event_id": 5,
+          "last_seq": 77
+        }
+      ]
+    },
+    "afterClosure": {
+      "club_event": [
+        {
+          "event_id": 3,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 4,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "event_id": 5,
+          "club_id": 3,
+          "lifecycle": "PUBLISHED",
+          "registration_closed": true,
+          "deadline": "2030-01-02T00:00:00",
+          "capacity": 2,
+          "public_cancellation_reason": null,
+          "title": "Eligibility fixture",
+          "content": "content",
+          "location": "room",
+          "starts_at": "2030-01-03T00:00:00",
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "event_review_history": [],
+      "event_cancellation_history": [],
+      "registration_current": [
+        {
+          "registration_id": 3,
+          "event_id": 3,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "EFFECTIVE",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 4,
+          "event_id": 4,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "PROMOTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        },
+        {
+          "registration_id": 5,
+          "event_id": 5,
+          "user_id": 9,
+          "round_no": 3,
+          "version_no": 7,
+          "state": "WAITLISTED",
+          "registered_at": "2029-01-01T00:00:00",
+          "wait_seq": 9
+        }
+      ],
+      "registration_history": [
+        {
+          "history_id": 3,
+          "registration_id": 3,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "EFFECTIVE",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 4,
+          "registration_id": 4,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "PROMOTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        },
+        {
+          "history_id": 5,
+          "registration_id": 5,
+          "round_no": 3,
+          "version_after": 7,
+          "action": "REAPPLY",
+          "from_state": "CANCELLED",
+          "to_state": "WAITLISTED",
+          "occurred_at": "2029-01-01T00:00:00",
+          "operator_user_id": 9,
+          "wait_seq": 9,
+          "reason": "noninitial-isolated-fixture",
+          "executor_type": null,
+          "trigger_source": null
+        }
+      ],
+      "registration_request": [
+        {
+          "user_id": 9,
+          "event_id": 3,
+          "action": "REGISTER",
+          "request_id": "666978747572652d33",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 3,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 4,
+          "action": "REGISTER",
+          "request_id": "666978747572652d34",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 4,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        },
+        {
+          "user_id": 9,
+          "event_id": 5,
+          "action": "REGISTER",
+          "request_id": "666978747572652d35",
+          "intent_type": "REAPPLY",
+          "expected_state": "CANCELLED",
+          "expected_round": 2,
+          "expected_version": 6,
+          "registration_id": 5,
+          "success_round": 3,
+          "created_at": "2029-01-01T00:00:00"
+        }
+      ],
+      "registration_queue": [
+        {
+          "event_id": 3,
+          "last_seq": 77
+        },
+        {
+          "event_id": 4,
+          "last_seq": 77
+        },
+        {
+          "event_id": 5,
+          "last_seq": 77
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "anonymousAndWrongRolesCannotProbeEligibility",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.23",
+    "result": "PASS"
+  },
+  {
+    "name": "waitingForActivityLockRechecksCommittedCancellation",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.206",
+    "result": "PASS"
+  },
+  {
+    "name": "closingRejectsNewRegistrationButPreservesAllOwnParticipatingEligibility",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.735",
+    "result": "PASS"
+  },
+  {
+    "name": "disabledClubDoesNotReuseNewRegistrationGate",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.179",
+    "result": "PASS"
+  },
+  {
+    "name": "missingEventAndIncompatibleAmbientTransactionsFailWithoutWrites",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.121",
+    "result": "PASS"
+  },
+  {
+    "name": "waitingForActivityLockRechecksChangedOwnRegistration",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.123",
+    "result": "PASS"
+  },
+  {
+    "name": "deadlineUsesServerUtcMillisIncludingEqualityAndNanosecondEdges",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.216",
+    "result": "PASS"
+  },
+  {
+    "name": "waitingForActivityLockRechecksDeadlineAfterOwnerCommit",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.118",
+    "result": "PASS"
+  },
+  {
+    "name": "absentOtherUserOtherEventCancelledAndInvalidatedRecordsDoNotGrantEligibility",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.319",
+    "result": "PASS"
+  },
+  {
+    "name": "cancelledPendingRejectedAndUnknownActivitiesNeverGrantEligibility",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.423",
+    "result": "PASS"
+  },
+  {
+    "name": "eligibilityJoinsAndRetainsCallersTransactionUntilOuterCommit",
+    "class": "cn.edu.club.event.StudentCancellationEligibilityMySqlTest",
+    "seconds": "0.142",
+    "result": "PASS"
+  }
+]

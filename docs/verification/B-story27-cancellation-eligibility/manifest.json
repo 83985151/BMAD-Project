@@ -1,0 +1,65 @@
+{
+  "algorithm": "SHA256",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "ae4c35d797e127e78f256cd236ff0e31fac72172bf3946ac34b6b6535428b459",
+      "bytes": 111
+    },
+    {
+      "path": "build-log.txt",
+      "sha256": "519584b81281d03692b92be49aaa2797903d7bfc5a85b361e7a92b256ae6126d",
+      "bytes": 3030
+    },
+    {
+      "path": "closure-snapshots.json",
+      "sha256": "1710523dfc5b71a7a02256bf9b4a9ba163c00d3c4e98c2e451f3b1d7fd6d2245",
+      "bytes": 22366
+    },
+    {
+      "path": "eligibility-results.json",
+      "sha256": "26a7239f6de6941125db8480de0363502baf32fffff7171436b5bcd6fcd15fcd",
+      "bytes": 10627
+    },
+    {
+      "path": "lock-waits.json",
+      "sha256": "a6f693cac89b1732cfdc57a4bc78000ba6381a3f5ef1a3d7dfd3e027bd7153c0",
+      "bytes": 2573
+    },
+    {
+      "path": "README.md",
+      "sha256": "eded0721b8dc5d6e736831600c5cf704fb2dbede0709745f5eeb3593a5068529",
+      "bytes": 6146
+    },
+    {
+      "path": "runner.ps1.txt",
+      "sha256": "2bdde9ff6776bc8526c280dc07be3e096232a51b51456d8ebe3e841b43a67a57",
+      "bytes": 16697
+    },
+    {
+      "path": "service.java.txt",
+      "sha256": "2161e3a8f1776e804e9e11ddb566493b66884da92ecac26a72b928f384f94664",
+      "bytes": 2556
+    },
+    {
+      "path": "summary.json",
+      "sha256": "06d2c0883acf76bddeb41a997c101e3641e641ddf88af5e697eadfa3f122f690",
+      "bytes": 23500
+    },
+    {
+      "path": "test-cases.json",
+      "sha256": "7a869fde611032e6149d693615f409870a910044bae84c85457f25524b19d8a2",
+      "bytes": 2295
+    },
+    {
+      "path": "test-log.txt",
+      "sha256": "0b0610fa68d11289b149394473d57c85cbb8a55728b96d55f6da4d5e5eb32f8e",
+      "bytes": 29919
+    },
+    {
+      "path": "test.java.txt",
+      "sha256": "ea621cb7a9979f3b7449d1c6f8a1b3834cc1a31d782dc2993c26c48df3a13bff",
+      "bytes": 25072
+    }
+  ]
+}

@@ -7,7 +7,7 @@ updated: 2026-11-15
 
 ## 当前实施状态（2026-11-15）
 
-PR37 契约已合并，PR40 的 RegistrationCapacityService、FIFO 及结构化 PROMOTE 审计已生产接入，并获 A/B 批准。新增字段已由 V9 承接，V8 用于活动取消；V1–V9 均不可回写，本批不新增迁移。主线 f71beee 的真实 Session/CSRF 容量与关闭贯通见[联合证据](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；2.7 仍缺 AC2 本人取消资格判断实现及证据并保持 in-progress。3.4及完整NFR不随2.6完成，状态增量待 C 核对。
+PR37 契约已合并，PR40 的 RegistrationCapacityService、FIFO 及结构化 PROMOTE 审计已生产接入，并获 A/B 批准。新增字段已由 V9 承接，V8 用于活动取消；V1–V9 均不可回写，本批不新增迁移。主线 f71beee 的真实 Session/CSRF 容量与关闭贯通见[联合证据](../verification/B-story26-27-closeout/README.md)，C 已在 PR52 确认2.6具备完成条件，本次单独同步为 done；PR52已合并，原AC2缺口保留为历史；PR54已补齐资格服务和真实MySQL专项，C复核7eb4aa0后确认2.7具备done条件，当前同步done，见[AC2证据](../verification/B-story27-cancellation-eligibility/README.md)。3.4及完整NFR不随2.6完成，本PR状态文字增量待 C 核对批准，无需补测。
 
 以下 PR34/37 的固定提交、提案编号冲突及当时未生产接入描述属于历史来源；不再表示当前仍缺适配器或 V9 未分配。学生取消来源为后续3.3/3.4预留，本轮未实测真实学生取消/递补，完整后续故事和 NFR 状态不变。
 

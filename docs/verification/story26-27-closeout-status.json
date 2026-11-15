@@ -33,5 +33,6 @@
     "学生取消后的递补",
     "完整Story3.3/3.4",
     "完整NFR/P95"
-  ]
+  ],
+  "recordScope": "PR52对28cd490的历史评审及文档同步快照；2.7当前done及PR54的C签认以sprint及B-story27-cancellation-eligibility为准"
 }

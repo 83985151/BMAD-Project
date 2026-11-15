@@ -2,3 +2,4 @@ Test-EventCancellationMainAcceptance.ps1 -text whitespace=cr-at-eol
 Export-EventCancellationMainEvidence.ps1 -text whitespace=cr-at-eol
 Test-EventCapacityClosureAcceptance.ps1 -text whitespace=cr-at-eol
 Export-EventCapacityClosureEvidence.ps1 -text whitespace=cr-at-eol
+Test-StudentCancellationEligibility.ps1 -text whitespace=cr-at-eol
