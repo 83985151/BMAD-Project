@@ -1,7 +1,7 @@
 {
   "version": "S32-D2",
-  "baseline": "f253c4ea5354a55e6b76e0ef01ad689fa97f7c68",
-  "recordScope": "B preparation manifest; no production implementation, participant recruitment or timed trials executed",
+  "baseline": "25a34da041bf7386f58dece5ec2ff2b835c829bf",
+  "recordScope": "B preparation instance/accounts/fixtures verified; C functional acceptance and real participant timing not executed",
   "authority": {
     "AApproval": "https://github.com/83985151/BMAD-Project/pull/55#pullrequestreview-5909134536",
     "BImplementationAllowed": "https://github.com/83985151/BMAD-Project/pull/55#issuecomment-6889489136"
@@ -35,13 +35,16 @@
   },
   "isolation": {
     "plan": "one host, separate per-batch backend/MySQL, random ports/schema, new browser session each round",
-    "instanceCreatedForStory32": false,
-    "runtimeBuildSHA": null,
+    "instanceCreatedForStory32": true,
+    "runtimeBuildSHA": "25a34da041bf7386f58dece5ec2ff2b835c829bf",
     "routesAvailableOnMain": false,
-    "dailyDatabaseAllowed": false
+    "dailyDatabaseAllowed": false,
+    "localEnvironment": "q14-ready-03",
+    "runtimeState": "STOPPED",
+    "finalCIntegrationDeployed": false
   },
   "fixturePlan": {
-    "createdOrValidated": false,
+    "createdOrValidated": true,
     "source": "Controlled test fixture, never historical fact",
     "open": {
       "capacity": 3,
@@ -67,7 +70,8 @@
     },
     "resetBetweenEveryRound": true,
     "sameTargetUnmodifiedByOtherTests": true,
-    "useExistingApprovedRegistrationHttpToCreateParticipantResult": true
+    "useExistingApprovedRegistrationHttpToCreateParticipantResult": true,
+    "resetToolVerified": true
   },
   "participants": {
     "required": 6,
@@ -93,7 +97,7 @@
       "round": 1,
       "branch": "OPEN",
       "accountAlias": "q14_p01_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -116,7 +120,7 @@
       "round": 2,
       "branch": "FULL",
       "accountAlias": "q14_p01_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -139,7 +143,7 @@
       "round": 1,
       "branch": "OPEN",
       "accountAlias": "q14_p02_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -162,7 +166,7 @@
       "round": 2,
       "branch": "FULL",
       "accountAlias": "q14_p02_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -185,7 +189,7 @@
       "round": 1,
       "branch": "OPEN",
       "accountAlias": "q14_p03_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -208,7 +212,7 @@
       "round": 2,
       "branch": "FULL",
       "accountAlias": "q14_p03_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -231,7 +235,7 @@
       "round": 1,
       "branch": "FULL",
       "accountAlias": "q14_p04_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -254,7 +258,7 @@
       "round": 2,
       "branch": "OPEN",
       "accountAlias": "q14_p04_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -277,7 +281,7 @@
       "round": 1,
       "branch": "FULL",
       "accountAlias": "q14_p05_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -300,7 +304,7 @@
       "round": 2,
       "branch": "OPEN",
       "accountAlias": "q14_p05_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -323,7 +327,7 @@
       "round": 1,
       "branch": "FULL",
       "accountAlias": "q14_p06_r1",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "WAITLISTED",
       "expectedWaitlistPosition": 3,
@@ -346,7 +350,7 @@
       "round": 2,
       "branch": "OPEN",
       "accountAlias": "q14_p06_r2",
-      "accountCreated": false,
+      "accountCreated": true,
       "accountLoggedInBeforeTiming": false,
       "expectedParticipationState": "EFFECTIVE",
       "expectedWaitlistPosition": null,
@@ -367,8 +371,9 @@
   "missingBeforeTimedExecution": [
     "participant recruitment and consent",
     "observer and schedule",
-    "actual integrated API/page build SHA and technical smoke checks",
-    "independent instance, twelve real test accounts and verified/reset fixed data",
-    "actual browser viewport/scaling and formal network observations"
-  ]
+    "C final integrated API/page build and C functional acceptance evidence",
+    "actual browser viewport/scaling and formal network observations",
+    "rebuild new isolated Name using final integration SHA; fresh browser session and account usage check per round"
+  ],
+  "preparationEvidence": "../verification/B-story32-environment/summary.json"
 }
