@@ -43,7 +43,7 @@ async function clubRequest(url, options = {}) {
       if (me.ok) { csrf = ''; await loadCsrf() }
       throw Object.assign(new Error(body.message || authFailureMessage(403)), { status: 403 })
     }
-    const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.fieldErrors = body.fieldErrors || {}; throw failure
+    const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.code = body.code; failure.data = body.data; failure.conflicts = body.conflicts; failure.fieldErrors = body.fieldErrors || {}; throw failure
   }
   const body = r.status === 204 ? null : await r.json()
   ensureIdentity()
@@ -75,7 +75,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <EventReview v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
-    <StudentEventBrowser v-if="identity?.role === 'STUDENT'" :key="identity.userId" :request="clubRequest" />
+    <StudentEventBrowser v-if="identity?.role === 'STUDENT'" :key="identity.userId" :user-id="String(identity.userId)" :request="clubRequest" />
     <EventCancellation v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>

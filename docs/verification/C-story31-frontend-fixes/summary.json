@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "sha256": "B28FB3E1EA63E227211F6184B94AF61D0154CCFD266B483951191D0342622D4E",
+      "file": "frontend/src/components/StudentRegistration.vue"
+    },
+    {
+      "sha256": "3A0CE4322A00A1C273A6E923C93B92F995A6380B19CB3408A32DCF2770BBE73B",
+      "file": "frontend/src/components/StudentEventDetail.vue"
+    },
+    {
+      "sha256": "822E3339AFC56838DF4E13746A7C66DE01F0391E2AB20E1EE4563FEFCC649835",
+      "file": "frontend/src/components/StudentRegistration.test.js"
+    },
+    {
+      "sha256": "3477FDC42F53FD4CBD331419AD8F140EDABF0366167A50CC9B7766827BBF34D4",
+      "file": "frontend/src/components/Story31Independent.test.js"
+    },
+    {
+      "sha256": "B2178E97119F47E3C4622379CCB1E33215A90EA4AD1ED1045714BB40A4F434C8",
+      "file": "frontend/src/components/StudentEventDetail.test.js"
+    },
+    {
+      "sha256": "79D5BE01CB75466BF3DEE8E2A68778CCCA9C30498073758C9C143C8F31F09A0D",
+      "file": "frontend/src/App.vue"
+    },
+    {
+      "sha256": "8DED5EC46D9F0CEEAF0F67CFE2AD6DCD06738B7D80A811CACBAE2711E573414A",
+      "file": "frontend/src/components/StudentEventBrowser.vue"
+    }
+  ],
+  "scope": "Vitest jsdom and build; no backend rerun or browser E2E",
+  "before": {
+    "source": "independent tests copied unchanged",
+    "failures": 2,
+    "tests": 2
+  },
+  "build": "PASS",
+  "servicesStarted": false,
+  "after": {
+    "files": 5,
+    "failures": 0,
+    "tests": 31
+  },
+  "baseline": "72db280436d005403474c6f661c972a81bfedeeb"
+}
