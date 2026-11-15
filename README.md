@@ -336,7 +336,7 @@ npm.cmd run build
 
 隔离验证入口：`./scripts/Test-EventCapacity.ps1 -MySqlHome <MySQL8.4Home> [-MavenRepository <cache>] [-Offline]`。脚本新建独立MySQL目录、随机凭据/端口，校验23项与8条精确锁等待，仅停止本次进程。环境准备、实际结果及已知缺口见[容量准备验证](docs/verification/event-capacity-preparation.md)和[JSON证据](docs/verification/event-capacity-preparation.json)。无新迁移、未改日常库。
 
-PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与关闭组合已真实 HTTP/MySQL 验证；[联合收尾证据](docs/verification/B-story26-27-closeout/README.md)列出十条 AC、旧签认证据和后续边界。C 在 PR52 已确认2.6具备完成条件，本次单独同步为 done；PR52当时将2.7保留in-progress及AC2缺口，见[原评审状态记录](docs/verification/story26-27-closeout-status.json)；本实现分支已提供AC2候选服务及专项，2.7当前送C评审。文档增量待 C 核对，不宣称PR已合并。
+PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与关闭组合已真实 HTTP/MySQL 验证；[联合收尾证据](docs/verification/B-story26-27-closeout/README.md)列出十条 AC、旧签认证据和后续边界。PR52 已合并（eb50edb），Story2.6 为 done；当时2.7的AC2缺口保留于[历史评审状态记录](docs/verification/story26-27-closeout-status.json)。PR54 已补齐资格服务及专项，C 复核7eb4aa0后确认2.7具备 done 条件，本 PR 已同步 done，状态文字增量待 C 核对批准。
 
 
 ### Story 2.7：负责人手动关闭报名
@@ -345,7 +345,7 @@ PR34/37/40 均已合并。最新主线的容量、混合 FIFO、学生详情与�
 
 GET/POST `/api/manager/events/{eventId}/registration-closure`，POST仅 `{}`，首次 If-Match 原样带回 closureToken，沿用 Session/CSRF。未知结果先核实，不自动重放。关闭更新后保留最近审核意见。
 
-隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。PR35 已合并且最终增量获 C 确认。最新主线已验证关闭后的公开列表/详情仍可见、真实首次报名拒绝、合法同轮重试只读、重复关闭和关闭后调额不递补。C 已接受原关闭/公开查询证据；本轮提供 `StudentCancellationEligibilityService.evaluate(eventId)`，真实活动锁下按可信学生查询本人报名及UTC毫秒时间，关闭或社团停用不套用新增门禁。11项MySQL专项及4条精确锁等待通过，2.7为review待C正式复核，不提前done。实现、命令和边界见[AC2集中证据](docs/verification/B-story27-cancellation-eligibility/README.md)。完整学生主动取消/HTTP及递补仍由后续3.3/3.4承接，本轮不实施。
+隔离验证：`./scripts/Test-EventRegistrationClosure.ps1 -MySqlHome '<MySQL8.4程序目录>' -Offline`；可用 `-MavenRepository` 指定离线缓存。Maven同时使用项目 `-gs/-s` 配置。详细实际命令、结果与边界见[关闭报名验证](docs/verification/event-registration-closure.md)及[JSON证据](docs/verification/event-registration-closure.json)。PR35 已合并且最终增量获 C 确认。最新主线已验证关闭后的公开列表/详情仍可见、真实首次报名拒绝、合法同轮重试只读、重复关闭和关闭后调额不递补。C 已接受原关闭/公开查询证据；本轮提供 `StudentCancellationEligibilityService.evaluate(eventId)`，真实活动锁下按可信学生查询本人报名及UTC毫秒时间，关闭或社团停用不套用新增门禁。11项MySQL专项及4条精确锁等待通过，C 已在 [PR54](https://github.com/83985151/BMAD-Project/pull/54#issuecomment-6888493879)确认 Story2.7 具备 done 条件，当前同步为 done；仅状态文字增量待 C 核对批准，无需补测。实现、命令和边界见[AC2集中证据](docs/verification/B-story27-cancellation-eligibility/README.md)。完整学生主动取消/HTTP及递补仍由后续3.3/3.4承接，本轮不实施。
 ### Story 2.5：学生查看活动详情与权威状态
 
 学生可从活动列表进入详情并返回原搜索关键词和页码。详情接口为 `GET /api/student/events/{eventId}`，仅允许学生访问；不存在、非公开或字段不完整的活动统一返回404。页面显式按 `Asia/Shanghai` 展示时间，只展示后端返回的报名状态。

@@ -44,4 +44,4 @@ context: []
 
 成功运行3cde7ac6c86e：11项真实MySQL测试，0失败/错误/跳过；4条精确活动PRIMARY锁等待。关闭后EFFECTIVE/PROMOTED/WAITLISTED资格、UTC毫秒/非UTC时区、可信身份/本人隔离、外层事务和七表零业务写入均已覆盖。成功摘要仅在进程清理、精确环境恢复与残留0后发布。独立盲审8项逐一处理，无延后项。
 
-此规格done仅表示本轮补缺实现及本地验证完成；Story2.7按工作流转review，正式C签认仍待，不提前done。2026-11-15 用户授权整理并推送独立实现PR；新实现与待复核PR52文档分支分开，合并顺序为PR52在先、本实现PR在后。完整学生取消/HTTP/递补及3.3/3.4保持原状态，V1–V9不变。证据目录docs/verification/B-story27-cancellation-eligibility。
+实现及本地验证完成后，Story2.7已送C评审；C在[PR54](https://github.com/83985151/BMAD-Project/pull/54#issuecomment-6888493879)复核7eb4aa0并确认done条件，现按要求统一同步故事、sprint及当前说明为done，仅文字增量待C核对批准，无需补测。PR52已合并（eb50edb），此前基线和原始执行记录保持不变。完整学生取消/HTTP/递补及3.3/3.4保持原状态，V1–V9不变。证据目录docs/verification/B-story27-cancellation-eligibility。

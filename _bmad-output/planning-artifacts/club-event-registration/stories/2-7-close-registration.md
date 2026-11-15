@@ -2,7 +2,7 @@
 story_id: '2.7'
 epic: 2
 title: 负责人手动关闭本社团活动报名
-status: review
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -23,9 +23,9 @@ updated: 2026-11-15
 
 ## 当前交付状态（2026-11-15）
 
-功能已在主线实现：PR34 容量入口、PR35 手动关闭、PR40 C 生产容量/FIFO 适配器均已合并，A 的公开详情亦已接入。当前主线 f71beee 的真实 Session/CSRF、Boot/MySQL 贯通已通过，详见[联合收尾与逐条 AC 证据](../../../../docs/verification/B-story26-27-closeout/README.md)。本次不改生产代码或 V1–V9，已签认的锁、回滚和界面证据直接复用。
+功能已在主线实现：PR34 容量入口、PR35 手动关闭、PR40 C 生产容量/FIFO 适配器均已合并，A 的公开详情亦已接入。当前主线 f71beee 的真实 Session/CSRF、Boot/MySQL 贯通已通过，详见[联合收尾与逐条 AC 证据](../../../../docs/verification/B-story26-27-closeout/README.md)。PR54 补齐 AC2 内部资格服务；此次收尾增量仅更新文字，不改生产代码或 V1–V9，已签认的锁、回滚和界面证据直接复用。
 
-Story2.7 当前为 review，未标 done。C 在 PR52 指出的 AC2“本人取消资格判断实现及证据”已在本实现分支补齐候选服务，并通过11项真实MySQL及4条精确活动锁等待专项，见[本轮实现与证据](../../../../docs/verification/B-story27-cancellation-eligibility/README.md)和[调用契约](../../../../docs/design/student-cancellation-eligibility.md)。此前PR52评审结论保留溯源，本轮仍待 C 正式核对，不能把候选补缺当作已批准完成。
+Story2.7 当前为 done。C 已在 [PR54 评审](https://github.com/83985151/BMAD-Project/pull/54#issuecomment-6888493879)复核7eb4aa0，结合既有证据确认故事具备 done 条件，并要求在本 PR 同步状态。PR52 已合并（eb50edb），其中指出的 AC2“本人取消资格判断实现及证据”已补齐，并通过11项真实MySQL及4条精确活动锁等待专项，见[本轮实现与证据](../../../../docs/verification/B-story27-cancellation-eligibility/README.md)和[调用契约](../../../../docs/design/student-cancellation-eligibility.md)。当前仅状态文字增量待 C 核对后批准合并，无需补测；此前评审及执行记录保留溯源。
 
 完整学生取消事务/HTTP、名额释放及取消递补仍由3.3/3.4承接，本次不实施、不计通过；正式依赖、负责人、优先级和完整NFR边界不变。2.6/2.8保持既有done，不因本轮再次改动。
 
@@ -105,11 +105,11 @@ Q-01 的关闭、取消、递补和重开策略已由用户确认；首次关闭
 - [x] 测试归属、重复、状态竞争和数据保留。
 - [x] PR35 切片及最终增量均获 C 确认，原记录保留。
 - [x] AC2 候选实现及专项：本人取消资格内部服务、11项真实MySQL及4条精确等待证据已完成。
-- [ ] C 正式复核本轮 AC2 补缺及最终故事收口；完整学生取消/递补仍由 Epic 3 独立交付。
+- [x] C 在 PR54 正式复核 AC2 补缺并确认故事具备 done 条件；按要求同步最终状态。完整学生取消/递补仍由 Epic 3 独立交付。
 
 ## 交付与评审要求
 
-- 当前状态 review：原关闭/公开查询证据已被 C 接受，本轮已提供 AC2 候选实现与真实数据库证据，等待 C 正式复核，不提前标 done。
+- 当前状态 done：原关闭/公开查询及 AC2 实现与数据库证据已获 C 接受；本 PR 的状态文字增量仍待 C 核对批准，不自动合并。
 - 交付本功能页面、后端、必要迁移及自动化测试；只新增本故事需要的数据结构。页面加载、空结果、失败和成功反馈必须可区分。
 - 同步 README 中受影响的启动、初始化、测试说明。记录真实命令、环境、输入、结果及修复后复测，不预填成功证据。
 - 作者按分工修复评审问题：A 的代码由 B 评审，B 的由 C 评审。测试夹具和服务边界测试不能冒充真实报名模块集成证据。
