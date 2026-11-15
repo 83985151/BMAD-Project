@@ -1,0 +1,45 @@
+{
+  "updated": "2026-11-15",
+  "recordKind": "B-final-story-signoff-documented-in-task-branch",
+  "baseline": "f253c4ea5354a55e6b76e0ef01ad689fa97f7c68",
+  "pr56": {
+    "merged": true,
+    "mergeCommit": "f253c4ea5354a55e6b76e0ef01ad689fa97f7c68",
+    "review": {
+      "commit": "e10e482ea835e5272ad3e20442060b31395b7b1f",
+      "body": "C已复核e10e482，证据及索引一致，非空详情P95复算通过，未发现阻断问题，可以合并。\n\nStory2.4/2.5具备收尾依据，由B最终签认；Story3.1无新增实现或补测缺口，整故事最终验收仍由A确认。",
+      "author": "sdrvtrh",
+      "url": "https://github.com/83985151/BMAD-Project/pull/56#pullrequestreview-5909193909",
+      "state": "APPROVED"
+    }
+  },
+  "scope": "Existing AC and test evidence reviewed; no code changes or tests rerun",
+  "stories": {
+    "2.4": {
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "finalSigner": "B",
+      "basis": "PR31 B approval, C archived P95, viewport supplement, PR56 C evidence review; all six AC mapped"
+    },
+    "2.5": {
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "finalSigner": "B",
+      "basis": "PR32 B final revision review, C empty-detail P95, nonempty integration supplement, PR56 C evidence review; all five AC mapped"
+    },
+    "3.1": {
+      "owner": "C",
+      "reviewer": "A",
+      "status": "review",
+      "implementationOrRetestGapReportedByC": false,
+      "wholeStoryFinalAcceptance": "pending-A",
+      "basis": "C PR56 formal statement; A PR53 approval remains slice-scoped"
+    }
+  },
+  "productionOrMigrationChange": false,
+  "wholeProjectNfrComplete": false,
+  "story33Or34Completed": false,
+  "publicationState": "local task-branch record; no new GitHub comment or merge performed"
+}

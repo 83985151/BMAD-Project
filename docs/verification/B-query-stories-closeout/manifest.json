@@ -8,14 +8,19 @@
       "sha256": "0233c5f17032a5750fd626b0701f419b311a3f19c106bf7d6941e4dc37dfcdaf"
     },
     {
+      "path": "final-signoff.json",
+      "bytes": 1805,
+      "sha256": "9afefbf8eca2eee72ae39251536ee8ff7c8466c33a3e9d33cfc517ebc9b32b66"
+    },
+    {
       "path": "prior-evidence-validation.json",
       "bytes": 1519,
       "sha256": "7b73bfb43ad95580165a35e12830f00c3f4e92ca70926301123538d6c4dfded2"
     },
     {
       "path": "README.md",
-      "bytes": 9050,
-      "sha256": "2c9bb26eaaec904c0349ef1034d1b69f9901572f0e7b0a0736b2612a750cfe8b"
+      "bytes": 9253,
+      "sha256": "5b54c5ac4b4f91000618a07866fffba75398bc1d6459c7d616bc2a2b4850afe2"
     },
     {
       "path": "review-receipts.json",
