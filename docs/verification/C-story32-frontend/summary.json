@@ -1,0 +1,115 @@
+{
+  "baseline": "f253c4ea5354a55e6b76e0ef01ad689fa97f7c68",
+  "scope": "作者本地组件及App接线验证，jsdom模拟请求；非真实浏览器E2E、非Q14",
+  "tests": 56,
+  "failures": 0,
+  "skipped": 0,
+  "newTests": 15,
+  "existingRegressionTests": 41,
+  "build": "PASS",
+  "identityGapProbe": {
+    "id": "S32-ID-01",
+    "result": "REPRODUCED_NOT_FIXED",
+    "count": 1,
+    "scope": "组件模拟A→B→A，不计入通过用例",
+    "source": "identity-gap-probe.js.txt",
+    "output": "identity-gap-output.txt"
+  },
+  "q14": "NOT_RUN",
+  "productionHashFormat": "按路径排序，每行path + TAB + SHA256大写 + LF，UTF-8，再做SHA256",
+  "productionAggregateSHA256": "488DB69FCA5E0AAB8C2AC0448865F13667D8B17824653AA2759D887BDFA17602",
+  "verificationSources": [
+    {
+      "file": "backend/pom.xml",
+      "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/application/MyRegistrationsService.java",
+      "sha256": "58FEB84F0CC561982EEF93D567799E1C7A7E86015B76D1C201E96C8A6F3251D0"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/MyRegistrationsController.java",
+      "sha256": "82D3B16CEBAA2D38660D40F5ADB277E280E3D86DD9BDA0F89A3861B0484B2D3C"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/MyRegistrationsExceptionHandler.java",
+      "sha256": "CCCE8B648A4CC3A547EE0D3D6C62F9408731792AA4B45B47D179C0C25FF0F021"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "sha256": "9097E32C000EB637B826AA97260EAC7A1D62BFE87A1E845E5AD009D4262F70F3"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/MyRegistrationsRepository.java",
+      "sha256": "6A0261C091F6D5AE5DD4A5A98ECFDB5E431F950F068DA2C044EC0203099C1B49"
+    },
+    {
+      "file": "backend/src/main/resources/application.yml",
+      "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/MyRegistrationsHttpMySqlTest.java",
+      "sha256": "21AEBD118DC9788C6DBD0BD7946575256E513BABC665D3C40ED59E60F9FDE061"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "899FD3A90137FF3F388C2D4F793A867885F94B5FD6DD7CB333CA9465E1BED4CE"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "BA7965340CCA3BDE14328D8CB17A39932DF2270E31D036B09B045D816E1C6DCC"
+    },
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "46EA3A68CBA7AB585BDD23E22CC8D3DF6CFE0B23E9301B9FE7955D3ADE02BC7F"
+    },
+    {
+      "file": "frontend/src/cancellation-app.test.js",
+      "sha256": "A71D31A834B5061940041A5C74C9EB9D2F5DC9DAAB24C924EE1F737C14121F80"
+    },
+    {
+      "file": "frontend/src/club-app.test.js",
+      "sha256": "C2ED270CC3A25130A33C2DA818E0385CE6C7902DD1F368267A54CDA3444D57A3"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.test.js",
+      "sha256": "1C9D20141A845E95CE1B6F0586708D41078BC8C4E47B3369CB24823F122B6FF2"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.vue",
+      "sha256": "F2EB5669ABC1781561CD90F7AB8E0C721778470773DE55F62A190FE7F6089217"
+    },
+    {
+      "file": "frontend/src/components/StudentEventDetail.test.js",
+      "sha256": "B2178E97119F47E3C4622379CCB1E33215A90EA4AD1ED1045714BB40A4F434C8"
+    },
+    {
+      "file": "frontend/src/components/StudentRegistration.test.js",
+      "sha256": "822E3339AFC56838DF4E13746A7C66DE01F0391E2AB20E1EE4563FEFCC649835"
+    },
+    {
+      "file": "frontend/src/event-app.test.js",
+      "sha256": "2E56B876484AC6D387B2B0F006E3A3094DFB07A7C703F4AD3124C9FDBA006675"
+    },
+    {
+      "file": "frontend/src/my-registrations-app.test.js",
+      "sha256": "2CC19D5C1D0579C38BCF494DB8194B85D95FCE724FB685C1061A5EF025A79B40"
+    },
+    {
+      "file": "frontend/vite.config.js",
+      "sha256": "1AC251B3503B83758C298D0B58A7F8D65A66787F00D11E7037548789BFC06BA7"
+    },
+    {
+      "file": "scripts/Local-Dev.Common.ps1",
+      "sha256": "D28DBFDA62C492196C19AE5B38231A4E0C1BAFC9053CB8EBC8D3CB69F71B972D"
+    },
+    {
+      "file": "scripts/Test-MyRegistrationsHttp.ps1",
+      "sha256": "46FA49FA4CF146DC292F57E2D7A341E994B1FF4C67E721CDCFAC12BDF519BB5F"
+    },
+    {
+      "file": "tools/maven-central-settings.xml",
+      "sha256": "47C67221F432905A0065D56624CB6FE65B5DFB679291F946A6741E29698B2D69"
+    }
+  ]
+}

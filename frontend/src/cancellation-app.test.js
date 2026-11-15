@@ -2,7 +2,7 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import App from './App.vue'
-const response=(status,body={})=>({ok:status>=200&&status<300,status,json:async()=>body})
+const response=(status,body={})=>({ok:status>=200&&status<300,status,headers:new Headers({'X-Auth-Context':'a'.repeat(43)}),json:async()=>body})
 const event={eventId:'11',clubId:'9',title:'活动',content:'正文',location:'地点',capacity:1,deadline:'2030-01-02T00:00:00.123Z',startsAt:'2030-01-03T00:00:00.456Z',lifecycle:'PUBLISHED'}
 const detail={event,cancellation:null,cancellationToken:'"snapshot"'}
 const button=(w,label)=>w.findAll('button').find(b=>b.text()===label)

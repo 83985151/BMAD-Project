@@ -1,0 +1,2 @@
+# 原始工具日志保留输出字节及空白。
+*-output.txt -text -whitespace

@@ -399,3 +399,10 @@ V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从�
 PR31/32/53均已合并，原评审与既有测试直接复用。Story2.4补齐1366×900、375×812、320×740真实Edge视口检查（接口受控夹具）；Story2.5补齐真实Boot/MySQL非空详情100次采样，失败0、P95=5.1591ms、七表零写入，清理更正与原记录保留。用户转述C完成Story3.1 AC1–AC7核对，B已统一登记来源；A对PR53的批准保持切片范围，不扩大为整故事done。三条故事与sprint当前统一review，待集中最终验收，见[AC映射及证据入口](docs/verification/B-query-stories-closeout/README.md)。
 
 PR51/52/54均已合并，Story2.6/2.7/2.8继续done；旧章节“状态增量待批准”属于合并前时点，不是当前阻断。后续学生取消/递补、本人列表/历史、名单/导出及完整NFR范围保持。
+
+
+### Story3.2 本人报名查询（本地实施，尚未最终验收）
+
+学生菜单新增“我的报名”，跨活动列表及本人详情/轮次历史只读；接口为`GET /api/registrations/me`和`GET /api/registrations/me/{registrationId}`，保留既有单活动本人查询。新增专项使用隔离MySQL：`pwsh -NoProfile -File scripts/Test-MyRegistrationsHttp.ps1 -MySqlHome <MySQL8.4目录>`；Maven沿用项目双-gs/-s，不操作日常库。
+
+结果、AC映射、源码哈希和边界见[本地交付记录](docs/story32-my-registrations-local-results.md)。Q-14真实学生计时NOT_RUN；A/B已批准ID-D1，由C统一实现，A整体评审；A→B→A响应归属缺口独立复核已通过，待A正式评审，不声明Story3.2已完成。

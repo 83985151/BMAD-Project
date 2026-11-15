@@ -1,0 +1,94 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 9 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 92 source files to F:\BMAD-C-registration-reapply\backend\target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory F:\BMAD-C-registration-reapply\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 45 source files to F:\BMAD-C-registration-reapply\backend\target\test-classes
+[INFO] /F:/BMAD-C-registration-reapply/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /F:/BMAD-C-registration-reapply/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /F:/BMAD-C-registration-reapply/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /F:/BMAD-C-registration-reapply/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.account.AccountAdministrationServiceTest
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.449 s -- in cn.edu.club.account.AccountAdministrationServiceTest
+[INFO] Running cn.edu.club.security.AuthContextFilterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.263 s -- in cn.edu.club.security.AuthContextFilterTest
+[INFO] Running cn.edu.club.security.AuthControllerTest
+16:14:15.989 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cn.edu.club.security.AuthControllerTest]: AuthControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:14:16.239 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.security.AuthControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-15T16:14:16.870+08:00  INFO 2892 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : Starting AuthControllerTest using Java 17 with PID 2892 (started by luyiting in F:\BMAD-C-registration-reapply\backend)
+2026-11-15T16:14:16.870+08:00  INFO 2892 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-11-15T16:14:17.991+08:00  INFO 2892 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name cn.edu.club.security.DatabaseUserDetailsService
+2026-11-15T16:14:18.676+08:00  INFO 2892 --- [club-event-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-15T16:14:18.676+08:00  INFO 2892 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-15T16:14:18.676+08:00  INFO 2892 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-15T16:14:18.725+08:00  INFO 2892 --- [club-event-api] [           main] c.edu.club.security.AuthControllerTest   : Started AuthControllerTest in 2.391 seconds (process running for 5.293)
+2026-11-15T16:14:20.217+08:00  WARN 2892 --- [club-event-api] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> cn.edu.club.security.AuthController.login(cn.edu.club.security.AuthController$LoginRequest,jakarta.servlet.http.HttpServletRequest,jakarta.servlet.http.HttpServletResponse) with 2 errors: [Field error in object 'loginRequest' on field 'password': rejected value []; codes [NotBlank.loginRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.password,password]; arguments []; default message [password]]; default message [must not be blank]] [Field error in object 'loginRequest' on field 'username': rejected value []; codes [NotBlank.loginRequest.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.username,username]; arguments []; default message [username]]; default message [must not be blank]] ]
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.871 s -- in cn.edu.club.security.AuthControllerTest
+[INFO] Running cn.edu.club.security.SecurityAccessMvcTest
+2026-11-15T16:14:21.731+08:00  INFO 2892 --- [club-event-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [cn.edu.club.security.SecurityAccessMvcTest]: SecurityAccessMvcTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-15T16:14:21.743+08:00  INFO 2892 --- [club-event-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.security.SecurityAccessMvcTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-15T16:14:21.771+08:00  INFO 2892 --- [club-event-api] [           main] c.e.club.security.SecurityAccessMvcTest  : Starting SecurityAccessMvcTest using Java 17 with PID 2892 (started by luyiting in F:\BMAD-C-registration-reapply\backend)
+2026-11-15T16:14:21.771+08:00  INFO 2892 --- [club-event-api] [           main] c.e.club.security.SecurityAccessMvcTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-15T16:14:22.122+08:00  INFO 2892 --- [club-event-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-15T16:14:22.122+08:00  INFO 2892 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-15T16:14:22.122+08:00  INFO 2892 --- [club-event-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-15T16:14:22.131+08:00  INFO 2892 --- [club-event-api] [           main] c.e.club.security.SecurityAccessMvcTest  : Started SecurityAccessMvcTest in 0.388 seconds (process running for 8.699)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.463 s -- in cn.edu.club.security.SecurityAccessMvcTest
+[INFO] Running cn.edu.club.security.SecurityFoundationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in cn.edu.club.security.SecurityFoundationTest
+[INFO] Running cn.edu.club.security.SessionRegistryCleanupListenerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in cn.edu.club.security.SessionRegistryCleanupListenerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.433 s
+[INFO] Finished at: 2026-11-15T16:14:22+08:00
+[INFO] ------------------------------------------------------------------------

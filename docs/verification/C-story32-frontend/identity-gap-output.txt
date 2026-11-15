@@ -1,0 +1,14 @@
+
+> club-event-web@0.1.0 test
+> vitest run --reporter=verbose .local/story32-identity-probe.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-registration-reapply/frontend
+
+ ✓ .local/story32-identity-probe.test.js > S32-IDENTITY-ABA: before/after A cannot bind the intervening B response 56ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:30:01
+   Duration  1.20s (transform 153ms, setup 0ms, import 252ms, tests 57ms, environment 702ms)
+

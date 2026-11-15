@@ -62,6 +62,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new ErrorResponse("INVALID_CREDENTIALS"));
         }
         SecurityContext context = SecurityContextHolder.createEmptyContext();
+        authentication = new LoginAuthentication(authentication);
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
         HttpSession session=httpRequest.getSession(true);

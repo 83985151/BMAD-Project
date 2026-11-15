@@ -1,0 +1,29 @@
+{
+  "scope": "开发过程，不累计为最终验收用例",
+  "firstHttp": {
+    "executions": 19,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "cause": "撤销测试先GET令同一Session失效后再POST，误期望撤销首个请求的401；按已有认证测试方式，独立Session验证POST，不修改生产CSRF/撤销规则",
+    "cleanup": {
+      "run": "e8e382e1e181",
+      "exactConfigProcessesRemaining": 0,
+      "portClosed": true,
+      "reason": "开发测试误在GET已失效的同一Session后断言撤销POST，改用独立被撤销Session，沿用既有认证回归安排"
+    },
+    "rawLog": "仅本地原隔离目录e8e382e1e181保留，非当前正式证据入口"
+  },
+  "intermediateHttp": {
+    "executions": 19,
+    "failures": 0,
+    "purpose": "修正测试安排后的开发验证，未与最终20项相加"
+  },
+  "finalHttp": {
+    "executions": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "purpose": "补实际容器Session.invalidate后的最终专项"
+  }
+}

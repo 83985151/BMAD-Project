@@ -41,6 +41,7 @@ public class SecurityConfig {
                     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
                     response.getWriter().write("{\"code\":\"ACCESS_DENIED\"}");
                 }));
+        http.addFilterAfter(new AuthContextFilter(), org.springframework.security.web.access.intercept.AuthorizationFilter.class);
         return http.build();
 }
     @Bean

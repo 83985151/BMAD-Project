@@ -1,0 +1,5 @@
+{
+  "exactOwnedProcessesRemaining": 0,
+  "mysqlPortListening": false,
+  "executionEnvironment": "isolated child PowerShell exited; parent environment not changed"
+}
