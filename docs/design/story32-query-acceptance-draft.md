@@ -1,18 +1,18 @@
 ---
 title: C｜Story 3.2｜本人报名查询契约及验收方案
-version: S32-D1
+version: S32-D2
 status: draft-pending-A-and-B-same-version-review
 updated: 2026-11-15
 ---
-# Story3.2查询与验收统一草案 S32-D1
+# Story3.2查询与验收统一草案 S32-D2
 
 ## 0. 来源、状态与范围
 
-实际fetch main：56745f9b4e796323c449dc50c4a99287bedaa052（已合并PR53）；文档分支docs/C-story32-query-acceptance。依据[Story3.2](../../_bmad-output/planning-artifacts/club-event-registration/stories/3-2-my-registrations.md) AC1–AC5、[业务规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) BR05/06/07/09、[既有报名HTTP契约](registration-http-first-draft.md)、[重报增量](registration-http-reapply-contract.md)及project-context.md、项目分工。已读registration_current/history/request/queue的V4、V9及RegistrationViewRepository、Controller、StudentRegistration、StudentEventDetail/App代码。
+D1原调查main：56745f9b4e796323c449dc50c4a99287bedaa052（已合并PR53）；D2实际fetch main：18af6db2b3fd588b969e21356e0aa3a99f6f378c（PR54合并提交）；文档分支docs/C-story32-query-acceptance。依据[Story3.2](../../_bmad-output/planning-artifacts/club-event-registration/stories/3-2-my-registrations.md) AC1–AC5、[业务规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) BR05/06/07/09、[既有报名HTTP契约](registration-http-first-draft.md)、[重报增量](registration-http-reapply-contract.md)及project-context.md、项目分工。已读registration_current/history/request/queue的V4、V9及RegistrationViewRepository、Controller、StudentRegistration、StudentEventDetail/App代码。
 
 已确认直接沿用：服务端STUDENT本人身份、Session、读取不需CSRF、无目标用户参数、动态候补只计当前候补、活动取消不是学生主动取消、保留全部轮次历史、未知请求结果不能靠GET判requestId成败、账号切换清旧展示/禁止旧操作恢复。现有单活动GET /api/events/{eventId}/registrations/me和真实报名/重报事务不重复实现。
 
-下文新增路由、DTO、筛选、分页、快照实现及Q-14均是C推荐方案，待A/B对同版一致回复，不是既有团队决定。用户告知Story3.1 AC1–AC7收尾核对通过、正在交B登记；主线状态仍3.1 backlog、3.2 backlog，本文不擅改登记。2.7 AC2仍单独缺学生取消资格实现，不扩展3.3、不因它阻塞合法历史夹具查询。转正/学生取消历史可用受控夹具，后续3.3补真实动作，活动取消优先复用已有真实服务。
+下文新增路由、DTO、筛选、分页、快照实现及Q-14均是C推荐方案，待A/B对同版一致回复，不是既有团队决定。用户告知Story3.1 AC1–AC7收尾核对通过、正在交B登记；主线状态仍3.1 backlog、3.2 backlog，本文不擅改登记。Story2.7 AC2已由[PR54](https://github.com/83985151/BMAD-Project/pull/54)补齐，固定合并提交[18af6db2b3fd588b969e21356e0aa3a99f6f378c](https://github.com/83985151/BMAD-Project/commit/18af6db2b3fd588b969e21356e0aa3a99f6f378c)，该提交sprint-status登记2.7 done；不再作为未完成前置缺口。完整学生取消写入、HTTP及递补仍由Story3.3承接，不因资格判断已实现而视为已完成。转正/学生取消历史可用受控夹具，后续3.3补真实动作，活动取消优先复用已有真实服务。
 
 ## 1. AC最小交付与接口提案
 
@@ -90,12 +90,20 @@ current：registration_current的id/event/user限定、round_no/version_no/state
 
 A核对身份/权限及统一不存在响应、DTO白名单、活动取消本人私有信息范围/学生原因白名单、页面消费与可用性任务/成功判定；B核对字段来源/生命周期、读快照事务、索引可行性及集成基线，确认设备/网络/账号/发布活动与重置环境能实际提供。常规代码分层和SQL组织由C负责，不要求重批已有业务规则。
 
-只有A与B都明确回复S32-D1且C对照无冲突后，才冻结新增接口及Q-14并启动依赖生产实现/招募执行。可继续不依赖决定的源码调查，但本轮不写生产或执行测试。若任一回复改字段或计时定义，生成S32-D2列差异，两人确认同一新版；不得拼接两份不一致的同意。3.1正式登记由B维护，不把草案当开工或done证据。
+只有A与B都明确回复S32-D2且C对照无冲突后，才冻结新增接口及Q-14并启动依赖生产实现/招募执行。可继续不依赖决定的源码调查，但本轮不写生产或执行测试。若任一回复改字段或计时定义，生成后续版本列差异，两人确认同一新版；不得拼接两份不一致的同意。3.1正式登记由B维护，不把草案当开工或done证据。
 
 ### 发A（可直接复制，未发送）
 
-A，请核对《Story3.2查询与验收统一草案 S32-D1》（docs/design/story32-query-acceptance-draft.md）。正式范围按AC1–AC5：推荐本人跨活动列表和一个包含分页历史的私有详情，复用现有单活动/me；无学生取消、名单或导出。请一次核对本人权限/404与401/403、字段白名单和取消信息边界、页面状态及账号变化保护，以及Q-14推荐6名真实学生各两轮、每轮从登录操作至准确识别结果<=180秒的判定。以上新增协议和测量方法均待核对，已有身份、排队和取消规则不重问。请明确回复“同意S32-D1”或按章节列具体异议和替代文本；B也需核对同一版，C对照一致后才实施/定稿，冲突集中处理，不把单方回复当三方决定。本消息仅准备协调，未启动生产实现或真实计时。
+A，请核对《Story3.2查询与验收统一草案 S32-D2》（docs/design/story32-query-acceptance-draft.md）。正式范围按AC1–AC5：推荐本人跨活动列表和一个包含分页历史的私有详情，复用现有单活动/me；无学生取消、名单或导出。请一次核对本人权限/404与401/403、字段白名单和取消信息边界、页面状态及账号变化保护，以及Q-14推荐6名真实学生各两轮、每轮从登录操作至准确识别结果<=180秒的判定。以上新增协议和测量方法均待核对，已有身份、排队和取消规则不重问。请明确回复“同意S32-D2”或按章节列具体异议和替代文本；B也需核对同一版，C对照一致后才实施/定稿，冲突集中处理，不把单方回复当三方决定。本消息仅准备协调，未启动生产实现或真实计时。
 
 ### 发B（可直接复制，未发送）
 
-B，请核对同一份《Story3.2查询与验收统一草案 S32-D1》（docs/design/story32-query-acceptance-draft.md）。请集中确认活动/社团字段来源与取消后本人信息范围、同事务读取快照、现有表和索引可行性及固定集成基线；并说明Q-14所需设备/浏览器/网络、隔离环境、12轮独立账号及OPEN/FULL固定活动数据、重置与清理的可提供安排。推荐方案不占迁移编号、不改旧迁移，索引仅在真实EXPLAIN证明需要后协调。Story3.1收尾登记由你维护，2.7 AC2单独保留，不把3.3取消接口作为本读功能循环依赖。请回复“同意S32-D1”或按章节列具体异议/替代文本及环境缺口；A需核对同版权限/页面和Q-14，C确认两人一致后才实施或执行。未执行的测试/参与者不得写成既成结果。
+B，请核对同一份《Story3.2查询与验收统一草案 S32-D2》（docs/design/story32-query-acceptance-draft.md）。请集中确认活动/社团字段来源与取消后本人信息范围、同事务读取快照、现有表和索引可行性及固定集成基线；并说明Q-14所需设备/浏览器/网络、隔离环境、12轮独立账号及OPEN/FULL固定活动数据、重置与清理的可提供安排。推荐方案不占迁移编号、不改旧迁移，索引仅在真实EXPLAIN证明需要后协调。Story3.1收尾登记由你维护，2.7 AC2已随PR54完成且登记done；完整取消写入、HTTP与递补仍归3.3，不把它们作为本读功能循环依赖。请回复“同意S32-D2”或按章节列具体异议/替代文本及环境缺口；A需核对同版权限/页面和Q-14，C确认两人一致后才实施或执行。未执行的测试/参与者不得写成既成结果。
+
+## D1→D2变更记录与PR54影响
+
+D2仅更正前置状态及其实际影响，新增接口、DTO、分页/筛选/排序和Q-14建议未变，仍待A与B对S32-D2同版核对，未获得一致回复前不实施或定稿。协调消息版本同步为D2，避免以D1回复替代新版核对。
+
+已读取PR54新增StudentCancellationEligibilityService：它要求可信STUDENT身份，在活动锁下读取本人当前记录与服务器时间，判断PUBLISHED、now<deadline及可取消参与状态；手动关闭和社团停用不额外阻止合规取消。该服务不写取消、不释放名额、不递补，不提供HTTP，资格结果不能缓存为未来写入许可。3.2拟议接口仅只读列表/私有详情/历史，不提供取消按钮，也不需要调用这个会取得活动写锁的资格服务；不得把其取消资格变成历史查询门禁。因此对本草案新增查询路由、DTO、读快照、索引和Q-14无具体实现影响，无需新增共享接口或迁移。未来完整学生取消→历史刷新由3.3集成，不能把PR54误作真实取消链路证据。
+
+本次仅文档状态与影响核对，未改生产代码或故事状态，未执行任何测试、Q-14或发布消息。
