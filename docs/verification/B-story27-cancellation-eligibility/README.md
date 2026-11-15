@@ -2,7 +2,7 @@
 
 本轮针对 C 在 [PR52 的原评审](https://github.com/83985151/BMAD-Project/pull/52#issuecomment-6879745842)指出的具体缺口：实现可调用的本人取消资格判断，并提供执行证据。它不只是规则说明或活动关闭快照，也不执行学生取消写入。
 
-本地候选实现及验证已完成，**Story2.7 送 C 评审，未标 done**。Story2.6/2.8 的既有完成状态保持；完整3.3/3.4与NFR不因本服务而完成。实现分支 `codex/b-story27-cancellation-eligibility` 起点为 PR52 文档增量 `0adbba4e67d4c22f2d1ac3de7a8d0bb5caf4c64f`，新实现未混入 PR52 文档分支；本轮未创建或推送新 PR。
+本地候选实现及验证已完成，**Story2.7 送 C 评审，未标 done**。Story2.6/2.8 的既有完成状态保持；完整3.3/3.4与NFR不因本服务而完成。实现分支 `codex/b-story27-cancellation-eligibility` 起点为 PR52 文档增量 `0adbba4e67d4c22f2d1ac3de7a8d0bb5caf4c64f`，新实现未混入 PR52 文档分支；2026-11-15 经用户授权集中提交独立实现 PR；PR52 尚待合并，本实现 PR 依赖其文档增量，合并时应先完成 PR52。
 
 ## 实际执行
 
