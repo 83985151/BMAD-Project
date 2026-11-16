@@ -15,7 +15,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RegistrationNoStoreFilter extends OncePerRequestFilter {
     @Override protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !request.getServletPath().matches("/api/auth/me|/api/events/[^/]+/registrations(?:/me)?|/api/registrations/me(?:/[^/]+)?");
+        return !request.getServletPath().matches("/api/auth/me|/api/events/[^/]+/registrations(?:/me|/cancel)?|/api/registrations/me(?:/[^/]+)?");
     }
     @Override protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {

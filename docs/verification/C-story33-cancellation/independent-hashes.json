@@ -1,0 +1,65 @@
+{
+  "productionCombinedSHA256": "0EE6EE40458747755FC60CBD55E148AF27F64EE7E4B19EFEB792CB1D5EDCDF56",
+  "files": [
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/application/StudentCancellationService.java",
+      "sha256": "AFC4833EE53F66402F74944155C3718D0A68BC7A7E16A410CDF5F25B970FC912",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "sha256": "E914B0FF0DD3C42C3883E7C774B7719E921FADEE2EFD26A5448260CC62A40A9F",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationController.java",
+      "sha256": "E2B928F278DE3C646B7FD52659DDAD4F3523BAB8B2D29633437245C7621C0E94",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationExceptionHandler.java",
+      "sha256": "66E4570D5CE3911A43FE69A8ED31D5FB055177727E5904FD38163648F251F296",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/CancellationRepository.java",
+      "sha256": "0CC734E4170A0F560D1E719F7B9A33E8BF9378A819A5026E75C969D4A8AC8D33",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityPromotionRepository.java",
+      "sha256": "8070AAB1A5456807419605EBC7AC76A2896E1659D2973069907CAF0EAD80FCC7",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+      "sha256": "CB1AA55300A2CF7DD2CEDF8F243E86F04FF59F37508AA58C0FC5B6FEF8D1BBAF",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V10__registration_cancellation_request.sql",
+      "sha256": "3EB402FDFBEA0C479A0FA4AFA49D802A60698ED1AFBE5C223C9810ADA5558C52",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "14889D319C61A6D86D5B48AB768612F7573F7726B38862A6CDE7CEB637DE6C0E",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.vue",
+      "sha256": "3568E5EDC0D863FD4CAF210EBEEB93FEC3504FC19630E23DF7F8FD672461FC56",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/components/StudentCancellation.vue",
+      "sha256": "D19B10E30BEB77BC9CBC7EE518FE0E95DC267453EF18E10F91C01F101A3CF1DD",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/components/StudentRegistration.vue",
+      "sha256": "39F3DD448A2AD58F5A12DD58E4418EB1666452812C8A5B54F89C6E957F7D68A9",
+      "category": "production"
+    }
+  ]
+}

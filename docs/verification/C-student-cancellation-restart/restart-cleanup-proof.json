@@ -1,0 +1,16 @@
+{
+  "javaPids": [
+    26824,
+    25284
+  ],
+  "javaProcessesRemaining": 0,
+  "bootPorts": [
+    25508,
+    25560
+  ],
+  "bootListenersRemaining": 0,
+  "exactMySqlConfigProcessesRemaining": 0,
+  "sourceHashesMatch": true,
+  "sourceCount": 112,
+  "run": "2dda357e1b91"
+}

@@ -1,0 +1,216 @@
+{
+  "baseline": "db0716aca42cd79e79b03adc5c5ce53667008610",
+  "branch": "codex/C-story33-cancel-and-promote",
+  "verificationType": "author local verification; not CI or independent review",
+  "productionCount": 12,
+  "productionCombinedSHA256": "0EE6EE40458747755FC60CBD55E148AF27F64EE7E4B19EFEB792CB1D5EDCDF56",
+  "aggregateAlgorithm": "SHA256 UTF8 of sorted file:SHA256 lines joined LF, no final LF",
+  "files": [
+    {
+      "file": "backend/pom.xml",
+      "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/application/StudentCancellationService.java",
+      "sha256": "AFC4833EE53F66402F74944155C3718D0A68BC7A7E16A410CDF5F25B970FC912",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "sha256": "E914B0FF0DD3C42C3883E7C774B7719E921FADEE2EFD26A5448260CC62A40A9F",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationController.java",
+      "sha256": "E2B928F278DE3C646B7FD52659DDAD4F3523BAB8B2D29633437245C7621C0E94",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationExceptionHandler.java",
+      "sha256": "66E4570D5CE3911A43FE69A8ED31D5FB055177727E5904FD38163648F251F296",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/CancellationRepository.java",
+      "sha256": "0CC734E4170A0F560D1E719F7B9A33E8BF9378A819A5026E75C969D4A8AC8D33",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/CapacityPromotionRepository.java",
+      "sha256": "8070AAB1A5456807419605EBC7AC76A2896E1659D2973069907CAF0EAD80FCC7",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+      "sha256": "CB1AA55300A2CF7DD2CEDF8F243E86F04FF59F37508AA58C0FC5B6FEF8D1BBAF",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V10__registration_cancellation_request.sql",
+      "sha256": "3EB402FDFBEA0C479A0FA4AFA49D802A60698ED1AFBE5C223C9810ADA5558C52",
+      "category": "production"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/StudentCancellationHttpMySqlTest.java",
+      "sha256": "D592322C3DE7E54F6B0CAE16B00E6D26518BF93F039C4A37B1FE2A89C258E5F5",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/StudentCancellationRestartMySqlTest.java",
+      "sha256": "6A64C523F89E4AF6B5D92EE8AD751534DB98444C23CB3A292E42DAF8151BAA0B",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "899FD3A90137FF3F388C2D4F793A867885F94B5FD6DD7CB333CA9465E1BED4CE",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "BA7965340CCA3BDE14328D8CB17A39932DF2270E31D036B09B045D816E1C6DCC",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "14889D319C61A6D86D5B48AB768612F7573F7726B38862A6CDE7CEB637DE6C0E",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/auth-context.test.js",
+      "sha256": "2F56088765FA7BE19F89A67922E4C9814A65AD8BACED9A5D64E50BD61C6F73D4",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.test.js",
+      "sha256": "E6243479CDAA4FD2E3A4B83F2DE9E85602CB9B6C54A9D7BAF70FBED077494D20",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.vue",
+      "sha256": "3568E5EDC0D863FD4CAF210EBEEB93FEC3504FC19630E23DF7F8FD672461FC56",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/components/StudentCancellation.test.js",
+      "sha256": "CE2DF6C1F5D28154160CB490B9C03AE325F91F645132BA0624475924A0370263",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/StudentCancellation.vue",
+      "sha256": "D19B10E30BEB77BC9CBC7EE518FE0E95DC267453EF18E10F91C01F101A3CF1DD",
+      "category": "production"
+    },
+    {
+      "file": "frontend/src/components/StudentEventDetail.test.js",
+      "sha256": "FA98DCB212499DC02B7C699F75D4F3001CA77C0E8D4E77C3E67D7E79AB6F2EF0",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/StudentEventDetail.vue",
+      "sha256": "3A0CE4322A00A1C273A6E923C93B92F995A6380B19CB3408A32DCF2770BBE73B",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/StudentRegistration.test.js",
+      "sha256": "822E3339AFC56838DF4E13746A7C66DE01F0391E2AB20E1EE4563FEFCC649835",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "frontend/src/components/StudentRegistration.vue",
+      "sha256": "39F3DD448A2AD58F5A12DD58E4418EB1666452812C8A5B54F89C6E957F7D68A9",
+      "category": "production"
+    },
+    {
+      "file": "frontend/vite.config.js",
+      "sha256": "1AC251B3503B83758C298D0B58A7F8D65A66787F00D11E7037548789BFC06BA7",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "scripts/Test-StudentCancellationHttp.ps1",
+      "sha256": "DF4C00D7C04BAA855B3C8B61F3279299DB058896B270FC072911BF1E97A5F83F",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "scripts/Test-StudentCancellationRestart.ps1",
+      "sha256": "C830F5A81FFA97684D93C5AA3303599D0D16598C5B2EA569973057E7F6573A99",
+      "category": "test-script-or-reused-config"
+    },
+    {
+      "file": "tools/maven-central-settings.xml",
+      "sha256": "47C67221F432905A0065D56624CB6FE65B5DFB679291F946A6741E29698B2D69",
+      "category": "test-script-or-reused-config"
+    }
+  ],
+  "backendEvidenceChecks": [
+    {
+      "suite": "C-student-cancellation-http",
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sourceCount": 112,
+      "hashMismatches": 0,
+      "cleanupChecksPassed": true
+    },
+    {
+      "suite": "C-student-cancellation-restart",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sourceCount": 112,
+      "hashMismatches": 0,
+      "cleanupChecksPassed": true
+    }
+  ],
+  "frontend": {
+    "environment": "Vitest/jsdom, not browser E2E",
+    "build": "PASS",
+    "tests": 66,
+    "result": "PASS",
+    "testFiles": 5
+  },
+  "taskFiles": [
+    "_bmad-output/implementation-artifacts/spec-3-3-cancel-and-promote.md",
+    "backend/src/main/java/cn/edu/club/registration/application/StudentCancellationService.java",
+    "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+    "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationController.java",
+    "backend/src/main/java/cn/edu/club/registration/http/StudentCancellationExceptionHandler.java",
+    "backend/src/main/java/cn/edu/club/registration/persistence/CancellationRepository.java",
+    "backend/src/main/java/cn/edu/club/registration/persistence/CapacityPromotionRepository.java",
+    "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+    "backend/src/main/resources/db/migration/V10__registration_cancellation_request.sql",
+    "backend/src/test/java/cn/edu/club/registration/StudentCancellationHttpMySqlTest.java",
+    "backend/src/test/java/cn/edu/club/registration/StudentCancellationRestartMySqlTest.java",
+    "docs/story33-cancellation-local-results.md",
+    "docs/verification/C-story33-cancellation/frontend-build.txt",
+    "docs/verification/C-story33-cancellation/frontend-tests.txt",
+    "docs/verification/C-story33-cancellation/independent-cleanup.json",
+    "docs/verification/C-story33-cancellation/independent-hashes.json",
+    "docs/verification/C-story33-cancellation/independent-summary.md",
+    "docs/verification/C-story33-cancellation/source-hashes.json",
+    "docs/verification/C-student-cancellation-http/maven-output.txt",
+    "docs/verification/C-student-cancellation-http/summary.json",
+    "docs/verification/C-student-cancellation-restart/maven-output.txt",
+    "docs/verification/C-student-cancellation-restart/restart-cleanup-proof.json",
+    "docs/verification/C-student-cancellation-restart/restart-proof.txt",
+    "docs/verification/C-student-cancellation-restart/summary.json",
+    "frontend/src/auth-context.js",
+    "frontend/src/components/MyRegistrations.test.js",
+    "frontend/src/components/MyRegistrations.vue",
+    "frontend/src/components/StudentCancellation.test.js",
+    "frontend/src/components/StudentCancellation.vue",
+    "frontend/src/components/StudentEventDetail.test.js",
+    "frontend/src/components/StudentRegistration.vue",
+    "README.md",
+    "scripts/Test-StudentCancellationHttp.ps1",
+    "scripts/Test-StudentCancellationRestart.ps1"
+  ],
+  "excludedLocalMaterials": [
+    "docs/design/story32-implementation-preparation.md",
+    ".local/"
+  ],
+  "q14": "NOT_RUN",
+  "rosterJointAcceptance": "BLOCKED"
+}

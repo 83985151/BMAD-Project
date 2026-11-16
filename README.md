@@ -409,3 +409,9 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 学生菜单新增“我的报名”，跨活动列表及本人详情/轮次历史只读；接口为`GET /api/registrations/me`和`GET /api/registrations/me/{registrationId}`，保留既有单活动本人查询。新增专项使用隔离MySQL：`pwsh -NoProfile -File scripts/Test-MyRegistrationsHttp.ps1 -MySqlHome <MySQL8.4目录>`；Maven沿用项目双-gs/-s，不操作日常库。
 
 结果、AC映射、源码哈希和边界见[本地交付记录](docs/story32-my-registrations-local-results.md)。Q-14真实学生计时NOT_RUN；A/B已批准ID-D1，由C统一实现，A整体评审；A→B→A响应归属缺口独立复核已通过，待A正式评审，不声明Story3.2已完成。
+
+### Story3.3 学生取消与递补（独立技术复核通过，待A正式评审）
+
+新增本人取消、持久receipt确认及至多一人FIFO递补，复用既有报名/重报、容量与本人查询。V10仅新增取消receipt表，V1–V9不改；不要以本轮验证为由升级日常数据库。结果、AC边界、真实证据与哈希见[本地交付记录](docs/story33-cancellation-local-results.md)。
+
+隔离专项：pwsh -NoProfile -File scripts/Test-StudentCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'；真实重启确认：同样调用 scripts/Test-StudentCancellationRestart.ps1。两脚本沿用项目Maven -gs/-s，仅创建并清理各自隔离实例。当前作者验证为HTTP 17方法/34执行、重启1方法/1执行、组件66项及构建通过，非CI或真人浏览器E2E。独立验证HTTP17方法34次、组件3文件45项通过；运行器基线归档未完成，清理另核实，详见交付记录。名单联合验收缺失子项保留BLOCKED，Q-14暂停NOT_RUN，不标完整故事done。
