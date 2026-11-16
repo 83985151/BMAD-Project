@@ -1,9 +1,9 @@
 ---
-version: S33-D2
+version: S33-D3
 status: proposal-pending-A-B-review
 updated: 2026-11-16
 ---
-# C｜Story3.3｜学生取消统一协议草案 S33-D2
+# C｜Story3.3｜学生取消统一协议草案 S33-D3
 
 本文给出一套推荐方案，不是团队已批准的新决定；仅准备文档，未实施、提交或发送协调消息。调查main为db0716aca42cd79e79b03adc5c5ce53667008610；工作区HEAD9461757781ef966b017a4341bf2174119f2c97b1为其祖先。现有S32-P1、文档分支、证据及stash原地保留。
 
@@ -23,11 +23,11 @@ POST /api/events/{eventId}/registrations/cancel，服务端CurrentUser STUDENT�
 
 reason可省略或null；字符串去Unicode首尾空白，空串归null，最多1000个Unicode码点，拒绝非法代理项。缺少/null/空白原因规范化为同一null；JSON字段顺序不参与比较。相同参数指同活动、同expectedRound/Version及规范化reason。拒绝空对象、缺必填、未知/重复键、错误类型、额外顶层JSON及尾随垃圾，400且零业务写入；媒体类型非application/json返回415。
 
-requestId必要：用于区分取消意图、重启后恢复及同键异参，不能只凭当前CANCELLED判断。本方案申请新增独立表registration_cancellation_request，不放内存、不复用REGISTER关联表、不改V4/V9；不分配迁移编号。
+requestId必要：用于区分取消意图、重启后恢复及同键异参，不能只凭当前CANCELLED判断。本方案申请新增独立表registration_cancellation_request，不放内存、不复用REGISTER关联表、不改V4/V9；B已分配V10__registration_cancellation_request.sql，仅用于取消receipt表。本轮只登记，不创建SQL文件、不修改V1–V9、不夹带其他结构变化、不升级日常库。
 
 建议字段与约束：
-- user_id BIGINT、request_id VARBINARY(128)，联合主键(user_id,request_id)。这是取消动作内、每个学生跨活动跨轮次的唯一键；与REGISTER命名空间分离，复用同字符串不影响原报名关联。
-- event_id、registration_id、expected_round、expected_version、reason_normalized TEXT NULL、cancelled_version、cancel_history_id、completed_at DATETIME(3)。所有ID/数字必须正数，cancelled_version=expected_version+1且防BIGINT溢出。
+- user_id BIGINT NOT NULL、request_id VARBINARY(128) NOT NULL，联合主键(user_id,request_id)。这是取消动作内、每个学生跨活动跨轮次的唯一键；与REGISTER命名空间分离，复用同字符串不影响原报名关联。
+- event_id BIGINT NOT NULL、registration_id BIGINT NOT NULL、expected_round BIGINT NOT NULL、expected_version BIGINT NOT NULL、reason_normalized TEXT NULL、cancelled_version BIGINT NOT NULL、cancel_history_id BIGINT NOT NULL、completed_at DATETIME(3) NOT NULL。除规范化原因可NULL外，各receipt字段均必填。所有ID/数字必须正数，cancelled_version=expected_version+1且防BIGINT溢出。
 - UNIQUE(registration_id,expected_round)，每轮至多一份成功取消意图；UNIQUE(cancel_history_id)。复合外键(registration_id,event_id,user_id)引用V4已有uq_reg_current_identity；cancel_history_id引用history主键；event/user经复合身份约束及必要外键保留ON DELETE RESTRICT。不将旧轮绑定current.round_no。
 - 取消结果不另存可漂移的当前状态：通过cancel_history_id持久关联该条STUDENT_CANCEL，得到from_state、to_state=CANCELLED、round_no、version_after、occurred_at及reason；receipt保存的取消前版本/原因/时间须与历史匹配，由同事务写入及读时完整性检查保证。单列外键不能自动证明history动作/归属匹配，不能宣称DDL已覆盖此语义。
 - 仅成功事务保存，不预写pending行、不保存失败回执；提交前所有写入连同递补和首次响应投影一起原子完成。无保留期删除，避免旧键被重新当新意图；不伪造旧取消历史的请求关联。
@@ -40,7 +40,7 @@ requestId必要：用于区分取消意图、重启后恢复及同键异参，�
 
 先认证/CSRF/严格输入，再查本人receipt：
 1. 有相同ID：先比所有参数，不同即MISMATCH；相同返回原取消确认，不再执行当前取消或因后来截止/活动取消而拒绝确认。
-2. 无该ID：取得同活动锁；活动不存在404 RESOURCE_NOT_FOUND；活动CANCELLED→409 EVENT_CANCELLED；非PUBLISHED→409 EVENT_NOT_OPEN；全部必要报名锁后重取服务器时间，now>=deadline→409 DEADLINE_REACHED；再比本人当前轮次/版本和参与状态，不符→409 CANCELLATION_CONFLICT。只操作自己的current，无记录也用该冲突码，不泄露他人记录。
+2. 初查无该ID：进入RC写用例，取得同活动锁后必须再次查询本人同requestId的已提交receipt，优先于生命周期、截止、轮次、版本及状态拒绝。命中同参返回待确认信号，命中异参返回CANCEL_REQUEST_MISMATCH；两者都不执行业务写入。只有二查仍不存在才走新取消：活动不存在404 RESOURCE_NOT_FOUND；活动CANCELLED→409 EVENT_CANCELLED；非PUBLISHED→409 EVENT_NOT_OPEN；全部必要报名锁后重取服务器时间，now>=deadline→409 DEADLINE_REACHED；再比本人当前轮次/版本和参与状态，不符→409 CANCELLATION_CONFLICT。只操作自己的current，无记录也用该冲突码，不泄露他人记录。
 3. 条件全满足才执行新取消。额外等锁后必须重新判断；不把前次资格快照当许可。社团停用不加新增门禁。
 
 成功及确认包络data={requestResult,current}：
@@ -59,9 +59,19 @@ requestResult={action:"STUDENT_CANCEL",registrationId,eventId,round,versionBefor
 
 页面先展示活动、本人状态与本轮次，确认后提交；只有确认操作结果才提示“该次取消已确认”，当前卡片始终来自current，尤其不能把新轮改显示成已取消。成功/确认后刷新本人列表/历史及公开详情人数；current为新轮时明确“原取消已确认，当前为第N轮”，不自动取消/重报。未知网络结果保留绑定原账号、活动、完整原体的意图，GET只核实当前快照，不证明requestId成败；同账号重新登录并再次确认后以新CSRF重发原体，换账号停止恢复。MISMATCH/状态冲突刷新、不自动改ID/版本重试；截止/活动取消停止新取消。GET沿ID-D1；本次新增取消POST的明确复用增量见下节，不改变其Session/CSRF要求。
 
+## 3.0 推荐事务编排及锁等待复查
+
+使用不带事务的应用编排器（明确NOT_SUPPORTED，外层不得持有业务锁），调用独立代理Bean或TransactionTemplate。初查只读查询结束后再进入RC写事务；初查命中则直接进入独立只读RR确认事务。
+
+RC写事务先取得活动锁，再用当前读语义的RC查询复查本人receipt（不缓存第一次未命中）。命中同参时返回CONFIRM_EXISTING信号，异参返回MISMATCH信号，均无业务写入；RC正常结束并释放活动/报名锁之后，编排器才调用独立readOnly REPEATABLE_READ确认事务。确认事务重新读取receipt及current，以同一快照核对全参数并构造原操作结果/当前快照；不得从RC事务内普通嵌套调用RR，也不得持有活动锁时启动或等待新事务。
+
+推荐具体实现为编排器NOT_SUPPORTED + 独立RC TransactionTemplate + 在其execute返回后调用独立RR TransactionTemplate；不依赖同类自调用注解切换隔离级别。新取消成功在原RC事务内完成写入及首次投影，正常提交后响应；已有意图确认不再次调用写服务。唯一键冲突在整个RC回滚、释放锁后由编排器进入RR重新查receipt及比较参数；若没有可确认receipt则返回BUSY而非盲目重写。参数不匹配始终MISMATCH；完整性异常500，不退化成新取消。
+
+方案级定向验收要求（不另立测试计划、不在本轮执行）：两个请求初查都未命中，后者等待活动锁，前者提交receipt后，即使已跨截止、当前已取消/重报或活动随后取消，后者锁后二查仍须优先命中receipt。同参确认原操作，异参仍MISMATCH，不得被生命周期/截止/版本/状态分支提前拒绝；RC已结束才进入RR，重复确认七表及receipt零业务写入，无重复取消/递补、无持锁等待确认事务。
+
 ## 3.1 取消POST复用ID-D1的响应归属增量
 
-这是S33新增端点复用[既有ID-D1](auth-context-id-d1.md)的明确协议增量，纳入S33-D2协调；不是另造认证协议，不改变S32-D2业务DTO、Q-13、RR或Q-14。将POST /api/events/{eventId}/registrations/cancel加入既有请求捕获及内部响应元数据范围，私有requestResult/current响应携带X-Auth-Context并no-store。标记仍绑定本次实际认证Principal，在处理时捕获，响应只用捕获值；不在发送时读取可能已变化的Session属性。无法可靠绑定时不得返回无标记私有成功；但客户端未收到有效标记不能推断业务事务未提交。
+这是S33新增端点复用[既有ID-D1](auth-context-id-d1.md)的明确协议增量，纳入S33-D3协调；不是另造认证协议，不改变S32-D2业务DTO、Q-13、RR或Q-14。将POST /api/events/{eventId}/registrations/cancel加入既有请求捕获及内部响应元数据范围，私有requestResult/current响应携带X-Auth-Context并no-store。标记仍绑定本次实际认证Principal，在处理时捕获，响应只用捕获值；不在发送时读取可能已变化的Session属性。无法可靠绑定时不得返回无标记私有成功；但客户端未收到有效标记不能推断业务事务未提交。
 
 提交前先取得/auth/me，核对可信学生身份与有效认证上下文，绑定原学生、活动及完整规范化取消意图，方可携当前Session/CSRF发送原请求。该POST沿用内部元数据传递，不把标记塞入业务DTO或当认证参数。返回后先检查该次POST响应标记，再核对当前/auth/me身份及上下文；只有提交前、POST响应、返回后上下文一致，且学生身份、活动、请求代际和组件有效性均通过，才展示requestResult/current或提示成功。缺失、非法、不同或核对失败均不展示未经确认的私有结果。
 
@@ -77,7 +87,7 @@ requestResult={action:"STUDENT_CANCEL",registrationId,eventId,round,versionBefor
 
 V4 current只有最新轮次/版本，不保存取消requestId或规范化意图；history可存动作、原因、版本后值，但没有requestId、取消前版本或幂等唯一范围。不能用version_after-1加reason猜出请求身份。registration_request强制action=REGISTER，并UNIQUE(registration_id,success_round)，FIRST/REAPPLY约束不允许取消，不能直接塞CANCEL或覆盖原关联。V9仅扩PROMOTE审计，不解决请求持久化。
 
-故申请上述新增表最小迁移，旧表和V1–V9不变，编号由B协调。现有历史不回填receipt、不伪造requestId；旧取消记录以新ID调用返回状态冲突，通过本人历史查看，不能虚称已确认某旧请求。旧报名/重报路径不读写新表。新功能启用前必须完成新表迁移及兼容验证，缺表不得当作“没有请求”而放行。
+故申请上述新增表最小迁移，旧表和V1–V9不变，B已分配V10__registration_cancellation_request.sql，仅用于该receipt表；本轮仅登记，不创建SQL、不改旧迁移或升级日常库。现有历史不回填receipt、不伪造requestId；旧取消记录以新ID调用返回状态冲突，通过本人历史查看，不能虚称已确认某旧请求。旧报名/重报路径不读写新表。新功能启用前必须完成新表迁移及兼容验证，缺表不得当作“没有请求”而放行。
 
 ## 5 事务与共享候补原语
 
@@ -97,7 +107,7 @@ AC8负责人名单刷新能力缺失单列联合验收依赖，不扩展名单�
 
 ## 7 可一次性交A/B核对的完整正文（未发送）
 
-A、B，请集中核对《学生取消统一协议 S33-D2》。既有关闭/截止/社团停用/FIFO及PROMOTE审计决定直接沿用，不重新确认。
+A、B，请集中核对《学生取消统一协议 S33-D3》。既有关闭/截止/社团停用/FIFO及PROMOTE审计决定直接沿用，不重新确认。
 
 推荐只新增本人POST /api/events/{eventId}/registrations/cancel，requestId+字符串expectedRound/expectedVersion+可选规范化reason，Session/CSRF及严格JSON/no-store。新建取消receipt表，以(user_id,request_id)在取消动作内跨活动跨轮唯一，保存活动/报名、取消前轮次版本/规范化原因、取消后版本及STUDENT_CANCEL历史引用；每报名每轮至多一份成功意图。同ID同参确认原取消，同ID异参/跨活动跨轮复用409，不同ID指向已取消轮次409，不给成功意图建别名。失败不存receipt，重启后靠数据库确认。
 
@@ -107,10 +117,18 @@ STUDENT_CANCEL自身建议保留ID/round/wait_seq/原请求，version+1、一条
 
 新增取消POST明确复用ID-D1：请求处理时从实际Principal捕获X-Auth-Context，私有响应使用捕获值并no-store，请求封装仅以内部元数据传递，不改requestResult/current DTO。提交前核对原学生及上下文，返回后核对POST响应归属与当前/auth/me；三方标记一致且身份/活动/代际均通过才展示。换号、A→B→A、同账号重登、缺失/非法标记均停止展示和旧账号自动恢复。必须保留绑定原账号/活动/原键/原体的不可自动执行意图：拒绝展示不代表服务器未取消，不自动换键、不自动重放；后续仅原账号明确确认后，以新上下文/新CSRF恢复原请求。标记不替代Session/CSRF，不承诺撤回在途取消。定向验收增加在途换号、ABA、同账号重登及丢失响应后原请求确认，组件与真实HTTP分开，HTTP核对实际Principal、标记及receipt归属。
 
-请A核对新增取消审计、原因/响应及重复优先级、上述POST响应归属和页面恢复隐私语义。请B核对新增receipt表约束/兼容及迁移版本分配、现有活动端口及事务锁序影响，以及仅在实际存在时协作确认响应头透传依赖；暂不占编号。C内部抽取候补原语，保留容量端口、角色门禁、批量上限及CAPACITY_INCREASE行为，按第5节定向回归；常规模块拆分由C负责。
+初查未命中后，RC取得活动锁必须再次查本人同requestId的已提交receipt，先于生命周期/截止/轮次版本状态拒绝；同参转原操作确认，异参MISMATCH，仍不存在才执行新取消。无事务编排器须在RC提交/回滚释放锁后才进入独立只读RR确认，不能普通嵌套沿用RC，也不持锁等待新事务。定向验收要求覆盖两次初查未命中、锁等待后前者已提交且截止/状态变化，同参仍确认、异参仍MISMATCH、重复确认零写入；本轮只记录方案要求。receipt除reason_normalized可NULL外均NOT NULL，历史动作/归属/版本关系由同事务和完整性检查保证，单列外键不够。
 
-执行条件为同版协议核对一致、新迁移由B协调并准备隔离环境；验收按AC1–AC8及第6节故障/竞争/重启幂等矩阵。AC8名单刷新缺口单列联合验收依赖，不扩大名单开发。Q14继续暂停NOT_RUN，不作为技术准备的自动阻断，不改故事done。请对S33-D2集中回复同意或具体修订；本稿已给完整推荐方案，无需两人先替C设计。
+请A核对新增取消审计、原因/响应及重复优先级、上述POST响应归属和页面恢复隐私语义。请B核对新增receipt表约束/兼容及迁移版本分配、现有活动端口及事务锁序影响，以及仅在实际存在时协作确认响应头透传依赖；B已分配V10__registration_cancellation_request.sql仅用于receipt，本轮不创建SQL或升级日常库。C内部抽取候补原语，保留容量端口、角色门禁、批量上限及CAPACITY_INCREASE行为，按第5节定向回归；常规模块拆分由C负责。
+
+执行条件为同版协议核对一致、按B分配的V10准备receipt迁移及隔离环境；验收按AC1–AC8及第6节故障/竞争/重启幂等矩阵。AC8名单刷新缺口单列联合验收依赖，不扩大名单开发。Q14继续暂停NOT_RUN，不作为技术准备的自动阻断，不改故事done。请对S33-D3集中回复同意或具体修订；本稿已给完整推荐方案，无需两人先替C设计。
 
 ## D1→D2变更记录
 
 D1的receipt、持久关联、重试优先级和迁移必要性推荐保持；D2仅补取消POST复用ID-D1及其展示/恢复边界、协调正文和定向验收。用户本轮要求为来源，不伪称A/B已批准此新增端点范围。未实施代码、迁移、测试、提交、推送或发送消息；名单联合验收依赖及Q-14暂停NOT_RUN不变。
+
+## D2→D3变更记录
+
+按用户转述B对固定提交d789c3b的反馈修订；未取得新的回复链接，不编造链接。D3补活动锁后receipt二查优先级、RC结束释放锁后独立只读RR确认的事务编排、双未命中锁等待的定向验收要求及receipt必填NOT NULL。登记B分配V10__registration_cancellation_request.sql，仅用于取消receipt，不创建SQL、不改V1–V9、不夹带结构变化或升级日常库。此前“不占编号”是D2时点，现由本分配取代；原调查main与HEAD仍保留历史基线。
+
+保留原活动端口签名、容量负责人/社团门禁、批量上限及CAPACITY_INCREASE行为，学生取消不直接调用负责人容量包装。C负责完整实现与测试，A正式评审，B负责迁移协调及实际接口协作；名单联合验收依赖、Q-14暂停NOT_RUN不变。版本S33-D3，仍待A/B同版确认；本轮只改本文并按授权提交推送原方案分支，不实施、不运行测试、不发送协调消息。
