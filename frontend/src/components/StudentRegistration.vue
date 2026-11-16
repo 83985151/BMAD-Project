@@ -1,5 +1,6 @@
 <script setup>
 import {ref,computed,onMounted,onBeforeUnmount} from 'vue'
+import StudentCancellation from './StudentCancellation.vue'
 const props=defineProps({eventId:{type:[String,Number],required:true},userId:{type:String,required:true},request:{type:Function,required:true},open:Boolean})
 const emit=defineEmits(['changed'])
 const current=ref(null),busy=ref(false),loading=ref(true),message=ref(''),pending=ref(null),verified=ref(false),known=ref(false),identityBlocked=ref(false)
@@ -24,5 +25,4 @@ onBeforeUnmount(()=>{active=false;queryGeneration++;controller?.abort()})
 </script>
 <template><section aria-labelledby="registration-title"><h3 id="registration-title">本人报名结果</h3>
 <p v-if="loading" role="status">正在核实本人结果…</p><p v-else-if="current">{{labels[current.participationState]||current.participationState}}<span v-if="current.waitlistPosition!=null">，当前候补位置 {{current.waitlistPosition}}（读取时快照）</span><span v-if="current.publicCancellationReason">：{{current.publicCancellationReason}}</span></p><p v-else-if="known">当前没有报名记录。</p><p v-else>尚未取得本人结果。</p><p v-if="message" role="status">{{message}}</p>
-<button type="button" :disabled="!canSubmit" @click="start">{{current?.participationState==='CANCELLED'?'重新报名':'报名／候补'}}</button><button type="button" :disabled="identityBlocked||busy||loading" @click="query">核实本人结果</button><button v-if="pending" type="button" :disabled="busy||loading||!verified" @click="send">确认同账号并重试原请求</button></section></template>
-
+<button type="button" :disabled="!canSubmit" @click="start">{{current?.participationState==='CANCELLED'?'重新报名':'报名／候补'}}</button><button type="button" :disabled="identityBlocked||busy||loading" @click="query">核实本人结果</button><button v-if="pending" type="button" :disabled="busy||loading||!verified" @click="send">确认同账号并重试原请求</button><StudentCancellation :event-id="eventId" :user-id="userId" :request="request" :current="current" @changed="value => { if(value === null) { blockIdentity(); return }; current=value; known=true; emit('changed') }" /></section></template>

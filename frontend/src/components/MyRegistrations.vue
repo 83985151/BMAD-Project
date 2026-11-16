@@ -1,5 +1,6 @@
 <script setup>
 import { ref, watch, onBeforeUnmount } from 'vue'
+import StudentCancellation from './StudentCancellation.vue'
 import { authContextOf, validAuthContext } from '../auth-context.js'
 const props = defineProps({ userId: { type: String, required: true }, request: { type: Function, required: true } })
 const emit = defineEmits(['identity-changed'])
@@ -90,6 +91,7 @@ defineExpose({ load })
       <p>本轮报名：{{time(result.current.registeredAt)}}（北京时间）</p>
       <p v-if="result.current.waitlistPosition != null">当前候补位置 {{result.current.waitlistPosition}}（读取时快照）</p>
       <p v-if="result.activity.publicCancellationReason">活动公开取消原因：{{result.activity.publicCancellationReason}}</p>
+      <StudentCancellation :event-id="result.current.eventId" :user-id="userId" :request="request" :current="result.current" @changed="value => value === null ? clearAccount() : load()" />
       <h3>轮次历史（历史状态不计入当前名额）</h3>
       <p v-if="!result.history.items.length">没有保留的历史记录。</p>
       <article v-for="entry in result.history.items" :key="entry.historyId">

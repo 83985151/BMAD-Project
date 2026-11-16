@@ -77,3 +77,7 @@ test.each([0,1,2])('invalid context at request stage %s fails closed',async stag
 test.each([0,1,2])('network failure at request stage %s preserves unconfirmed intent without writing',async stage=>{
  let n=0;const request=vi.fn(async url=>{if(n++===stage)throw new TypeError('offline');return withAuthContext(url==='/api/auth/me'?{userId:'10',role:'STUDENT'}:{data:page()},contextA)});sessionStorage.setItem('registration:10:1','unconfirmed');const w=setup(request,true);await flushPromises();expect(w.emitted('identity-changed')).toBeUndefined();expect(sessionStorage.getItem('registration:10:1')).toBe('unconfirmed');expect(w.text()).not.toContain('棋社交流');expect(request.mock.calls.every(([,o])=>!o?.method)).toBe(true)
 })
+
+test('cancellation identity rejection clears parent private data without reads or deleting intent',async()=>{
+ const request=api(u=>({data:u.includes('/11?')?detail():page()}));const w=setup(request);await flushPromises();await button(w,'查看本人详情与历史').trigger('click');await flushPromises();sessionStorage.setItem('cancellation:10:1','original');const before=request.mock.calls.length;w.findComponent({name:'StudentCancellation'}).vm.$emit('changed',null);await flushPromises();expect(w.text()).not.toContain('棋社交流');expect(request.mock.calls.length).toBe(before);expect(sessionStorage.getItem('cancellation:10:1')).toBe('original');window.dispatchEvent(new Event('focus'));await flushPromises();expect(request.mock.calls.length).toBe(before)
+})

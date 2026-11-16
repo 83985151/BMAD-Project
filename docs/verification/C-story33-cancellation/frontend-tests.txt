@@ -1,0 +1,18 @@
+
+> club-event-web@0.1.0 test
+> vitest run --run src/components/StudentCancellation.test.js src/auth-context.test.js src/components/StudentRegistration.test.js src/components/MyRegistrations.test.js src/components/StudentEventDetail.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-registration-reapply/frontend
+
+ ✓ src/auth-context.test.js (10 tests) 8ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 125ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 134ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 167ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 287ms
+
+ Test Files  5 passed (5)
+      Tests  66 passed (66)
+   Start at  17:25:57
+   Duration  1.72s (transform 547ms, setup 0ms, import 1.25s, tests 721ms, environment 3.59s)
+
