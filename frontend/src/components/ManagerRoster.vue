@@ -1,0 +1,83 @@
+<script setup>
+import { ref, watch, onBeforeUnmount } from 'vue'
+
+import { authContextOf, validAuthContext } from '../auth-context.js'
+const props = defineProps({ eventId: { type: String, required: true }, userId: { type: String, required: true }, request: { type: Function, required: true } })
+const emit = defineEmits(['identity-changed'])
+const result = ref(null), busy = ref(false), error = ref(''), blocked = ref(false)
+const state = ref('EFFECTIVE'), page = ref(0)
+let generation = 0, active = true, controller
+const labels = { EFFECTIVE: '有效报名', PROMOTED: '已转正（有效占额）', WAITLISTED: '候补中', CANCELLED: '已主动取消', EVENT_INVALIDATED: '因活动取消而失效' }
+const lifecycleLabels = { PUBLISHED: '已发布', PENDING_REVIEW: '待审核', REJECTED: '未通过审核', CANCELLED: '已取消' }
+const actions = { REGISTER: '首次报名', REAPPLY: '重新报名', PROMOTE: '候补转正', STUDENT_CANCEL: '本人取消', EVENT_CANCEL: '活动取消' }
+function time(value) { return value ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date(value)) : '未记录' }
+function clearAccount() {
+  generation++; controller?.abort(); result.value = null; busy.value = false; blocked.value = true
+  error.value = '登录身份已变化，请重新登录并进入报名名单。'
+  try { for (const key of Object.keys(sessionStorage)) if (key.startsWith(`registration:${props.userId}:`)) sessionStorage.removeItem(key) } catch {}
+  emit('identity-changed')
+}
+async function load() {
+  if (blocked.value) return
+  controller?.abort(); controller = new AbortController()
+  const signal = controller.signal, turn = ++generation, owner = props.userId, event = props.eventId
+  const valid = () => active && turn === generation && props.userId === owner && props.eventId === event
+  const matches = me => String(me?.userId) === owner && me?.role === 'CLUB_MANAGER'
+  busy.value = true; result.value = null; error.value = ''
+  try {
+    const before = await props.request('/api/auth/me', { signal })
+    if (!valid()) return
+    const expectedContext = authContextOf(before)
+    if (!matches(before) || !validAuthContext(expectedContext)) { clearAccount(); return }
+    const params = new URLSearchParams({ view: state.value, page: String(page.value), size: '20' })
+    const url = `/api/manager/events/${props.eventId}/registrations?${params}`
+    const response = await props.request(url, { signal })
+    if (!valid()) return
+    if (authContextOf(response) !== expectedContext) { clearAccount(); return }
+    const after = await props.request('/api/auth/me', { signal })
+    if (!valid()) return
+    if (!matches(after) || String(before.userId) !== String(after.userId) || authContextOf(after) !== expectedContext) { clearAccount(); return }
+    result.value = response.data
+  } catch (e) {
+    if (!valid()) return
+    if (e.status === 401 || e.authContextInvalid) { clearAccount(); return }
+    result.value = null
+    error.value = e.status === 404 ? '记录不存在或不可访问。' : (e.message || '报名记录加载失败，请重试。')
+  } finally { if (valid()) busy.value = false }
+}
+function filter() { page.value = 0; load() }
+function refresh() { page.value = 0; load() }
+function move(delta) { page.value += delta; load() }
+watch(() => [props.userId, props.eventId], () => { generation++; controller?.abort(); result.value = null; page.value = 0; state.value = 'EFFECTIVE'; blocked.value = false; load() })
+function revalidate() { if (active && !blocked.value && document.visibilityState !== 'hidden') load() }
+window.addEventListener('focus', revalidate)
+document.addEventListener('visibilitychange', revalidate)
+load()
+onBeforeUnmount(() => { active = false; generation++; controller?.abort(); window.removeEventListener('focus', revalidate); document.removeEventListener('visibilitychange', revalidate) })
+defineExpose({ load })
+</script>
+
+<template>
+<section aria-label="负责人报名名单">
+<h2>活动报名名单</h2>
+<label>名单视图<select v-model="state" @change="filter" :disabled="blocked"><option value="EFFECTIVE">当前有效（含已转正）</option><option value="WAITLISTED">当前候补</option><option value="HISTORY">历史变更</option></select></label>
+<button type="button" @click="refresh" :disabled="blocked">刷新名单</button>
+<p v-if="busy" role="status">正在读取名单…</p><p v-else-if="error" role="alert">{{error}}</p>
+<button v-if="error && !blocked" @click="load">重试读取</button>
+<template v-if="result && !busy && !error">
+<h3>{{result.activity.title}}</h3><p>{{lifecycleLabels[result.activity.lifecycle]}} · {{result.activity.registrationClosed ? '报名已关闭' : '报名未手动关闭'}} · 容量 {{result.activity.capacity}}</p>
+<p v-if="result.activity.lifecycle === 'CANCELLED'">活动已取消，原有效及候补参与已失效，历史记录不代表当前参与。</p>
+<p v-if="result.activity.publicCancellationReason">活动公开取消原因：{{result.activity.publicCancellationReason}}</p>
+<p>当前有效 {{result.summary.effectiveCount}} 人；当前候补 {{result.summary.waitlistedCount}} 人。</p>
+<p>读取时快照：{{time(result.evaluatedAt)}}（北京时间）。翻页重新读取，跨页不冻结名单。</p>
+<p>{{state === 'HISTORY' ? '历史变更条数' : '当前名单总人数'}}：{{result.totalElements}}。历史不计入当前参与人数。</p>
+<p v-if="!result.items.length" role="status">{{result.totalElements ? '当前页没有记录，请刷新返回第一页。' : '当前视图没有记录。'}}</p>
+<article v-for="item in result.items" :key="item.historyId || item.registrationId">
+<h4>学生账号：{{item.studentIdentifier}}</h4><p>报名记录 {{item.registrationId}} · 第 {{item.round}} 轮</p>
+<template v-if="state !== 'HISTORY'"><p>{{labels[item.participationState]}} · 本轮报名：{{time(item.registeredAt)}}</p><p v-if="item.waitlistPosition != null">当前候补位置 {{item.waitlistPosition}}（读取时快照）</p></template>
+<template v-else><p>{{actions[item.action] || item.action}}：{{labels[item.fromState] || '无记录'}} → {{labels[item.toState]}} · 版本 {{item.versionAfter}}</p><p>变更：{{time(item.occurredAt)}}；本轮报名：{{time(item.roundRegisteredAt)}}；{{item.isLatestRound ? '最新轮次（不代表仍有效）' : '历史轮次'}}</p><p v-if="item.activityCancellationReason">活动公开取消原因：{{item.activityCancellationReason}}</p></template>
+</article>
+<nav v-if="result.totalPages > 0" aria-label="名单分页"><button @click="move(-1)" :disabled="page === 0">上一页</button><span>第 {{page+1}} 页 / {{result.totalPages}} 页</span><button @click="move(1)" :disabled="page+1 >= result.totalPages">下一页</button></nav>
+</template>
+</section>
+</template>

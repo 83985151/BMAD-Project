@@ -1,0 +1,18 @@
+{
+  "sameFailureNames": true,
+  "failures": [
+    "src/auth-feedback.test.js > App session feedback > account list 401 clears admin identity and stale rows",
+    "src/auth-feedback.test.js > App session feedback > clears rendered identity after a later 401 response",
+    "src/auth-feedback.test.js > App session feedback > preserves rendered identity after a later 403 response",
+    "src/auth-feedback.test.js > App session feedback > renders the server role ADMIN as \u7cfb\u7edf\u7ba1\u7406\u5458",
+    "src/auth-feedback.test.js > App session feedback > renders the server role CLUB_MANAGER as \u793e\u56e2\u8d1f\u8d23\u4eba",
+    "src/auth-feedback.test.js > App session feedback > renders the server role STUDENT as \u5b66\u751f",
+    "src/auth-feedback.test.js > App session feedback > status update 401 clears admin state without replaying the write",
+    "src/components/Story31Independent.test.js > shared-session account switch must not render B personal result under A identity"
+  ],
+  "productionHash": "32B7CCA9C3E36CE842B9169DB11F2423718840DD89A63E7C4B73D657D40DFF93",
+  "httpExecutions": 15,
+  "httpMethods": 11,
+  "newRosterComponentTests": 15,
+  "scope": "no browser E2E or Q14"
+}

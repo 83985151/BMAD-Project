@@ -1,0 +1,135 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/auth-feedback.test.js src/components/Story31Independent.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-registration-reapply/.local/story35/frontend-baseline
+
+ ❯ src/components/Story31Independent.test.js (2 tests | 1 failed) 207ms
+   ✓ late pre-submit detail cannot replace post-submit authoritative count 83ms
+   × shared-session account switch must not render B personal result under A identity 122ms
+ ❯ src/auth-feedback.test.js (9 tests | 7 failed) 101ms
+   ✓ 401 clears stale identity and asks for login 2ms
+   ✓ 403 preserves authenticated identity and explains missing permission 0ms
+     × renders the server role STUDENT as 学生 48ms
+     × renders the server role CLUB_MANAGER as 社团负责人 8ms
+     × renders the server role ADMIN as 系统管理员 6ms
+     × clears rendered identity after a later 401 response 10ms
+     × preserves rendered identity after a later 403 response 17ms
+     × account list 401 clears admin identity and stale rows 4ms
+     × status update 401 clears admin state without replaying the write 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth-feedback.test.js > App session feedback > renders the server role STUDENT as 学生
+ FAIL  src/auth-feedback.test.js > App session feedback > renders the server role CLUB_MANAGER as 社团负责人
+ FAIL  src/auth-feedback.test.js > App session feedback > renders the server role ADMIN as 系统管理员
+Error: Unable to get [role="status"] within: <main>
+  <p class="eyebrow">社团活动报名与名额管理</p>
+  <h1>登录</h1>
+  <p role="alert" class="unavailable">无法确认响应所属的登录会话，请重新进入。</p>
+  <section aria-labelledby="login-title">
+    <h2 id="login-title">使用项目账号登录</h2>
+    <form><label>用户名<input required="" autocomplete="username"></label><label>密码<input required="" type="password" autocomplete="current-password"></label><button type="submit">登录</button></form>
+  </section>
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <!--v-if-->
+  <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
+</main>
+ ❯ VueWrapper.BaseWrapper.get ../../../frontend/node_modules/@vue/test-utils/dist/vue-test-utils.cjs.js:7279:15
+ ❯ src/auth-feedback.test.js:36:20
+     34|     const wrapper = mount(App, { global: { stubs: { EventCancellation:…
+     35|     await flushPromises()
+     36|     expect(wrapper.get('[role="status"]').text()).toContain(label)
+       |                    ^
+     37|   })
+     38| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/auth-feedback.test.js > App session feedback > clears rendered identity after a later 401 response
+AssertionError: expected '社团活动报名与名额管理登录无法确认响应所属的登录会话，请重新进入。使用项目…' to contain 'old-user'
+
+Expected: "old-user"
+Received: "社团活动报名与名额管理登录无法确认响应所属的登录会话，请重新进入。使用项目账号登录用户名密码登录当前页面不会使用模拟名额或伪造登录结果代替业务功能。"
+
+ ❯ src/auth-feedback.test.js:47:28
+     45|     const wrapper = mount(App, { global: { stubs: { EventCancellation:…
+     46|     await flushPromises()
+     47|     expect(wrapper.text()).toContain('old-user')
+       |                            ^
+     48|     await expect(wrapper.vm.loadMe()).rejects.toThrow(/登录/)
+     49|     await flushPromises()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/auth-feedback.test.js > App session feedback > preserves rendered identity after a later 403 response
+AssertionError: expected [Function] to throw error matching /无权/ but got '无法确认响应所属的登录会话，请重新进入。'
+
+- Expected: 
+/无权/
+
++ Received: 
+"无法确认响应所属的登录会话，请重新进入。"
+
+ ❯ src/auth-feedback.test.js:62:5
+     60|     const wrapper = mount(App, { global: { stubs: { EventCancellation:…
+     61|     await flushPromises()
+     62|     await expect(wrapper.vm.loadMe()).rejects.toThrow(/无权/)
+       |     ^
+     63|     await flushPromises()
+     64|     expect(wrapper.text()).toContain('active-user')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/auth-feedback.test.js > App session feedback > account list 401 clears admin identity and stale rows
+AssertionError: expected '社团活动报名与名额管理登录无法确认响应所属的登录会话，请重新进入。使用项目…' to contain 'student'
+
+Expected: "student"
+Received: "社团活动报名与名额管理登录无法确认响应所属的登录会话，请重新进入。使用项目账号登录用户名密码登录当前页面不会使用模拟名额或伪造登录结果代替业务功能。"
+
+ ❯ src/auth-feedback.test.js:80:28
+     78|     await wrapper.vm.loadAccounts()
+     79|     await flushPromises()
+     80|     expect(wrapper.text()).toContain('student')
+       |                            ^
+     81| 
+     82|     await wrapper.vm.loadAccounts()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/auth-feedback.test.js > App session feedback > status update 401 clears admin state without replaying the write
+AssertionError: expected "vi.fn()" to be called 6 times, but got 3 times
+ ❯ src/auth-feedback.test.js:104:23
+    102|     await flushPromises()
+    103| 
+    104|     expect(fetchMock).toHaveBeenCalledTimes(6)
+       |                       ^
+    105|     expect(wrapper.text()).toContain('使用项目账号登录')
+    106|     expect(wrapper.text()).not.toContain('student')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/components/Story31Independent.test.js > shared-session account switch must not render B personal result under A identity
+TypeError: Cannot read properties of undefined (reading 'trigger')
+ ❯ src/components/Story31Independent.test.js:36:54
+     34|  }))
+     35|  const w=mount(App);await flushPromises()
+     36|  await w.findAll('button').find(b=>b.text()==='查看详情').trigger('click')…
+       |                                                      ^
+     37|  expect(w.text()).toContain('studentA');expect(w.text()).not.toContain…
+     38|  serverUser='11' // another tab switched the browser's shared authenti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 3 passed (11)
+   Start at  20:39:03
+   Duration  1.64s (transform 775ms, setup 0ms, import 997ms, tests 308ms, environment 1.48s)
+

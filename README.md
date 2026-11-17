@@ -415,3 +415,9 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 新增本人取消、持久receipt确认及至多一人FIFO递补，复用既有报名/重报、容量与本人查询。V10仅新增取消receipt表，V1–V9不改；不要以本轮验证为由升级日常数据库。结果、AC边界、真实证据与哈希见[本地交付记录](docs/story33-cancellation-local-results.md)。
 
 隔离专项：pwsh -NoProfile -File scripts/Test-StudentCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'；真实重启确认：同样调用 scripts/Test-StudentCancellationRestart.ps1。两脚本沿用项目Maven -gs/-s，仅创建并清理各自隔离实例。当前作者验证为HTTP 17方法/34执行、重启1方法/1执行、组件66项及构建通过，非CI或真人浏览器E2E。独立验证HTTP17方法34次、组件3文件45项通过；运行器基线归档未完成，清理另核实，详见交付记录。名单联合验收缺失子项保留BLOCKED，Q-14暂停NOT_RUN，不标完整故事done。
+
+### Story3.5 负责人报名名单（本地交付，待独立复核）
+
+负责人活动详情新增“查看报名名单”，只读取当前所属社团：当前有效（含已转正）、候补与逐轮历史分别分页。学生标识仅“学生账号”，不公开私密原因或内部审计；名单和总数为每次请求只读RR快照，跨页重新读取。角色与数据库归属逐请求校验，停用社团仍可读。
+
+隔离验证：pwsh -NoProfile -File scripts/Test-ManagerRosterHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'。本轮真实HTTP 11方法/15执行、前端定向98项及构建通过；另有8项旧前端失败已在基线窄复现，不声称全量通过。详情、AC映射、哈希、EXPLAIN与清理见[交付记录](docs/story35-manager-roster-local-results.md)。不新增迁移，不升级日常库，导出留3.6；Q-14暂停NOT_RUN，故事不标done，当前不提交推送。
