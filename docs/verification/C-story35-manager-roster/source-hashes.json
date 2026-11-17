@@ -1,0 +1,184 @@
+{
+  "baseline": "fc5c85a7160b3252d94a89dadc1f5ad8842e21d2",
+  "branch": "codex/C-story35-manager-roster",
+  "verificationType": "author local verification; not CI, independent formal verification or story completion",
+  "productionCount": 10,
+  "productionCombinedSHA256": "32B7CCA9C3E36CE842B9169DB11F2423718840DD89A63E7C4B73D657D40DFF93",
+  "aggregateAlgorithm": "SHA256 UTF8 sorted file:SHA256 lines joined LF without final LF",
+  "files": [
+    {
+      "file": "backend/pom.xml",
+      "category": "test-script-or-config",
+      "sha256": "53EA2387C1832F16FD236A89DD5D2C12A37E3B7DA3BB29C14B1C37CCF906AE5C"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/application/ManagerRosterService.java",
+      "category": "production",
+      "sha256": "4B969C4F72745DCCF96EEB5F32B8F7FAFA8241FD2C6DB4DFA7B0C2ED2D0B42E7"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/ManagerRosterController.java",
+      "category": "production",
+      "sha256": "A9D5BAB2909EF6FF8F3A6483A3E560E9FAA89C5CE54D55DD9C34F7A9D4FF7C7F"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/ManagerRosterExceptionHandler.java",
+      "category": "production",
+      "sha256": "9B9E6AB0C879F0275BEA5633018022B2E3725C97B621D05450B815C8DD34386B"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+      "category": "production",
+      "sha256": "A90A673756222666141438D78930C0681CC16B2F3B30682CEF4CA7EFA6815B14"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/registration/persistence/ManagerRosterRepository.java",
+      "category": "production",
+      "sha256": "08B017B0F871AAFDE539799FE3ADAC9AD862B0E6ACA1E7BF1AD103504CB08B45"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+      "category": "production",
+      "sha256": "24814281465A3454C5ED1582D23985DD8165B74EE89E70332B62B35911DA36DC"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/ManagerRosterHttpMySqlTest.java",
+      "category": "test-script-or-config",
+      "sha256": "4CA151C08DCEB2D226008CA39A245685A90185A9CC41D793F1F4F9A2B4A86659"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "category": "test-script-or-config",
+      "sha256": "899FD3A90137FF3F388C2D4F793A867885F94B5FD6DD7CB333CA9465E1BED4CE"
+    },
+    {
+      "file": "frontend/package.json",
+      "category": "test-script-or-config",
+      "sha256": "BA7965340CCA3BDE14328D8CB17A39932DF2270E31D036B09B045D816E1C6DCC"
+    },
+    {
+      "file": "frontend/src/App.vue",
+      "category": "production",
+      "sha256": "694BE2F6F9D93C4D11E67BA4616DF2C25D14DB62D61510D114CBE64772DDDFC8"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "category": "production",
+      "sha256": "EDC5E8DBF9B9BB910176366FA12FF796DF9BA5152187EB555082D7DD117AF40E"
+    },
+    {
+      "file": "frontend/src/auth-context.test.js",
+      "category": "test-script-or-config",
+      "sha256": "2F56088765FA7BE19F89A67922E4C9814A65AD8BACED9A5D64E50BD61C6F73D4"
+    },
+    {
+      "file": "frontend/src/cancellation-app.test.js",
+      "category": "test-script-or-config",
+      "sha256": "DB0D94C2E2E4680FE90029413B50D7E29D197A5A17980BA6F2BAEFD2FD219210"
+    },
+    {
+      "file": "frontend/src/components/EventCreation.test.js",
+      "category": "test-script-or-config",
+      "sha256": "15544CD12F791C95D4E7A71369C7BF93E1AFAF05A7228452B4BAAAC18B0AB297"
+    },
+    {
+      "file": "frontend/src/components/EventCreation.vue",
+      "category": "production",
+      "sha256": "8B8508F1678D85B59EF0E59BBC1A7BCCB7D9E6733AC17C327175AA1183AD7129"
+    },
+    {
+      "file": "frontend/src/components/ManagerRoster.test.js",
+      "category": "test-script-or-config",
+      "sha256": "1C86700071A74BE7A7D9C7C7E8F37BCE7A5184ADF6EC7B16215F8C2E84C31C63"
+    },
+    {
+      "file": "frontend/src/components/ManagerRoster.vue",
+      "category": "production",
+      "sha256": "DB9061EA89331211EE208C8DECD031DBC7D9091DB38413AB4BBC33D69E3F18D8"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.test.js",
+      "category": "test-script-or-config",
+      "sha256": "E6243479CDAA4FD2E3A4B83F2DE9E85602CB9B6C54A9D7BAF70FBED077494D20"
+    },
+    {
+      "file": "frontend/src/components/StudentCancellation.test.js",
+      "category": "test-script-or-config",
+      "sha256": "CE2DF6C1F5D28154160CB490B9C03AE325F91F645132BA0624475924A0370263"
+    },
+    {
+      "file": "frontend/src/my-registrations-app.test.js",
+      "category": "test-script-or-config",
+      "sha256": "ED1FA6745BEA46A08B719E70037B6C609BC21AB5743E51658883A798074D45C2"
+    },
+    {
+      "file": "frontend/vite.config.js",
+      "category": "test-script-or-config",
+      "sha256": "1AC251B3503B83758C298D0B58A7F8D65A66787F00D11E7037548789BFC06BA7"
+    },
+    {
+      "file": "scripts/Test-ManagerRosterHttp.ps1",
+      "category": "test-script-or-config",
+      "sha256": "544AADE96A30375292A2D638061E5413ACBF7C5FCA4930FDAC8BE40B3E6DE65B"
+    },
+    {
+      "file": "tools/maven-central-settings.xml",
+      "category": "test-script-or-config",
+      "sha256": "47C67221F432905A0065D56624CB6FE65B5DFB679291F946A6741E29698B2D69"
+    }
+  ],
+  "taskFiles": [
+    "_bmad-output/implementation-artifacts/spec-3-5-manager-roster.md",
+    "backend/src/main/java/cn/edu/club/registration/application/ManagerRosterService.java",
+    "backend/src/main/java/cn/edu/club/registration/http/ManagerRosterController.java",
+    "backend/src/main/java/cn/edu/club/registration/http/ManagerRosterExceptionHandler.java",
+    "backend/src/main/java/cn/edu/club/registration/http/RegistrationNoStoreFilter.java",
+    "backend/src/main/java/cn/edu/club/registration/persistence/ManagerRosterRepository.java",
+    "backend/src/main/java/cn/edu/club/security/AuthContextFilter.java",
+    "backend/src/test/java/cn/edu/club/registration/ManagerRosterHttpMySqlTest.java",
+    "docs/story35-manager-roster-local-results.md",
+    "docs/verification/C-story35-manager-roster-http/explain.json",
+    "docs/verification/C-story35-manager-roster-http/maven-output.txt",
+    "docs/verification/C-story35-manager-roster-http/summary.json",
+    "docs/verification/C-story35-manager-roster/baseline-failure-summary.json",
+    "docs/verification/C-story35-manager-roster/frontend-baseline-final.txt",
+    "docs/verification/C-story35-manager-roster/frontend-build.txt",
+    "docs/verification/C-story35-manager-roster/frontend-final-tests.txt",
+    "docs/verification/C-story35-manager-roster/independent-http-summary.json",
+    "docs/verification/C-story35-manager-roster/independent-review-result.json",
+    "docs/verification/C-story35-manager-roster/source-hashes.json",
+    "frontend/src/App.vue",
+    "frontend/src/auth-context.js",
+    "frontend/src/components/EventCreation.vue",
+    "frontend/src/components/ManagerRoster.test.js",
+    "frontend/src/components/ManagerRoster.vue",
+    "frontend/src/my-registrations-app.test.js",
+    "README.md",
+    "scripts/Test-ManagerRosterHttp.ps1"
+  ],
+  "http": {
+    "failures": 0,
+    "hashMismatches": 0,
+    "methods": 11,
+    "executions": 15,
+    "cleanupChecksPassed": true,
+    "sourceCount": 116,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "build": "PASS",
+    "environment": "Vitest/jsdom, not real browser E2E",
+    "tests": 98,
+    "fullSuite": "8 failures reproduced in baseline narrow run, see baseline-failure-summary.json",
+    "testFiles": 7
+  },
+  "q14": "NOT_RUN",
+  "excel": "NOT_IMPLEMENTED",
+  "independentReview": "PASS; see independent-review-result.json and independent-http-summary.json",
+  "excludedLocalMaterials": [
+    "docs/design/story32-implementation-preparation.md",
+    ".local/",
+    "F:/BMAD-C-story34-ac3/"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "baseline": "fc5c85a7160b3252d94a89dadc1f5ad8842e21d2",
+  "currentFullRun": {
+    "failed": 8,
+    "tests": 276,
+    "passed": 268,
+    "status": "NOT_ALL_PASS"
+  },
+  "baselineNarrowRerun": {
+    "testFiles": 2,
+    "failed": 8,
+    "tests": 11,
+    "passed": 3,
+    "status": "same eight failures reproduced in baseline copy"
+  },
+  "failureNames": [
+    " FAIL  src/auth-feedback.test.js > App session feedback > renders the server role STUDENT as 学生",
+    " FAIL  src/auth-feedback.test.js > App session feedback > renders the server role CLUB_MANAGER as 社团负责人",
+    " FAIL  src/auth-feedback.test.js > App session feedback > renders the server role ADMIN as 系统管理员",
+    " FAIL  src/auth-feedback.test.js > App session feedback > clears rendered identity after a later 401 response",
+    " FAIL  src/auth-feedback.test.js > App session feedback > preserves rendered identity after a later 403 response",
+    " FAIL  src/auth-feedback.test.js > App session feedback > account list 401 clears admin identity and stale rows",
+    " FAIL  src/auth-feedback.test.js > App session feedback > status update 401 clears admin state without replaying the write",
+    " FAIL  src/components/Story31Independent.test.js > shared-session account switch must not render B personal result under A identity"
+  ],
+  "baselineFiles": [
+    {
+      "file": "frontend/src/App.vue",
+      "baselineBlob": "e9deff3fc478e10ac9c0a131cec86651c1ec478e",
+      "isolatedCopyBlob": "e9deff3fc478e10ac9c0a131cec86651c1ec478e"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "baselineBlob": "190658d43fdf589f6a1096ff911644b065bd85a4",
+      "isolatedCopyBlob": "190658d43fdf589f6a1096ff911644b065bd85a4"
+    },
+    {
+      "file": "frontend/src/components/EventCreation.vue",
+      "baselineBlob": "3074a37723eb27c52b4a6141b6130ff400c09d23",
+      "isolatedCopyBlob": "3074a37723eb27c52b4a6141b6130ff400c09d23"
+    }
+  ],
+  "fullLogSha256": "1B95D44C226F1B4D9FAC69C0822075123751046E98FD67FF127D418A125285A9",
+  "baselineLogSha256": "BC40E72B1FE353A742802B850D2BE69D7AD97A3FCA47226DA3D78414FA4F53C7",
+  "note": "全量检查为开发尝试，失败原始日志保留本地；本轮交付以最终定向98项及构建为准，不声称全量通过。"
+}

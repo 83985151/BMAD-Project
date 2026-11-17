@@ -21,3 +21,22 @@ test('shared wrapper network failure preserves original intent and never sends b
  vi.stubGlobal('fetch',vi.fn(async(url,o={})=>{if(o.method)writes.push(url);if(url==='/api/auth/csrf')return response({token:'test'});if(url==='/api/auth/me')return response({userId:'10',role:'STUDENT'});if(url.startsWith('/api/student/events'))return response({items:[],page:0,totalPages:0,totalElements:0});throw new TypeError('offline')}))
  const w=mount(App);await flushPromises();await w.findAll('button').find(b=>b.text()==='我的报名').trigger('click');await flushPromises();expect(w.find('[aria-labelledby="my-registrations-title"]').exists()).toBe(true);expect(w.text()).toContain('offline');expect(sessionStorage.getItem('registration:10:1')).toBe('unconfirmed');expect(writes).toHaveLength(0);w.unmount();sessionStorage.clear()
 })
+
+// ManagerRoster -> EventCreation -> App propagation retains pending writes.
+test('manager roster identity rejection clears manager context and retains business intent',async()=>{
+ sessionStorage.setItem('event-creation-submission:10','pending')
+ vi.stubGlobal('fetch',vi.fn(async url=>{if(url==='/api/auth/csrf')return response({token:'test'});if(url==='/api/auth/me')return response({userId:'10',username:'old-manager',role:'CLUB_MANAGER'});return response([])}))
+ const w=mount(App);await flushPromises()
+ const creation=w.findComponent({name:'EventCreation'});expect(creation.exists()).toBe(true)
+ creation.vm.$.setupState.events=[{eventId:'1',clubId:'1',title:'旧私有活动'}]
+ creation.vm.$.setupState.selected={eventId:'1',clubId:'1',title:'旧私有活动',lifecycle:'PUBLISHED'}
+ await w.vm.$nextTick()
+ await creation.findAll('button').find(b=>b.text()==='查看报名名单').trigger('click')
+ creation.findComponent({name:'ManagerRoster'}).vm.$emit('identity-changed')
+ await flushPromises()
+ expect(creation.emitted('identity-changed')).toHaveLength(1)
+ expect(w.text()).not.toContain('old-manager');expect(w.text()).not.toContain('旧私有活动')
+ expect(w.text()).toContain('登录身份已变化');expect(w.findComponent({name:'EventCreation'}).exists()).toBe(false)
+ expect(sessionStorage.getItem('event-creation-submission:10')).toBe('pending')
+ w.unmount();sessionStorage.clear()
+})

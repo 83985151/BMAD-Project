@@ -1,4 +1,13 @@
 <script setup>
+import ManagerRoster from './ManagerRoster.vue'
+const rosterEvent = ref(null)
+const emit = defineEmits(['identity-changed'])
+function rosterIdentityChanged() {
+  ++listGeneration; ++detailGeneration; ++submissionGeneration; controller?.abort()
+  events.value = []; selected.value = null; rosterEvent.value = null
+  Object.assign(form, empty()); errors.value = {}; message.value = ''
+  emit('identity-changed')
+}
 import EventEditor from './EventEditor.vue'
 import EventRegistrationClosure from './EventRegistrationClosure.vue'
 import EventCapacity from './EventCapacity.vue'
@@ -150,6 +159,7 @@ onBeforeUnmount(() => { active = false; ++listGeneration; ++detailGeneration; co
       <EventRegistrationClosure :key="`${userId}:${selected.clubId}:${selected.eventId}`" :event="selected" :user-id="userId" :request="request" @saved="closureUpdated" @verified="closureUpdated" />
       <EventResubmit v-if="selected.lifecycle === 'REJECTED'" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
       <EventEditor :key="selected.eventId" :event="selected" :user-id="userId" :request="request" @saved="edited" @verified="edited" />
+      <button type="button" @click="rosterEvent = rosterEvent === selected.eventId ? null : selected.eventId">查看报名名单</button><ManagerRoster v-if="rosterEvent === selected.eventId" :key="`roster:${userId}:${selected.eventId}`" :event-id="selected.eventId" :user-id="userId" :request="request" @identity-changed="rosterIdentityChanged" />
     </article>
   </section>
 </template>
