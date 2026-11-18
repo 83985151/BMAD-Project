@@ -24,7 +24,7 @@ test('late pre-submit detail cannot replace post-submit authoritative count',asy
 test('shared-session account switch must not render B personal result under A identity',async()=>{
  const {default:App}=await import('../App.vue')
  let serverUser='10'
- const response=body=>({ok:true,status:200,json:async()=>body})
+ const response=body=>({ok:true,status:200,headers:new Headers({'X-Auth-Context':'a'.repeat(43)}),json:async()=>body})
  vi.stubGlobal('fetch',vi.fn(async u=>{
   if(u==='/api/auth/csrf')return response({token:'test-only'})
   if(u==='/api/auth/me')return response({userId:serverUser,username:serverUser==='10'?'studentA':'studentB',role:'STUDENT'})
