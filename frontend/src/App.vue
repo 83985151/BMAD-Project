@@ -7,22 +7,32 @@ import EventReview from './components/EventReview.vue'
 import StudentEventBrowser from './components/StudentEventBrowser.vue'
 import EventCancellation from './components/EventCancellation.vue'
 import MyRegistrations from './components/MyRegistrations.vue'
-import { withAuthContext, isAuthContextRead } from './auth-context.js'
+import { withAuthContext, isAuthContextRead, validAuthContext } from './auth-context.js'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const studentSection = ref('events')
 function registrationIdentityChanged() { clearClientSession(); error.value = '登录身份已变化，请重新登录。' }
-const username = ref(''); const password = ref(''); const identity = ref(null)
+const username = ref(''); const password = ref(''); const identity = ref(null); const authContext = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
 const roleLabels = { STUDENT:'学生', CLUB_MANAGER:'社团负责人', ADMIN:'系统管理员' }
 const roleLabel = role => roleLabels[role] || '未知角色'
 const accounts = ref([]); const accountBusy = ref(false)
-function clearClientSession() { studentSection.value = 'events'; identity.value = null; accounts.value = []; csrf = '' }
+function clearClientSession() { studentSection.value = 'events'; identity.value = null; accounts.value = []; authContext.value = null; csrf = '' }
 function requireAdminResponse(response, fallback) { if (response.status === 401) { clearClientSession(); throw new Error(authFailureMessage(401)) } if (!response.ok) throw new Error(fallback) }
 async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
 async function changeAccountStatus(account) { try { if(!csrf) await loadCsrf(); const target=account.accountStatus==='ACTIVE'?'DISABLED':'ACTIVE'; const r=await fetch(`/api/admin/accounts/${account.userId}/status`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({accountStatus:target})}); if(r.status===401){clearClientSession();throw new Error(authFailureMessage(401))} if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.code||'账号状态更新失败。')} await loadAccounts() } catch(e) { error.value=e.message } }
 async function loadCsrf(expectedIdentity = identity.value) { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); if (expectedIdentity !== identity.value) throw new Error('身份已切换，请重新读取安全令牌。'); csrf = token }
-async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { try { identity.value = withAuthContext(await r.json(), r.headers?.get('X-Auth-Context')); return } catch(e) { if(e.authContextInvalid) clearClientSession(); throw e } } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
-async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); identity.value = await r.json(); password.value = ''; csrf = ''; await loadCsrf(); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
+async function applyMeResponse(response, expectedContext = null) {
+  if (!response.ok) return false
+  const context = response.headers?.get('X-Auth-Context')
+  if (!validAuthContext(context) || (expectedContext && context !== expectedContext)) {
+    clearClientSession(); throw Object.assign(new Error('登录身份已变化，请重新登录。'), { authContextInvalid: true })
+  }
+  identity.value = withAuthContext(await response.json(), context)
+  authContext.value = context
+  return true
+}
+async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { await applyMeResponse(r); return } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
+async function login() { busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); await applyMeResponse(r); password.value = ''; csrf = ''; await loadCsrf(identity.value); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
 async function logout() { if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
   const requestIdentity = identity.value
@@ -41,12 +51,14 @@ async function clubRequest(url, options = {}) {
     }
     if (r.status === 403) {
       const me = await fetch('/api/auth/me')
-      ensureIdentity()
       if (me.status === 401) {
         clearClientSession(); error.value = authFailureMessage(401)
         throw Object.assign(new Error(error.value), { status: 401 })
       }
-      if (me.ok) { csrf = ''; await loadCsrf() }
+      if (me.ok) {
+        await applyMeResponse(me, authContext.value)
+        csrf = ''; await loadCsrf(identity.value)
+      }
       throw Object.assign(new Error(body.message || authFailureMessage(403)), { status: 403 })
     }
     const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.code = body.code; failure.data = body.data; failure.conflicts = body.conflicts; failure.fieldErrors = body.fieldErrors || {}; throw failure

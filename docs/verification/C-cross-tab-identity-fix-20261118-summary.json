@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-18T22:19:27.4605825+08:00",
+  "baselineSourceCommit": "b92e9697f93ce01ac4a585ae0b84a0bfd8c452ec",
+  "testedSourceCommit": "b92e9697f93ce01ac4a585ae0b84a0bfd8c452ec (working tree changes below, pre-commit)",
+  "testFiles": [
+    {
+      "file": "frontend/src/App-identity-sync.test.js",
+      "sha256": "D6D0D513EA5FA1F3E2B4075D399FECDF7AA2521093A01469FB6D7B80F8E72732"
+    },
+    {
+      "file": "frontend/src/components/EventCreation.test.js",
+      "sha256": "15544CD12F791C95D4E7A71369C7BF93E1AFAF05A7228452B4BAAAC18B0AB297"
+    },
+    {
+      "file": "frontend/src/components/MyRegistrations.test.js",
+      "sha256": "6CEC836E40FB6899013F07C02146BF33B863B3091CD35FDEDA3A2BA632165265"
+    },
+    {
+      "file": "frontend/src/components/ManagerRoster.test.js",
+      "sha256": "1931C6DDE434DF437404DBA08F6F3B4202244EC88A6DD5B4EB72168FB78971D8"
+    },
+    {
+      "file": "frontend/src/components/ManagerRosterExport.test.js",
+      "sha256": "0DDCC5AB04DDA79D96FA0DC825A7739B3A1B8E6A7981F4EBE05A9A0E35F05E6B"
+    }
+  ],
+  "testFileCount": 5,
+  "assertions": 82,
+  "result": "5 test files, 82 assertions, all passed",
+  "evidenceFiles": [
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-build.txt",
+      "sha256": "61EC85B8372BE7C38AB4CABE4D7C072CE1BDBE93F1C0D97117AA89802BFE3132"
+    },
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-tests.txt",
+      "sha256": "5B35B469F99482FED5FE61B89177EAAB6B3B0EFCC06DCEFEB0443DDEB91FEE9F"
+    }
+  ],
+  "build": "PASS",
+  "fullSuite": "NOT_RUN",
+  "studentEventBrowserRealTiming": "NOT_RUN",
+  "browserReproSteps": [
+    "同一浏览器配置文件打开标签1并登录旧账号",
+    "标签2在同一配置文件切换到另一负责人/Session",
+    "标签1发起受保护POST或触发403",
+    "确认标签1读取/api/auth/me并校验X-Auth-Context后更新或清除identity",
+    "确认旧活动/报名/名单页面不再显示，CSRF重新获取",
+    "记录浏览器网络和界面结果；不把定向测试替代真实浏览器验收"
+  ],
+  "independentReview": "F:/BMAD-Project/docs/verification/D-cross-tab-identity-audit-20261118.md",
+  "studentEventBrowserScope": "未修改，仍需真实浏览器时序证据"
+}
