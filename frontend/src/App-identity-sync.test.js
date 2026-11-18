@@ -17,3 +17,5 @@ test('mismatched auth context clears old identity data',async()=>{const x=setup(
 
 
 
+
+test('startup loadMe late response cannot overwrite completed login',async()=>{let release;const pending=new Promise(r=>release=r);let firstMe=true;const fetch=vi.fn(async(url)=>{if(url==='/api/auth/csrf')return csrf();if(url==='/api/auth/me'&&firstMe){firstMe=false;return pending}if(url==='/api/auth/login')return ok({userId:'2',username:'new-user',role:'STUDENT'},newCtx);if(url==='/api/auth/me')return ok({userId:'2',username:'new-user',role:'STUDENT'},newCtx);return fail403()});vi.stubGlobal('fetch',fetch);const w=mount(App,{global:{stubs:{EventCreation:true,EventReview:true,StudentEventBrowser:true,EventCancellation:true,MyRegistrations:true,ClubManagement:true}}});await flushPromises();w.vm.username='new';w.vm.password='pw';const login=w.vm.login();await flushPromises();release(ok({userId:'1',username:'old-user',role:'STUDENT'},oldCtx));await login;await flushPromises();expect(w.vm.identity.username).toBe('new-user');expect(w.vm.authContext).toBe(newCtx)})

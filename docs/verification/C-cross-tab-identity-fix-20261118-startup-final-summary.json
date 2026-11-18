@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-18T23:17:36.7825488+08:00",
+  "testFiles": 25,
+  "tests": 319,
+  "failures": 0,
+  "sourceHashes": [
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "EAFE9385FBF33AF0483D5F44E7417536CEFAA8D96E4C7C7C6FEDE89B277CE42E"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "3B781BB967744BBD6E6D4658EDC8859D034DAFA611C051BC36D49EA15A870828"
+    },
+    {
+      "file": "frontend/src/App-identity-sync.test.js",
+      "sha256": "49F6CEC034F5B1B927FA8C6435B134F723C32ECF41EE5DC478D768E4879DFE12"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-full-tests-startup-fix.txt",
+      "sha256": "77AFB67FBA2C709ACEF46D99D11DB1692236DC7FD7B2D2A79D607530FB049242"
+    },
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-full-build-startup-fix.txt",
+      "sha256": "25C80B48725ECA4FE50C30526250997B1F1AC887951F2D33703582ED33B5A417"
+    },
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-startup-tests-v2.txt",
+      "sha256": "0904FE491D23FE810C81D301B832864726111E2D40CBB0015CC9669A5B3C759D"
+    },
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-startup-build-v2.txt",
+      "sha256": "1260AE3E5BBAC4C11220A097A6A985E009FF08EA2F98D5BC66EF3110ECD08CD0"
+    }
+  ],
+  "studentEventBrowser": "NOT_RUN",
+  "dBrowser": "NOT_RUN"
+}

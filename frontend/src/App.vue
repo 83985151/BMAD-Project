@@ -35,8 +35,8 @@ async function applyMeResponse(response, expectedContext = null, isCurrent = () 
   authContext.value = context
   return true
 }
-async function loadMe() { const r = await fetch('/api/auth/me'); if (r.ok) { await applyMeResponse(r); return } if (shouldClearIdentity(r.status)) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
-async function login() { requestGeneration.value++;  busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); await applyMeResponse(r); password.value = ''; csrf = ''; await loadCsrf(identity.value); await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
+async function loadMe() { const generation = requestGeneration.value, capturedIdentity = identity.value, capturedContext = authContext.value; const current = () => requestGeneration.value === generation && identity.value === capturedIdentity && authContext.value === capturedContext; const r = await fetch('/api/auth/me'); if (!current()) return false; if (r.ok) { await applyMeResponse(r, null, current); return true } if (shouldClearIdentity(r.status) && current()) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
+async function login() { requestGeneration.value++; const generation = requestGeneration.value; const current = () => requestGeneration.value === generation; busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); await applyMeResponse(r, null, current); if (!current()) return; password.value = ''; csrf = ''; await loadCsrf(identity.value); if (!current()) return; await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
 async function logout() { requestGeneration.value++;  if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
   const requestIdentity = identity.value
@@ -111,6 +111,7 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>
 </template>
+
 
 
 

@@ -1,0 +1,15 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/App-identity-sync.test.js src/auth-context.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-cross-tab-identity-fix/frontend
+
+ ✓ src/auth-context.test.js (10 tests) 7ms
+ ✓ src/App-identity-sync.test.js (5 tests) 71ms
+
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  23:16:29
+   Duration  1.63s (transform 532ms, setup 0ms, import 696ms, tests 78ms, environment 719ms)
+
