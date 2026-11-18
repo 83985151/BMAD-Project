@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-18T22:55:00.3221153+08:00",
+  "testFiles": 25,
+  "tests": 318,
+  "failures": 0,
+  "sourceHashes": [
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "FECAA7B177BEB27D72A83B7292483DA6BA9414CCC108C355759AE12C90F8C75B"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "3B781BB967744BBD6E6D4658EDC8859D034DAFA611C051BC36D49EA15A870828"
+    },
+    {
+      "file": "frontend/src/auth-feedback.test.js",
+      "sha256": "ECE655BFD00AABD84FCC549E5C0EC7BD8E7EE189E635D060FF653C0A431CF11B"
+    },
+    {
+      "file": "frontend/src/components/Story31Independent.test.js",
+      "sha256": "269EFE422B07D6BC379BD8B95057E78130312C41000DBD462C63651DFE794553"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-full-tests-fixed.txt",
+      "sha256": "E6823B53F8925EBDED9C1C5F1A88D53AD10C81E187EEDDB6CC75B22892B00F9B"
+    },
+    {
+      "file": "docs/verification/C-cross-tab-identity-fix-20261118-full-build-fixed.txt",
+      "sha256": "2BFBBA05629BC86C982256CE70B4E53790FECAB1886FC2D13086BDFFA0C0F1B5"
+    }
+  ],
+  "studentEventBrowser": "NOT_RUN",
+  "dBrowser": "NOT_RUN",
+  "attribution": {
+    "authFeedback": "过时mock，已补X-Auth-Context；仍保留缺失上下文专门测试",
+    "story31": "历史跨Session mock已补上下文，保留共享Session语义，当前套件通过"
+  }
+}

@@ -17,6 +17,7 @@ test('403 preserves authenticated identity and explains missing permission', () 
 const response = (status, body = {}) => ({
   ok: status >= 200 && status < 300,
   status,
+  headers: new Headers(status >= 200 && status < 300 ? { 'X-Auth-Context': 'a'.repeat(43) } : {}),
   json: async () => body,
 })
 
