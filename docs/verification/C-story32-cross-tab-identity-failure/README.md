@@ -1,9 +1,23 @@
-# Evidence inventory
+# Story32 D 场景证据索引
 
-This commit intentionally contains no screenshots because the prior manual browser images and step-by-step event log were not retrievable in the current session. No credentials or session artifacts are included.
+本提交实际包含以下三张脱敏浏览器截图：
 
-- D-failure-summary.md — redacted scope, environment binding, explicit UNKNOWN/PARTIAL boundaries
-- screenshots — NOT_AVAILABLE
-- browser event log — NOT_AVAILABLE
-- network/console redacted log — NOT_AVAILABLE
-- cleanup record — referenced from local preflight evidence; not copied because the current commit has no independently verifiable browser cleanup receipt
+- `images/D-tab-student.png`
+- `images/D-tab-manager.png`
+- `images/D-tab-switch-result.png`
+
+不包含密码、Cookie、Session、CSRF token、完整凭据文件或个人敏感信息。
+
+固定旧基线：`db0716aca42cd79e79b03adc5c5ce53667086`。已核实该提交存在 Story32 环境脚本和学生查询相关源码，但不包含后续负责人名单实现；因此旧基线上的 C 场景 `NOT_RUN` 不能推导当前产品缺少名单入口。后续需另行记录包含名单实现的固定集成版本。旧截图和原证据保留，不覆盖。
+
+## 固定用户可见口径
+
+- 同一浏览器配置文件的多个标签共享 Cookie/Session。
+- 标签2登录负责人后，后续受保护请求按服务端当前 Session 身份处理。
+- 旧响应若与当前认证上下文不一致，必须丢弃、清除账号相关旧数据，并要求重新加载。
+- D=`FAIL` 只表示观察到身份/权限结果不一致，不直接认定越权或数据泄漏。
+- C=`NOT_RUN`、E 暂缓、Q-14=`NOT_RUN`。
+
+A/B事项已结束，后续仅作为技术排查安排：A核对用户可见口径，B判断Session/前端工程归属。截图证据只证明跨标签结果不一致，不能单独确定根因。
+
+当前提交未包含独立复核或正式评审结论。精确时间、HTTP状态、网络/控制台摘要、数据库快照和浏览器具体版本仍为 `UNKNOWN/PARTIAL`。
