@@ -695,10 +695,8 @@ story_metadata:
     - 2-8-管理员填写原因下架已发布活动
     open_questions:
     - 'Q-05'
-    - 'Q-16'
     blocking_items:
     - 'Q-05'
-    - 'Q-16'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
@@ -956,13 +954,14 @@ blocking_items:
   - C
   owner_confirmed: false
   affected_stories:
-  - '4.1'
   - '4.2'
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
-  resolution_criteria: 列明允许的异常处置、权限、原因与审计，4.3验收不再保留未决分支。
+  resolution_criteria: 分别明确 4.1 全局活动查询字段/筛选、4.2 审计查询筛选，以及 4.3 异常类型、允许动作、权限、原因与审计；4.3验收不再保留未决分支。
   resolution:
-  evidence: []
+  partial_resolution: '2026-11-18：Story 4.1 的全局活动字段、筛选、匹配、排序、游标分页、详情字段及 Story 2.8 下架复用边界已冻结，见 _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md。Q-16 保持 open；Story 4.2 审计筛选和 Story 4.3 异常报名类型/允许动作仍未解决。'
+  evidence:
+  - _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md
 - id: R-UPSTREAM
   title: 已确认规则同步上游
   status: open
