@@ -3,7 +3,7 @@ title: Story 3.6 完整 Excel 名单实施方案
 version: S36-D1
 type: feature
 created: 2026-11-17
-status: draft
+status: in-progress
 route: dispatch
 baseline_commit: 1264f923ae97b4a03c9362fc585d3929330e52a3
 scope: 本地实施准备；未批准、未实施、未验收
@@ -160,3 +160,11 @@ App现有JSON请求封装增加显式二进制模式（默认JSON不变），成
 ## Verification
 
 本阶段仅Git父链/工作区及文档引用检查；3.6所有产品验收NOT_RUN。后续命令示例：mvn.cmd -gs F:/BMAD-C-story36-plan/tools/maven-central-settings.xml -s F:/BMAD-C-story36-plan/tools/maven-central-settings.xml -Dtest=ManagerRosterExportHttpMySqlTest test（由隔离运行器传入其环境，不能直接指向日常库）；前端仅运行变更涉及测试及npm.cmd run build。生成/HTTP测试必须实际执行后记录结果，不预填通过数量。
+
+## 2026-11-17 实施授权与当前事实（覆盖历史准备阶段状态）
+
+用户已明确确认PR64的S36-D1获A/B同版确认，并授权完整实施、修复、定向测试及本地保存；不重复征求A1/B1/J1。PR64实际Git合并10089ebf2b932293b241d9f1728054f17c10f0e1，父为1264f923ae97b4a03c9362fc585d3929330e52a3及c300e296302e0dcba15e74a11f2df6423e0b7a87，方案提交为实际祖先。实施基线为10089ebf2b932293b241d9f1728054f17c10f0e1（上方baseline_commit保留原准备历史）。工作区F:/BMAD-C-story36-plan，分支codex/C-story36-export。上文Open Questions为历史协调正文，A1/B1/J1均由用户确认已解决，不作为现时阻断。现阶段集中实施全部Code Map任务和验收矩阵，禁止提交、推送、建PR、评论、Approve、合并；保护其他任务及stash，不改正式故事或sprint状态、不标done。
+
+用户补充冻结边界：页面提示精确为“含有效、候补及全部历史，不受当前页限制；时间为 UTC。”。四类sheet且超行上限续表不截断；同一独立只读RR连接完整不可变快照、事务结束后生成；前端身份标记/代际/活动上下文匹配才保存。采用已批准POI6方案并留实际Boot依赖仲裁证据；真实MySQL隔离验证及Maven项目-gs/-s。实际HTTP下载xlsx须尝试在真实桌面表格软件打开并记录版本、无修复提示/中文/续表/空值/时间/危险文本结果；无法执行项明确NOT_RUN及人工步骤，不能以单测替代。后续独立复核与作者验证分开，Q14 NOT_RUN。所有写入/运行工具对F:/BMAD-C-story36-plan需require_escalated，默认cwd仍F:/BMAD-Project，不可误写其他工作区。
+
+context文件（实施前加载）：AGENTS.md、GIT_WORKFLOW.md、project-context.md、_bmad-output/planning-artifacts/club-event-registration/分工.md、confirmed-business-rules.md（同规划目录）、stories/3-5-view-registration-roster.md及3-6-export-excel-roster.md、docs/design/story35-roster-contract-draft.md。允许加载本机computer-use技能并用CUA完成桌面文件验证。历史已批准frozen块保持原样，当前授权以本节与用户指令为准。

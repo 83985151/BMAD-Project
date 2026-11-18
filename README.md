@@ -421,3 +421,12 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 负责人活动详情新增“查看报名名单”，只读取当前所属社团：当前有效（含已转正）、候补与逐轮历史分别分页。学生标识仅“学生账号”，不公开私密原因或内部审计；名单和总数为每次请求只读RR快照，跨页重新读取。角色与数据库归属逐请求校验，停用社团仍可读。
 
 隔离验证：pwsh -NoProfile -File scripts/Test-ManagerRosterHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'。本轮真实HTTP 11方法/15执行、前端定向98项及构建通过；另有8项旧前端失败已在基线窄复现，不声称全量通过。详情、AC映射、哈希、EXPLAIN与清理见[交付记录](docs/story35-manager-roster-local-results.md)。不新增迁移，不升级日常库，导出留3.6；Q-14暂停NOT_RUN，故事不标done，当前不提交推送。
+
+### Story3.6 完整 Excel 名单导出（代码/定向证据通过，故事整体 PARTIAL，待独立复核）
+
+负责人在本社团活动的名单面板选择“下载完整Excel名单”。文件包含活动说明、有效名单、候补名单及全部报名历史，不受当前标签或页码影响；超出工作表行数上限按同组续表。学生标识为“学生账号”，时间为 UTC 毫秒文本，历史不代表当前参与。活动取消后当前有效/候补为零，保留历史失效及公开取消原因；手动关闭保留当前名单。
+
+下载接口为 `GET /api/manager/events/{eventId}/registrations/export`，不接受查询参数或请求体。每次按当前数据库归属授权，完整数据在独立只读 RR 中提取，事务结束后生成真正 xlsx。前端核对请求身份及活动上下文后保存；失败显示提示，允许手动重试。不要把 JSON 错误响应保存为 Excel。
+
+后续复核入口见 [Story3.6 最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目同时 `-gs/-s`，不指向日常数据库、不修改旧迁移。桌面软件打开检查与自动解析分别记录，未执行项明确 NOT_RUN；Q-14 保持 NOT_RUN，不以本功能开发或作者测试标故事 done。
+

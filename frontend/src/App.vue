@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { readWorkbookResponse } from './workbook-download.js'
 import ClubManagement from './components/ClubManagement.vue'
 import EventCreation from './components/EventCreation.vue'
 import EventReview from './components/EventReview.vue'
@@ -28,7 +29,8 @@ async function clubRequest(url, options = {}) {
   const ensureIdentity = () => { if (requestIdentity !== identity.value) throw Object.assign(new Error('身份已切换，请重新读取当前账号的数据。'), { status: 409 }) }
   if (options.method && !csrf) await loadCsrf()
   ensureIdentity()
-  const r = await fetch(url, { ...options, headers: { ...options.headers, 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
+  const { responseType, ...fetchOptions } = options
+  const r = await fetch(url, { ...fetchOptions, headers: { ...options.headers, 'Content-Type': 'application/json', ...(options.method ? { 'X-CSRF-TOKEN': csrf } : {}) } })
   ensureIdentity()
   if (!r.ok) {
     let body = {}; try { body = await r.json() } catch {}
@@ -49,11 +51,11 @@ async function clubRequest(url, options = {}) {
     }
     const failure = new Error(body.message || (identity.value?.role === 'ADMIN' ? '社团操作失败，请稍后重试。' : '活动操作失败，请检查输入或稍后重试。')); failure.status = r.status; failure.code = body.code; failure.data = body.data; failure.conflicts = body.conflicts; failure.fieldErrors = body.fieldErrors || {}; throw failure
   }
-  const body = r.status === 204 ? null : await r.json()
+  const body = responseType === 'workbook' ? await readWorkbookResponse(r) : (r.status === 204 ? null : await r.json())
   ensureIdentity()
   return isAuthContextRead(url, options.method || 'GET') ? withAuthContext(body, r.headers?.get('X-Auth-Context')) : body
 }
-defineExpose({ loadMe, loadAccounts, changeAccountStatus, identity, accounts })
+defineExpose({ clubRequest, loadMe, loadAccounts, changeAccountStatus, identity, accounts })
 onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { error.value = e.message || '暂未连接后端，请按 README 启动服务后重试。' } })
 </script>
 

@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-18T12:24:50.7531719+08:00",
+  "wps": "WPS Office 12.1.0.29690",
+  "wpsExecutable": "D:\\金山毒霸搬家目录(勿删改)\\软件\\WPS Office\\安装目录\\501\\12.1.0.29690\\office6\\wps.exe",
+  "os": "Microsoft Windows 11 Home Chinese 10.0.22000 build 22000",
+  "method": "Real WPS desktop open; no POI/script/unit-test substitute",
+  "samples": [
+    {
+      "file": "cancelled.xlsx",
+      "path": "F:\\BMAD-C-story36-plan\\docs\\verification\\C-story36-export\\http-samples\\cancelled.xlsx",
+      "sha256": "228DD05E68D14C24B1619DC0D1A3B78A617B727DB90919CF768DACE86D63EFBD",
+      "bytes": 7299
+    },
+    {
+      "file": "complete.xlsx",
+      "path": "F:\\BMAD-C-story36-plan\\docs\\verification\\C-story36-export\\http-samples\\complete.xlsx",
+      "sha256": "B5D913C1676B1D664E1B1FF676FD0EEDA689CC21D1B5679841C30CA905B35CC3",
+      "bytes": 10560
+    },
+    {
+      "file": "continuation-test-boundary.xlsx",
+      "path": "F:\\BMAD-C-story36-plan\\docs\\verification\\C-story36-export\\http-samples\\continuation-test-boundary.xlsx",
+      "sha256": "2D7B8F461B573BD29DA32EB85A3DA5F1CC72AB22D05C73BFDFBAA2B4AE08A29C",
+      "bytes": 9915
+    },
+    {
+      "file": "dangerous-text.xlsx",
+      "path": "F:\\BMAD-C-story36-plan\\docs\\verification\\C-story36-export\\http-samples\\dangerous-text.xlsx",
+      "sha256": "D2AA339278F016B3673B232F9B7ED0D93753AE6AD6B4FEA8E141B0C40BD3077A",
+      "bytes": 7249
+    },
+    {
+      "file": "empty.xlsx",
+      "path": "F:\\BMAD-C-story36-plan\\docs\\verification\\C-story36-export\\http-samples\\empty.xlsx",
+      "sha256": "27CA1AC4FFD48894444DD49B290D2432EE2D1AAEBA3DD985DBE8DDB6BD1C4858",
+      "bytes": 6362
+    }
+  ],
+  "results": [
+    {
+      "file": "cancelled.xlsx",
+      "opened": true,
+      "repairPrompt": false,
+      "worksheets": "Activity Info; Effective Roster; Waitlisted Roster; Registration History",
+      "checks": "Current effective/waitlisted counts 0; history and public cancellation text visible; Chinese labels and UTC text readable; no formula execution or external link observed"
+    },
+    {
+      "file": "continuation-test-boundary.xlsx",
+      "opened": true,
+      "repairPrompt": false,
+      "worksheets": "Activity Info; Effective Roster; Waitlisted Roster; Registration History plus Registration History2 through Registration History5",
+      "checks": "Activity Info displayed Registration History through Registration History5; continuation tabs visible; Chinese headers and UTC text readable; no truncation observed"
+    },
+    {
+      "file": "dangerous-text.xlsx",
+      "opened": true,
+      "repairPrompt": false,
+      "worksheets": "Activity Info; Effective Roster; Waitlisted Roster; Registration History",
+      "checks": "=1+1中文😀 and +SUM(1,2) displayed as ordinary text in student account cells; no calculation; Chinese headers and UTC text readable; no external link observed"
+    },
+    {
+      "file": "empty.xlsx",
+      "opened": true,
+      "repairPrompt": false,
+      "worksheets": "Activity Info; Effective Roster; Waitlisted Roster; Registration History",
+      "checks": "Activity Info retained; effective/waitlisted/history counts 0; four headers retained; blanks and UTC evaluation time readable"
+    }
+  ],
+  "shared": "All four files loaded normally; no repair/corruption/compatibility prompt observed; no external links observed; no formulas executed"
+}

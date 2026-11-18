@@ -1,0 +1,14 @@
+package cn.edu.club.registration.application;
+import java.util.*;
+import java.io.*;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+class ManagerRosterWorkbookWriterTest {
+ ManagerRosterService.ExportSnapshot data(String text){return new ManagerRosterService.ExportSnapshot(new ManagerRosterService.Activity("9007199254740993",text,"PUBLISHED",false,1,null),new ManagerRosterService.Summary(1,0),"2030-01-01T00:00:00.123Z",List.of(new ManagerRosterService.Current("9007199254740993",text,"2","EFFECTIVE","2030-01-01T00:00:00.123Z",null)),List.of(),List.of());}
+ @Test void dangerousPrefixesAndLargeIdsRemainExactText()throws Exception{var writer=new ManagerRosterWorkbookWriter();for(String value:List.of("=1+1","+SUM(1,2)","-1+2","@危险","\t=1+1","\n=1+1","00123中文😀")){try(var w=new XSSFWorkbook(new ByteArrayInputStream(writer.write(data(value))))){var cell=w.getSheet("有效名单").getRow(1).getCell(1);assertEquals(CellType.STRING,cell.getCellType());assertEquals(value,cell.getStringCellValue());assertEquals("9007199254740993",w.getSheet("有效名单").getRow(1).getCell(0).getStringCellValue());assertTrue(w.getExternalLinksTable().isEmpty());}}}
+ @Test void invalidXmlEscapedAndOversizedTextRejectedWithoutTruncation()throws Exception{var writer=new ManagerRosterWorkbookWriter();try(var w=new XSSFWorkbook(new ByteArrayInputStream(writer.write(data("字\u0001符"))))){assertEquals("字\\u0001符",w.getSheet("有效名单").getRow(1).getCell(1).getStringCellValue());}assertThrows(IllegalArgumentException.class,()->writer.write(data("a".repeat(32768))));}
+ @Test void immutableSnapshotCopiesLists(){var source=new ArrayList<ManagerRosterService.Current>();var snapshot=new ManagerRosterService.ExportSnapshot(data("x").activity(),new ManagerRosterService.Summary(0,0),data("x").evaluatedAt(),source,List.of(),List.of());source.add(data("x").effective().get(0));assertEquals(0,snapshot.effective().size());assertThrows(UnsupportedOperationException.class,()->snapshot.effective().add(data("x").effective().get(0)));}
+ @Test void continuationBoundaryIncludesEveryRowAndRepeatsHeaders()throws Exception{var d=data("中文");var list=Collections.nCopies(5,d.effective().get(0));var snapshot=new ManagerRosterService.ExportSnapshot(d.activity(),new ManagerRosterService.Summary(5,0),d.evaluatedAt(),list,List.of(),List.of());try(var w=new XSSFWorkbook(new ByteArrayInputStream(new ManagerRosterWorkbookWriter().write(snapshot,3)))){assertNotNull(w.getSheet("有效名单3"));assertEquals(3,w.getSheet("有效名单").getPhysicalNumberOfRows());assertEquals(2,w.getSheet("有效名单3").getPhysicalNumberOfRows());assertEquals(w.getSheet("有效名单").getRow(0).getCell(0).getStringCellValue(),w.getSheet("有效名单3").getRow(0).getCell(0).getStringCellValue());}}
+}
