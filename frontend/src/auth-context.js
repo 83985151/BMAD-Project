@@ -12,6 +12,6 @@ export function withAuthContext(body, context) {
 }
 export function isAuthContextRead(url, method = 'GET') {
   if (method.toUpperCase() === 'POST' && /^\/api\/events\/[^/]+\/registrations\/cancel$/.test(String(url).split('?')[0])) return true
-  return method.toUpperCase() === 'GET' && /^\/api\/(?:manager\/events\/[^/]+\/registrations|auth\/me|registrations\/me(?:\/[^/]+)?)$/.test(String(url).split('?')[0])
+  return method.toUpperCase() === 'GET' && /^\/api\/(?:manager\/events\/[^/]+\/registrations(?:\/export)?|auth\/me|registrations\/me(?:\/[^/]+)?)$/.test(String(url).split('?')[0])
 }
 

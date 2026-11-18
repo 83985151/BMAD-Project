@@ -1,18 +1,22 @@
 <script setup>
 import { ref, watch, onBeforeUnmount } from 'vue'
 
+import { saveWorkbook } from '../workbook-download.js'
 import { authContextOf, validAuthContext } from '../auth-context.js'
 const props = defineProps({ eventId: { type: String, required: true }, userId: { type: String, required: true }, request: { type: Function, required: true } })
 const emit = defineEmits(['identity-changed'])
 const result = ref(null), busy = ref(false), error = ref(''), blocked = ref(false)
 const state = ref('EFFECTIVE'), page = ref(0)
+const downloadBusy = ref(false), downloadError = ref(''), downloadStatus = ref('')
+let downloadGeneration = 0, downloadController
 let generation = 0, active = true, controller
+function cancelDownload() { downloadGeneration++; downloadController?.abort(); downloadBusy.value = false; downloadError.value = ''; downloadStatus.value = '' }
 const labels = { EFFECTIVE: '有效报名', PROMOTED: '已转正（有效占额）', WAITLISTED: '候补中', CANCELLED: '已主动取消', EVENT_INVALIDATED: '因活动取消而失效' }
 const lifecycleLabels = { PUBLISHED: '已发布', PENDING_REVIEW: '待审核', REJECTED: '未通过审核', CANCELLED: '已取消' }
 const actions = { REGISTER: '首次报名', REAPPLY: '重新报名', PROMOTE: '候补转正', STUDENT_CANCEL: '本人取消', EVENT_CANCEL: '活动取消' }
 function time(value) { return value ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date(value)) : '未记录' }
 function clearAccount() {
-  generation++; controller?.abort(); result.value = null; busy.value = false; blocked.value = true
+  cancelDownload(); generation++; controller?.abort(); result.value = null; busy.value = false; blocked.value = true
   error.value = '登录身份已变化，请重新登录并进入报名名单。'
   try { for (const key of Object.keys(sessionStorage)) if (key.startsWith(`registration:${props.userId}:`)) sessionStorage.removeItem(key) } catch {}
   emit('identity-changed')
@@ -45,21 +49,52 @@ async function load() {
     error.value = e.status === 404 ? '记录不存在或不可访问。' : (e.message || '报名记录加载失败，请重试。')
   } finally { if (valid()) busy.value = false }
 }
+async function download() {
+  if (blocked.value || downloadBusy.value) return
+  downloadController = new AbortController()
+  const signal = downloadController.signal, turn = ++downloadGeneration, owner = props.userId, event = props.eventId
+  const valid = () => active && !blocked.value && turn === downloadGeneration && props.userId === owner && props.eventId === event
+  const matches = me => String(me?.userId) === owner && me?.role === 'CLUB_MANAGER'
+  downloadBusy.value = true; downloadError.value = ''; downloadStatus.value = ''
+  try {
+    const before = await props.request('/api/auth/me', { signal })
+    if (!valid()) return
+    const context = authContextOf(before)
+    if (!matches(before) || !validAuthContext(context)) { clearAccount(); return }
+    const file = await props.request(`/api/manager/events/${event}/registrations/export`, { signal, responseType: 'workbook' })
+    if (!valid()) return
+    if (authContextOf(file) !== context) { clearAccount(); return }
+    const after = await props.request('/api/auth/me', { signal })
+    if (!valid()) return
+    if (!matches(after) || authContextOf(after) !== context) { clearAccount(); return }
+    saveWorkbook(file)
+    downloadStatus.value = '已开始保存 Excel 文件；若浏览器报告下载失败，请手动重试。'
+  } catch (e) {
+    if (!valid()) return
+    if (e.status === 401 || e.authContextInvalid) { clearAccount(); return }
+    if (e.status === 404) { result.value = null; downloadError.value = '记录不存在或不可访问。' }
+    else if (e.status === 403) downloadError.value = '没有下载权限。'
+    else downloadError.value = 'Excel 下载失败，请手动重试。'
+  } finally { if (valid()) downloadBusy.value = false }
+}
 function filter() { page.value = 0; load() }
 function refresh() { page.value = 0; load() }
 function move(delta) { page.value += delta; load() }
-watch(() => [props.userId, props.eventId], () => { generation++; controller?.abort(); result.value = null; page.value = 0; state.value = 'EFFECTIVE'; blocked.value = false; load() })
+watch(() => [props.userId, props.eventId], () => { cancelDownload(); generation++; controller?.abort(); result.value = null; page.value = 0; state.value = 'EFFECTIVE'; blocked.value = false; load() })
 function revalidate() { if (active && !blocked.value && document.visibilityState !== 'hidden') load() }
 window.addEventListener('focus', revalidate)
 document.addEventListener('visibilitychange', revalidate)
 load()
-onBeforeUnmount(() => { active = false; generation++; controller?.abort(); window.removeEventListener('focus', revalidate); document.removeEventListener('visibilitychange', revalidate) })
+onBeforeUnmount(() => { active = false; cancelDownload(); generation++; controller?.abort(); window.removeEventListener('focus', revalidate); document.removeEventListener('visibilitychange', revalidate) })
 defineExpose({ load })
 </script>
 
 <template>
 <section aria-label="负责人报名名单">
 <h2>活动报名名单</h2>
+<p>含有效、候补及全部历史，不受当前页限制；时间为 UTC。</p>
+<button type="button" @click="download" :disabled="blocked || downloadBusy">{{downloadBusy ? '正在生成 Excel…' : '下载完整Excel名单'}}</button>
+<p v-if="downloadError" role="alert">{{downloadError}}</p><p v-if="downloadStatus" role="status">{{downloadStatus}}</p>
 <label>名单视图<select v-model="state" @change="filter" :disabled="blocked"><option value="EFFECTIVE">当前有效（含已转正）</option><option value="WAITLISTED">当前候补</option><option value="HISTORY">历史变更</option></select></label>
 <button type="button" @click="refresh" :disabled="blocked">刷新名单</button>
 <p v-if="busy" role="status">正在读取名单…</p><p v-else-if="error" role="alert">{{error}}</p>

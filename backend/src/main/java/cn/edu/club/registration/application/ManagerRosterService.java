@@ -39,10 +39,30 @@ public class ManagerRosterService {
             var activity=new Activity(text(a,"event_id"),text(a,"title"),text(a,"lifecycle"),bool(a,"registration_closed"),((Number)a.get("capacity")).intValue(),text(a,"public_reason"));
             var summary=new Summary(repository.count(event,club,"EFFECTIVE"),repository.count(event,club,"WAITLISTED"));
             long count=repository.count(event,club,view);int offset=Math.multiplyExact(page,size);
-            List<?> items=view.equals("HISTORY")?repository.history(event,club,size,offset).stream().map(r -> new History(text(r,"history_id"),text(r,"registration_id"),text(r,"username"),text(r,"round_no"),text(r,"version_after"),text(r,"action"),text(r,"from_state"),text(r,"to_state"),time(r,"occurred_at"),time(r,"round_registered_at"),bool(r,"latest_round"),text(r,"activity_reason"))).toList():repository.current(event,club,view,size,offset).stream().map(r -> new Current(text(r,"registration_id"),text(r,"username"),text(r,"round_no"),text(r,"state"),time(r,"registered_at"),r.get("position_now")==null?null:((Number)r.get("position_now")).longValue())).toList();
+            List<?> items=view.equals("HISTORY")?repository.history(event,club,size,offset).stream().map(ManagerRosterService::history).toList():repository.current(event,club,view,size,offset).stream().map(ManagerRosterService::current).toList();
             return new Roster(activity,summary,view,evaluatedAt,page,size,count,count/size+(count%size==0?0:1),items);
         });
     }
+    public record ExportSnapshot(Activity activity,Summary summary,String evaluatedAt,List<Current> effective,List<Current> waitlisted,List<History> history) {
+        public ExportSnapshot { effective=List.copyOf(effective);waitlisted=List.copyOf(waitlisted);history=List.copyOf(history); }
+    }
+    public ExportSnapshot readExportSnapshot(long event) {
+        if(TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Roster requires an independent RR transaction");
+        return snapshot.execute(status -> {
+            String evaluatedAt=format(Instant.now());
+            var user=access.requireRole(UserRole.CLUB_MANAGER);
+            long club=clubs.findMembership(user.userId()).orElseThrow(ResourceNotFoundException::new).clubId();
+            access.requireSameClub(club,id -> club);
+            var rows=repository.activity(event,club);if(rows.isEmpty())throw new ResourceNotFoundException();var a=rows.get(0);
+            var activity=new Activity(text(a,"event_id"),text(a,"title"),text(a,"lifecycle"),bool(a,"registration_closed"),((Number)a.get("capacity")).intValue(),text(a,"public_reason"));
+            var effective=repository.allCurrent(event,club,"EFFECTIVE").stream().map(ManagerRosterService::current).toList();
+            var waitlisted=repository.allCurrent(event,club,"WAITLISTED").stream().map(ManagerRosterService::current).toList();
+            var history=repository.allHistory(event,club).stream().map(ManagerRosterService::history).toList();
+            return new ExportSnapshot(activity,new Summary(effective.size(),waitlisted.size()),evaluatedAt,effective,waitlisted,history);
+        });
+    }
+    private static Current current(Map<String,Object> r) { return new Current(text(r,"registration_id"),text(r,"username"),text(r,"round_no"),text(r,"state"),time(r,"registered_at"),r.get("position_now")==null?null:((Number)r.get("position_now")).longValue()); }
+    private static History history(Map<String,Object> r) { return new History(text(r,"history_id"),text(r,"registration_id"),text(r,"username"),text(r,"round_no"),text(r,"version_after"),text(r,"action"),text(r,"from_state"),text(r,"to_state"),time(r,"occurred_at"),time(r,"round_registered_at"),bool(r,"latest_round"),text(r,"activity_reason")); }
     private static String text(Map<String,Object> r,String k){return r.get(k)==null?null:r.get(k).toString();}
     private static boolean bool(Map<String,Object> r,String k){Object v=r.get(k);return v instanceof Boolean b?b:((Number)v).intValue()!=0;}
     private static String format(Instant value){return new DateTimeFormatterBuilder().appendInstant(3).toFormatter().format(value);}
