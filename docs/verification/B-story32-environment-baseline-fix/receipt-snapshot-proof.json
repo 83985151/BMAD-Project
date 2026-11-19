@@ -1,0 +1,15 @@
+{
+  "snapshotSHA256": "1CA2F65BB5D89C9D95D1D585C63C565105BB59F3C18232A6EAE8D44A655CE257",
+  "tables": [
+    "club_event",
+    "registration_current",
+    "registration_history",
+    "registration_request",
+    "registration_queue",
+    "event_cancellation_history",
+    "event_review_history",
+    "registration_cancellation_request"
+  ],
+  "rawSnapshotRetainedLocally": true,
+  "containsSyntheticReceipt": true
+}

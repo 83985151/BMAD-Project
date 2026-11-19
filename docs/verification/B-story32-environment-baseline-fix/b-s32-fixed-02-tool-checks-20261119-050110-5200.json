@@ -1,0 +1,80 @@
+{
+  "q14": "NOT_RUN",
+  "completed": true,
+  "scope": "B环境工具自检，非ID-D1功能测试或真实学生计时",
+  "at": "2026-11-19T13:01:10.5108573+08:00",
+  "checks": [
+    {
+      "name": "real-boot-health",
+      "passed": true
+    },
+    {
+      "name": "Start-refused",
+      "passed": true
+    },
+    {
+      "name": "duplicate-start-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "Reset-refused",
+      "passed": true
+    },
+    {
+      "name": "live-reset-refusal-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "verification-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "Verify-refused",
+      "passed": true
+    },
+    {
+      "name": "checksum-mismatch-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "restored-migration-checksum-validates",
+      "passed": true
+    },
+    {
+      "name": "cancellation-receipt-fk-fixture-created",
+      "passed": true
+    },
+    {
+      "name": "Verify-refused",
+      "passed": true
+    },
+    {
+      "name": "invalid-fixture-rejection-preserves-running-environment",
+      "passed": true
+    },
+    {
+      "name": "receipt-fk-reset-and-verification",
+      "passed": true
+    },
+    {
+      "name": "pre-reset-evidence-preserved",
+      "passed": true
+    },
+    {
+      "name": "Reset-refused",
+      "passed": true
+    },
+    {
+      "name": "repeat-prepare-refuses-overwrite",
+      "passed": true
+    },
+    {
+      "name": "process-environment-restored",
+      "passed": true
+    },
+    {
+      "name": "independent-process-residue-zero",
+      "passed": true
+    }
+  ]
+}
