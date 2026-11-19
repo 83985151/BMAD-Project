@@ -111,11 +111,34 @@ function Accounts([switch]$Verify) {
   if ($Verify) { $cliArgs += 'verify' }
   [void](Native (Join-Path $JavaHome 'bin/java.exe') $cliArgs ($lines -join "`n"))
 }
+function Verify-Migrations {
+  Assert-Sources
+  $helper=Join-Path $folder 'Story32Migrations.java'
+  if (-not $state.PSObject.Properties['migrationHelperSHA256'] -or
+      (Get-FileHash -LiteralPath $helper -Algorithm SHA256).Hash.ToLowerInvariant() -cne $state.migrationHelperSHA256) {
+    throw '迁移核验工具缺失或哈希变化；保留旧环境，使用新版工具和新Name准备'
+  }
+  if (-not $state.PSObject.Properties['accountsHelperSHA256'] -or
+      (Get-FileHash -LiteralPath (Join-Path $folder 'Story32Accounts.java') -Algorithm SHA256).Hash.ToLowerInvariant() -cne $state.accountsHelperSHA256) {
+    throw '账号夹具工具哈希变化，拒绝继续'
+  }
+  $output=Native (Join-Path $JavaHome 'bin/java.exe') @('-cp',(Join-Path $folder 'libs/BOOT-INF/lib/*'),$helper,(Join-Path $folder 'source/backend/src/main/resources/db/migration'))
+  $json=@($output -split '\r?\n' | Where-Object { $_.StartsWith('S32_MIGRATIONS=') })
+  if ($json.Count -ne 1) { throw '迁移核验未返回唯一诊断，拒绝继续' }
+  $result=$json[0].Substring('S32_MIGRATIONS='.Length) | ConvertFrom-Json
+  Write-Json (Join-Path $folder "migration-check-$([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff')).json") $result
+  if (-not $result.validationSuccessful) { throw '固定源码迁移链校验失败；见migration-check记录，未执行repair/migrate' }
+  return $result
+}
 function Reset-Fixture {
   if ((Owned-Processes 'boot').Count) { throw '先Stop；重置时不允许本环境Boot运行' }
   Assert-Instance
+  [void](Verify-Migrations)
+  $hasReceipts=(Sql "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='club_events' AND table_name='registration_cancellation_request';") -ceq '1'
   $snapshot=[ordered]@{}
-  foreach ($table in @('club_event','registration_current','registration_history','registration_request','registration_queue','event_cancellation_history','event_review_history')) {
+  $tables=@('club_event','registration_current','registration_history','registration_request','registration_queue','event_cancellation_history','event_review_history')
+  if ($hasReceipts) { $tables+='registration_cancellation_request' }
+  foreach ($table in $tables) {
     $snapshot[$table]=Sql "USE club_events; SELECT * FROM $table;"
   }
   Write-Json (Join-Path $folder "before-reset-$([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff')).json") $snapshot
@@ -123,6 +146,7 @@ function Reset-Fixture {
 USE club_events;
 START TRANSACTION;
 UPDATE club SET status='ACTIVE' WHERE club_id=1;
+__CANCEL_RECEIPTS__
 DELETE FROM registration_request WHERE event_id IN (1,2);
 DELETE h FROM registration_history h JOIN registration_current c ON c.registration_id=h.registration_id WHERE c.event_id IN (1,2);
 DELETE FROM registration_current WHERE event_id IN (1,2);
@@ -143,10 +167,13 @@ INSERT INTO registration_request(user_id,event_id,action,request_id,intent_type,
 SELECT user_id,event_id,'REGISTER',CONCAT('s32-fixture-',user_id),'FIRST','ABSENT',registration_id,1,registered_at FROM registration_current WHERE event_id=2;
 COMMIT;
 '@
+  $q=$q.Replace('__CANCEL_RECEIPTS__',$(if($hasReceipts){'DELETE FROM registration_cancellation_request WHERE event_id IN (1,2);'}else{''}))
   [void](Sql $q)
 }
 function Verify-Fixture {
-  Assert-Instance; Accounts -Verify
+  Assert-Instance
+  $migrationResult=Verify-Migrations
+  Accounts -Verify
   $query = @'
 USE club_events;
 SELECT COUNT(*) FROM app_user WHERE username REGEXP '^q14_p0[1-6]_r[12]$' AND role_code='STUDENT' AND account_status='ACTIVE';
@@ -164,9 +191,19 @@ WHERE h.action='REGISTER' AND h.version_after=c.version_no AND h.round_no=c.roun
 SELECT COUNT(*) FROM club_event e JOIN club c USING(club_id) WHERE e.event_id IN (1,2) AND c.status='ACTIVE' AND e.deadline>UTC_TIMESTAMP(3) AND e.starts_at>e.deadline AND e.public_cancellation_reason IS NULL;
 '@
   $actual = (Sql $query) -split '\r?\n'
-  $expected = @('12','0','1:3:PUBLISHED:0,2:2:PUBLISHED:0','1:0,2:10','EFFECTIVE,EFFECTIVE,WAITLISTED,WAITLISTED','3,8','0','4','4','9','4','2')
-  if (($actual -join '|') -cne ($expected -join '|')) { throw '夹具不符合OPEN/FULL准备基线；请Stop后Reset，不覆盖已执行证据' }
-  $result = @{ scope='B侧隔离准备核验，不是C功能验收或Q14'; sourceSHA=$state.sourceSHA; jarSHA256=$state.jarSHA256; accounts=12; credentialMatches=16; migrations=9; openCapacity=3; fullCapacity=2; occupied=2; waitSeq=@(3,8); highWater=10; expectedNewPosition=3; thisToolPerformedHttpLogin=$false; priorAccountLoginHistory='NOT_OBSERVED'; q14='NOT_RUN'; checkedAt=[DateTimeOffset]::Now.ToString('o') }
+  $expected = @('12','0','1:3:PUBLISHED:0,2:2:PUBLISHED:0','1:0,2:10','EFFECTIVE,EFFECTIVE,WAITLISTED,WAITLISTED','3,8','0','4','4',"$(@($migrationResult.migrations).Count)",'4','2')
+  $names=@('timed-student-count','timed-students-unused','activity-baseline','queue-high-water','full-states','full-wait-sequences','open-empty','history-count','request-count','successful-migration-count','history-current-correspondence','club-and-future-dates')
+  $checks=@(for($i=0;$i -lt $expected.Count;$i++) { @{name=$names[$i];expected=$expected[$i];actual=$(if($i -lt $actual.Count){$actual[$i]}else{$null});passed=($i -lt $actual.Count -and $actual[$i] -ceq $expected[$i])} })
+  $checks+=@{name='assertion-result-count';expected=$expected.Count;actual=$actual.Count;passed=($actual.Count -eq $expected.Count)}
+  $hasReceipts=(Sql "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='club_events' AND table_name='registration_cancellation_request';") -ceq '1'
+  if ($hasReceipts) {
+    $receipts=Sql 'USE club_events; SELECT COUNT(*) FROM registration_cancellation_request;'
+    $checks+=@{name='cancellation-receipts-empty';expected='0';actual=$receipts;passed=($receipts -ceq '0')}
+  }
+  Write-Json (Join-Path $folder "fixture-check-$([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff')).json") @{sourceSHA=$state.sourceSHA;checks=$checks}
+  $failed=@($checks | Where-Object { -not $_.passed })
+  if ($failed.Count) { throw "夹具不符合OPEN/FULL准备基线：$($failed.name -join ', ')；见fixture-check记录，不覆盖已执行证据" }
+  $result = @{ scope='B侧隔离准备核验，不是C功能验收或Q14'; sourceSHA=$state.sourceSHA; jarSHA256=$state.jarSHA256; accounts=12; credentialMatches=16; migrations=@($migrationResult.migrations).Count; migrationValidation=$migrationResult; fixtureChecks=$checks; openCapacity=3; fullCapacity=2; occupied=2; waitSeq=@(3,8); highWater=10; expectedNewPosition=3; thisToolPerformedHttpLogin=$false; priorAccountLoginHistory='NOT_OBSERVED'; q14='NOT_RUN'; checkedAt=[DateTimeOffset]::Now.ToString('o') }
   Write-Json (Join-Path $folder "verification-$([DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-ffff')).json") $result
 }
 try {
@@ -220,6 +257,10 @@ try {
     Push-Location (Join-Path $folder 'libs')
     try { [void](Native (Join-Path $JavaHome 'bin/jar.exe') @('-xf',$state.jar,'BOOT-INF/lib')) } finally { Pop-Location }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/Story32Accounts.java') -Destination $folder
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'fixtures/Story32Migrations.java') -Destination $folder
+    $state | Add-Member -NotePropertyName migrationHelperSHA256 -NotePropertyValue (Get-FileHash (Join-Path $folder 'Story32Migrations.java') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $state | Add-Member -NotePropertyName accountsHelperSHA256 -NotePropertyValue (Get-FileHash (Join-Path $folder 'Story32Accounts.java') -Algorithm SHA256).Hash.ToLowerInvariant()
+    $state | Add-Member -NotePropertyName toolScriptSHA256 -NotePropertyValue (Get-FileHash -LiteralPath $PSCommandPath -Algorithm SHA256).Hash.ToLowerInvariant()
     $config="[mysqld]`nbasedir=`"$($MySqlHome.Replace('\','/'))`"`ndatadir=`"$($state.data.Replace('\','/'))`"`nport=$($state.dbPort)`nbind-address=127.0.0.1`nmysqlx=OFF`nskip-log-bin`ncharacter-set-server=utf8mb4`nlog-error=`"$((Join-Path $folder 'mysql.log').Replace('\','/'))`"`n"
     [IO.File]::WriteAllText($state.config,$config,[Text.UTF8Encoding]::new($false))
     $rootSecret=New-LocalPassword; $appSecret=New-LocalPassword

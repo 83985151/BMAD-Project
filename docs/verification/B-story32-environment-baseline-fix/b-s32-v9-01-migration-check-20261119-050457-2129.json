@@ -1,0 +1,80 @@
+{
+  "expectedScripts": [
+    "V1__baseline.sql",
+    "V2__accounts_and_roles.sql",
+    "V3__event_registration_access.sql",
+    "V4__registration_storage.sql",
+    "V5__club_management.sql",
+    "V6__event_creation.sql",
+    "V7__event_review_history.sql",
+    "V8__event_cancellation_history.sql",
+    "V9__registration_promotion_audit.sql"
+  ],
+  "migrations": [
+    {
+      "version": "1",
+      "script": "V1__baseline.sql",
+      "checksum": -1321879191,
+      "resolvedChecksum": -1321879191,
+      "success": true
+    },
+    {
+      "version": "2",
+      "script": "V2__accounts_and_roles.sql",
+      "checksum": -1069609836,
+      "resolvedChecksum": -1069609836,
+      "success": true
+    },
+    {
+      "version": "3",
+      "script": "V3__event_registration_access.sql",
+      "checksum": -24137113,
+      "resolvedChecksum": -24137113,
+      "success": true
+    },
+    {
+      "version": "4",
+      "script": "V4__registration_storage.sql",
+      "checksum": 1024106185,
+      "resolvedChecksum": 1024106185,
+      "success": true
+    },
+    {
+      "version": "5",
+      "script": "V5__club_management.sql",
+      "checksum": 1949475922,
+      "resolvedChecksum": 1949475922,
+      "success": true
+    },
+    {
+      "version": "6",
+      "script": "V6__event_creation.sql",
+      "checksum": 1557925438,
+      "resolvedChecksum": 1557925438,
+      "success": true
+    },
+    {
+      "version": "7",
+      "script": "V7__event_review_history.sql",
+      "checksum": 591567047,
+      "resolvedChecksum": 591567047,
+      "success": true
+    },
+    {
+      "version": "8",
+      "script": "V8__event_cancellation_history.sql",
+      "checksum": -898398952,
+      "resolvedChecksum": -898398952,
+      "success": true
+    },
+    {
+      "version": "9",
+      "script": "V9__registration_promotion_audit.sql",
+      "checksum": 315005752,
+      "resolvedChecksum": 315005752,
+      "success": true
+    }
+  ],
+  "pending": 0,
+  "validationSuccessful": true
+}

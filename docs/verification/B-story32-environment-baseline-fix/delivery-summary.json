@@ -1,0 +1,83 @@
+{
+  "D1": "NOT_RUN",
+  "javaVersion": "17.0.18",
+  "preservedIntermediateEnvironments": [
+    {
+      "environment": "b-s32-before-20261119",
+      "ownedProcessResidue": 0,
+      "apiPortClosed": true,
+      "dbPortClosed": true,
+      "retained": true
+    },
+    {
+      "environment": "b-s32-before-online",
+      "ownedProcessResidue": 0,
+      "apiPortClosed": true,
+      "dbPortClosed": true,
+      "retained": true
+    },
+    {
+      "environment": "b-s32-fixed-01",
+      "ownedProcessResidue": 0,
+      "apiPortClosed": true,
+      "dbPortClosed": true,
+      "retained": true
+    }
+  ],
+  "environments": [
+    {
+      "ownedProcessResidue": 0,
+      "sourceFileCount": 170,
+      "apiPortClosed": true,
+      "prepared": true,
+      "environment": "b-s32-fixed-02",
+      "dbPort": 39430,
+      "jarSHA256": "caac412eae422ed579a4245340a5800f6a88fd4ab27e3c65a7a7f930dfce2821",
+      "apiPort": 39431,
+      "sourceMismatchCount": 0,
+      "prepareToolSHA256": "628792b2e1dbb910769e290cd1f7eda4ba7a0e3f5d9e3bc45cddd2459589e14b",
+      "sourceSHA": "39ca09ce9f0c06556448b2ed8131853837504c51",
+      "prepareToolMatchesDelivered": true,
+      "dbPortClosed": true
+    },
+    {
+      "ownedProcessResidue": 0,
+      "sourceFileCount": 152,
+      "apiPortClosed": true,
+      "prepared": true,
+      "environment": "b-s32-v9-01",
+      "dbPort": 1756,
+      "jarSHA256": "6ca575d7de1b6f9d01c0778da56776f0c07abff7b3033c66e3775b3715a58c24",
+      "apiPort": 1757,
+      "sourceMismatchCount": 0,
+      "prepareToolSHA256": "628792b2e1dbb910769e290cd1f7eda4ba7a0e3f5d9e3bc45cddd2459589e14b",
+      "sourceSHA": "db0716aca42cd79e79b03adc5c5ce53667008610",
+      "prepareToolMatchesDelivered": true,
+      "dbPortClosed": true
+    }
+  ],
+  "productRevision": "39ca09ce9f0c06556448b2ed8131853837504c51",
+  "q14": "NOT_RUN",
+  "containsAuthFix": "33f6f57c85559e1465fdcf55b3f593651dcc99f1",
+  "dailyDatabaseTouched": false,
+  "managerBrowser": "NOT_RUN",
+  "CFailureEnvironmentTouched": false,
+  "date": "2026-11-19",
+  "review": "独立静态复核：自检顺序问题已修正，复核无新增实际问题；正式B→C评审待用户发布",
+  "D2": "NOT_RUN",
+  "mysqlVersion": "8.4.13",
+  "toolSourceHashes": [
+    {
+      "file": "scripts/Story32-Environment.ps1",
+      "sha256": "628792b2e1dbb910769e290cd1f7eda4ba7a0e3f5d9e3bc45cddd2459589e14b"
+    },
+    {
+      "file": "scripts/Test-Story32Environment.ps1",
+      "sha256": "4447840021b48ea9f7b6db34c39b70231f8a6e52bd8bce14279e9c1278d5261e"
+    },
+    {
+      "file": "scripts/fixtures/Story32Migrations.java",
+      "sha256": "53e5ea7984d5072dac98501572fca323eb6c6ab54e495dbfc31c38955be28127"
+    }
+  ]
+}

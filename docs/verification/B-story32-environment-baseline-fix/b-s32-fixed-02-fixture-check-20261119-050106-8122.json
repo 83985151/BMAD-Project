@@ -1,0 +1,89 @@
+{
+  "sourceSHA": "39ca09ce9f0c06556448b2ed8131853837504c51",
+  "checks": [
+    {
+      "name": "timed-student-count",
+      "expected": "12",
+      "passed": true,
+      "actual": "12"
+    },
+    {
+      "name": "timed-students-unused",
+      "expected": "0",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "activity-baseline",
+      "expected": "1:3:PUBLISHED:0,2:2:PUBLISHED:0",
+      "passed": true,
+      "actual": "1:3:PUBLISHED:0,2:2:PUBLISHED:0"
+    },
+    {
+      "name": "queue-high-water",
+      "expected": "1:0,2:10",
+      "passed": true,
+      "actual": "1:0,2:10"
+    },
+    {
+      "name": "full-states",
+      "expected": "EFFECTIVE,EFFECTIVE,WAITLISTED,WAITLISTED",
+      "passed": true,
+      "actual": "EFFECTIVE,EFFECTIVE,WAITLISTED,WAITLISTED"
+    },
+    {
+      "name": "full-wait-sequences",
+      "expected": "3,8",
+      "passed": true,
+      "actual": "3,8"
+    },
+    {
+      "name": "open-empty",
+      "expected": "0",
+      "passed": true,
+      "actual": "0"
+    },
+    {
+      "name": "history-count",
+      "expected": "4",
+      "passed": true,
+      "actual": "4"
+    },
+    {
+      "name": "request-count",
+      "expected": "4",
+      "passed": true,
+      "actual": "4"
+    },
+    {
+      "name": "successful-migration-count",
+      "expected": "10",
+      "passed": true,
+      "actual": "10"
+    },
+    {
+      "name": "history-current-correspondence",
+      "expected": "4",
+      "passed": true,
+      "actual": "4"
+    },
+    {
+      "name": "club-and-future-dates",
+      "expected": "2",
+      "passed": true,
+      "actual": "2"
+    },
+    {
+      "name": "assertion-result-count",
+      "expected": 12,
+      "passed": true,
+      "actual": 12
+    },
+    {
+      "name": "cancellation-receipts-empty",
+      "expected": "0",
+      "passed": true,
+      "actual": "0"
+    }
+  ]
+}
