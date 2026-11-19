@@ -430,3 +430,9 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 后续复核入口见 [Story3.6 最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目同时 `-gs/-s`，不指向日常数据库、不修改旧迁移。桌面软件打开检查与自动解析分别记录，未执行项明确 NOT_RUN；Q-14 保持 NOT_RUN，不以本功能开发或作者测试标故事 done。
 
+### Story 4.1：管理员全局活动查询（本地实施，待提交评审）
+
+管理员登录后可在“全局活动”页跨社团查询全部活动生命周期，并按关键词、社团 ID、生命周期、报名关闭状态组合筛选。列表固定按活动 ID 升序、每页最多 100 条；详情只显示活动与当前社团摘要、正文及公开取消原因。已发布活动可进入既有“活动下架”页，继续复用 Story 2.8 的 Session、CSRF、If-Match、报名失效、事务和审计逻辑。
+
+接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。本轮尚未提交或推送，B 评审及真实下架后的查询联调仍待后续执行；Q-05、Q-16 保持原状态。
+

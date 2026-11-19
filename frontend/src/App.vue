@@ -6,17 +6,20 @@ import EventCreation from './components/EventCreation.vue'
 import EventReview from './components/EventReview.vue'
 import StudentEventBrowser from './components/StudentEventBrowser.vue'
 import EventCancellation from './components/EventCancellation.vue'
+import AdminGlobalEvents from './components/AdminGlobalEvents.vue'
 import MyRegistrations from './components/MyRegistrations.vue'
 import { withAuthContext, isAuthContextRead, validAuthContext } from './auth-context.js'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
-const studentSection = ref('events'); const requestGeneration = ref(0)
+const studentSection = ref('events'); const adminSection = ref('clubs'); const cancellationEventId = ref(''); const requestGeneration = ref(0)
+function openCancellation(eventId) { cancellationEventId.value = String(eventId); adminSection.value = 'cancellation' }
+function openCancellationTab() { cancellationEventId.value = ''; adminSection.value = 'cancellation' }
 function registrationIdentityChanged() { clearClientSession(); error.value = '登录身份已变化，请重新登录。' }
 const username = ref(''); const password = ref(''); const identity = ref(null); const authContext = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''
 const roleLabels = { STUDENT:'学生', CLUB_MANAGER:'社团负责人', ADMIN:'系统管理员' }
 const roleLabel = role => roleLabels[role] || '未知角色'
 const accounts = ref([]); const accountBusy = ref(false)
-function clearClientSession() { requestGeneration.value++; studentSection.value = 'events'; identity.value = null; accounts.value = []; authContext.value = null; csrf = '' }
+function clearClientSession() { requestGeneration.value++; studentSection.value = 'events'; adminSection.value = 'clubs'; cancellationEventId.value = ''; identity.value = null; accounts.value = []; authContext.value = null; csrf = '' }
 function requireAdminResponse(response, fallback) { if (response.status === 401) { clearClientSession(); throw new Error(authFailureMessage(401)) } if (!response.ok) throw new Error(fallback) }
 async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
 async function changeAccountStatus(account) { try { if(!csrf) await loadCsrf(); const target=account.accountStatus==='ACTIVE'?'DISABLED':'ACTIVE'; const r=await fetch(`/api/admin/accounts/${account.userId}/status`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({accountStatus:target})}); if(r.status===401){clearClientSession();throw new Error(authFailureMessage(401))} if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.code||'账号状态更新失败。')} await loadAccounts() } catch(e) { error.value=e.message } }
@@ -98,16 +101,18 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
       <h2 id="welcome-title">登录成功</h2>
       <p id="account-status" role="status">{{ identity.username }}（{{ roleLabel(identity.role) }}）</p>
       <nav aria-label="当前角色菜单"><a href="#account-status">账号与身份</a><span>当前权限：{{ roleLabel(identity.role) }}</span></nav>
-      <section v-if="identity.role === 'ADMIN'" aria-labelledby="accounts-title"><h2 id="accounts-title">账号管理</h2><button type="button" @click="loadAccounts" :disabled="accountBusy">{{ accountBusy ? '刷新中…' : '刷新账号' }}</button><table v-if="accounts.length"><thead><tr><th>用户名</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody><tr v-for="account in accounts" :key="account.userId"><td>{{ account.username }}</td><td>{{ roleLabel(account.role) }}</td><td>{{ account.accountStatus }}</td><td><button type="button" @click="changeAccountStatus(account)">{{ account.accountStatus === 'ACTIVE' ? '停用' : '启用' }}</button></td></tr></tbody></table></section>
+      <section v-if="identity.role === 'ADMIN' && adminSection === 'clubs'" aria-labelledby="accounts-title"><h2 id="accounts-title">账号管理</h2><button type="button" @click="loadAccounts" :disabled="accountBusy">{{ accountBusy ? '刷新中…' : '刷新账号' }}</button><table v-if="accounts.length"><thead><tr><th>用户名</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody><tr v-for="account in accounts" :key="account.userId"><td>{{ account.username }}</td><td>{{ roleLabel(account.role) }}</td><td>{{ account.accountStatus }}</td><td><button type="button" @click="changeAccountStatus(account)">{{ account.accountStatus === 'ACTIVE' ? '停用' : '启用' }}</button></td></tr></tbody></table></section>
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" @identity-changed="registrationIdentityChanged" />
-    <EventReview v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
+    <nav v-if="identity?.role === 'ADMIN'" aria-label="管理员功能"><button @click="adminSection='events'" :aria-current="adminSection === 'events' ? 'page' : undefined">全局活动</button><button @click="adminSection='review'" :aria-current="adminSection === 'review' ? 'page' : undefined">活动审核</button><button @click="openCancellationTab" :aria-current="adminSection === 'cancellation' ? 'page' : undefined">活动下架</button><button @click="adminSection='clubs'" :aria-current="adminSection === 'clubs' ? 'page' : undefined">账号与社团</button></nav>
+    <AdminGlobalEvents v-if="identity?.role === 'ADMIN' && adminSection === 'events'" :key="identity.userId" :request="clubRequest" @cancel-event="openCancellation" />
+    <EventReview v-if="identity?.role === 'ADMIN' && adminSection === 'review'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <nav v-if="identity?.role === 'STUDENT'" aria-label="学生功能"><button type="button" @click="studentSection='events'" :aria-current="studentSection === 'events' ? 'page' : undefined">浏览活动</button><button type="button" @click="studentSection='registrations'" :aria-current="studentSection === 'registrations' ? 'page' : undefined">我的报名</button></nav>
     <MyRegistrations v-if="identity?.role === 'STUDENT' && studentSection === 'registrations'" :key="identity.userId" :user-id="String(identity.userId)" :request="clubRequest" @identity-changed="registrationIdentityChanged" />
     <StudentEventBrowser v-if="identity?.role === 'STUDENT' && studentSection === 'events'" :key="identity.userId" :user-id="String(identity.userId)" :request="clubRequest" />
-    <EventCancellation v-if="identity?.role === 'ADMIN'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
-    <ClubManagement v-if="identity?.role === 'ADMIN'" :request="clubRequest" />
+    <EventCancellation v-if="identity?.role === 'ADMIN' && adminSection === 'cancellation'" :key="`${identity.userId}:${cancellationEventId}`" :user-id="identity.userId" :initial-event-id="cancellationEventId" :request="clubRequest" />
+    <ClubManagement v-if="identity?.role === 'ADMIN' && adminSection === 'clubs'" :request="clubRequest" />
     <p class="note">当前页面不会使用模拟名额或伪造登录结果代替业务功能。</p>
   </main>
 </template>

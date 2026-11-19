@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
-const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true } })
+const props = defineProps({ request: { type: Function, required: true }, userId: { type: String, required: true }, initialEventId: { type: String, default: '' } })
 const queue = ref([]); const detail = ref(null); const reason = ref(''); const message = ref(''); const busy = ref(false); const loading = ref(false)
 const queueError = ref(false); const nextCursor = ref('0'); const hasNext = ref(false); const reasonError = ref(''); const reasonElement = ref(null)
 const readError = ref(''); const confirmationElement = ref(null)
@@ -80,7 +80,7 @@ async function submit() {
     message.value = uncertain ? '取消结果未知，可能已提交。请核实活动及取消结果，勿重复提交。' : (e.message || '取消未成功')
   } finally { if (active && turn === generation) busy.value = false }
 }
-onMounted(load)
+onMounted(async () => { await load(); if (validId(props.initialEventId)) await read(props.initialEventId) })
 onBeforeUnmount(() => { active = false; ++generation; reader?.abort(); writer?.abort() })
 </script>
 <template>
