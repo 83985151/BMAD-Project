@@ -24,22 +24,47 @@ function requireAdminResponse(response, fallback) { if (response.status === 401)
 async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
 async function changeAccountStatus(account) { try { if(!csrf) await loadCsrf(); const target=account.accountStatus==='ACTIVE'?'DISABLED':'ACTIVE'; const r=await fetch(`/api/admin/accounts/${account.userId}/status`,{method:'PATCH',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({accountStatus:target})}); if(r.status===401){clearClientSession();throw new Error(authFailureMessage(401))} if(!r.ok){const body=await r.json().catch(()=>({}));throw new Error(body.code||'账号状态更新失败。')} await loadAccounts() } catch(e) { error.value=e.message } }
 async function loadCsrf(expectedIdentity = identity.value) { const r = await fetch('/api/auth/csrf'); if (!r.ok) throw new Error('无法获取安全令牌，请稍后重试。'); const token = (await r.json()).token; if (!token) throw new Error('安全令牌响应无效，请稍后重试。'); if (expectedIdentity !== identity.value) throw new Error('身份已切换，请重新读取安全令牌。'); csrf = token }
-async function applyMeResponse(response, expectedContext = null, isCurrent = () => true) {
-  if (!response.ok) return false
+async function applyMeResponse(response, expectedContext = null, isCurrent = () => true, clearInvalid = clearClientSession) {
+  if (!isCurrent() || !response.ok) return false
   const context = response.headers?.get('X-Auth-Context')
   if (!validAuthContext(context) || (expectedContext && context !== expectedContext)) {
-    clearClientSession(); throw Object.assign(new Error('登录身份已变化，请重新登录。'), { authContextInvalid: true })
+    clearInvalid(); throw Object.assign(new Error('登录身份已变化，请重新登录。'), { authContextInvalid: true })
   }
   let body
-  try { body = await response.json() } catch (e) { if (isCurrent()) clearClientSession(); throw Object.assign(e, { authContextInvalid: true }) }
+  try { body = await response.json() } catch (e) { if (isCurrent()) clearInvalid(); throw Object.assign(e, { authContextInvalid: true }) }
   if (!isCurrent()) return false
-  if (!body || typeof body !== 'object' || Array.isArray(body) || body.userId == null || !body.role) { if (isCurrent()) clearClientSession(); throw Object.assign(new Error('身份响应无效。'), { authContextInvalid: true }) }
+  if (!body || typeof body !== 'object' || Array.isArray(body) || body.userId == null || !body.role) { if (isCurrent()) clearInvalid(); throw Object.assign(new Error('身份响应无效。'), { authContextInvalid: true }) }
   identity.value = withAuthContext(body, context)
   authContext.value = context
   return true
 }
 async function loadMe() { const generation = requestGeneration.value, capturedIdentity = identity.value, capturedContext = authContext.value; const current = () => requestGeneration.value === generation && identity.value === capturedIdentity && authContext.value === capturedContext; const r = await fetch('/api/auth/me'); if (!current()) return false; if (r.ok) { await applyMeResponse(r, null, current); return true } if (shouldClearIdentity(r.status) && current()) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
-async function login() { requestGeneration.value++; const generation = requestGeneration.value; const current = () => requestGeneration.value === generation; busy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) }); if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。'); await applyMeResponse(r, null, current); if (!current()) return; password.value = ''; csrf = ''; await loadCsrf(identity.value); if (!current()) return; await loadAccounts() } catch(e) { error.value = e.message } finally { busy.value = false } }
+async function login() {
+  let generation = ++requestGeneration.value
+  const current = () => requestGeneration.value === generation
+  // Own failure cleanup invalidates older reads, while this login still owns its UI completion.
+  const clearOwnFailure = () => { if (current()) { clearClientSession(); generation = requestGeneration.value } }
+  let postSucceeded = false
+  busy.value = true; error.value = ''
+  try {
+    if (!csrf) await loadCsrf()
+    if (!current()) return
+    const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) })
+    if (!current()) return
+    if (!r.ok) throw new Error('用户名或密码错误，或账号已停用。')
+    postSucceeded = true
+    const me = await fetch('/api/auth/me')
+    if (!current()) return
+    if (!me.ok) throw new Error('无法确认登录身份，请重新登录。')
+    await applyMeResponse(me, null, current, clearOwnFailure)
+    if (!current()) return
+    password.value = ''; csrf = ''; await loadCsrf(identity.value)
+    if (!current()) return
+    await loadAccounts()
+  } catch(e) {
+    if (current()) { if (postSucceeded) clearOwnFailure(); error.value = e.message || '无法确认登录身份，请重试。' }
+  } finally { if (current()) busy.value = false }
+}
 async function logout() { requestGeneration.value++;  if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
   const requestIdentity = identity.value

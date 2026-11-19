@@ -1,0 +1,14 @@
+
+> club-event-web@0.1.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.38 kB │ gzip:  0.31 kB
+dist/assets/index-BfLVvfdl.css    0.92 kB │ gzip:  0.52 kB
+dist/assets/index-B7MpY437.js   172.08 kB │ gzip: 53.30 kB
+
+✓ built in 345ms

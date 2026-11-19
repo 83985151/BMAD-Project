@@ -1,0 +1,42 @@
+{
+  "sourceHead": "6f06c3a02a56ab90ed20df476899a56f213a6ebe",
+  "testedTree": "uncommitted working tree bound by source hashes",
+  "sources": [
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "D0000A01D0BDE78A0D842B1BA94F95B3481AD35EB83376623A300E807C4EFCCB"
+    },
+    {
+      "file": "frontend/src/LoginFailureRecovery.test.js",
+      "sha256": "E86F2B5CBE71BA2DA0E5940D0BA9580D54092040DC59EBF5CAEF73FE5B4302B3"
+    },
+    {
+      "file": "frontend/src/App-identity-sync.test.js",
+      "sha256": "151DC77B06AD84045A2E28F612969546BCC3398C05653485605AB8266D00998D"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "312C5E6824B784E5B33F754FE1CC905283D3DE4445DE916176D5614719EAF0F2"
+    }
+  ],
+  "logs": [
+    {
+      "file": "build-final.txt",
+      "sha256": "AB525166867B45237B64B215C1704423FF33BBB7E503FD2452CBC03DA447CBB7"
+    },
+    {
+      "file": "full-final.txt",
+      "sha256": "281DD8C652D1079A2173FDB63C7EEF46FF6405C9F6FA52545306D45F21F77F05"
+    },
+    {
+      "file": "targeted-final.txt",
+      "sha256": "5BC41AC0C807DB902E2FDDF319F0ABC8F8D78E07194D1E7666EE45D8DD464BFC"
+    }
+  ],
+  "addedTestDeclarations": 3,
+  "addedParameterizedExecutions": 12,
+  "expectAssertionTotal": "NOT_COUNTED; test executions are not expect assertions",
+  "http": "REUSED previous isolated Boot/MySQL 1 method 1 execution; POST absent header GETme valid header. No backend/HTTP protocol changed; not rerun.",
+  "browserD": "NOT_RUN",
+  "studentEventBrowserTiming": "NOT_RUN"
+}
