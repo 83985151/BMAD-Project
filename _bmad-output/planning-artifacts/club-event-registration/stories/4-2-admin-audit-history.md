@@ -32,6 +32,20 @@ So that 能查明谁在何时因何原因处理过哪个对象。
 
 依赖：1.2、2.3、2.8、4.1。未决项：Q-05、Q-16。本故事不能以“按默认规则”替代业务确认。
 
+## 已冻结的查询契约（2026-11-19）
+
+完整接口契约见 [docs/design/admin-audit-query-contract.md](../../../../docs/design/admin-audit-query-contract.md)。本节摘要作为 Story 实现基线：
+
+- 当前仅查询 `event_review_history` 与 `event_cancellation_history` 两张既有表；动作分别为 APPROVE、REJECT、CANCEL；对象类型当前为 EVENT。
+- 统一记录字段：`recordId`（REVIEW:/CANCELLATION: 复合字符串）、`objectType`、`objectId`、`objectTitle`、`clubId`、`clubName`、`action`、`actorUserId`、`actorUsername`、`occurredAt`、`reason`。详情另含来源专属 `opinion` 或 `publicReason`。
+- 列表接口：`GET /api/admin/audit-records`。可选筛选：`objectType`、`objectId`、`action`、`actorUserId`、`from`、`to`、`after`；多个条件 AND 组合。
+- 时间范围采用半开区间 `[from,to)`，from 包含、to 排除；时间必须带时区并按 UTC 毫秒精度比较。
+- 固定每页 50 条；按 `occurredAt DESC`、来源类型（CANCELLATION 在 REVIEW 前）、来源记录 ID DESC 排序。游标必须包含时间、来源类型和来源记录 ID，不能复用单表 afterId。
+- 详情接口：`GET /api/admin/audit-records/{recordId}`；非法或不存在记录统一 404。非法筛选/游标返回 400；空结果返回 200 空 records。
+- 仅 ADMIN 可访问；匿名 401，其他角色 403；先鉴权再解析记录 ID。查询只读，不暴露原始 snapshot、凭据或报名人个人信息。
+- `REGISTRATION` 仅作为未来对象类型预留，当前返回空结果；不从学生报名历史推导管理员处置。4.3 的异常类型、允许动作和业务影响仍由 Q-16 管理。
+- 复用 V7/V8 记录，不新增迁移、不改变 Story 2.3/2.8 的写入事务。Q-05 团队容量确认不因本次契约冻结而关闭。
+
 **Acceptance Criteria:**
 
 ### AC-1 关键字段可追踪
