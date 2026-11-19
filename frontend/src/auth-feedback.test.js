@@ -69,9 +69,8 @@ describe('App session feedback', () => {
     vi.stubGlobal('fetch', vi.fn()
       .mockResolvedValueOnce(response(200, { token: 'csrf' }))
       .mockResolvedValueOnce(response(200, { userId: '1', username: 'admin', role: 'ADMIN', accountStatus: 'ACTIVE' }))
-      .mockResolvedValueOnce(response(200, [])) // event review queue
-      .mockResolvedValueOnce(response(200, []))
-      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(200, [])) // 默认社团管理页读取社团
+      .mockResolvedValueOnce(response(200, [])) // 默认社团管理页读取负责人
       .mockResolvedValueOnce(response(200, [{ userId: '2', username: 'student', role: 'STUDENT', accountStatus: 'ACTIVE' }]))
       .mockResolvedValueOnce(response(401)))
     const wrapper = mount(App, { global: { stubs: { EventCancellation: true } } })
@@ -91,9 +90,8 @@ describe('App session feedback', () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(response(200, { token: 'csrf' }))
       .mockResolvedValueOnce(response(200, { userId: '1', username: 'admin', role: 'ADMIN', accountStatus: 'ACTIVE' }))
-      .mockResolvedValueOnce(response(200, [])) // event review queue
-      .mockResolvedValueOnce(response(200, []))
-      .mockResolvedValueOnce(response(200, []))
+      .mockResolvedValueOnce(response(200, [])) // 默认社团管理页读取社团
+      .mockResolvedValueOnce(response(200, [])) // 默认社团管理页读取负责人
       .mockResolvedValueOnce(response(401))
     vi.stubGlobal('fetch', fetchMock)
     const wrapper = mount(App, { global: { stubs: { EventCancellation: true } } })
@@ -102,7 +100,7 @@ describe('App session feedback', () => {
     await wrapper.vm.changeAccountStatus({ userId: '2', accountStatus: 'ACTIVE' })
     await flushPromises()
 
-    expect(fetchMock).toHaveBeenCalledTimes(6)
+    expect(fetchMock).toHaveBeenCalledTimes(5)
     expect(wrapper.text()).toContain('使用项目账号登录')
     expect(wrapper.text()).not.toContain('student')
   })

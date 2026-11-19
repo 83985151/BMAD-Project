@@ -7,6 +7,21 @@ const event={eventId:'11',clubId:'9',title:'活动',content:'正文',location:'�
 const detail={event,cancellation:null,cancellationToken:'"snapshot"'}
 const button=(w,label)=>w.findAll('button').find(b=>b.text()===label)
 afterEach(()=>{vi.unstubAllGlobals();sessionStorage.clear()})
+test('global event cancellation action opens cancellation with that event selected and manual tab clears it',async()=>{
+ const second={...event,eventId:'22',title:'第二个活动'};const requested=[];let submitted=''
+ vi.stubGlobal('fetch',vi.fn(async(url,options={})=>{
+  requested.push(url)
+  if(url==='/api/auth/csrf')return response(200,{token:'current-token'})
+  if(url==='/api/auth/me')return response(200,{userId:'7',username:'admin',role:'ADMIN'})
+  if(url.startsWith('/api/admin/events'))return response(200,[event,second].map(item=>({...item,clubName:'社团',clubStatus:'ACTIVE',registrationClosed:false,createdAt:'2029-01-01T00:00:00.000Z'})))
+  if(url==='/api/admin/event-cancellations?afterId=0')return response(200,[event,second])
+  if(url==='/api/admin/event-cancellations/11')return response(200,detail)
+  if(url==='/api/admin/event-cancellations/22')return response(200,{...detail,event:second})
+  if(url==='/api/admin/event-cancellations/22/cancel'&&options.method==='POST'){submitted=url;return response(200,{...detail,event:{...second,lifecycle:'CANCELLED'},cancellation:{publicReason:'第二项原因'}})}
+  return response(200,[])
+ }))
+ const w=mount(App);await flushPromises();await button(w,'全局活动').trigger('click');await flushPromises();await w.findAll('button').filter(b=>b.text()==='进入下架')[1].trigger('click');await flushPromises();expect(requested).toContain('/api/admin/event-cancellations/22');expect(w.get('[aria-label="取消详情"]').text()).toContain('第二个活动');await w.get('[aria-label="活动取消"] textarea').setValue('第二项原因');await button(w,'活动下架').trigger('click');await flushPromises();expect(w.get('[aria-label="活动取消"] textarea').element.value).toBe('第二项原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises();expect(submitted).toBe('/api/admin/event-cancellations/22/cancel');await button(w,'全局活动').trigger('click');await flushPromises();await button(w,'活动下架').trigger('click');await flushPromises();expect(w.find('[aria-label="取消详情"]').exists()).toBe(false);w.unmount()
+})
 test.each([200,401,403])('cancellation forwards CSRF and snapshot, handles %s without replay',async status=>{
  let expired=false,writes=0
  vi.stubGlobal('fetch',vi.fn(async(url,options={})=>{
@@ -18,7 +33,7 @@ test.each([200,401,403])('cancellation forwards CSRF and snapshot, handles %s wi
   }
   return response(200,[])
  }))
- const w=mount(App);await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('公开原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises();expect(writes).toBe(1)
+ const w=mount(App);await flushPromises();await button(w,'活动下架').trigger('click');await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('公开原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises();expect(writes).toBe(1)
  if(status!==200){expect(w.find('[aria-label="活动取消"]').exists()).toBe(false);expect(w.text()).toContain('登录')}
  else expect(w.text()).toContain('活动已取消')
  w.unmount()
@@ -31,7 +46,7 @@ test.each(['fetch','body'])('late old-account %s cannot clear the new identity o
   if(url.includes('event-cancellations')){if(options.method){if(phase==='fetch')return new Promise(resolve=>{finish=()=>resolve(response(401))});return {...response(401),json:()=>new Promise(resolve=>{finish=()=>resolve({})})};}return response(200,url.includes('?')?[event]:detail)}
   return response(200,[])
  }))
- const w=mount(App);await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('保留旧账号原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises()
+ const w=mount(App);await flushPromises();await button(w,'活动下架').trigger('click');await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('保留旧账号原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises()
  account='8';await w.vm.loadMe();await flushPromises();finish();await flushPromises()
  expect(w.text()).toContain('admin8');expect(w.text()).not.toContain('保留旧账号原因');expect(w.text()).not.toContain('上次取消结果未知');expect(sessionStorage.getItem('event-cancellation:7')).toBe('11');expect(sessionStorage.getItem('event-cancellation:8')).toBeNull();w.unmount()
 })
@@ -47,7 +62,7 @@ test.each([{phase:'fetch',status:401},{phase:'body',status:401},{phase:'body',st
   }
   return response(200,[])
  }))
- const w=mount(App);await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('当前原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises()
+ const w=mount(App);await flushPromises();await button(w,'活动下架').trigger('click');await flushPromises();const section=w.get('[aria-label="活动取消"]');await section.get('li button').trigger('click');await flushPromises();await section.get('textarea').setValue('当前原因');await button(w,'下架并取消活动').trigger('click');await button(w,'确认取消活动').trigger('click');await flushPromises()
  username='renewed-session';await w.vm.loadMe();await flushPromises();finish();await flushPromises()
  expect(w.text()).toContain('renewed-session');expect(w.vm.identity.userId).toBe('7');expect(w.find('[aria-label="活动取消"]').exists()).toBe(true);expect(w.text()).not.toContain('迟到的旧会话结果');expect(w.text()).not.toContain('活动已取消：CANCELLED');expect(sessionStorage.getItem('event-cancellation:7')).toBe('11');w.unmount()
 })
