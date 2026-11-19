@@ -7,6 +7,7 @@ import EventReview from './components/EventReview.vue'
 import StudentEventBrowser from './components/StudentEventBrowser.vue'
 import EventCancellation from './components/EventCancellation.vue'
 import AdminGlobalEvents from './components/AdminGlobalEvents.vue'
+import AdminAuditRecords from './components/AdminAuditRecords.vue'
 import MyRegistrations from './components/MyRegistrations.vue'
 import { withAuthContext, isAuthContextRead, validAuthContext } from './auth-context.js'
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
@@ -105,8 +106,9 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" @identity-changed="registrationIdentityChanged" />
-    <nav v-if="identity?.role === 'ADMIN'" aria-label="管理员功能"><button @click="adminSection='events'" :aria-current="adminSection === 'events' ? 'page' : undefined">全局活动</button><button @click="adminSection='review'" :aria-current="adminSection === 'review' ? 'page' : undefined">活动审核</button><button @click="openCancellationTab" :aria-current="adminSection === 'cancellation' ? 'page' : undefined">活动下架</button><button @click="adminSection='clubs'" :aria-current="adminSection === 'clubs' ? 'page' : undefined">账号与社团</button></nav>
+    <nav v-if="identity?.role === 'ADMIN'" aria-label="管理员功能"><button @click="adminSection='events'" :aria-current="adminSection === 'events' ? 'page' : undefined">全局活动</button><button @click="adminSection='review'" :aria-current="adminSection === 'review' ? 'page' : undefined">活动审核</button><button @click="adminSection='audit'" :aria-current="adminSection === 'audit' ? 'page' : undefined">操作记录</button><button @click="openCancellationTab" :aria-current="adminSection === 'cancellation' ? 'page' : undefined">活动下架</button><button @click="adminSection='clubs'" :aria-current="adminSection === 'clubs' ? 'page' : undefined">账号与社团</button></nav>
     <AdminGlobalEvents v-if="identity?.role === 'ADMIN' && adminSection === 'events'" :key="identity.userId" :request="clubRequest" @cancel-event="openCancellation" />
+    <AdminAuditRecords v-if="identity?.role === 'ADMIN' && adminSection === 'audit'" :key="identity.userId" :request="clubRequest" />
     <EventReview v-if="identity?.role === 'ADMIN' && adminSection === 'review'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />
     <nav v-if="identity?.role === 'STUDENT'" aria-label="学生功能"><button type="button" @click="studentSection='events'" :aria-current="studentSection === 'events' ? 'page' : undefined">浏览活动</button><button type="button" @click="studentSection='registrations'" :aria-current="studentSection === 'registrations' ? 'page' : undefined">我的报名</button></nav>
     <MyRegistrations v-if="identity?.role === 'STUDENT' && studentSection === 'registrations'" :key="identity.userId" :user-id="String(identity.userId)" :request="clubRequest" @identity-changed="registrationIdentityChanged" />

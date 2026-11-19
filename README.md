@@ -436,3 +436,9 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。本轮尚未提交或推送，B 评审及真实下架后的查询联调仍待后续执行；Q-05、Q-16 保持原状态。
 
+### Story 4.2：管理员操作记录查询（本地实施，待 B 评审）
+
+管理员登录后可在“操作记录”页统一查看审核通过、驳回和活动下架历史，按对象、动作、操作者及带时区时间范围组合筛选，并查看来源专属详情。接口为 `GET /api/admin/audit-records` 与 `GET /api/admin/audit-records/{recordId}`；固定每页 50 条，使用服务端复合游标，不返回 snapshot、凭据、编辑令牌或报名人信息。
+
+真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。`REGISTRATION` 当前按冻结契约返回空记录，不读取学生报名历史，也不提前实现 Story 4.3。
+

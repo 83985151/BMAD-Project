@@ -64,7 +64,7 @@ development_status:
 
   epic-4: in-progress
   4-1-管理员查询全局活动并定位违规活动: in-progress
-  4-2-管理员查询审核下架及处理记录: backlog
+  4-2-管理员查询审核下架及处理记录: in-progress
   4-3-管理员按明确规则处置异常报名并留痕: backlog
   epic-4-retrospective: optional
 planning_readiness:
