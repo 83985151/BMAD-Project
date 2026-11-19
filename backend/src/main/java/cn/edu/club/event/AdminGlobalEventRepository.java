@@ -34,7 +34,7 @@ public class AdminGlobalEventRepository {
             args.add(keywordPattern); args.add(keywordPattern);
         }
         if (clubId != null) { sql.append(" AND e.club_id=?"); args.add(clubId); }
-        if (lifecycle != null) { sql.append(" AND e.lifecycle=?"); args.add(lifecycle); }
+        if (lifecycle != null) { sql.append(" AND BINARY e.lifecycle=BINARY ?"); args.add(lifecycle); }
         if (registrationClosed != null) { sql.append(" AND e.registration_closed=?"); args.add(registrationClosed); }
         sql.append(" ORDER BY e.event_id ASC LIMIT 100");
         return jdbc.query(sql.toString(), this::map, args.toArray());

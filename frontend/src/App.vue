@@ -12,7 +12,7 @@ import { withAuthContext, isAuthContextRead, validAuthContext } from './auth-con
 import { authFailureMessage, shouldClearIdentity } from './auth-feedback.js'
 const studentSection = ref('events'); const adminSection = ref('clubs'); const cancellationEventId = ref(''); const requestGeneration = ref(0)
 function openCancellation(eventId) { cancellationEventId.value = String(eventId); adminSection.value = 'cancellation' }
-function openCancellationTab() { cancellationEventId.value = ''; adminSection.value = 'cancellation' }
+function openCancellationTab() { if (adminSection.value === 'cancellation') return; cancellationEventId.value = ''; adminSection.value = 'cancellation' }
 function registrationIdentityChanged() { clearClientSession(); error.value = '登录身份已变化，请重新登录。' }
 const username = ref(''); const password = ref(''); const identity = ref(null); const authContext = ref(null)
 const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); let csrf = ''

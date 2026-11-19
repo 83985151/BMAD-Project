@@ -91,6 +91,9 @@ context:
 | 列表没有上一页 | rejected | 冻结契约只要求 `afterId` 向后游标，不要求上一页。 |
 | MySQL 专项未走真实 HTTP 授权 | accepted-risk | HTTP 权限由 MVC 验证，真实 MySQL 专项用于 SQL/分页/只读；证据不将其表述为端到端 HTTP。 |
 | 未重跑真实下架写入后查询 | accepted-risk | Story 2.8 写服务未修改；仍明确记录为未运行，不把导航测试冒充真实写入联调。 |
+| 生命周期尾随空格会被 MySQL 比较忽略 | medium | 输入拒绝首尾 Unicode 空白，SQL 同时使用 `BINARY` 严格比较；真实 MySQL 回归覆盖 `PUBLISHED ` 不命中，未知生命周期读取保持不变。 |
+| 重复点击当前下架页签会重建组件并丢失原因 | medium | 当前已在下架页时直接保持组件；仅从其他页手动进入时清空旧预选目标，集成测试覆盖原因保持。 |
+| 预选导航测试不能证明第二个目标贯穿提交 | medium | 改用两个活动和按 URL 区分的详情，断言第二项详情请求、展示及取消提交 URL。 |
 
 ## Verification
 

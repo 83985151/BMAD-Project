@@ -37,6 +37,8 @@ public class AdminGlobalEventService {
         long afterId = cursor(afterIdText, errors);
         Boolean closed = bool(closedText, errors);
         if (lifecycle != null && lifecycle.isEmpty()) errors.put("lifecycle", "生命周期代码不能为空");
+        else if (lifecycle != null && !lifecycle.equals(trimUnicodeSpace(lifecycle)))
+            errors.put("lifecycle", "生命周期代码不能包含首尾空白");
         if (!errors.isEmpty()) throw new AdminGlobalEventQueryFailure(errors);
         String pattern = normalized == null || normalized.isEmpty() ? null : "%" + escape(normalized) + "%";
         return repository.find(pattern, clubId, lifecycle, closed, afterId).stream().map(AdminGlobalEventService::summary).toList();
