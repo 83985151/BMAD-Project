@@ -16,13 +16,13 @@
 | 检查 | 命令 | 结果 |
 | --- | --- | --- |
 | Story 4.2 MVC | Maven 3.9.9，项目 `-gs/-s`，`-Dtest=AdminAuditRecordMvcTest test` | 5 项通过，0 失败/错误 |
-| Story 4.2 MySQL | `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1` | MySQL 8.4.13，5 项通过，0 失败/错误/跳过；随机库已删除 |
+| Story 4.2 MySQL | `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1` | MySQL 8.4.13，6 项通过，0 失败/错误/跳过；随机库已删除 |
 | 后端完整回归 | Maven 3.9.9，项目 `-gs/-s test` | 508 项发现；229 项执行通过，279 项条件跳过；0 失败/错误 |
 | 前端专项 | `npm.cmd test -- AdminAuditRecords.test.js admin-audit-app.test.js` | 6/6 通过 |
 | 前端完整回归 | `npm.cmd test` | 28 个文件、330/330 通过 |
 | 前端生产构建 | `npm.cmd run build` | 通过，32 个模块转换完成 |
 
-MySQL 专项覆盖：同一活动 55 条审核历史保留、审核与下架同毫秒时 CANCELLATION 优先、50/6 连续复合分页无重无漏、对象/动作/操作者/半开时间组合筛选、停用操作者当前用户名、多来源详情、REGISTRATION 空结果、查询前后业务计数不变，以及直接数据库事务的提交可见、显式回滚不可见、重复下架记录受唯一约束拒绝。脱敏摘要位于忽略目录 `.local/verification/story-4-2-mysql.json`。
+MySQL 专项覆盖：同一活动 55 条审核历史保留、审核与下架同毫秒时 CANCELLATION 优先、基础 50/6 连续复合分页无重无漏；另以 55 条同来源 REVIEW、同一毫秒夹具验证页边界落在并列组内时仍严格按来源记录 ID 降序且无遗漏、无重复。组合筛选明确插入一条时间恰好等于 `to` 的匹配记录并断言其被排除，同时保留 `from` 包含边界。其余覆盖包括停用操作者当前用户名、多来源详情、REGISTRATION 空结果、查询前后业务计数不变，以及直接数据库事务的提交可见、显式回滚不可见、重复下架记录受唯一约束拒绝。脱敏摘要位于忽略目录 `.local/verification/story-4-2-mysql.json`。
 
 ## 未完成与边界
 

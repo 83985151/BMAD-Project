@@ -68,7 +68,7 @@ context:
 
 - 新增独立只读查询层，以 `UNION ALL` 合并 V7/V8 历史并在派生表上执行固定复合 keyset；未修改任何旧迁移或写事务。
 - 前端保留草稿与已提交筛选快照；失败续页保持当前结果并以相同游标重试，复合 recordId 在详情 URL 中编码。
-- MySQL 8.4.13 隔离专项验证 56 条跨表分页、多次审核、同毫秒来源顺序、半开区间、只读、直接事务提交/回滚及唯一约束失败后的查询一致性，5/5 通过；不把它表述为重新验证旧写服务的完整竞争流程。
+- MySQL 8.4.13 隔离专项验证基础 56 条跨表分页，并额外用 55 条同来源同毫秒 REVIEW 让复合游标页边界落在并列组内；明确插入恰好位于 `to` 的匹配记录验证半开区间排除。多次审核、同毫秒来源顺序、只读、直接事务提交/回滚及唯一约束失败后的查询一致性共 6/6 通过；不把它表述为重新验证旧写服务的完整竞争流程。
 
 ## Spec Change Log
 
@@ -93,6 +93,25 @@ context:
 | 操作者应使用历史用户名 | false | 冻结契约明确展示当前用户名，历史表仅保存可信 actor ID。 |
 | 新筛选失败仍显示旧结果 | real | 新查询开始即清空旧页；续页失败仍保留当前页。 |
 | App 管理员入口缺少集成测试 | real | 新增 ADMIN 点击“操作记录”并验证首个请求的 App 测试。 |
+| B 增量：同来源同毫秒未跨第 50 条边界 | medium | 已新增 55 条同毫秒 REVIEW，连续两页断言 ID 全序降序、无遗漏、无重复。 |
+| B 增量：`to` 时刻没有匹配夹具 | medium | 已插入恰好等于 `to` 的同对象/动作/操作者记录并断言不返回。 |
+| 未知查询参数应拒绝 | false | carried：冻结契约未要求拒绝未知参数，Spring 对未声明参数的忽略不改变已声明筛选语义。 |
+| 重复查询参数应拒绝 | maybe-false | 契约未定义重复参数；本轮 B 固定范围不依赖该行为，没有证据表明正常页面会生成重复参数。 |
+| 翻到下一页仍保留旧详情 | low | 现象可发生但不影响查询或提交；B 本轮只要求 MySQL 两项定向验证，不在此增量扩大前端范围。 |
+| 前端代码应全部中文化 | low | 内部动作/对象代码是冻结契约的权威值，直接展示不会改变行为。 |
+| 表格可访问性元数据不足 | low | 属展示改进，不影响本轮两项 MySQL 验收，未改动。 |
+| AC4 使用直接 SQL 而非旧写服务 | real | carried：验证记录已明确限定为查询读取一致性，不宣称重验 Story 2.3/2.8 完整写流程。 |
+| 只读断言只比较三张表计数 | false | 查询实现仅执行 SELECT，且服务标注只读事务；当前计数覆盖本故事可写业务来源。 |
+| 最小披露应断言精确字段全集 | low | carried：已逐项断言冻结契约禁止的敏感类别不存在，DTO 仍为显式 record 字段。 |
+| Epic context 缺少 Story 4.2 细则 | false | 冻结细则由 Story 与 `docs/design/admin-audit-query-contract.md` 管理，Epic context 不替代契约。 |
+| Epic context 缺少迁移与测试证据守则 | false | AGENTS.md 与项目上下文仍明确约束迁移和不得伪造测试结果。 |
+| 前端详情异常与畸形时间覆盖不足 | low | 不属于 B 本轮 MySQL 定向复核范围，现有共享请求层处理鉴权失败。 |
+| 全量回归缺少持久原始日志 | false | 本地验证记录保存命令、计数与边界；MySQL 另保存脱敏机器摘要，未声称 CI 工件。 |
+| MySQL 专项未进入普通 `verify.ps1` | false | 项目规范明确真实 MySQL 专项独立运行，普通 Maven 条件跳过不等于专项未执行。 |
+| 前端六个筛选参数未全部断言 | low | 前端已统一遍历筛选对象生成参数；本轮不扩大为前端测试修订。 |
+| CANCELLATION 详情前端分支未覆盖 | low | 后端来源专属字段已有验证，属于后续前端覆盖改进而非本轮 MySQL 缺口。 |
+| 清理失败可能被原测试失败遮蔽 | low | 随机库本轮已成功删除；双重故障仅影响诊断信息，不影响两项验收结论。 |
+| Epic context 删除异常处置刷新规则 | false | Story 4.2 是只读审计查询，不实施异常处置；该行为仍由后续 Story 4.3 冻结。 |
 
 ## Design Notes
 
@@ -102,7 +121,7 @@ context:
 
 **Commands:**
 - Maven 项目 `-gs/-s`，`-Dtest=AdminAuditRecordMvcTest test` -- 5/5 通过。
-- `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1` -- MySQL 8.4.13 隔离专项 5/5 通过并删除随机库。
+- `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1` -- MySQL 8.4.13 隔离专项 6/6 通过并删除随机库。
 - `npm.cmd test -- AdminAuditRecords.test.js admin-audit-app.test.js` -- 6/6 通过。
 - `npm.cmd test` -- 28 个文件、330/330 通过；`npm.cmd run build` -- 32 个模块构建通过。
 - Maven 项目 `-gs/-s test` -- 508 项发现，229 项执行通过、279 项条件跳过，0 失败/错误。
