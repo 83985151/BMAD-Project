@@ -127,7 +127,12 @@ async function login() {
     postStarted = true
     const r = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json','X-CSRF-TOKEN':csrf}, body:JSON.stringify({username:username.value,password:password.value}) })
     if (!current()) return
-    if (!r.ok) { if (r.status >= 400 && r.status < 500) postStarted = false; throw new Error('用户名或密码错误，或账号已停用。') }
+    if (!r.ok) {
+      // 400 DTO validation, 401 rejected credentials, and 403 CSRF rejection occur before login commit.
+      // 409 can interrupt an already executing login; all other outcomes remain unconfirmed.
+      if ([400, 401, 403].includes(r.status)) postStarted = false
+      throw new Error(postStarted ? '登录结果无法确认，请重新确认会话。' : '用户名或密码错误，或账号已停用。')
+    }
     postSucceeded = true
     csrf = ''
     loginContext = r.headers?.get('X-Auth-Context')
