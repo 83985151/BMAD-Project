@@ -1,0 +1,32 @@
+{
+  "result": "PASS for ordinary vs independent InPrivate refresh identity consistency; numeric HTTP status evidence incomplete",
+  "scenario": "D2",
+  "Q14": "NOT_RUN",
+  "savedAt": "2026-11-20T23:59:16.3778340+08:00",
+  "records": [
+    {
+      "HTTPstatus": "UNKNOWN: status column hidden",
+      "responseUsername": "dev_student",
+      "sha256": "1EF05E8E717221FFB5636E7DB1436BC3E0AD95DD496F616DD5EB043393C24693",
+      "role": "STUDENT",
+      "identityConsistency": "PASS",
+      "source": "user supplied real browser screenshot",
+      "file": "05-D2-inprivate-student-me.png",
+      "context": "InPrivate",
+      "displayedClock": "2026/11/20 23:55",
+      "pageUsername": "dev_student"
+    },
+    {
+      "HTTPstatus": "UNKNOWN: status column hidden",
+      "responseUsername": "dev_manager",
+      "sha256": "FF074588AEDE81CDE620B2DF101510EEA8320E4E75EB03AFFC7B6AFAEA4A70F4",
+      "role": "CLUB_MANAGER",
+      "identityConsistency": "PASS",
+      "source": "user supplied real browser screenshot",
+      "file": "06-D2-normal-manager-me.png",
+      "context": "normal",
+      "displayedClock": "2026/11/20 23:56",
+      "pageUsername": "dev_manager"
+    }
+  ]
+}

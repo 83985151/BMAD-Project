@@ -1,0 +1,41 @@
+{
+  "pageResult": "登录成功，学生功能及两条活动可见",
+  "pageEvaluatedAt": "2026-11-20T15:33:45.848Z",
+  "url": "http://127.0.0.1:58399/",
+  "pageIdentity": "dev_student（学生）",
+  "productSHA": "d547a1dfec0a771be7971c424d0f8cacfc5a736d",
+  "requestsInDisplayedOrder": [
+    {
+      "path": "/api/auth/csrf",
+      "durationMs": 11,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/login",
+      "durationMs": 250,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me",
+      "durationMs": 9,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/csrf",
+      "durationMs": 9,
+      "status": 200
+    },
+    {
+      "path": "/api/student/events?page=0&size=20",
+      "durationMs": 42,
+      "status": 200
+    }
+  ],
+  "source": "real desktop Edge DevTools Network AX and page AX; user clicked login",
+  "observedAt": "2026-11-20T23:35:13.7130685+08:00",
+  "result": "PASS limited to observed successful login chain; no refresh action by AI",
+  "Q14": "NOT_RUN",
+  "screenshots": "PENDING",
+  "mePreviewIdentity": "NOT_YET_OBSERVED",
+  "methodColumn": "not displayed; POST login / GET me from fixed source, not independently observed column"
+}

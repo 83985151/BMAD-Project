@@ -1,0 +1,35 @@
+{
+  "source": "user supplied real browser screenshots",
+  "HTTPstatus": "UNKNOWN: roster request not shown",
+  "savedAt": "2026-11-21T00:04:55.9928092+08:00",
+  "result": "PARTIAL: effective/waitlist comparison PASS; history lower screenshot pending; separate snapshot times explicitly recorded",
+  "screenshots": [
+    {
+      "pageSnapshot": "2026-11-21T00:03:43+08:00",
+      "file": "07-C-effective.png",
+      "secondsAfterDB": 34.11,
+      "dbSnapshot": "2026-11-21T00:03:08.890+08:00",
+      "sha256": "629BD2F3A84E8EEBF2E95132506458F93823C75A8B26D862F90382C7473EE9E6"
+    },
+    {
+      "pageSnapshot": "2026-11-21T00:03:57+08:00",
+      "file": "08-C-waitlist.png",
+      "secondsAfterDB": 48.11,
+      "dbSnapshot": "2026-11-21T00:03:08.890+08:00",
+      "sha256": "0024827FC9CD7C0207201123E3595B3E0EDADA1F05F4A65A457B21FE6FF7BFFE"
+    },
+    {
+      "pageSnapshot": "2026-11-21T00:04:06+08:00",
+      "file": "09-C-history-top.png",
+      "secondsAfterDB": 57.11,
+      "dbSnapshot": "2026-11-21T00:03:08.890+08:00",
+      "sha256": "A9A290DAF9AE50B0A68167A4B2D20D20CF520CF0F4FA9E6AC9F7ABBA9130BE34"
+    }
+  ],
+  "Q14": "NOT_RUN",
+  "comparison": [
+    "effective seed1/seed2 records1/2 round1 matches DB",
+    "waitlist seed3/seed4 records3/4 positions1/2 matches DB wait_seq3/8",
+    "history count4 matches DB; visible seed4 then seed3 REGISTER to WAITLISTED version1 matches; lower rows not fully visible"
+  ]
+}

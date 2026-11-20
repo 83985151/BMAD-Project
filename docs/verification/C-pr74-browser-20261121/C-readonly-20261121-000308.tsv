@@ -1,0 +1,22 @@
+@@port	@@datadir
+58116	F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-pr74-browser-01\\data\\
+captured_utc
+2026-11-20 16:03:08.890
+owner_id
+fa04f854-c8c8-4402-8ea6-3a0e8d45c058
+event_id	capacity	lifecycle	registration_closed
+1	3	PUBLISHED	0
+2	2	PUBLISHED	0
+registration_id	user_id	username	event_id	state	round_no	version_no	wait_seq	registered_at
+1	16	s32_seed_1	2	EFFECTIVE	1	1	NULL	2026-11-20 14:42:12.162
+2	17	s32_seed_2	2	EFFECTIVE	1	1	NULL	2026-11-20 14:42:12.162
+3	18	s32_seed_3	2	WAITLISTED	1	1	3	2026-11-20 14:42:12.162
+4	19	s32_seed_4	2	WAITLISTED	1	1	8	2026-11-20 14:42:12.162
+history_id	registration_id	round_no	action	from_state	to_state	version_after	wait_seq
+4	4	1	REGISTER	NULL	WAITLISTED	1	8
+3	3	1	REGISTER	NULL	WAITLISTED	1	3
+2	2	1	REGISTER	NULL	EFFECTIVE	1	NULL
+1	1	1	REGISTER	NULL	EFFECTIVE	1	NULL
+event_id	last_seq
+1	0
+2	10

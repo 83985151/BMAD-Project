@@ -1,0 +1,18 @@
+{
+  "source": "user supplied actual browser screenshot",
+  "visibleRows": [
+    "seed3 record3 round1 REGISTER to WAITLISTED version1",
+    "seed2 record2 round1 REGISTER to EFFECTIVE version1",
+    "seed1 record1 round1 REGISTER to EFFECTIVE version1"
+  ],
+  "sha256": "3B753A13E5EABCE105129BA1964F1F65A2B5DC042712D7B45D060B50913291F6",
+  "comparison": "Combined top/bottom history order 4,3,2,1; accounts16-19 mapping, round/version1 and states match C-readonly-20261121-000308.tsv",
+  "historyPageSnapshot": "2026/11/21 00:04:06 from preceding top screenshot; no new refresh reported",
+  "result": "PASS for captured record set/count/status/order/history versus separate nearby DB snapshot; not proof of same transaction or all pagination/concurrency",
+  "savedAt": "2026-11-21T00:06:19.9898174+08:00",
+  "HTTPstatus": "UNKNOWN: roster response/status not displayed",
+  "file": "10-C-history-bottom.png",
+  "Q14": "NOT_RUN",
+  "pagination": "1/1",
+  "displayedClock": "2026/11/21 00:05"
+}
