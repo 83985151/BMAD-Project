@@ -1,0 +1,44 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/frontend
+
+ ✓ src/components/EventReview.test.js (14 tests) 478ms
+ ✓ src/components/EventCapacity.test.js (26 tests) 502ms
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 551ms
+   ✓ filters stable cursor detail and cancellation navigation  312ms
+ ✓ src/components/EventEditor.test.js (21 tests) 595ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 442ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 611ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 587ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 746ms
+ ✓ src/event-app.test.js (12 tests) 707ms
+ ✓ src/cancellation-app.test.js (9 tests) 758ms
+   ✓ global event cancellation action opens cancellation with that event selected and manual tab clears it  342ms
+ ✓ src/components/EventCreation.test.js (21 tests) 945ms
+ ✓ src/SessionRecovery.test.js (9 tests) 236ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 314ms
+ ✓ src/auth-feedback.test.js (9 tests) 271ms
+ ✓ src/club-app.test.js (5 tests) 275ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 340ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 366ms
+ ✓ src/my-registrations-app.test.js (5 tests) 329ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 296ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 197ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 219ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 190ms
+ ✓ src/auth-context.test.js (10 tests) 8ms
+ ✓ src/workbook-download.test.js (11 tests) 9ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 87ms
+ ✓ src/App-identity-sync.test.js (5 tests) 71ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 110ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 93ms
+ ✓ src/RecoveryOutcome.test.js (12 tests) 138ms
+
+ Test Files  29 passed (29)
+      Tests  357 passed (357)
+   Start at  13:42:47
+   Duration  5.60s (transform 3.57s, setup 0ms, import 8.57s, tests 10.47s, environment 27.60s)
+

@@ -1,0 +1,27 @@
+# 受控Session属性访问增量修复（2026-11-20）
+
+基线51b2f8adb3c15ee13274cb2ec5464a3d940bb2e9，当前未提交工作树。作者验证通过，增量独立复核待执行；仅本地，无提交推送。
+
+## 闭合依据
+
+SessionCoordinationFilter返回受控HttpSession facade，不再将裸Session交给安全链/控制器。facade以HttpSession接口动态代理覆盖接口方法：delegate调用抛IllegalState后，只在delegate.getCreationTime二次确认失效时转换专用SessionChangedException，否则原异常传播。changeSessionId检查后的实际旋转调用采用同样分类。Spring MVC以ServletException包裹专用异常时过滤器仅识别该专用cause并409，其他ServletException和业务IllegalState原样传播；不以广义业务异常判撤销成功。
+
+底层稳定raw Session仍为monitor对象，facade不作为锁、不创建新Session。保留上一轮锁后有效性/引用核对、正常logout主动invalidate后getSession(false)返回null、首次Session路径、目标409和退休幂等规则。
+
+响应已提交时不能改写409或204；直接/ServletException包装的专用异常均导致IOException并保留已发送内容，属于未确认中断，不伪造退出成功。
+
+## 实际执行
+
+后端必要定向2文件、18项方法声明、30次执行，0失败/错误/跳过：真实Boot+隔离MySQL LoginContractHttpMySqlTest 8声明13执行，模拟SessionCoordinationFilterTest 10声明17执行。方法声明、参数化执行及assert总数分别记录；assert总数未统计。
+
+新增真实Boot HTTP屏障：控制器已取得Session路径但属性使用前，另一线程对真实Tomcat Session invalidate，属性异常409无Cookie；changeSessionId检查后super旋转前失效409；Registry.remove已完成后暂停，外部invalidate导致后续属性写失败409。每项随后替换Session登录203仍有效。第三项明确Registry旧记录已移除，是已发生部分副作用，不声称409一律零副作用；与目标不匹配409的零副作用区分。无500或误204；不在旧锁访问替换Session。前轮全部生命周期、正常logout、同/异账号竞争、CSRF/Registry/Cookie保持和幂等重试在13项内回归通过。
+
+新增模拟：取得facade引用后再失效，read/set/remove三项409；旋转检查后失效409；有效Session的属性业务IllegalState原样传播且锁释放；直接及ServletException包装生命周期异常在已提交响应后不改写；包装业务异常不吞。
+
+首轮原始失败first-maven.txt保留：Spring ServletException包装未识别导致容器错误分派表现401（非正常会话协议），修正专用cause识别后第二轮26执行通过；扩展committed和部分写窗口后最终30通过。最终输出http-complete/maven-output.txt及summary.json。Maven同时使用项目-gs/-s，隔离MySQL8.4，Boot/MySQL本次进程0、端口关闭、environmentRestored=true；没有操作日常库或后端无关全量。
+
+## 复用与限制
+
+前端源码未变，复用C-conditional-session-recovery-20261120/full-409-sync.txt的28文件345执行及build-409-sync.txt；非本轮重跑。原始证据不覆盖，新manifest绑定当前源码与新记录。
+
+容器外部invalidate并不遵守应用monitor，本轮用真实容器Session对象受控invalidate验证指定属性/旋转窗口，不宣称冻结容器生命周期或可回滚已完成服务端副作用；定时容器过期扫描仍NOT_RUN。真实断网/浏览器Cookie应用时序、D、StudentEventBrowser及Q-14保持原状态，自动化不替代真人验收。不改故事或sprint-status。

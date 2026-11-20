@@ -1,0 +1,44 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/frontend
+
+ ✓ src/components/EventCapacity.test.js (26 tests) 523ms
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 584ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 476ms
+ ✓ src/components/EventEditor.test.js (21 tests) 634ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 660ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 635ms
+ ✓ src/components/EventReview.test.js (14 tests) 747ms
+ ✓ src/cancellation-app.test.js (9 tests) 823ms
+   ✓ global event cancellation action opens cancellation with that event selected and manual tab clears it  344ms
+ ✓ src/event-app.test.js (12 tests) 863ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 987ms
+ ✓ src/components/EventCreation.test.js (21 tests) 1017ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 294ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 263ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 332ms
+ ✓ src/auth-feedback.test.js (9 tests) 282ms
+ ✓ src/my-registrations-app.test.js (5 tests) 323ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 391ms
+ ✓ src/club-app.test.js (5 tests) 257ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 237ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 246ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 194ms
+ ✓ src/SessionRecovery.test.js (9 tests) 211ms
+ ✓ src/auth-context.test.js (10 tests) 10ms
+ ✓ src/workbook-download.test.js (11 tests) 10ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 140ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 140ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 132ms
+ ✓ src/LoginPublication.test.js (12 tests) 156ms
+ ✓ src/RecoveryOutcome.test.js (12 tests) 148ms
+ ✓ src/App-identity-sync.test.js (5 tests) 78ms
+
+ Test Files  30 passed (30)
+      Tests  369 passed (369)
+   Start at  14:04:29
+   Duration  5.89s (transform 3.09s, setup 0ms, import 7.75s, tests 11.79s, environment 30.17s)
+

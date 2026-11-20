@@ -25,8 +25,9 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain security(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/api/system/health", "/api/auth/csrf", "/api/auth/login").permitAll()
+                .requestMatchers("/api/system/health", "/api/auth/csrf", "/api/auth/login", "/api/auth/recover").permitAll()
                 .anyRequest().authenticated());
+        http.addFilterBefore(new SessionCoordinationFilter(), org.springframework.security.web.context.SecurityContextHolderFilter.class);
         http.csrf(csrf -> csrf.csrfTokenRepository(csrfTokenRepository()));
         ExpiredSessionFilter expired = expiredSessions.getIfAvailable();
         if (expired != null) http.addFilterBefore(expired, CsrfFilter.class);

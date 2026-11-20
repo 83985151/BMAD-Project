@@ -1,0 +1,152 @@
+[
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\App-identity-sync.test.js",
+    "sourceDeclarations": 5,
+    "sha256": "B226F3FD6FDE5A82E659045AF256AC3827BA07722E7C7AAE9CE8539937688B06"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\auth-context.test.js",
+    "sourceDeclarations": 3,
+    "sha256": "2F56088765FA7BE19F89A67922E4C9814A65AD8BACED9A5D64E50BD61C6F73D4"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\auth-feedback.test.js",
+    "sourceDeclarations": 7,
+    "sha256": "8155FC5C6E6EBFF6B360BB62ECFAA93A8E4CE757532B2132C25E5E2281F26924"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\cancellation-app.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "DCB382FF1EA45B844DA3D201524A57903274BC38A7AE4D2DAA2EFB8EDC07F9C8"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\club-app.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "2C3193060270317BFC9A473444F2C0FD680E73CA3295BDA47F281BA9DD803459"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\event-app.test.js",
+    "sourceDeclarations": 5,
+    "sha256": "6E8E775D9ADA5485E0230602FF9F94DD58E0C4881F5F3A1E2239D34F829E0AF0"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\LoginFailureRecovery.test.js",
+    "sourceDeclarations": 3,
+    "sha256": "A1B9C3625823224024C469CC9147F841A1C9685D5E0FED9D592A4A178D4B736C"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\LoginPublication.test.js",
+    "sourceDeclarations": 7,
+    "sha256": "229A9F4459F90E0C3604EFDDA567ACB38DA1601FA6DE63FD8F139A140C6C2597"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\my-registrations-app.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "58A9BA41AC790668A9889AFAEADA28C6674033EE1A4F90793286943FB497B073"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\RecoveryOutcome.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "6A0CF6743673BD8069EC058A209AE2C1097509DAFC0E0FBA2D0098CD34FDA36B"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\SessionRecovery.test.js",
+    "sourceDeclarations": 2,
+    "sha256": "5DEC53B57C9A3E060FF8937E583F8F09C592B5AF4FDCC3140999F2487303403A"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\workbook-download.test.js",
+    "sourceDeclarations": 5,
+    "sha256": "4D6EAF81F6A9B1831C7755BFD685296D59BB1558350B40CF5BDD2508EE3960AB"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\WorkbookRequest.test.js",
+    "sourceDeclarations": 5,
+    "sha256": "1E6C924257196ABF5007253C7E646CF6FB0632F2A1A387F159F7CA2B260D22A0"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\AdminGlobalEvents.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "F3EFE9BB41A5BE906B551A64EAE09765053703979E82814DDCAE3D0F5C7D96F6"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\ClubManagement.test.js",
+    "sourceDeclarations": 8,
+    "sha256": "5D9DFF28008D69765E7060858D85B70160D8B17B1BD09B56F7280BEDB8A5E288"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventCancellation.test.js",
+    "sourceDeclarations": 16,
+    "sha256": "F4056F23205AE891A545DA2ACE564A89C5859D44E827147BF8EC563068C149FF"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventCapacity.test.js",
+    "sourceDeclarations": 19,
+    "sha256": "DAF73E89863CB382101AE13B12FBBF21AEE3C97FEF42B1861A66A85E56F26FAF"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventCreation.test.js",
+    "sourceDeclarations": 17,
+    "sha256": "15544CD12F791C95D4E7A71369C7BF93E1AFAF05A7228452B4BAAAC18B0AB297"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventEditor.test.js",
+    "sourceDeclarations": 15,
+    "sha256": "DBC66767C9587EE2495160954FE44957367FCDE52AFFC89FB6DF8552250CCF30"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventRegistrationClosure.test.js",
+    "sourceDeclarations": 12,
+    "sha256": "BC0CF2433BA4A44145EB216E74411E615A6AEBFE20BE57E10B68149EAA4552B3"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventResubmit.test.js",
+    "sourceDeclarations": 15,
+    "sha256": "69BA9893D0AD75D5618AFB47BBFB038BA67D091D394C88A53A2BAA4046E50310"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\EventReview.test.js",
+    "sourceDeclarations": 11,
+    "sha256": "425B031597332C47098863F61AEC4AD20B6D357D798AC1A60AF9F17C3973D21C"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\ManagerRoster.test.js",
+    "sourceDeclarations": 8,
+    "sha256": "1931C6DDE434DF437404DBA08F6F3B4202244EC88A6DD5B4EB72168FB78971D8"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\ManagerRosterExport.test.js",
+    "sourceDeclarations": 6,
+    "sha256": "0DDCC5AB04DDA79D96FA0DC825A7739B3A1B8E6A7981F4EBE05A9A0E35F05E6B"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\MyRegistrations.test.js",
+    "sourceDeclarations": 20,
+    "sha256": "6CEC836E40FB6899013F07C02146BF33B863B3091CD35FDEDA3A2BA632165265"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\Story31Independent.test.js",
+    "sourceDeclarations": 2,
+    "sha256": "269EFE422B07D6BC379BD8B95057E78130312C41000DBD462C63651DFE794553"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\StudentCancellation.test.js",
+    "sourceDeclarations": 11,
+    "sha256": "CF58669A36ECB95682C5B3E45064AAF5080CA6055A09771811B954BE0D768587"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\StudentEventBrowser.test.js",
+    "sourceDeclarations": 4,
+    "sha256": "12F6BA3272BE77C57A1481431166CB9750308E587F678AEA37EE5845BEA790FA"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\StudentEventDetail.test.js",
+    "sourceDeclarations": 6,
+    "sha256": "7119DD3C127FE12C953AA87A01F400D173EFF3386A15EDFF4A2C9653576A685D"
+  },
+  {
+    "file": "F:\\BMAD-C-login-contract-fix\\frontend\\src\\components\\StudentRegistration.test.js",
+    "sourceDeclarations": 10,
+    "sha256": "822E3339AFC56838DF4E13746A7C66DE01F0391E2AB20E1EE4563FEFCC649835"
+  }
+]

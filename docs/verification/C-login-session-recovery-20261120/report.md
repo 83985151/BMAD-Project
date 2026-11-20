@@ -25,3 +25,9 @@ A请确认未知状态暂停普通登录并可恢复、冲突不自动退出新�
 两人分别确认各自职责范围及差异后，再统一实现方案；未启动共享接口修改。后续定向验证应覆盖旧logout过CSRF后暂停→新登录→释放、反向顺序、同账号重登、不同Session及断网重试。当前不宣称这些并发已验证。
 
 证据入口：[哈希清单](manifest.json)、[完整前端原始输出](full-final.txt)、[构建](build-final.txt)、[真实HTTP摘要](http/summary.json)、[HTTP原始输出](http/maven-output.txt)。D、StudentEventBrowser与Q-14状态不变。
+
+## A/B批准协议后的后续记录
+此前PARTIAL结论保留为历史；正式条件恢复实现及新契约、作者验证和边界见 ../C-conditional-session-recovery-20261120/report.md 。独立复核待执行，未改故事状态。
+
+## 最终集中记录
+最终错误语义、历轮阻断映射、357前端和31后端执行、源码哈希及边界以 ../C-session-recovery-consolidated-20261120/report.md 为当前入口；旧各轮结果仍为历史，不删除或改写。
