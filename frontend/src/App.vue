@@ -19,6 +19,25 @@ const error = ref(''); const busy = ref(false); const logoutBusy = ref(false); l
 const roleLabels = { STUDENT:'学生', CLUB_MANAGER:'社团负责人', ADMIN:'系统管理员' }
 const roleLabel = role => roleLabels[role] || '未知角色'
 const accounts = ref([]); const accountBusy = ref(false)
+const sessionRecovery = ref('ready'); let recoveryPending = null
+async function recoverSession() {
+  if (recoveryPending) return recoveryPending
+  sessionRecovery.value = 'recovering'
+  recoveryPending = (async () => {
+    try {
+      const tokenResponse = await fetch('/api/auth/csrf')
+      if (!tokenResponse.ok) throw new Error('csrf unavailable')
+      const token = (await tokenResponse.json()).token
+      if (typeof token !== 'string' || !token) throw new Error('csrf invalid')
+      const response = await fetch('/api/auth/logout', { method: 'POST', headers: { 'X-CSRF-TOKEN': token } })
+      if (!response.ok && response.status !== 401) throw new Error('logout unconfirmed')
+      sessionRecovery.value = 'ready'
+      return true
+    } catch { sessionRecovery.value = 'unknown'; error.value = '会话状态未知，请先重新确认并撤销会话。'; return false }
+    finally { recoveryPending = null }
+  })()
+  return recoveryPending
+}
 function clearClientSession() { requestGeneration.value++; studentSection.value = 'events'; adminSection.value = 'clubs'; cancellationEventId.value = ''; identity.value = null; accounts.value = []; authContext.value = null; csrf = '' }
 function requireAdminResponse(response, fallback) { if (response.status === 401) { clearClientSession(); throw new Error(authFailureMessage(401)) } if (!response.ok) throw new Error(fallback) }
 async function loadAccounts() { if (identity.value?.role !== 'ADMIN') return; accountBusy.value=true; try { const r=await fetch('/api/admin/accounts'); requireAdminResponse(r,'无法读取账号列表。'); accounts.value=await r.json() } catch(e) { error.value=e.message } finally { accountBusy.value=false } }
@@ -38,8 +57,9 @@ async function applyMeResponse(response, expectedContext = null, isCurrent = () 
   authContext.value = context
   return true
 }
-async function loadMe() { const generation = requestGeneration.value, capturedIdentity = identity.value, capturedContext = authContext.value; const current = () => requestGeneration.value === generation && identity.value === capturedIdentity && authContext.value === capturedContext; const r = await fetch('/api/auth/me'); if (!current()) return false; if (r.ok) { await applyMeResponse(r, null, current); return true } if (shouldClearIdentity(r.status) && current()) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
+async function loadMe() { if (sessionRecovery.value !== "ready") return false; const generation = requestGeneration.value, capturedIdentity = identity.value, capturedContext = authContext.value; const current = () => requestGeneration.value === generation && identity.value === capturedIdentity && authContext.value === capturedContext; const r = await fetch('/api/auth/me'); if (!current()) return false; if (r.ok) { await applyMeResponse(r, null, current); return true } if (shouldClearIdentity(r.status) && current()) clearClientSession(); throw new Error(authFailureMessage(r.status)) }
 async function login() {
+  if (sessionRecovery.value !== 'ready' || recoveryPending) return
   let generation = ++requestGeneration.value
   const current = () => requestGeneration.value === generation
   // Own failure cleanup invalidates older reads, while this login still owns its UI completion.
@@ -60,13 +80,24 @@ async function login() {
     if (!current()) return
     password.value = ''; csrf = ''; await loadCsrf(identity.value)
     if (!current()) return
-    await loadAccounts()
+    if (identity.value?.role === 'ADMIN') {
+      const response = await fetch('/api/admin/accounts')
+      if (!current()) return
+      if (!response.ok) throw new Error(authFailureMessage(response.status))
+      const rows = await response.json()
+      if (!current()) return
+      accounts.value = rows
+    }
   } catch(e) {
-    if (current()) { if (postSucceeded) clearOwnFailure(); error.value = e.message || '无法确认登录身份，请重试。' }
+    if (current()) {
+      if (postSucceeded) { clearOwnFailure(); await recoverSession() }
+      if (current() && sessionRecovery.value === 'ready') error.value = e.message || '无法确认登录身份，请重试。'
+    }
   } finally { if (current()) busy.value = false }
 }
-async function logout() { requestGeneration.value++;  if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
+async function logout() { if (recoveryPending || sessionRecovery.value !== 'ready') return; requestGeneration.value++;  if (logoutBusy.value) return; logoutBusy.value = true; error.value = ''; try { if (!csrf) await loadCsrf(); const r = await fetch('/api/auth/logout', { method:'POST', headers:{'X-CSRF-TOKEN':csrf} }); if (!r.ok) throw new Error('退出登录失败，请稍后重试。'); clearClientSession(); await loadCsrf() } catch(e) { error.value = e.message } finally { logoutBusy.value = false } }
 async function clubRequest(url, options = {}) {
+  if (sessionRecovery.value !== "ready") throw new Error("会话状态未知，请先撤销会话。")
   const requestIdentity = identity.value
   const ensureIdentity = () => { if (requestIdentity !== identity.value) throw Object.assign(new Error('身份已切换，请重新读取当前账号的数据。'), { status: 409 }) }
   if (options.method && !csrf) await loadCsrf()
@@ -114,7 +145,8 @@ onMounted(async () => { try { await loadCsrf(); await loadMe() } catch(e) { erro
     <p class="eyebrow">社团活动报名与名额管理</p>
     <h1>{{ identity ? '社团活动系统' : '登录' }}</h1>
     <p v-if="error" role="alert" class="unavailable">{{ error }}</p>
-    <section v-if="!identity" aria-labelledby="login-title">
+    <section v-if="sessionRecovery !== 'ready'" aria-label="会话恢复"><p>会话状态未知；尚未确认退出，请先撤销会话。</p><button :disabled="sessionRecovery === 'recovering'" @click="recoverSession">重新确认并撤销会话</button></section>
+    <section v-else-if="!identity" aria-labelledby="login-title">
       <h2 id="login-title">使用项目账号登录</h2>
       <form @submit.prevent="login">
         <label>用户名<input v-model="username" required autocomplete="username" /></label>

@@ -1,0 +1,68 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/frontend
+
+ ❯ src/SessionRecovery.test.js (6 tests | 1 failed) 310ms
+   ✓ Session recovery admin401 91ms
+   ✓ Session recovery network 29ms
+   ✓ Session recovery json 42ms
+   ✓ Session recovery header 109ms
+   × Session recovery csrf 25ms
+   ✓ Session recovery offline 11ms
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 494ms
+ ✓ src/components/EventCapacity.test.js (26 tests) 496ms
+ ✓ src/components/EventReview.test.js (14 tests) 544ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 578ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 552ms
+ ✓ src/components/EventEditor.test.js (21 tests) 627ms
+ ✓ src/cancellation-app.test.js (9 tests) 590ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 730ms
+ ✓ src/components/EventCreation.test.js (21 tests) 744ms
+ ✓ src/event-app.test.js (12 tests) 767ms
+ ✓ src/my-registrations-app.test.js (5 tests) 286ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 312ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 327ms
+ ✓ src/club-app.test.js (5 tests) 263ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 274ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 245ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 355ms
+ ✓ src/auth-feedback.test.js (9 tests) 250ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 231ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 167ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 140ms
+ ✓ src/auth-context.test.js (10 tests) 11ms
+ ✓ src/workbook-download.test.js (11 tests) 8ms
+ ✓ src/App-identity-sync.test.js (5 tests) 46ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 82ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 95ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/SessionRecovery.test.js > Session recovery csrf
+AssertionError: expected { Object (userId, username, ...) } to be null // Object.is equality
+
+- Expected: 
+null
+
++ Received: 
+{
+  "role": "ADMIN",
+  "userId": "1",
+  "username": "admin",
+}
+
+ ❯ src/SessionRecovery.test.js:22:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 27 passed (28)
+      Tests  1 failed | 341 passed (342)
+   Start at  11:46:34
+   Duration  5.03s (transform 2.86s, setup 0ms, import 7.07s, tests 9.65s, environment 24.97s)
+

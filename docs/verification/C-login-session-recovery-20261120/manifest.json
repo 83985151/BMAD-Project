@@ -1,0 +1,70 @@
+{
+  "baseline": "6ff33c7a43a5fbef733cdb88a7ce77813745b960",
+  "testedTree": "local uncommitted source bound by hashes",
+  "hashes": [
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "2453F42091B587B0ED3E1504C38A619DA5ACA1DA002F888445622C65D63F0E97"
+    },
+    {
+      "file": "frontend/src/SessionRecovery.test.js",
+      "sha256": "791DE1A989ABCF23882C3A4723F675DEB04E737614C52D7B1FA2D00E5ECFD01C"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "312C5E6824B784E5B33F754FE1CC905283D3DE4445DE916176D5614719EAF0F2"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/LoginContractHttpMySqlTest.java",
+      "sha256": "4138ADED42DB3615D0FAE94E16D494F84E88A6184E75285A236AED7C9812BE86"
+    },
+    {
+      "file": "scripts/Test-LoginSessionRecoveryHttp.ps1",
+      "sha256": "86BBA7CDC6EFF08E254BEB4396B4BFCE1F8770852C6518F595120027DFF140E5"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\build-final.txt",
+      "sha256": "A04642A4E9684176E0DC933EF10F36D0ACFF54805895E5A310850A66E885F743"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\build-fixed.txt",
+      "sha256": "897AC60E4C48F19B64C337EEABB7F21E1217ED2CB4C0D4BFA0E47F32E58EF735"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\build.txt",
+      "sha256": "6AB1447EA0066C3474F3AC4B50F8D8466FC31C1531AE3A8AF568CD436E9E9CBD"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\full-final.txt",
+      "sha256": "07AAA9D83ACEFC3F3F60490C8EC829090791AC95A729A59C438805F0A4549341"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\full-fixed.txt",
+      "sha256": "9F2B163A0022AFC8FF8267315D9FD5551885B069654F4223CF9D89AFAFFF91FB"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\full.txt",
+      "sha256": "148739B7931AD7F6D26A7788C66A2A19A0B6B8E5870DA27700DE0333DD58831F"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\http-final-run.txt",
+      "sha256": "9A27B695B31850AEEE6F360A52F067D3149F5955E137D7D1BEA519ED52EE9C08"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\http-first-maven.txt",
+      "sha256": "578F6064C3A6C7E0D5B13ED56AA5891C15D6DD9087ACC718E972F1603B97CA3E"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\http-run.txt",
+      "sha256": "578F6064C3A6C7E0D5B13ED56AA5891C15D6DD9087ACC718E972F1603B97CA3E"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\http\\maven-output.txt",
+      "sha256": "8A5937A7FCA8E1DDCC3FE66F78FC2B788BD6019AB393AA560A1A47084649CB2E"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-login-session-recovery-20261120\\http\\summary.json",
+      "sha256": "AAD252B84390DCDF4D825810157F4D41652F3ED3F3FD1C88623B2A95F09A6646"
+    }
+  ]
+}
