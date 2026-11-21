@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-11-21T14:57:21.0396438+08:00",
+  "steps": [
+    {
+      "action": "Stop",
+      "start": "2026-11-21T14:56:55.4405890+08:00",
+      "result": "PASS",
+      "end": "2026-11-21T14:56:57.5640318+08:00"
+    },
+    {
+      "action": "Reset",
+      "start": "2026-11-21T14:56:57.5665380+08:00",
+      "result": "PASS",
+      "end": "2026-11-21T14:57:10.3028255+08:00"
+    },
+    {
+      "action": "Verify",
+      "start": "2026-11-21T14:57:10.3028447+08:00",
+      "result": "PASS",
+      "end": "2026-11-21T14:57:19.0324539+08:00"
+    },
+    {
+      "action": "Stop",
+      "start": "2026-11-21T14:57:19.0324818+08:00",
+      "result": "PASS",
+      "end": "2026-11-21T14:57:19.7413349+08:00"
+    }
+  ],
+  "ports": [
+    {
+      "port": 59933,
+      "listenerCount": 0
+    },
+    {
+      "port": 59934,
+      "listenerCount": 0
+    },
+    {
+      "port": 13864,
+      "listenerCount": 0
+    }
+  ],
+  "dailyDatabaseTouched": false,
+  "credentialsModified": false,
+  "listenerCount": 0,
+  "environmentCheckScope": "same approved invocation before versus after tool actions; does not assert unobserved earlier host state",
+  "rawLog": "cleanup-20261121-145655.log",
+  "environmentChangedKeys": [],
+  "ownedProcessResidue": 0
+}

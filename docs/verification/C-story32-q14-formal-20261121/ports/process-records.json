@@ -1,0 +1,181 @@
+[
+  {
+    "source": "preflight-vite-process.json",
+    "sourceSHA256": "f0e77c6464087bef7c02d744b7edfd912b9bdad6143e2aa0eedb2f37224d570b",
+    "raw": {
+      "ProcessId": 6360,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T13:19:00.163953+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "PREFLIGHT"
+  },
+  {
+    "source": "rounds/Q14-P01-r1-vite-before-stop.json",
+    "sourceSHA256": "26702bc37eb6bd9e7d110150be4cf2e867a8d226972f928529626e1928974d45",
+    "raw": {
+      "ProcessId": 6592,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T13:39:17.83599+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P01-r1"
+  },
+  {
+    "source": "rounds/Q14-P01-r2-vite-before-stop.json",
+    "sourceSHA256": "8583e6776844cd8832e3b8391a3f32e2b5c3c17c8ead501072697181521da82c",
+    "raw": {
+      "ProcessId": 5816,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T13:48:42.62334+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P01-r2"
+  },
+  {
+    "source": "rounds/Q14-P02-r1-vite-before-stop.json",
+    "sourceSHA256": "0e83b797ac004eb66730b741c93b86b672972372344507fe9d350754d8b21aa3",
+    "raw": {
+      "ProcessId": 19152,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T13:54:10.09188+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P02-r1"
+  },
+  {
+    "source": "rounds/Q14-P02-r2-vite-before-stop.json",
+    "sourceSHA256": "1ca725220e0266bbf0a0aed47b369074d8a0a2a500ea172ba040393d890951f6",
+    "raw": {
+      "ProcessId": 2076,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:01:26.222248+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P02-r2"
+  },
+  {
+    "source": "rounds/Q14-P03-r1-vite-before-stop.json",
+    "sourceSHA256": "a55f75a3d410d5acc81552105f94e8b5027247709b09c85076838ca09201f8b2",
+    "raw": {
+      "ProcessId": 22444,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:05:26.589289+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P03-r1"
+  },
+  {
+    "source": "rounds/Q14-P03-r2-vite-before-stop.json",
+    "sourceSHA256": "9621c44a8f53684786890710e3b197824d946db75dc6dc9f71bf08136aaf58d6",
+    "raw": {
+      "ProcessId": 7004,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:10:24.675981+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P03-r2"
+  },
+  {
+    "source": "rounds/Q14-P04-r1-vite-before-stop.json",
+    "sourceSHA256": "05b31f92061e46a25bf9e0918b7e07a4e99764d93d4e815d6c6d94f149cfe96e",
+    "raw": {
+      "ProcessId": 10212,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:15:19.310747+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P04-r1"
+  },
+  {
+    "source": "rounds/Q14-P04-r2-vite-before-stop.json",
+    "sourceSHA256": "89e12166a9107e449defe814af934e5be7b7d3d55d06e66cb91fc1589bd4769b",
+    "raw": {
+      "ProcessId": 14604,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:19:40.295157+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P04-r2"
+  },
+  {
+    "source": "rounds/Q14-P05-r1-vite-before-stop.json",
+    "sourceSHA256": "3fcc29cfb0f156bc6692a9df0a3fb1b29a6bc47e0e38709c21590d9792593452",
+    "raw": {
+      "ProcessId": 11728,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:24:07.95615+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P05-r1"
+  },
+  {
+    "source": "rounds/Q14-P05-r2-vite-before-stop.json",
+    "sourceSHA256": "c3bbb0ae007e5e9d8f044f47fd1409e66513474a1e5b413ea848bdded7f9aaa8",
+    "raw": {
+      "ProcessId": 10268,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:29:01.633491+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P05-r2"
+  },
+  {
+    "source": "rounds/Q14-P06-r1-vite-before-stop.json",
+    "sourceSHA256": "9447ce4b98384892d565d4e7de6ff16aa28233a65d72a178d42d6b10533eca48",
+    "raw": {
+      "ProcessId": 7352,
+      "Name": "node.exe",
+      "CreationDate": "2026-11-21T14:34:18.185807+08:00",
+      "ExecutablePath": "D:\\Node.js\\node.exe",
+      "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+    },
+    "stage": "Q14-P06-r1"
+  },
+  {
+    "source": "processes-before-cleanup-20261121-145655.json",
+    "sourceSHA256": "94aa34402eaef3c4d00dd78601a633cd501f81c7706281f2dbd1237c8c5ac667",
+    "raw": [
+      {
+        "ProcessId": 6204,
+        "Name": "mysqld.exe",
+        "CreationDate": "2026-11-21T14:48:59.861867+08:00",
+        "ExecutablePath": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe",
+        "CommandLine": "\"C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe\" --defaults-file=\"F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\my.ini\""
+      },
+      {
+        "ProcessId": 14656,
+        "Name": "mysqld.exe",
+        "CreationDate": "2026-11-21T14:48:59.916109+08:00",
+        "ExecutablePath": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe",
+        "CommandLine": "\"C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe\" --defaults-file=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\my.ini"
+      },
+      {
+        "ProcessId": 15404,
+        "Name": "java.exe",
+        "CreationDate": "2026-11-21T14:49:01.394975+08:00",
+        "ExecutablePath": "D:\\JAVA\\jdk17\\bin\\java.exe",
+        "CommandLine": "\"D:\\JAVA\\jdk17\\bin\\java.exe\" -jar \"F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\source\\backend\\target\\club-event-api-0.1.0-SNAPSHOT.jar\" --server.address=127.0.0.1 --server.port=59934"
+      },
+      {
+        "ProcessId": 11892,
+        "Name": "node.exe",
+        "CreationDate": "2026-11-21T14:49:07.75808+08:00",
+        "ExecutablePath": "D:\\Node.js\\node.exe",
+        "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+      }
+    ],
+    "stage": "Q14-P06-r2"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-11-21T15:07:32.7339352+08:00",
+  "scope": "Archive-time read-only supplemental verification; not a reconstruction of 2026-11-21T14:57 checks",
+  "commands": [
+    "Get-NetTCPConnection -State Listen; filter all recorded task ports",
+    "Get-CimInstance Win32_Process; match task Vite script or isolated JAR/config path"
+  ],
+  "ports": [
+    {
+      "listenerCount": 0,
+      "port": 1798
+    },
+    {
+      "listenerCount": 0,
+      "port": 2995
+    },
+    {
+      "listenerCount": 0,
+      "port": 4429
+    },
+    {
+      "listenerCount": 0,
+      "port": 5284
+    },
+    {
+      "listenerCount": 0,
+      "port": 6342
+    },
+    {
+      "listenerCount": 0,
+      "port": 7362
+    },
+    {
+      "listenerCount": 0,
+      "port": 8255
+    },
+    {
+      "listenerCount": 0,
+      "port": 9208
+    },
+    {
+      "listenerCount": 0,
+      "port": 10217
+    },
+    {
+      "listenerCount": 0,
+      "port": 11289
+    },
+    {
+      "listenerCount": 0,
+      "port": 13864
+    },
+    {
+      "listenerCount": 0,
+      "port": 59933
+    },
+    {
+      "listenerCount": 0,
+      "port": 59934
+    },
+    {
+      "listenerCount": 0,
+      "port": 60729
+    },
+    {
+      "listenerCount": 0,
+      "port": 64487
+    }
+  ],
+  "rawListeners": [],
+  "rawOwnedProcesses": [],
+  "ownedProcessCount": 0,
+  "listenerCount": 0,
+  "servicesStarted": false,
+  "processesStopped": false
+}

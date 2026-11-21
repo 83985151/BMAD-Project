@@ -1,0 +1,1488 @@
+[
+  {
+    "source": "rounds/Q14-P01-r1-http-within-timer.json",
+    "sourceSHA256": "dd6ecf75a19c10f921ccef00727e08861846d2b0267a85a12115828614d08e61",
+    "raw": [
+      {
+        "time": "2026-11-21T05:45:11.001Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:11.331Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:11.341Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:45:11.349Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:11.420Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:22.957Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:45:22.972Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:22.986Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:22.998Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:45:23.015Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:27.521Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:45:27.575Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T05:45:27.593Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:31.073Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:45:31.099Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:45:31.108Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P01-r1"
+  },
+  {
+    "source": "rounds/Q14-P01-r2-http-within-timer.json",
+    "sourceSHA256": "fd6324f2cfc9ab55f687069c273c2cb2070e5602181d8720e91069ec0dc7cf25",
+    "raw": [
+      {
+        "time": "2026-11-21T05:51:15.854Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:16.220Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:16.232Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:51:16.241Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:16.325Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:19.829Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:51:19.844Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:19.860Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:19.873Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:51:19.887Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:24.574Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:51:24.645Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T05:51:24.661Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:27.234Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:51:27.261Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:51:27.273Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p01_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P01-r2"
+  },
+  {
+    "source": "rounds/Q14-P02-r1-http-within-timer.json",
+    "sourceSHA256": "316a936483075b1c4fd96c00b55b32503d6263651ffbd0741a24572e26711520",
+    "raw": [
+      {
+        "time": "2026-11-21T05:58:41.736Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:42.106Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:42.117Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:58:42.126Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:42.208Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:52.306Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:58:52.319Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:52.336Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:52.350Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:58:52.363Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:56.586Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:58:56.652Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T05:58:56.667Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:58.813Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:58:58.840Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:58:58.851Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:59:05.314Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T05:59:05.338Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T05:59:05.347Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P02-r1"
+  },
+  {
+    "source": "rounds/Q14-P02-r2-http-within-timer.json",
+    "sourceSHA256": "d8fcedbcad6af2495807250c1a74da3e1998712ce179d70a1e068b9678eef2a6",
+    "raw": [
+      {
+        "time": "2026-11-21T06:03:15.171Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:15.474Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:15.483Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:03:15.492Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:15.559Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:19.912Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:03:19.926Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:19.942Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:19.954Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:03:19.965Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:23.079Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:03:23.140Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:03:23.153Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:26.424Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:03:26.450Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:03:26.460Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p02_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P02-r2"
+  },
+  {
+    "source": "rounds/Q14-P03-r1-http-within-timer.json",
+    "sourceSHA256": "a31c2671473198a1bf617854e790f3d8c4fddca979e1d8660b3cc709682ba2ac",
+    "raw": [
+      {
+        "time": "2026-11-21T06:08:00.316Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:00.685Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:00.696Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:08:00.705Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:00.799Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:06.423Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:08:06.437Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:06.451Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:06.465Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:08:06.478Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:09.483Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:08:09.541Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:08:09.557Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:13.093Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:08:13.120Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:08:13.129Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P03-r1"
+  },
+  {
+    "source": "rounds/Q14-P03-r2-http-within-timer.json",
+    "sourceSHA256": "8893593aab226bf216ad90fea494a6a1168599d4a5bf900df6153db8ab66af21",
+    "raw": [
+      {
+        "time": "2026-11-21T06:12:54.054Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:12:54.422Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:12:54.434Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:12:54.444Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:12:54.531Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:00.317Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:13:00.331Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:00.345Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:00.358Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:13:00.372Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:04.765Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:13:04.826Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:13:04.844Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:06.919Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:13:06.947Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:13:06.958Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p03_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P03-r2"
+  },
+  {
+    "source": "rounds/Q14-P04-r1-http-within-timer.json",
+    "sourceSHA256": "86b723cb6eb7223a4c4a2946dfb5099a9181cfa2846e20fc393cf1a724b88185",
+    "raw": [
+      {
+        "time": "2026-11-21T06:17:27.218Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:27.541Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:27.552Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:17:27.561Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:27.632Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:33.960Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:17:33.975Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:33.989Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:34.003Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:17:34.015Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:34.965Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:17:35.021Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:17:35.036Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:36.742Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:17:36.768Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:17:36.776Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P04-r1"
+  },
+  {
+    "source": "rounds/Q14-P04-r2-http-within-timer.json",
+    "sourceSHA256": "1d1a3bb7f2511f3bfd37ad98c95d01a00a30b8cef191747bac9fe87e6ff48d0f",
+    "raw": [
+      {
+        "time": "2026-11-21T06:21:39.800Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:40.158Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:40.170Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:21:40.180Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:40.274Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:43.322Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:21:43.336Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:43.351Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:43.364Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:21:43.378Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:50.866Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:21:50.931Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:21:50.949Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:52.602Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:21:52.630Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:21:52.642Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p04_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P04-r2"
+  },
+  {
+    "source": "rounds/Q14-P05-r1-http-within-timer.json",
+    "sourceSHA256": "978d60625376d2d877d9ed0b401aaba741ab4a3d4ef81a0eacc50a139b6080d2",
+    "raw": [
+      {
+        "time": "2026-11-21T06:26:50.217Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:50.586Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:50.599Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:26:50.609Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:50.691Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:56.553Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:26:56.569Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:56.583Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:56.596Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:26:56.611Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:57.583Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:26:57.648Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:26:57.663Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:59.396Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:26:59.421Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:26:59.432Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P05-r1"
+  },
+  {
+    "source": "rounds/Q14-P05-r2-http-within-timer.json",
+    "sourceSHA256": "753287074715ffaccc84d4db65c09ab800c1458c5bfc8e851fecda22e483d50b",
+    "raw": [
+      {
+        "time": "2026-11-21T06:31:37.826Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:38.175Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:38.186Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:38.194Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:38.266Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:39.834Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:39.848Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:39.863Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:39.875Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:39.890Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:41.025Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:41.082Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:31:41.096Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:42.808Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:42.831Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:42.840Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:50.852Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:31:50.878Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:31:50.895Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p05_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P05-r2"
+  },
+  {
+    "source": "rounds/Q14-P06-r1-http-within-timer.json",
+    "sourceSHA256": "400dd18315bc404c1c21202dc21b272ebe9bc31c26bc265d961ee995e699360e",
+    "raw": [
+      {
+        "time": "2026-11-21T06:46:32.613Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:32.937Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:32.948Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:46:32.956Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:33.028Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:38.872Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:46:38.884Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:38.897Z",
+        "method": "GET",
+        "path": "/api/events/2/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:38.906Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:46:38.918Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:44.088Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:46:44.147Z",
+        "method": "POST",
+        "path": "/api/events/2/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:46:44.161Z",
+        "method": "GET",
+        "path": "/api/student/events/2",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:45.493Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:46:45.516Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:46:45.524Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r1",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P06-r1"
+  },
+  {
+    "source": "rounds/Q14-P06-r2-http-within-timer.json",
+    "sourceSHA256": "064147df4437f8a517d8c5666e63640c3484293db2d474c626b9d583cd724385",
+    "raw": [
+      {
+        "time": "2026-11-21T06:53:57.161Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:53:57.548Z",
+        "method": "POST",
+        "path": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:53:57.559Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:53:57.568Z",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:53:57.647Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:04.555Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:04.569Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:04.584Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:04.593Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:04.605Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:07.961Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:07.987Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:07.997Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:16.657Z",
+        "method": "GET",
+        "path": "/api/student/events",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:23.823Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:23.830Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:23.837Z",
+        "method": "GET",
+        "path": "/api/events/1/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:23.847Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:23.862Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:24.975Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:25.035Z",
+        "method": "POST",
+        "path": "/api/events/1/registrations",
+        "status": 201
+      },
+      {
+        "time": "2026-11-21T06:54:25.048Z",
+        "method": "GET",
+        "path": "/api/student/events/1",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:26.599Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      },
+      {
+        "time": "2026-11-21T06:54:26.615Z",
+        "method": "GET",
+        "path": "/api/registrations/me",
+        "status": 200
+      },
+      {
+        "time": "2026-11-21T06:54:26.624Z",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "testUsername": "q14_p06_r2",
+        "role": "STUDENT"
+      }
+    ],
+    "runId": "Q14-P06-r2"
+  }
+]

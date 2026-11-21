@@ -1,0 +1,2042 @@
+[
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P01-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "4",
+    "snapshotUTC": "2026-11-21 05:38:29.277Z",
+    "sourceSHA256": "19199ca592131707a8af77758335491582054ccb47bb19d7cb96e8e82ac0e79b",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-133829-309-formal-P01-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p01_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "11",
+        "registration_id": "11",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:45:27.545",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "11",
+        "event_id": "1",
+        "user_id": "4",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:45:27.545",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P01-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "4",
+    "snapshotUTC": "2026-11-21 05:46:42.725Z",
+    "sourceSHA256": "aaf833ce3c9234686469c6726015cb9ac28c07ae1c28044d4b034a39076620a7",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-134642-752-formal-P01-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p01_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "12",
+        "registration_id": "12",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "13",
+        "registration_id": "13",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "14",
+        "registration_id": "14",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "15",
+        "registration_id": "15",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "12",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "13",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "14",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "15",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P01-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "5",
+    "snapshotUTC": "2026-11-21 05:48:42.580Z",
+    "sourceSHA256": "deb5b2131ae5abdfa41df8db316f83c8c0179ff252e24c1ba0e966ccddcec9ca",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-134842-613-formal-P01-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p01_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "12",
+        "registration_id": "12",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "13",
+        "registration_id": "13",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "14",
+        "registration_id": "14",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "15",
+        "registration_id": "15",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "16",
+        "registration_id": "16",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 05:51:24.601",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "12",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "13",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "14",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "15",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 05:48:17.030",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "16",
+        "event_id": "2",
+        "user_id": "5",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 05:51:24.601",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P01-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "5",
+    "snapshotUTC": "2026-11-21 05:52:34.922Z",
+    "sourceSHA256": "0ec728f1a136814016af5bee2537ed35b967361bb73c3dd8543deb031664f034",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-135234-952-formal-P01-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p01_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P02-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "6",
+    "snapshotUTC": "2026-11-21 05:54:10.028Z",
+    "sourceSHA256": "adf2bb181002d5c2c6d7cb7c626ec42a2d66332d2db450f3210947a50177a826",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-135410-066-formal-P02-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p02_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "21",
+        "registration_id": "21",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 05:58:56.626",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "21",
+        "event_id": "1",
+        "user_id": "6",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 05:58:56.626",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P02-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "6",
+    "snapshotUTC": "2026-11-21 06:00:02.558Z",
+    "sourceSHA256": "88ead00c96edb312757fcbb7857e8b3e9eee4dcbd517ab2312324093a26016ce",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-140002-587-formal-P02-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p02_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "22",
+        "registration_id": "22",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "23",
+        "registration_id": "23",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "24",
+        "registration_id": "24",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "25",
+        "registration_id": "25",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "22",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "23",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "24",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "25",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P02-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "7",
+    "snapshotUTC": "2026-11-21 06:01:26.150Z",
+    "sourceSHA256": "9b48a2471a6753f74022a61824555cdc93ba66ab1abaae742cfb6344d589601c",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-140126-191-formal-P02-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p02_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "22",
+        "registration_id": "22",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "23",
+        "registration_id": "23",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "24",
+        "registration_id": "24",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "25",
+        "registration_id": "25",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "26",
+        "registration_id": "26",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:03:23.109",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "22",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "23",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "24",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "25",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:01:01.572",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "26",
+        "event_id": "2",
+        "user_id": "7",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:03:23.109",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P02-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "7",
+    "snapshotUTC": "2026-11-21 06:04:19.091Z",
+    "sourceSHA256": "f493d8416071c7a77be309c14950a84f911012180da692c5c38ba7f42a72cf7c",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-140419-123-formal-P02-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p02_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P03-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "8",
+    "snapshotUTC": "2026-11-21 06:05:26.530Z",
+    "sourceSHA256": "a77174eac6f26e23449ae65380fd82180a08c63b61aef231c0d186d6046b5d14",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-140526-564-formal-P03-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p03_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "31",
+        "registration_id": "31",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:08:09.518",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "31",
+        "event_id": "1",
+        "user_id": "8",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:08:09.518",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P03-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "8",
+    "snapshotUTC": "2026-11-21 06:09:07.603Z",
+    "sourceSHA256": "7b2a21a22add5c5ea11b84f3f018e78efe653a2a2c9b5df7f7ff1ed6545c685b",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-140907-634-formal-P03-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p03_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "32",
+        "registration_id": "32",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "33",
+        "registration_id": "33",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "34",
+        "registration_id": "34",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "35",
+        "registration_id": "35",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "32",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "33",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "34",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "35",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P03-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "9",
+    "snapshotUTC": "2026-11-21 06:10:24.610Z",
+    "sourceSHA256": "3e2793598510795ec099879986a15e37fdf1d6bd19a9d3eae5ff078c9fba329c",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-141024-650-formal-P03-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p03_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "32",
+        "registration_id": "32",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "33",
+        "registration_id": "33",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "34",
+        "registration_id": "34",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "35",
+        "registration_id": "35",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "36",
+        "registration_id": "36",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:13:04.800",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "32",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "33",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "34",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "35",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:09:59.469",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "36",
+        "event_id": "2",
+        "user_id": "9",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:13:04.800",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P03-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "9",
+    "snapshotUTC": "2026-11-21 06:14:13.108Z",
+    "sourceSHA256": "13c8dfa9599ae2bac0bee6e1bdace7530e3cf6e1c6a98121e98ff96749a17048",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-141413-139-formal-P03-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p03_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "37",
+        "registration_id": "37",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "38",
+        "registration_id": "38",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "39",
+        "registration_id": "39",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "40",
+        "registration_id": "40",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "37",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "38",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "39",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "40",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P04-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "10",
+    "snapshotUTC": "2026-11-21 06:15:19.249Z",
+    "sourceSHA256": "649c4f35767cccc6c1e33ec6991aab51104145e1e5309f9c3309a96a6f64a3ab",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-141519-286-formal-P04-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p04_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "37",
+        "registration_id": "37",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "38",
+        "registration_id": "38",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "39",
+        "registration_id": "39",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "40",
+        "registration_id": "40",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "41",
+        "registration_id": "41",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:17:34.988",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "37",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "38",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "39",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "40",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:14:54.341",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "41",
+        "event_id": "2",
+        "user_id": "10",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:17:34.988",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P04-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "10",
+    "snapshotUTC": "2026-11-21 06:18:37.039Z",
+    "sourceSHA256": "ebcd109637fcd6da0fcdc6211518f609dd4d7b05f4d6f3f485b3c72364d1ab6d",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-141837-071-formal-P04-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p04_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P04-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "11",
+    "snapshotUTC": "2026-11-21 06:19:40.225Z",
+    "sourceSHA256": "89b0f6640f0da2f42b3a65a10df3dcc5ca244376eca1121640bded10f91b3453",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-141940-267-formal-P04-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p04_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "46",
+        "registration_id": "46",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:21:50.906",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "46",
+        "event_id": "1",
+        "user_id": "11",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:21:50.906",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P04-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "11",
+    "snapshotUTC": "2026-11-21 06:22:56.954Z",
+    "sourceSHA256": "3c464119c57d675b1ce18349781d6f25402b36eb70753af7c3e27d85c6b072fb",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-142256-985-formal-P04-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p04_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "47",
+        "registration_id": "47",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "48",
+        "registration_id": "48",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "49",
+        "registration_id": "49",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "50",
+        "registration_id": "50",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "47",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "48",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "49",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "50",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P05-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "12",
+    "snapshotUTC": "2026-11-21 06:24:07.899Z",
+    "sourceSHA256": "ccec517c62ea7ef34ef4ac206b55b077ff0dc0770bbbef9d75e4d31b7dd748af",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-142407-932-formal-P05-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p05_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "47",
+        "registration_id": "47",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "48",
+        "registration_id": "48",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "49",
+        "registration_id": "49",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "50",
+        "registration_id": "50",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "51",
+        "registration_id": "51",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:26:57.620",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "47",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "48",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "49",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "50",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:23:44.342",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "51",
+        "event_id": "2",
+        "user_id": "12",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:26:57.620",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P05-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "12",
+    "snapshotUTC": "2026-11-21 06:27:54.392Z",
+    "sourceSHA256": "538190fa8590ddb5c2055a180bba9e1a9dbe7fae650bd9dfd08d585b573a9ad7",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-142754-423-formal-P05-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p05_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P05-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "13",
+    "snapshotUTC": "2026-11-21 06:29:01.576Z",
+    "sourceSHA256": "e62f854362925808bac834f98cca0d20d476e399568c0f5c85725a583d67ad99",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-142901-608-formal-P05-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p05_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "56",
+        "registration_id": "56",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:31:41.055",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "56",
+        "event_id": "1",
+        "user_id": "13",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:31:41.055",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P05-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "13",
+    "snapshotUTC": "2026-11-21 06:32:50.262Z",
+    "sourceSHA256": "1413debec16e46474138535c35026a5176a3f4e378752d0250a94456ba01c517",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-143250-293-formal-P05-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p05_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "10"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "57",
+        "registration_id": "57",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "58",
+        "registration_id": "58",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "59",
+        "registration_id": "59",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "60",
+        "registration_id": "60",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "8"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "57",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "58",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "59",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "60",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "8"
+      }
+    ],
+    "runId": "Q14-P06-r1",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "14",
+    "snapshotUTC": "2026-11-21 06:34:18.117Z",
+    "sourceSHA256": "394c2ec872b2f98eb32878eaa89ed440019481838f4b922df3f17139acba0ea6",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-143418-151-formal-P06-r1-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p06_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "2",
+        "last_seq": "11"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "57",
+        "registration_id": "57",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "58",
+        "registration_id": "58",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "history_id": "59",
+        "registration_id": "59",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "3"
+      },
+      {
+        "history_id": "60",
+        "registration_id": "60",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "8"
+      },
+      {
+        "history_id": "61",
+        "registration_id": "61",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "WAITLISTED",
+        "occurred_at": "2026-11-21 06:46:44.108",
+        "wait_seq": "11"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "57",
+        "event_id": "2",
+        "user_id": "16",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "58",
+        "event_id": "2",
+        "user_id": "17",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "NULL"
+      },
+      {
+        "registration_id": "59",
+        "event_id": "2",
+        "user_id": "18",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "3"
+      },
+      {
+        "registration_id": "60",
+        "event_id": "2",
+        "user_id": "19",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:33:53.460",
+        "wait_seq": "8"
+      },
+      {
+        "registration_id": "61",
+        "event_id": "2",
+        "user_id": "14",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "WAITLISTED",
+        "registered_at": "2026-11-21 06:46:44.108",
+        "wait_seq": "11"
+      }
+    ],
+    "runId": "Q14-P06-r1",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "14",
+    "snapshotUTC": "2026-11-21 06:47:58.869Z",
+    "sourceSHA256": "ef541b4ab4c04902522440791e0481cbf8b32d6bb12fbebfc6a82d46c2f97ac0",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-144758-901-formal-P06-r1-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "2",
+        "title": "Q14 满额活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "2",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p06_r1"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [],
+    "current": [],
+    "runId": "Q14-P06-r2",
+    "phase": "before",
+    "port": 59933,
+    "participantUserId": "15",
+    "snapshotUTC": "2026-11-21 06:49:07.697Z",
+    "sourceSHA256": "a9d2c7ed629cb169a65712620d71ed536987943e8a4f35000ebb20684b6ac32f",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-144907-731-formal-P06-r2-before.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 0,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p06_r2"
+  },
+  {
+    "queue": [
+      {
+        "event_id": "1",
+        "last_seq": "0"
+      }
+    ],
+    "isolatedDatadirMatches": true,
+    "history": [
+      {
+        "history_id": "66",
+        "registration_id": "66",
+        "round_no": "1",
+        "version_after": "1",
+        "action": "REGISTER",
+        "from_state": "NULL",
+        "to_state": "EFFECTIVE",
+        "occurred_at": "2026-11-21 06:54:24.997",
+        "wait_seq": "NULL"
+      }
+    ],
+    "current": [
+      {
+        "registration_id": "66",
+        "event_id": "1",
+        "user_id": "15",
+        "round_no": "1",
+        "version_no": "1",
+        "state": "EFFECTIVE",
+        "registered_at": "2026-11-21 06:54:24.997",
+        "wait_seq": "NULL"
+      }
+    ],
+    "runId": "Q14-P06-r2",
+    "phase": "after",
+    "port": 59933,
+    "participantUserId": "15",
+    "snapshotUTC": "2026-11-21 06:55:37.742Z",
+    "sourceSHA256": "f83057d44362180a4ab57c38055782f79c59dcf932d7c616d2d1f30410b17ed1",
+    "transformation": "read-only original snapshot projection: target activity/current/history/queue and test account ID; physical datadir and owner UUID omitted",
+    "source": "snapshots/20261121-145537-774-formal-P06-r2-after.tsv",
+    "allFormalAccountsCurrentRegistrationCount": 1,
+    "activity": [
+      {
+        "event_id": "1",
+        "title": "Q14 有空位活动",
+        "lifecycle": "PUBLISHED",
+        "registration_closed": "0",
+        "capacity": "3",
+        "deadline": "2090-01-01 00:00:00.000"
+      }
+    ],
+    "participantAccount": "q14_p06_r2"
+  }
+]

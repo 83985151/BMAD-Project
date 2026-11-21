@@ -1,0 +1,52 @@
+[
+  {
+    "source": "rounds/Q14-P01-r2-to-Q14-P02-r1-environment.log",
+    "raw": "BEGIN 2026-11-21T13:53:37.2400927+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-135410-066-formal-P02-r1-before.tsv\r\nEND 2026-11-21T13:54:10.1139333+08:00\r\n",
+    "sourceSHA256": "85cc1382216b42eace39ff01243bb2d64af8a8684492ff3b86a5fd1c04afae53"
+  },
+  {
+    "source": "rounds/Q14-P02-r1-to-Q14-P02-r2-environment.log",
+    "raw": "BEGIN 2026-11-21T14:00:53.9893798+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-140126-191-formal-P02-r2-before.tsv\r\nEND 2026-11-21T14:01:26.2443430+08:00\r\n",
+    "sourceSHA256": "a2b53629fdbdf4d28455332ee45d739c873403241cb05d0bffd8f4714ac52b76"
+  },
+  {
+    "source": "rounds/Q14-P02-r2-to-Q14-P03-r1-environment.log",
+    "raw": "BEGIN 2026-11-21T14:04:55.1350486+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-140526-564-formal-P03-r1-before.tsv\r\nEND 2026-11-21T14:05:26.6097963+08:00\r\n",
+    "sourceSHA256": "970640ca9c69ddc2fb516d732f723a2f1d5fe047a5972560f37050d28c76fb60"
+  },
+  {
+    "source": "rounds/Q14-P03-r1-to-Q14-P03-r2-environment.log",
+    "raw": "BEGIN 2026-11-21T14:09:51.3593317+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-141024-650-formal-P03-r2-before.tsv\r\nEND 2026-11-21T14:10:24.6973808+08:00\r\n",
+    "sourceSHA256": "2c6428cadc87efed79ff54c6703a8092e86168d43d6cdfb019344f98afdaf779"
+  },
+  {
+    "source": "rounds/Q14-P03-r2-to-Q14-P04-r1-environment.log",
+    "raw": "BEGIN 2026-11-21T14:14:46.5701897+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-141519-286-formal-P04-r1-before.tsv\r\nEND 2026-11-21T14:15:19.3348353+08:00\r\n",
+    "sourceSHA256": "415c40187cc7e461c4a6e1ab600ed9f440049c4ab5f40ab580054ccd1e63222d"
+  },
+  {
+    "source": "rounds/Q14-P04-r1-to-Q14-P04-r2-environment.log",
+    "raw": "BEGIN 2026-11-21T14:19:08.9785406+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-141940-267-formal-P04-r2-before.tsv\r\nEND 2026-11-21T14:19:40.3170985+08:00\r\n",
+    "sourceSHA256": "a35b53f5a3b182f364244354e5e8b08e6e3f5c518a7ce945e988b89e7dfe1386"
+  },
+  {
+    "source": "rounds/Q14-P04-r2-to-Q14-P05-r1-environment.log",
+    "raw": "BEGIN 2026-11-21T14:23:35.9809899+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-142407-932-formal-P05-r1-before.tsv\r\nEND 2026-11-21T14:24:07.9790614+08:00\r\n",
+    "sourceSHA256": "42126e483b7330c99dc7d2367d7a7a3c752166d3ab9bd8c9cdd6da10a27ca134"
+  },
+  {
+    "source": "rounds/Q14-P05-r1-to-Q14-P05-r2-environment.log",
+    "raw": "BEGIN 2026-11-21T14:28:30.1989263+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-142901-608-formal-P05-r2-before.tsv\r\nEND 2026-11-21T14:29:01.6585253+08:00\r\n",
+    "sourceSHA256": "d37dc3b11a5547d2c46bbbdd3abae30428e7cdc2cdba857af198c5a49badc2ff"
+  },
+  {
+    "source": "rounds/Q14-P05-r2-to-Q14-P06-r1-environment.log",
+    "raw": "BEGIN 2026-11-21T14:33:45.7871559+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-143418-151-formal-P06-r1-before.tsv\r\nEND 2026-11-21T14:34:18.2095002+08:00\r\n",
+    "sourceSHA256": "561529890192c4e480baa8cbff86f1a80f2ee0b4bc661905e8eb961ee17a99ec"
+  },
+  {
+    "source": "rounds/Q14-P06-r1-to-Q14-P06-r2-environment.log",
+    "raw": "BEGIN 2026-11-21T14:48:35.6930741+08:00\r\n完成 Stop；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Reset；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Verify；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\n完成 Start；本地环境=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01；Q14仍NOT_RUN\r\nSNAPSHOT_SAVED F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234\\snapshots\\20261121-144907-731-formal-P06-r2-before.tsv\r\nEND 2026-11-21T14:49:07.7781841+08:00\r\n",
+    "sourceSHA256": "f4b728aed6d5a49d7ff680002e131ef51af009795344a4479e21ca67a56c6703"
+  }
+]

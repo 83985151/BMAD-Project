@@ -1,0 +1,30 @@
+[
+  {
+    "ProcessId": 6204,
+    "Name": "mysqld.exe",
+    "CreationDate": "2026-11-21T14:48:59.861867+08:00",
+    "ExecutablePath": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe",
+    "CommandLine": "\"C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe\" --defaults-file=\"F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\my.ini\""
+  },
+  {
+    "ProcessId": 14656,
+    "Name": "mysqld.exe",
+    "CreationDate": "2026-11-21T14:48:59.916109+08:00",
+    "ExecutablePath": "C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe",
+    "CommandLine": "\"C:\\Program Files\\MySQL\\MySQL Server 8.4\\bin\\mysqld.exe\" --defaults-file=F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\my.ini"
+  },
+  {
+    "ProcessId": 15404,
+    "Name": "java.exe",
+    "CreationDate": "2026-11-21T14:49:01.394975+08:00",
+    "ExecutablePath": "D:\\JAVA\\jdk17\\bin\\java.exe",
+    "CommandLine": "\"D:\\JAVA\\jdk17\\bin\\java.exe\" -jar \"F:\\BMAD-C-s32-tool-20261119\\.local\\story32-environment\\c-q14-formal-20261121-01\\source\\backend\\target\\club-event-api-0.1.0-SNAPSHOT.jar\" --server.address=127.0.0.1 --server.port=59934"
+  },
+  {
+    "ProcessId": 11892,
+    "Name": "node.exe",
+    "CreationDate": "2026-11-21T14:49:07.75808+08:00",
+    "ExecutablePath": "D:\\Node.js\\node.exe",
+    "CommandLine": "\"D:\\Node.js\\node.exe\" \"F:\\BMAD-Project\\.local\\C-Q14-execution-20261121-131234/vite-observer.mjs\""
+  }
+]

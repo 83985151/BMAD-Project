@@ -1,0 +1,7 @@
+BEGIN 2026-11-21T14:56:55.3023197+08:00
+Vite stopped PID 11892 at 2026-11-21T14:56:55.4346049+08:00
+完成 Stop；本地环境=F:\BMAD-C-s32-tool-20261119\.local\story32-environment\c-q14-formal-20261121-01；Q14仍NOT_RUN
+完成 Reset；本地环境=F:\BMAD-C-s32-tool-20261119\.local\story32-environment\c-q14-formal-20261121-01；Q14仍NOT_RUN
+完成 Verify；本地环境=F:\BMAD-C-s32-tool-20261119\.local\story32-environment\c-q14-formal-20261121-01；Q14仍NOT_RUN
+完成 Stop；本地环境=F:\BMAD-C-s32-tool-20261119\.local\story32-environment\c-q14-formal-20261121-01；Q14仍NOT_RUN
+END 2026-11-21T14:57:21.0469829+08:00; owned processes=0; task listeners=0; environment differences=0

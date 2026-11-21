@@ -1,0 +1,184 @@
+[
+  {
+    "source": "preflight-vite-binding.json",
+    "sourceSHA256": "67396dd010a7948fe2a1efb934af450719636dc38e7e909055841da4d4f5b62a",
+    "raw": {
+      "time": "2026-11-21T05:19:00.666Z",
+      "pid": 6360,
+      "host": "127.0.0.1",
+      "vitePort": 60729,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "PREFLIGHT"
+  },
+  {
+    "source": "formal-P01-r1-binding.json",
+    "sourceSHA256": "427e7d6339624d2f77694220e27f1b46165abde20c8aca1e47a2cd8dd7687daa",
+    "raw": {
+      "time": "2026-11-21T05:39:18.405Z",
+      "pid": 6592,
+      "host": "127.0.0.1",
+      "vitePort": 64487,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P01-r1"
+  },
+  {
+    "source": "formal-P01-r2-binding.json",
+    "sourceSHA256": "fea818be8714e4cd73931a1ae9b5eca51eb9c9b012bbc5d584df1f0e4cab9c1b",
+    "raw": {
+      "time": "2026-11-21T05:48:43.234Z",
+      "pid": 5816,
+      "host": "127.0.0.1",
+      "vitePort": 1798,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P01-r2"
+  },
+  {
+    "source": "formal-P02-r1-binding.json",
+    "sourceSHA256": "ee3be4602bca8459d272755ce5f1970f06623429d5e51593b008a272ea776a61",
+    "raw": {
+      "time": "2026-11-21T05:54:10.754Z",
+      "pid": 19152,
+      "host": "127.0.0.1",
+      "vitePort": 2995,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P02-r1"
+  },
+  {
+    "source": "formal-P02-r2-binding.json",
+    "sourceSHA256": "bfb48bf5934e159d2bd64b84ec2389fc5bf1e29ca2cce7d94051855dd3fcdd39",
+    "raw": {
+      "time": "2026-11-21T06:01:26.818Z",
+      "pid": 2076,
+      "host": "127.0.0.1",
+      "vitePort": 4429,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P02-r2"
+  },
+  {
+    "source": "formal-P03-r1-binding.json",
+    "sourceSHA256": "5981ec164cfa6a3a98eb7094b9ee407e98534ba5546711a8a1dd470d029d64c8",
+    "raw": {
+      "time": "2026-11-21T06:05:27.247Z",
+      "pid": 22444,
+      "host": "127.0.0.1",
+      "vitePort": 5284,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P03-r1"
+  },
+  {
+    "source": "formal-P03-r2-binding.json",
+    "sourceSHA256": "978f579546296dab70fed1de1e5534c84958e5a569b357b561fddb6187d7329e",
+    "raw": {
+      "time": "2026-11-21T06:10:25.276Z",
+      "pid": 7004,
+      "host": "127.0.0.1",
+      "vitePort": 6342,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P03-r2"
+  },
+  {
+    "source": "formal-P04-r1-binding.json",
+    "sourceSHA256": "4d20fce0c02c1f65d27cbdc4e4635f5b6f84007f51b71468996a5a7d60100788",
+    "raw": {
+      "time": "2026-11-21T06:15:19.862Z",
+      "pid": 10212,
+      "host": "127.0.0.1",
+      "vitePort": 7362,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P04-r1"
+  },
+  {
+    "source": "formal-P04-r2-binding.json",
+    "sourceSHA256": "17de2a343e378e1727e29fe4ae7fe9d06bbebf76e3c2c4015a540e123f5ee6fc",
+    "raw": {
+      "time": "2026-11-21T06:19:40.877Z",
+      "pid": 14604,
+      "host": "127.0.0.1",
+      "vitePort": 8255,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P04-r2"
+  },
+  {
+    "source": "formal-P05-r1-binding.json",
+    "sourceSHA256": "018f3fdec954ff48150971d5857f6dd3168b435cc588a48a8c68bc602108aea6",
+    "raw": {
+      "time": "2026-11-21T06:24:08.506Z",
+      "pid": 11728,
+      "host": "127.0.0.1",
+      "vitePort": 9208,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P05-r1"
+  },
+  {
+    "source": "formal-P05-r2-binding.json",
+    "sourceSHA256": "848e5d5216e21ebe493268abca5677d4cbadd754ef0551f0e3c62fd29e3c88ee",
+    "raw": {
+      "time": "2026-11-21T06:29:02.161Z",
+      "pid": 10268,
+      "host": "127.0.0.1",
+      "vitePort": 10217,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P05-r2"
+  },
+  {
+    "source": "formal-P06-r1-binding.json",
+    "sourceSHA256": "234d366311761754dbdb490d7e8aad60d5040c0c34c543aec2d696d458f3448d",
+    "raw": {
+      "time": "2026-11-21T06:34:18.712Z",
+      "pid": 7352,
+      "host": "127.0.0.1",
+      "vitePort": 11289,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P06-r1"
+  },
+  {
+    "source": "formal-P06-r2-binding.json",
+    "sourceSHA256": "1aac13b4fc01dd0c21864a3803aa28adf16b3e7572712782709d36650d0332b7",
+    "raw": {
+      "time": "2026-11-21T06:49:08.300Z",
+      "pid": 11892,
+      "host": "127.0.0.1",
+      "vitePort": 13864,
+      "apiPort": 59934,
+      "dbPort": 59933,
+      "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309"
+    },
+    "stage": "Q14-P06-r2"
+  }
+]
