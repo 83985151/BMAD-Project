@@ -1,0 +1,161 @@
+{
+  "scope": "copy of existing sanitized curated archive; no new product execution or independent review",
+  "sourceAliases": "curated-archive = original 2026-11-17 selected evidence package; historical-static-review = adjacent historical review, original locations retained locally",
+  "originalArchiveManifestSHA256": "78fb38d01d722d3689b18705854f8dece33921c60a8716053f3fb9f17d84e652",
+  "files": [
+    {
+      "source": "curated-archive/README.md",
+      "sourceSHA256": "1e3f926e9af1f77b32d6c12b6531f1c677f7aa2da85825bd3a765c5f0bcaa255",
+      "delivery": "historical-package/README.md",
+      "deliverySHA256": "1e3f926e9af1f77b32d6c12b6531f1c677f7aa2da85825bd3a765c5f0bcaa255",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/EXPAND.json",
+      "sourceSHA256": "2dbf1a620cf0346d989dff5f22c8ea5f28df0563233df3477d7b744ba72bc124",
+      "delivery": "historical-package/author-ac3/EXPAND.json",
+      "deliverySHA256": "2dbf1a620cf0346d989dff5f22c8ea5f28df0563233df3477d7b744ba72bc124",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/SHRINK.json",
+      "sourceSHA256": "2e1a20373b06b082e294259e3a8651d2fed171d39bdd6b7464ad07100418b8ea",
+      "delivery": "historical-package/author-ac3/SHRINK.json",
+      "deliverySHA256": "2e1a20373b06b082e294259e3a8651d2fed171d39bdd6b7464ad07100418b8ea",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/cleanup.json",
+      "sourceSHA256": "10e3be703f67ba7bdd201890e2072f5e9489b7cb256df5cbc1c791fa026db45a",
+      "delivery": "historical-package/author-ac3/cleanup.json",
+      "deliverySHA256": "10e3be703f67ba7bdd201890e2072f5e9489b7cb256df5cbc1c791fa026db45a",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/first-run-preserved/Story34Ac3HttpMySqlTest.java",
+      "sourceSHA256": "be003d8a33661d7b8558cd58df6350e112432745068b008b067cf43a871938da",
+      "delivery": "historical-package/author-ac3/first-run-preserved/Story34Ac3HttpMySqlTest.java",
+      "deliverySHA256": "be003d8a33661d7b8558cd58df6350e112432745068b008b067cf43a871938da",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/first-run-preserved/Test-Story34Ac3.ps1",
+      "sourceSHA256": "aa643e3588b97962e9510f463b0c97b24329c50573ea776353e430222da821c8",
+      "delivery": "historical-package/author-ac3/first-run-preserved/Test-Story34Ac3.ps1",
+      "deliverySHA256": "aa643e3588b97962e9510f463b0c97b24329c50573ea776353e430222da821c8",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/first-run-preserved/ac3-run.txt",
+      "sourceSHA256": "a897b79a8dcf89a4ce866420145c126795943cc4f375115db5c3d52ca1d4547c",
+      "delivery": "historical-package/author-ac3/first-run-preserved/ac3-run.txt",
+      "deliverySHA256": "a897b79a8dcf89a4ce866420145c126795943cc4f375115db5c3d52ca1d4547c",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/first-run-preserved/surefire-reports/cn.edu.club.registration.Story34Ac3HttpMySqlTest.txt",
+      "sourceSHA256": "2d99c57f7f8660445040b9af776e676fcd750a21fb517b263b7bab77775a07f8",
+      "delivery": "historical-package/author-ac3/first-run-preserved/surefire-reports/cn.edu.club.registration.Story34Ac3HttpMySqlTest.txt",
+      "deliverySHA256": "2d99c57f7f8660445040b9af776e676fcd750a21fb517b263b7bab77775a07f8",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/shrink-59c59847b4e4/SHRINK.json",
+      "sourceSHA256": "8d14b0850faff3b68b4cd5bdecadacc06e66735b4b1687a106ab0623a21f917c",
+      "delivery": "historical-package/author-ac3/shrink-59c59847b4e4/SHRINK.json",
+      "deliverySHA256": "8d14b0850faff3b68b4cd5bdecadacc06e66735b4b1687a106ab0623a21f917c",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/shrink-59c59847b4e4/Story34Ac3HttpMySqlTest.java",
+      "sourceSHA256": "8f613c5d7482ceb31aaf92f6a93b499ddffbed32b5b4188cffeb2e03e6ecae52",
+      "delivery": "historical-package/author-ac3/shrink-59c59847b4e4/Story34Ac3HttpMySqlTest.java",
+      "deliverySHA256": "8f613c5d7482ceb31aaf92f6a93b499ddffbed32b5b4188cffeb2e03e6ecae52",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/shrink-59c59847b4e4/Test-Story34Ac3.ps1",
+      "sourceSHA256": "47c59f90ca35b71785519335e1a2ae30d0680620688ae0e1da2aceb30785a8d6",
+      "delivery": "historical-package/author-ac3/shrink-59c59847b4e4/Test-Story34Ac3.ps1",
+      "deliverySHA256": "47c59f90ca35b71785519335e1a2ae30d0680620688ae0e1da2aceb30785a8d6",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/shrink-59c59847b4e4/runtime-summary.json",
+      "sourceSHA256": "e8f488ea9420edde9bd5e60b822fa03f573ca5b198db72a0ae5ce4c39af5c5bc",
+      "delivery": "historical-package/author-ac3/shrink-59c59847b4e4/runtime-summary.json",
+      "deliverySHA256": "e8f488ea9420edde9bd5e60b822fa03f573ca5b198db72a0ae5ce4c39af5c5bc",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/shrink-59c59847b4e4/shrink-rerun.txt",
+      "sourceSHA256": "58aa598d587b304c154b433d78f133ebcb6c29e662c531eab231936cf62b7c54",
+      "delivery": "historical-package/author-ac3/shrink-59c59847b4e4/shrink-rerun.txt",
+      "deliverySHA256": "58aa598d587b304c154b433d78f133ebcb6c29e662c531eab231936cf62b7c54",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/author-ac3/source-hashes.json",
+      "sourceSHA256": "ffd932ed756b6df9426f9e838ec1f59a589a0508abe51bbcd9d50c261b0567b8",
+      "delivery": "historical-package/author-ac3/source-hashes.json",
+      "deliverySHA256": "ffd932ed756b6df9426f9e838ec1f59a589a0508abe51bbcd9d50c261b0567b8",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/binding.json",
+      "sourceSHA256": "99b509a6b93c725341585d7eecff2228471dfe3a1b8b06fd92229b4efa795153",
+      "delivery": "historical-package/binding.json",
+      "deliverySHA256": "99b509a6b93c725341585d7eecff2228471dfe3a1b8b06fd92229b4efa795153",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/historical-pr63/independent-http-summary.json",
+      "sourceSHA256": "90985aa3f3d6a426efd128c8d038c378dd13b4a5248e59322664e8b11318cd3c",
+      "delivery": "historical-package/historical-pr63/independent-http-summary.json",
+      "deliverySHA256": "90985aa3f3d6a426efd128c8d038c378dd13b4a5248e59322664e8b11318cd3c",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/historical-pr63/independent-review-result.json",
+      "sourceSHA256": "59b96b607d4a2397253221159e5e495daf762fa6d6469e73bcb4f639bff82593",
+      "delivery": "historical-package/historical-pr63/independent-review-result.json",
+      "deliverySHA256": "59b96b607d4a2397253221159e5e495daf762fa6d6469e73bcb4f639bff82593",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/historical-pr63/story35-manager-roster-local-results.md",
+      "sourceSHA256": "637f613958bb9c06145c76cfb9bbb1d5587036244f9d3bdf6922b60e8a6fa648",
+      "delivery": "historical-package/historical-pr63/story35-manager-roster-local-results.md",
+      "deliverySHA256": "637f613958bb9c06145c76cfb9bbb1d5587036244f9d3bdf6922b60e8a6fa648",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/historical-pr63/summary.json",
+      "sourceSHA256": "755be096eb06034cab8f4a8547af6463d7bd4ef1994f5a75e7b5385cba9d7597",
+      "delivery": "historical-package/historical-pr63/summary.json",
+      "deliverySHA256": "755be096eb06034cab8f4a8547af6463d7bd4ef1994f5a75e7b5385cba9d7597",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/manifest.json",
+      "sourceSHA256": "78fb38d01d722d3689b18705854f8dece33921c60a8716053f3fb9f17d84e652",
+      "delivery": "historical-package/manifest.json",
+      "deliverySHA256": "78fb38d01d722d3689b18705854f8dece33921c60a8716053f3fb9f17d84e652",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "curated-archive/provenance.json",
+      "sourceSHA256": "326be5b8e170d1f981830e475e054cf2eda063c1a3a921a1d31dfa5d4053af7b",
+      "delivery": "historical-package/provenance.json",
+      "deliverySHA256": "326be5b8e170d1f981830e475e054cf2eda063c1a3a921a1d31dfa5d4053af7b",
+      "transformedThisDelivery": false
+    },
+    {
+      "source": "historical-static-review/story34-independent-review-20261117.md",
+      "sourceSHA256": "580d9edd58b8f95bfdc095754da6c275fc336e0247082cca5dfacd34cc623b3c",
+      "delivery": "historical-review-20261117.md",
+      "deliverySHA256": "580d9edd58b8f95bfdc095754da6c275fc336e0247082cca5dfacd34cc623b3c",
+      "transformedThisDelivery": false
+    }
+  ]
+}

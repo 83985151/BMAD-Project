@@ -1,0 +1,6 @@
+{
+  "ownedProcessesRemaining": 0,
+  "portListening": false,
+  "environment": "isolated child exited; parent environment unchanged",
+  "testRun": "2 executions, 1 assertion failure, 0 errors/skips; no successful runner summary"
+}

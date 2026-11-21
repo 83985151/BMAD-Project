@@ -1,0 +1,164 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 10 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 96 source files to <AC3_WORKSPACE>\backend\target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory <AC3_WORKSPACE>\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 48 source files to <AC3_WORKSPACE>\backend\target\test-classes
+[INFO] /<AC3_WORKSPACE>/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: ĳЩ�����ļ�ʹ�û򸲸����ѹ�ʱ�� API��
+[INFO] /<AC3_WORKSPACE>/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:deprecation ���±��롣
+[INFO] /<AC3_WORKSPACE>/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: ĳЩ�����ļ�ʹ����δ�����򲻰�ȫ�Ĳ�����
+[INFO] /<AC3_WORKSPACE>/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: �й���ϸ��Ϣ, ��ʹ�� -Xlint:unchecked ���±��롣
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.registration.Story34Ac3HttpMySqlTest
+19:17:18.502 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.edu.club.ClubEventApplication for test class cn.edu.club.registration.Story34Ac3HttpMySqlTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-16T19:17:19.614+08:00  INFO 26932 --- [club-event-api] [           main] c.e.c.r.Story34Ac3HttpMySqlTest          : Starting Story34Ac3HttpMySqlTest using Java 17 with PID 26932 (started by luyiting in <AC3_WORKSPACE>\backend)
+2026-11-16T19:17:19.617+08:00  INFO 26932 --- [club-event-api] [           main] c.e.c.r.Story34Ac3HttpMySqlTest          : No active profile set, falling back to 1 default profile: "default"
+2026-11-16T19:17:21.509+08:00  INFO 26932 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-16T19:17:21.536+08:00  INFO 26932 --- [club-event-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-16T19:17:21.537+08:00  INFO 26932 --- [club-event-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-16T19:17:21.613+08:00  INFO 26932 --- [club-event-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-16T19:17:21.615+08:00  INFO 26932 --- [club-event-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1970 ms
+2026-11-16T19:17:22.062+08:00  INFO 26932 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-16T19:17:22.356+08:00  INFO 26932 --- [club-event-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@51e94b7d
+2026-11-16T19:17:22.359+08:00  INFO 26932 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-16T19:17:22.424+08:00  INFO 26932 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:40871/c_student_cancellation_http_258f766a7737?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000 (MySQL 8.4)
+2026-11-16T19:17:22.450+08:00  WARN 26932 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-16T19:17:22.492+08:00  INFO 26932 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `c_student_cancellation_http_258f766a7737`.`flyway_schema_history` does not exist yet
+2026-11-16T19:17:22.501+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.036s)
+2026-11-16T19:17:22.531+08:00  INFO 26932 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `c_student_cancellation_http_258f766a7737`.`flyway_schema_history` ...
+2026-11-16T19:17:22.606+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `c_student_cancellation_http_258f766a7737`: << Empty Schema >>
+2026-11-16T19:17:22.614+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "1 - baseline"
+2026-11-16T19:17:22.619+08:00  INFO 26932 --- [club-event-api] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-11-16T19:17:22.659+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "2 - accounts and roles"
+2026-11-16T19:17:22.712+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "3 - event registration access"
+2026-11-16T19:17:22.760+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "4 - registration storage"
+2026-11-16T19:17:22.871+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "5 - club management"
+2026-11-16T19:17:23.001+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "6 - event creation"
+2026-11-16T19:17:23.058+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "7 - event review history"
+2026-11-16T19:17:23.114+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "8 - event cancellation history"
+2026-11-16T19:17:23.169+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "9 - registration promotion audit"
+2026-11-16T19:17:23.233+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_student_cancellation_http_258f766a7737` to version "10 - registration cancellation request"
+2026-11-16T19:17:23.281+08:00  INFO 26932 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema `c_student_cancellation_http_258f766a7737`, now at version v10 (execution time 00:00.454s)
+2026-11-16T19:17:23.652+08:00  INFO 26932 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-16T19:17:24.410+08:00  INFO 26932 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 40942 (http) with context path '/'
+2026-11-16T19:17:24.419+08:00  INFO 26932 --- [club-event-api] [           main] c.e.c.r.Story34Ac3HttpMySqlTest          : Started Story34Ac3HttpMySqlTest in 5.279 seconds (process running for 7.032)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-16T19:17:25.469+08:00  INFO 26932 --- [club-event-api] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-16T19:17:25.470+08:00  INFO 26932 --- [club-event-api] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-16T19:17:25.471+08:00  INFO 26932 --- [club-event-api] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-16T19:17:28.541+08:00  INFO 26932 --- [club-event-api] [           main] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-16T19:17:28.544+08:00  INFO 26932 --- [club-event-api] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-11-16T19:17:28.551+08:00  INFO 26932 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-16T19:17:28.555+08:00  INFO 26932 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 10.49 s <<< FAILURE! -- in cn.edu.club.registration.Story34Ac3HttpMySqlTest
+[ERROR] cn.edu.club.registration.Story34Ac3HttpMySqlTest.ac3ThreeWriters(String)[1] -- Time elapsed: 2.826 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at cn.edu.club.registration.Story34Ac3HttpMySqlTest.ac3ThreeWriters(Story34Ac3HttpMySqlTest.java:417)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:992)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   Story34Ac3HttpMySqlTest.ac3ThreeWriters:417 expected: <true> but was: <false>
+[INFO] 
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.599 s
+[INFO] Finished at: 2026-11-16T19:17:29+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project club-event-api: There are test failures.
+[ERROR] 
+[ERROR] See <AC3_WORKSPACE>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <AC3_WORKSPACE>\scripts\Test-Story34Ac3.ps1:207
+Line |
+ 207 |    throw "学生取消HTTP验证未完成，诊断保留于 $runRoot；不发布本次成功证据。"
+     |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 学生取消HTTP验证未完成，诊断保留于 <AC3_WORKSPACE>\.local\student-cancellation-http-tests\258f766a7737；不发布本次成功证据。
