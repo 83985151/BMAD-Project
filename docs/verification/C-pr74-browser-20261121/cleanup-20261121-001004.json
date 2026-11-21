@@ -1,0 +1,41 @@
+{
+  "scannedAt": "2026-11-21T00:10:23.1132054+08:00",
+  "ports": [
+    {
+      "count": 0,
+      "listeners": [],
+      "port": 58117
+    },
+    {
+      "count": 0,
+      "listeners": [],
+      "port": 58116
+    },
+    {
+      "count": 0,
+      "listeners": [],
+      "port": 58399
+    }
+  ],
+  "remainingProcesses": [],
+  "actions": [
+    {
+      "action": "Stop",
+      "time": "2026-11-21T00:10:06.5313344+08:00"
+    },
+    {
+      "action": "Reset",
+      "time": "2026-11-21T00:10:14.9515032+08:00"
+    },
+    {
+      "action": "Verify",
+      "time": "2026-11-21T00:10:21.4146827+08:00"
+    },
+    {
+      "action": "Stop",
+      "time": "2026-11-21T00:10:22.0115762+08:00"
+    }
+  ],
+  "Q14": "NOT_RUN",
+  "environmentChangedKeys": []
+}

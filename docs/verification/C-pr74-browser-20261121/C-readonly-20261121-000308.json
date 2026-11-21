@@ -1,0 +1,9 @@
+{
+  "file": "C-readonly-20261121-000308.tsv",
+  "pageSnapshot": "2026/11/21 00:00:58 +08",
+  "started": "2026-11-21T00:03:08.8268737+08:00",
+  "scope": "later independent DB snapshot, not same transaction as page",
+  "mode": "READ ONLY REPEATABLE READ",
+  "productSHA": "d547a1dfec0a771be7971c424d0f8cacfc5a736d",
+  "ended": "2026-11-21T00:03:08.9186828+08:00"
+}

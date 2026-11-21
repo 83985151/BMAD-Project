@@ -1,0 +1,12 @@
+{
+  "toolSHA": "6f06c3a02a56ab90ed20df476899a56f213a6ebe",
+  "vitePid": 15456,
+  "Q14": "NOT_RUN",
+  "environment": "c-pr74-browser-01",
+  "jarSHA": "374fc0ae941d20965ae891b8e774ba3395a767631fd4a251c0547941e5709be1",
+  "productSHA": "d547a1dfec0a771be7971c424d0f8cacfc5a736d",
+  "apiPort": 58117,
+  "vitePort": 58399,
+  "dbPort": 58116,
+  "url": "http://127.0.0.1:58399/"
+}

@@ -1,0 +1,42 @@
+
+> club-event-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/frontend
+
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 497ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 541ms
+ ✓ src/components/EventReview.test.js (14 tests) 603ms
+ ✓ src/components/EventEditor.test.js (21 tests) 606ms
+ ✓ src/components/EventCapacity.test.js (26 tests) 617ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 625ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 482ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 813ms
+ ✓ src/cancellation-app.test.js (9 tests) 781ms
+ ✓ src/event-app.test.js (12 tests) 801ms
+ ✓ src/components/EventCreation.test.js (21 tests) 958ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 310ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 366ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 419ms
+ ✓ src/club-app.test.js (5 tests) 362ms
+ ✓ src/my-registrations-app.test.js (5 tests) 408ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 443ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 295ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 217ms
+ ✓ src/auth-feedback.test.js (9 tests) 338ms
+ ✓ src/SessionRecovery.test.js (9 tests) 266ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 204ms
+ ✓ src/auth-context.test.js (10 tests) 11ms
+ ✓ src/workbook-download.test.js (11 tests) 11ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 106ms
+ ✓ src/App-identity-sync.test.js (5 tests) 73ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 91ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 125ms
+ ✓ src/RecoveryOutcome.test.js (12 tests) 133ms
+
+ Test Files  29 passed (29)
+      Tests  357 passed (357)
+   Start at  13:45:31
+   Duration  5.95s (transform 3.36s, setup 0ms, import 8.39s, tests 11.50s, environment 30.13s)
+

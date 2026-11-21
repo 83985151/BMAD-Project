@@ -1,0 +1,36 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/App-identity-sync.test.js
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/.local/login-red
+
+ ❯ src/App-identity-sync.test.js (5 tests | 2 failed) 72ms
+   × login saves auth context 45ms
+   ✓ post-login me missing auth context clears identity 7ms
+   ✓ 403 synchronizes new identity and refreshes CSRF 8ms
+   ✓ mismatched auth context clears old identity data 7ms
+   × startup loadMe late response cannot overwrite completed login 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App-identity-sync.test.js > login saves auth context
+TypeError: Cannot read properties of null (reading 'username')
+ ❯ src/App-identity-sync.test.js:11:643
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/App-identity-sync.test.js > startup loadMe late response cannot overwrite completed login
+TypeError: Cannot read properties of null (reading 'username')
+ ❯ src/App-identity-sync.test.js:21:956
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  18:31:33
+   Duration  1.62s (transform 527ms, setup 0ms, import 672ms, tests 72ms, environment 706ms)
+

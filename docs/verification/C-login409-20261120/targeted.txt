@@ -1,0 +1,16 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/RecoveryOutcome.test.js src/LoginPublication.test.js src/App-identity-sync.test.js --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-login-contract-fix/frontend
+
+ ✓ src/RecoveryOutcome.test.js (19 tests) 98ms
+ ✓ src/LoginPublication.test.js (12 tests) 87ms
+ ✓ src/App-identity-sync.test.js (5 tests) 44ms
+
+ Test Files  3 passed (3)
+      Tests  36 passed (36)
+   Start at  16:39:37
+   Duration  2.56s (transform 374ms, setup 0ms, import 644ms, tests 229ms, environment 1.31s)
+

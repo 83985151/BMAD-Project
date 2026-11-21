@@ -86,7 +86,7 @@ public class AuthController {
             cleanupFailedLogin(httpRequest, httpResponse, sessionService);
             throw ex;
         }
-        return ResponseEntity.ok(currentUsers.requireCurrentUser());
+        return ResponseEntity.ok().header(AuthContextFilter.HEADER, ((LoginAuthentication) authentication).authContext()).body(currentUsers.requireCurrentUser());
 }
 
     private void cleanupFailedLogin(HttpServletRequest request, HttpServletResponse response,
@@ -101,6 +101,25 @@ public class AuthController {
     }
     @GetMapping("/me")
     public CurrentUser me() { return currentUsers.requireCurrentUser(); }
+
+    @PostMapping("/recover")
+    public ResponseEntity<?> recover(HttpServletRequest request, HttpServletResponse response,
+      @org.springframework.web.bind.annotation.RequestHeader("X-Expected-Auth-Context") String expected) {
+        HttpSession session=request.getSession(false);
+        if(session==null) return ResponseEntity.status(409).body(new ErrorResponse("AUTH_CONTEXT_UNCONFIRMED"));
+        var saved=session.getAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
+        var authentication=saved instanceof SecurityContext context ? context.getAuthentication() : null;
+        if(authentication == null && expected.equals(session.getAttribute("RECOVERED_AUTH_CONTEXT"))) return ResponseEntity.noContent().build();
+        if(!(authentication instanceof LoginAuthentication login) || !login.authContext().equals(expected))
+            return ResponseEntity.status(409).body(new ErrorResponse("AUTH_CONTEXT_CHANGED"));
+        var service=sessions.getIfAvailable();
+        if(service!=null) service.remove(session.getId());
+        SecurityContextHolder.clearContext();
+        session.setAttribute("RECOVERED_AUTH_CONTEXT", expected);
+        session.removeAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY);
+        csrfTokens.saveToken(null, request, response);
+        return ResponseEntity.noContent().build();
+    }
 
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(HttpServletRequest request) {

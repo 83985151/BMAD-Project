@@ -1,0 +1,98 @@
+{
+  "baseline": "51b2f8adb3c15ee13274cb2ec5464a3d940bb2e9",
+  "tree": "uncommitted current sources",
+  "files": [
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+      "sha256": "C1586658D465A892DFB7D3292F80E205C43E502B3ED18310B115519568F63EB9"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+      "sha256": "52D760887647161D979CC3F79187B3EF8A6C56F09AA01E8FBFBD210B1DAC904E"
+    },
+    {
+      "file": "backend/src/main/java/cn/edu/club/security/SessionCoordinationFilter.java",
+      "sha256": "EC0C4FD4CCCA81CB3B88A519D1A60C66FAA5A6AC3CFAF7CA43A35C9C70C48F26"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/LoginContractHttpMySqlTest.java",
+      "sha256": "F6375E6FAA44F35E621133C46331201EE70446F601205D8DF5BFFAE7313E4441"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/security/SessionCoordinationFilterTest.java",
+      "sha256": "6F77DFF118C440C597D8152D05E4CFA524D3CD3824D9727313DA6296F231FC6D"
+    },
+    {
+      "file": "docs/verification/C-conditional-session-recovery-20261120/report.md",
+      "sha256": "F6E48F8D49686F1CF29C1CE3E29BFD3E99E3189050BCF2A1D24FD2164E9DBE6B"
+    },
+    {
+      "file": "docs/verification/C-login-session-recovery-20261120/report.md",
+      "sha256": "19627BBC2B8D0CB98B5A7B5535A90F6203EEF821D0F995ECF2AFA6F955B2D2AF"
+    },
+    {
+      "file": "docs/verification/C-session-lifecycle-20261120/report.md",
+      "sha256": "A49734EC6316FCE2BB36D8C9EEA562A537BF8F9F13E6799FB042E01D596883DE"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\complete-run.txt",
+      "sha256": "DB567DCA8670DB3753FD2F0E73B2A13ED37BEF1332A321B71F02B595BAB517D8"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\first-maven.txt",
+      "sha256": "1C40F5D3DEA42DAE77310C879C835B322650789A88D0660049F6B6470C9DBC13"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\first-run.txt",
+      "sha256": "1C40F5D3DEA42DAE77310C879C835B322650789A88D0660049F6B6470C9DBC13"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\http-complete\\maven-output.txt",
+      "sha256": "11CEACF801145900B01D35CC62143530DA97628486B6A0037F4BD00F41C63317"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\http-complete\\summary.json",
+      "sha256": "2CB3C0A88D3F78BEF173929F53D18F74F93BB6E702DD24CD39177A761689E5FE"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\http-verified\\maven-output.txt",
+      "sha256": "8954EFD320B606B204E10BAAC835D90EA59C38E3D607BAA37B53646DC6D5DA06"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\http-verified\\summary.json",
+      "sha256": "41611D0540734827E7802ABA0B7174F7C529B45183F3B761A7F7A38B3ADF213B"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\report.md",
+      "sha256": "5FBD3F4A47604646C7B9526A9A66779DCA312C83BA8816B80BF5717003A68F11"
+    },
+    {
+      "file": "F:\\BMAD-C-login-contract-fix\\docs\\verification\\C-session-access-20261120\\verified-run.txt",
+      "sha256": "970A4ED58F7E467A3B664524BE292C73C5BA739713E820A5228CDC17E81A1BFC"
+    },
+    {
+      "file": "frontend/src/App-identity-sync.test.js",
+      "sha256": "B226F3FD6FDE5A82E659045AF256AC3827BA07722E7C7AAE9CE8539937688B06"
+    },
+    {
+      "file": "frontend/src/App.vue",
+      "sha256": "B67D1A852099C39EA8FF02E9E76AF9E53E7242DC65268BF13898E863032E5C8B"
+    },
+    {
+      "file": "frontend/src/auth-context.js",
+      "sha256": "312C5E6824B784E5B33F754FE1CC905283D3DE4445DE916176D5614719EAF0F2"
+    },
+    {
+      "file": "frontend/src/LoginFailureRecovery.test.js",
+      "sha256": "A6B65DF300522299066F7AA0C35E83A9ABBCB10FB7298B8FD2FD69DD67F9F5C5"
+    },
+    {
+      "file": "frontend/src/SessionRecovery.test.js",
+      "sha256": "BD393BE72223A5852F4E66F7410347A258EF343B01DBF840E55F236EA32114CA"
+    },
+    {
+      "file": "scripts/Test-SessionAccessHttp.ps1",
+      "sha256": "E7C83D00232D64B08AD9F20DF4394EF33CB3E582B0F0A3A9E6C532BF6AFBB532"
+    }
+  ]
+}
