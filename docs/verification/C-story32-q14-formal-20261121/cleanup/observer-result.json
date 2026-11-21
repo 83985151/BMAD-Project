@@ -1,0 +1,8 @@
+{
+  "stoppedObservers": [],
+  "secondAttempt": "excluded current PID; matched explicit -STA -File argument layout",
+  "firstAttempt": "INTERRUPTED exit -1; no observer-cleanup result written; execution host process may have matched broad script-path filter",
+  "noBrowserAutomation": true,
+  "remainingObservers": 0,
+  "time": "2026-11-21T14:59:51.8502743+08:00"
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "sha256": "69449b0def4d2d3be8403a13d32b598ebc2978507a2a0c9d111be59d5c2f36f1",
+    "runId": "Q14-P01-r1",
+    "file": "images/Q14-P01-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "77fc7a48dc0f3036c2e05b17e96511da4fc7bf25710e9f29220f35b8bd2295aa",
+    "runId": "Q14-P01-r2",
+    "file": "images/Q14-P01-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "d53ac376a28701731beb7639419a10680d80eaab44b4888716de83299e8e02e9",
+    "runId": "Q14-P02-r1",
+    "file": "images/Q14-P02-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "51506d50ad4acffa38f9a2262d04db758a6e07248d333b380052deb4c9c48910",
+    "runId": "Q14-P02-r2",
+    "file": "images/Q14-P02-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "f91f6f227e669ba79a1c0c886372fb4f6fe3fbf9aac917ba9ae6183d7fc1455c",
+    "runId": "Q14-P03-r1",
+    "file": "images/Q14-P03-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "fc1707e0e73a0e743a167455ba9682cfe317884dd345ac713074cc0c5d57b565",
+    "runId": "Q14-P03-r2",
+    "file": "images/Q14-P03-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "85b0b9fd4b383ed4e5e162a0c002588250e6f1a6cec358b7737ca7f82562468c",
+    "runId": "Q14-P04-r1",
+    "file": "images/Q14-P04-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "de0e9674926ecc725eb2997807ba8cec118a5d1339eba24c2b323408ed39aae5",
+    "runId": "Q14-P04-r2",
+    "file": "images/Q14-P04-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "c32c4c1f6aa7f076b2323848cd0385614c218228a9b224f593910799e2c9cadc",
+    "runId": "Q14-P05-r1",
+    "file": "images/Q14-P05-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "1fab9daaa5a793c72128b310b48b9377dc64d0674624fb12c7dc56be3ad2a9f6",
+    "runId": "Q14-P05-r2",
+    "file": "images/Q14-P05-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "781ca7bded550fd9a22864962d81773ed59cfd8a877659c086fc34aa5c3e73fa",
+    "runId": "Q14-P06-r1",
+    "file": "images/Q14-P06-r1-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  },
+  {
+    "sha256": "3eec57db736fabd4dd5ffa6b2dfd406c6330d0df14830e7c02fe7a7f0af1fb4e",
+    "runId": "Q14-P06-r2",
+    "file": "images/Q14-P06-r2-final-result.png",
+    "pageTimeField": "registration timestamp, not screenshot capture time",
+    "source": "C supplied real participant screenshot; original bytes unchanged",
+    "captureTimeExact": "UNKNOWN",
+    "role": "final my registrations result"
+  }
+]

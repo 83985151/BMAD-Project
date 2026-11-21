@@ -1,0 +1,11 @@
+{
+  "productSHA": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309",
+  "toolActualBlob": "c82ca4652a2bad23893aaf2a58459b7a120ddeaf",
+  "toolScriptSHA256": "628792b2e1dbb910769e290cd1f7eda4ba7a0e3f5d9e3bc45cddd2459589e14b",
+  "frontendMismatches": 0,
+  "jarSHA256": "f704ae4d3ab2b4f634513134aed533ce7dcf7d63ec5992f20a28ec54ae51300d",
+  "toolExpectedBlob": "c82ca4652a2bad23893aaf2a58459b7a120ddeaf",
+  "frontendFiles": 58,
+  "toolSHA": "6f06c3a02a56ab90ed20df476899a56f213a6ebe",
+  "checkedAt": "2026-11-21T15:00:28.9351832+08:00"
+}

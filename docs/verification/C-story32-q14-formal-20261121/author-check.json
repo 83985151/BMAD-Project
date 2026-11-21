@@ -1,0 +1,61 @@
+{
+  "method": "source SHA256; exact row comparison except evidence references; monotonic timer recomputation; request whitelist; projected original DB validation; screenshot byte identity; port raw records; privacy patterns and prior visual inspection",
+  "failed": 0,
+  "limitations": "See LIMITATIONS.md; UNKNOWN values are preserved, not automatically blockers",
+  "checks": [
+    {
+      "passed": true,
+      "name": "source evidence preserved",
+      "files": 233,
+      "hashMismatches": 0
+    },
+    {
+      "name": "frozen formal rounds",
+      "passed": true,
+      "maxSeconds": 57.9056102,
+      "minSeconds": 25.4839921,
+      "pass": 12,
+      "uniqueAccounts": 12,
+      "rounds": 12,
+      "participants": 6
+    },
+    {
+      "registrationPostsPerRound": 1,
+      "name": "timer/HTTP/DB/image correspondence",
+      "passed": true,
+      "snapshots": 24,
+      "requests": 12,
+      "timers": 12,
+      "screenshots": 12
+    },
+    {
+      "historicalAndSupplementalTimeSeparated": true,
+      "name": "port history and cleanup",
+      "passed": true,
+      "listeners": 0,
+      "starts": 13,
+      "recordedPortsSupplementChecked": 15,
+      "ownedProcesses": 0
+    },
+    {
+      "authorOnly": true,
+      "name": "privacy and scope",
+      "passed": true,
+      "credentialOrBulkFileTypes": 0,
+      "independentReview": "NOT_PERFORMED",
+      "sensitivePatternMatches": 0,
+      "storyStatusModified": false
+    },
+    {
+      "attributeScope": "this archive only",
+      "passed": true,
+      "cleanFilterBlobMismatches": 0,
+      "name": "Git byte preservation",
+      "globalConfigChanged": false
+    }
+  ],
+  "scope": "author archive consistency check only; no services or acceptance tests started",
+  "checkCount": 400,
+  "checkedAt": "2026-11-21T15:19:35.4810394+08:00",
+  "result": "PASS"
+}

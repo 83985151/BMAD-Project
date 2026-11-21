@@ -1,0 +1,138 @@
+{
+  "copiedFiles": [
+    {
+      "mode": "projection: all trial fields unchanged except evidence references rewritten to shared package paths",
+      "target": "trials.csv",
+      "source": "trials.csv",
+      "sourceSHA256": "a81a79e2fbe0f39be669e103e6ee00266f808f809b8b2d95f57f1ccbeec955e8"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "snapshot-timing.csv",
+      "source": "snapshot-timing.csv",
+      "sourceSHA256": "1af7d35a2a3e24f33e6cca295450d3fd1a7227a258d964965234e84bd468d8f5"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "source-binding.json",
+      "source": "final-source-binding-check.json",
+      "sourceSHA256": "e714dfed0f572d63d9a8355a678faaf0382e57b251a17d40149d397e3372c2c2"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "data/frontend-source-check.json",
+      "source": "frontend-source-check.json",
+      "sourceSHA256": "4ba0b384ae170f7372e2a4daf716e11d125c5e2edd7ee195dafd8b7720d957ec"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "data/execution-author-check.json",
+      "source": "author-round-check.json",
+      "sourceSHA256": "2acef0485e8ed781734c3ca09b67fd8965e35dc0d57196b4c97c88296f2d3935"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "cleanup/final-result.json",
+      "source": "cleanup-final.json",
+      "sourceSHA256": "c9a91cdc72f8e76386e9400796332bd96607c779101aa6beab0f524ed5f471ba"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "cleanup/original.log",
+      "source": "cleanup-20261121-145655.log",
+      "sourceSHA256": "c15ac8664e22441c6330a6048bad37f9343aa6809016955c0a2cdc9419fc380a"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "cleanup/processes-before.json",
+      "source": "processes-before-cleanup-20261121-145655.json",
+      "sourceSHA256": "94aa34402eaef3c4d00dd78601a633cd501f81c7706281f2dbd1237c8c5ac667"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "cleanup/observer-result.json",
+      "source": "observer-cleanup.json",
+      "sourceSHA256": "387449bccae17bcc44bddc3e224376a1bd7f83e52595415c7af4cc68ca780e5c"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P01-r1-final-result.png",
+      "source": "images/Q14-P01-r1-final-result.png",
+      "sourceSHA256": "69449b0def4d2d3be8403a13d32b598ebc2978507a2a0c9d111be59d5c2f36f1"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P01-r2-final-result.png",
+      "source": "images/Q14-P01-r2-final-result.png",
+      "sourceSHA256": "77fc7a48dc0f3036c2e05b17e96511da4fc7bf25710e9f29220f35b8bd2295aa"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P02-r1-final-result.png",
+      "source": "images/Q14-P02-r1-final-result.png",
+      "sourceSHA256": "d53ac376a28701731beb7639419a10680d80eaab44b4888716de83299e8e02e9"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P02-r2-final-result.png",
+      "source": "images/Q14-P02-r2-final-result.png",
+      "sourceSHA256": "51506d50ad4acffa38f9a2262d04db758a6e07248d333b380052deb4c9c48910"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P03-r1-final-result.png",
+      "source": "images/Q14-P03-r1-final-result.png",
+      "sourceSHA256": "f91f6f227e669ba79a1c0c886372fb4f6fe3fbf9aac917ba9ae6183d7fc1455c"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P03-r2-final-result.png",
+      "source": "images/Q14-P03-r2-final-result.png",
+      "sourceSHA256": "fc1707e0e73a0e743a167455ba9682cfe317884dd345ac713074cc0c5d57b565"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P04-r1-final-result.png",
+      "source": "images/Q14-P04-r1-final-result.png",
+      "sourceSHA256": "85b0b9fd4b383ed4e5e162a0c002588250e6f1a6cec358b7737ca7f82562468c"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P04-r2-final-result.png",
+      "source": "images/Q14-P04-r2-final-result.png",
+      "sourceSHA256": "de0e9674926ecc725eb2997807ba8cec118a5d1339eba24c2b323408ed39aae5"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P05-r1-final-result.png",
+      "source": "images/Q14-P05-r1-final-result.png",
+      "sourceSHA256": "c32c4c1f6aa7f076b2323848cd0385614c218228a9b224f593910799e2c9cadc"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P05-r2-final-result.png",
+      "source": "images/Q14-P05-r2-final-result.png",
+      "sourceSHA256": "1fab9daaa5a793c72128b310b48b9377dc64d0674624fb12c7dc56be3ad2a9f6"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P06-r1-final-result.png",
+      "source": "images/Q14-P06-r1-final-result.png",
+      "sourceSHA256": "781ca7bded550fd9a22864962d81773ed59cfd8a877659c086fc34aa5c3e73fa"
+    },
+    {
+      "mode": "byte-identical",
+      "target": "images/Q14-P06-r2-final-result.png",
+      "source": "images/Q14-P06-r2-final-result.png",
+      "sourceSHA256": "3eec57db736fabd4dd5ffa6b2dfd406c6330d0df14830e7c02fe7a7f0af1fb4e"
+    }
+  ],
+  "projectionSources": "Each projected timer/HTTP/DB/port record embeds original file name and original byte SHA256; extraction described in METHOD.md",
+  "originalEvidenceFolder": "F:/BMAD-Project/.local/C-Q14-execution-20261121-131234",
+  "archiveSupplement": {
+    "sha256": "f0326089376eff59f197cde727fb1ffbaad17cf96f105fe36a913a91567aba20",
+    "source": "F:/BMAD-Project/.local/C-Q14-archive-check-20261121.json",
+    "scope": "new read-only archive-time check, not new acceptance test"
+  },
+  "originalManifestSHA256": "7aa81bab14d404e24bf491d3666e1e79789338222e01bd5c9c29c0f7a58844e6"
+}

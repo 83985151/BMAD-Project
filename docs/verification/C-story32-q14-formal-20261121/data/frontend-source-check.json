@@ -1,0 +1,350 @@
+[
+  {
+    "path": "frontend/index.html",
+    "actualGitBlob": "76db5437cabba53464cea2bcd728c80f1ce5df35",
+    "passed": true,
+    "expectedGitBlob": "76db5437cabba53464cea2bcd728c80f1ce5df35"
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "actualGitBlob": "6f91abb8ef8a21668ac224a21680f565923a1982",
+    "passed": true,
+    "expectedGitBlob": "6f91abb8ef8a21668ac224a21680f565923a1982"
+  },
+  {
+    "path": "frontend/package.json",
+    "actualGitBlob": "25bafd88a4c09c6a0564d5fc68030bd5a836f641",
+    "passed": true,
+    "expectedGitBlob": "25bafd88a4c09c6a0564d5fc68030bd5a836f641"
+  },
+  {
+    "path": "frontend/src/App-identity-sync.test.js",
+    "actualGitBlob": "9709e0e5e4516d86f0217fb0f762402317c54b58",
+    "passed": true,
+    "expectedGitBlob": "9709e0e5e4516d86f0217fb0f762402317c54b58"
+  },
+  {
+    "path": "frontend/src/App.vue",
+    "actualGitBlob": "5d1b82b3bfd24af5318ebf1d3c409a4d3a709f22",
+    "passed": true,
+    "expectedGitBlob": "5d1b82b3bfd24af5318ebf1d3c409a4d3a709f22"
+  },
+  {
+    "path": "frontend/src/LoginFailureRecovery.test.js",
+    "actualGitBlob": "8d63a23e30fb55de70bad334d5cb8ed08adbaddd",
+    "passed": true,
+    "expectedGitBlob": "8d63a23e30fb55de70bad334d5cb8ed08adbaddd"
+  },
+  {
+    "path": "frontend/src/LoginPublication.test.js",
+    "actualGitBlob": "ca16eb2fa2245e8874d409998bcec05816ea495a",
+    "passed": true,
+    "expectedGitBlob": "ca16eb2fa2245e8874d409998bcec05816ea495a"
+  },
+  {
+    "path": "frontend/src/RecoveryOutcome.test.js",
+    "actualGitBlob": "ae74743a9794f673e2ece9a6c8095b7f88cb300a",
+    "passed": true,
+    "expectedGitBlob": "ae74743a9794f673e2ece9a6c8095b7f88cb300a"
+  },
+  {
+    "path": "frontend/src/SessionRecovery.test.js",
+    "actualGitBlob": "a91dc88bb2e058e9867204dbb9dc940373ec2f9c",
+    "passed": true,
+    "expectedGitBlob": "a91dc88bb2e058e9867204dbb9dc940373ec2f9c"
+  },
+  {
+    "path": "frontend/src/WorkbookRequest.test.js",
+    "actualGitBlob": "4e5f810ffcd90c3e2e15eec3b9c8f352bdebeee5",
+    "passed": true,
+    "expectedGitBlob": "4e5f810ffcd90c3e2e15eec3b9c8f352bdebeee5"
+  },
+  {
+    "path": "frontend/src/admin-audit-app.test.js",
+    "actualGitBlob": "6570f84e4f3b31503825ab46d59e18a10c388450",
+    "passed": true,
+    "expectedGitBlob": "6570f84e4f3b31503825ab46d59e18a10c388450"
+  },
+  {
+    "path": "frontend/src/auth-context.js",
+    "actualGitBlob": "5b6b33076e40264738fd7baf111055a98989e6fa",
+    "passed": true,
+    "expectedGitBlob": "5b6b33076e40264738fd7baf111055a98989e6fa"
+  },
+  {
+    "path": "frontend/src/auth-context.test.js",
+    "actualGitBlob": "0c844b82a8e07d5bfe38f8e4490cf3e98e5cb552",
+    "passed": true,
+    "expectedGitBlob": "0c844b82a8e07d5bfe38f8e4490cf3e98e5cb552"
+  },
+  {
+    "path": "frontend/src/auth-feedback.js",
+    "actualGitBlob": "afec37e71818da058b5cf0f76b5fe5973c4c52a7",
+    "passed": true,
+    "expectedGitBlob": "afec37e71818da058b5cf0f76b5fe5973c4c52a7"
+  },
+  {
+    "path": "frontend/src/auth-feedback.test.js",
+    "actualGitBlob": "4545c1337e306d4a66ecbd1051a168f1bec0f267",
+    "passed": true,
+    "expectedGitBlob": "4545c1337e306d4a66ecbd1051a168f1bec0f267"
+  },
+  {
+    "path": "frontend/src/cancellation-app.test.js",
+    "actualGitBlob": "b470cb44502b220560d5be8768489db52be2398a",
+    "passed": true,
+    "expectedGitBlob": "b470cb44502b220560d5be8768489db52be2398a"
+  },
+  {
+    "path": "frontend/src/club-app.test.js",
+    "actualGitBlob": "cda871a51043796525d8461e680e20867adc7632",
+    "passed": true,
+    "expectedGitBlob": "cda871a51043796525d8461e680e20867adc7632"
+  },
+  {
+    "path": "frontend/src/components/AdminAuditRecords.test.js",
+    "actualGitBlob": "d282cce99496470a0ff84ca6ce75ee2779792863",
+    "passed": true,
+    "expectedGitBlob": "d282cce99496470a0ff84ca6ce75ee2779792863"
+  },
+  {
+    "path": "frontend/src/components/AdminAuditRecords.vue",
+    "actualGitBlob": "2dac082c75db4d66bf8dab3972c429147d75211c",
+    "passed": true,
+    "expectedGitBlob": "2dac082c75db4d66bf8dab3972c429147d75211c"
+  },
+  {
+    "path": "frontend/src/components/AdminGlobalEvents.test.js",
+    "actualGitBlob": "3012af8747499bf2809507ee3d42b31d7ae70cf2",
+    "passed": true,
+    "expectedGitBlob": "3012af8747499bf2809507ee3d42b31d7ae70cf2"
+  },
+  {
+    "path": "frontend/src/components/AdminGlobalEvents.vue",
+    "actualGitBlob": "cee195bf9919092d1cb757f8df549a19e84a635d",
+    "passed": true,
+    "expectedGitBlob": "cee195bf9919092d1cb757f8df549a19e84a635d"
+  },
+  {
+    "path": "frontend/src/components/ClubManagement.test.js",
+    "actualGitBlob": "e099b459680dfa4618b20aa77c51db8052982cbc",
+    "passed": true,
+    "expectedGitBlob": "e099b459680dfa4618b20aa77c51db8052982cbc"
+  },
+  {
+    "path": "frontend/src/components/ClubManagement.vue",
+    "actualGitBlob": "44655f5a3c728939d6435d19d009c50d13d72bb1",
+    "passed": true,
+    "expectedGitBlob": "44655f5a3c728939d6435d19d009c50d13d72bb1"
+  },
+  {
+    "path": "frontend/src/components/EventCancellation.test.js",
+    "actualGitBlob": "d9b6cb644ebc9097548ad98af7d28a42477dbf55",
+    "passed": true,
+    "expectedGitBlob": "d9b6cb644ebc9097548ad98af7d28a42477dbf55"
+  },
+  {
+    "path": "frontend/src/components/EventCancellation.vue",
+    "actualGitBlob": "c969ba1b8be5213b4d6cb3f8c1ad9a86c717aa14",
+    "passed": true,
+    "expectedGitBlob": "c969ba1b8be5213b4d6cb3f8c1ad9a86c717aa14"
+  },
+  {
+    "path": "frontend/src/components/EventCapacity.test.js",
+    "actualGitBlob": "476e65c8e67115768f43d564e8c1b87256b5483a",
+    "passed": true,
+    "expectedGitBlob": "476e65c8e67115768f43d564e8c1b87256b5483a"
+  },
+  {
+    "path": "frontend/src/components/EventCapacity.vue",
+    "actualGitBlob": "11e67c2f8ad6d3db1127a4ea073cb57975ff455d",
+    "passed": true,
+    "expectedGitBlob": "11e67c2f8ad6d3db1127a4ea073cb57975ff455d"
+  },
+  {
+    "path": "frontend/src/components/EventCreation.test.js",
+    "actualGitBlob": "4898a264c9ad4254023703c19a9c0bdec118fbd9",
+    "passed": true,
+    "expectedGitBlob": "4898a264c9ad4254023703c19a9c0bdec118fbd9"
+  },
+  {
+    "path": "frontend/src/components/EventCreation.vue",
+    "actualGitBlob": "3d26f843897832df7a527ea799a0bfd152678bed",
+    "passed": true,
+    "expectedGitBlob": "3d26f843897832df7a527ea799a0bfd152678bed"
+  },
+  {
+    "path": "frontend/src/components/EventEditor.test.js",
+    "actualGitBlob": "b51ee51da8cc6efed87f656bde05ac7041169b09",
+    "passed": true,
+    "expectedGitBlob": "b51ee51da8cc6efed87f656bde05ac7041169b09"
+  },
+  {
+    "path": "frontend/src/components/EventEditor.vue",
+    "actualGitBlob": "18aa9552361d1ec4573dc1acbe2b8175f41e548b",
+    "passed": true,
+    "expectedGitBlob": "18aa9552361d1ec4573dc1acbe2b8175f41e548b"
+  },
+  {
+    "path": "frontend/src/components/EventRegistrationClosure.test.js",
+    "actualGitBlob": "1b769f01571b8b23812b7b0e5b1213ac37c9c9b0",
+    "passed": true,
+    "expectedGitBlob": "1b769f01571b8b23812b7b0e5b1213ac37c9c9b0"
+  },
+  {
+    "path": "frontend/src/components/EventRegistrationClosure.vue",
+    "actualGitBlob": "da6894778e8216120f39f55a329d8e18ca7a0631",
+    "passed": true,
+    "expectedGitBlob": "da6894778e8216120f39f55a329d8e18ca7a0631"
+  },
+  {
+    "path": "frontend/src/components/EventResubmit.test.js",
+    "actualGitBlob": "81cd00345d7eab25fa479049679c568e401202c4",
+    "passed": true,
+    "expectedGitBlob": "81cd00345d7eab25fa479049679c568e401202c4"
+  },
+  {
+    "path": "frontend/src/components/EventResubmit.vue",
+    "actualGitBlob": "f7e0b94f70809f06127b60697abc02defeab2455",
+    "passed": true,
+    "expectedGitBlob": "f7e0b94f70809f06127b60697abc02defeab2455"
+  },
+  {
+    "path": "frontend/src/components/EventReview.test.js",
+    "actualGitBlob": "7bb2f552c9d588bdfc408fb205da140cf0499c4c",
+    "passed": true,
+    "expectedGitBlob": "7bb2f552c9d588bdfc408fb205da140cf0499c4c"
+  },
+  {
+    "path": "frontend/src/components/EventReview.vue",
+    "actualGitBlob": "e3784e105da2429600c8ea06dad8078b1c0e471b",
+    "passed": true,
+    "expectedGitBlob": "e3784e105da2429600c8ea06dad8078b1c0e471b"
+  },
+  {
+    "path": "frontend/src/components/ManagerRoster.test.js",
+    "actualGitBlob": "b905158c0dc3df5c460ab2037aefe386be0a6561",
+    "passed": true,
+    "expectedGitBlob": "b905158c0dc3df5c460ab2037aefe386be0a6561"
+  },
+  {
+    "path": "frontend/src/components/ManagerRoster.vue",
+    "actualGitBlob": "078a3ad952859cf15dacbebaae3bb32d8cfce1c0",
+    "passed": true,
+    "expectedGitBlob": "078a3ad952859cf15dacbebaae3bb32d8cfce1c0"
+  },
+  {
+    "path": "frontend/src/components/ManagerRosterExport.test.js",
+    "actualGitBlob": "56f4a077dd8bd30131d61ff8578499db74bf4b25",
+    "passed": true,
+    "expectedGitBlob": "56f4a077dd8bd30131d61ff8578499db74bf4b25"
+  },
+  {
+    "path": "frontend/src/components/MyRegistrations.test.js",
+    "actualGitBlob": "bb5fed40c5b38e810b6ba356d3a2b0d4c6b20531",
+    "passed": true,
+    "expectedGitBlob": "bb5fed40c5b38e810b6ba356d3a2b0d4c6b20531"
+  },
+  {
+    "path": "frontend/src/components/MyRegistrations.vue",
+    "actualGitBlob": "c8ae4704527c79dbecae67399bf47e45d600da6e",
+    "passed": true,
+    "expectedGitBlob": "c8ae4704527c79dbecae67399bf47e45d600da6e"
+  },
+  {
+    "path": "frontend/src/components/Story31Independent.test.js",
+    "actualGitBlob": "50476c2f3a5d173fd25ce70d761686cb17252961",
+    "passed": true,
+    "expectedGitBlob": "50476c2f3a5d173fd25ce70d761686cb17252961"
+  },
+  {
+    "path": "frontend/src/components/StudentCancellation.test.js",
+    "actualGitBlob": "7ce2f3cea7c4be2e001cce6a979e9e1bcaf9e30e",
+    "passed": true,
+    "expectedGitBlob": "7ce2f3cea7c4be2e001cce6a979e9e1bcaf9e30e"
+  },
+  {
+    "path": "frontend/src/components/StudentCancellation.vue",
+    "actualGitBlob": "fa147380348b0c9e04a5567b542a286676127ea1",
+    "passed": true,
+    "expectedGitBlob": "fa147380348b0c9e04a5567b542a286676127ea1"
+  },
+  {
+    "path": "frontend/src/components/StudentEventBrowser.test.js",
+    "actualGitBlob": "50731b21ad5ee04aa040875eabd570fe4a30a0da",
+    "passed": true,
+    "expectedGitBlob": "50731b21ad5ee04aa040875eabd570fe4a30a0da"
+  },
+  {
+    "path": "frontend/src/components/StudentEventBrowser.vue",
+    "actualGitBlob": "681f8c8ab6d9e2afc0333224cee303dc64172839",
+    "passed": true,
+    "expectedGitBlob": "681f8c8ab6d9e2afc0333224cee303dc64172839"
+  },
+  {
+    "path": "frontend/src/components/StudentEventDetail.test.js",
+    "actualGitBlob": "5a6c82ea143eb7dc6e85156789542677eed89395",
+    "passed": true,
+    "expectedGitBlob": "5a6c82ea143eb7dc6e85156789542677eed89395"
+  },
+  {
+    "path": "frontend/src/components/StudentEventDetail.vue",
+    "actualGitBlob": "3e80e5c452a4feef85e29822b7c546c03a2f50c5",
+    "passed": true,
+    "expectedGitBlob": "3e80e5c452a4feef85e29822b7c546c03a2f50c5"
+  },
+  {
+    "path": "frontend/src/components/StudentRegistration.test.js",
+    "actualGitBlob": "7783efbf33792645f3ab953969136360cbab930b",
+    "passed": true,
+    "expectedGitBlob": "7783efbf33792645f3ab953969136360cbab930b"
+  },
+  {
+    "path": "frontend/src/components/StudentRegistration.vue",
+    "actualGitBlob": "1fd24f714e1e3766b5084b9b3c3435e13b7690a6",
+    "passed": true,
+    "expectedGitBlob": "1fd24f714e1e3766b5084b9b3c3435e13b7690a6"
+  },
+  {
+    "path": "frontend/src/event-app.test.js",
+    "actualGitBlob": "f3370ff258d8764fcb29a060c93c299eec1f084b",
+    "passed": true,
+    "expectedGitBlob": "f3370ff258d8764fcb29a060c93c299eec1f084b"
+  },
+  {
+    "path": "frontend/src/main.js",
+    "actualGitBlob": "fe5bae398bf7147490e7f9c3b7802f05a12938db",
+    "passed": true,
+    "expectedGitBlob": "fe5bae398bf7147490e7f9c3b7802f05a12938db"
+  },
+  {
+    "path": "frontend/src/my-registrations-app.test.js",
+    "actualGitBlob": "41aeb0c7b671f006194e1d3bb4a25b3e3f8c0dfe",
+    "passed": true,
+    "expectedGitBlob": "41aeb0c7b671f006194e1d3bb4a25b3e3f8c0dfe"
+  },
+  {
+    "path": "frontend/src/style.css",
+    "actualGitBlob": "abdbb3134f91f8ef870707e1bd646be454ec5272",
+    "passed": true,
+    "expectedGitBlob": "abdbb3134f91f8ef870707e1bd646be454ec5272"
+  },
+  {
+    "path": "frontend/src/workbook-download.js",
+    "actualGitBlob": "b8b00a4e5436edff58b6bcc6e2d814d70b17d611",
+    "passed": true,
+    "expectedGitBlob": "b8b00a4e5436edff58b6bcc6e2d814d70b17d611"
+  },
+  {
+    "path": "frontend/src/workbook-download.test.js",
+    "actualGitBlob": "4a64002c35716ba13d42861d8694e55b85ccd69b",
+    "passed": true,
+    "expectedGitBlob": "4a64002c35716ba13d42861d8694e55b85ccd69b"
+  },
+  {
+    "path": "frontend/vite.config.js",
+    "actualGitBlob": "8ecb2ec9af51266ee577792f5bf99a61d6e96df2",
+    "passed": true,
+    "expectedGitBlob": "8ecb2ec9af51266ee577792f5bf99a61d6e96df2"
+  }
+]

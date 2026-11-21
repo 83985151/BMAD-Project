@@ -1,0 +1,194 @@
+[
+  {
+    "source": "rounds/timer-20261121-134537-951.json",
+    "sourceSHA256": "5bf966ebedfd94861b87b873096f45703587bcd1c6ef4ecb526cf5f380352b97",
+    "raw": {
+      "runId": "Q14-P01-r1",
+      "account": "q14_p01_r1",
+      "t0Wall": "2026-11-21T13:44:56.6717580+08:00",
+      "t0Ticks": 70034699192,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T13:45:37.9410310+08:00",
+      "t1Ticks": 70447352122,
+      "elapsedSeconds": 41.265293
+    },
+    "runId": "Q14-P01-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-135136-151.json",
+    "sourceSHA256": "f0741679d92dea8ffac2bb8a8ce36e5f759f9dd761f37f3e3daf85a85fe93bed",
+    "raw": {
+      "runId": "Q14-P01-r2",
+      "account": "q14_p01_r2",
+      "t0Wall": "2026-11-21T13:51:04.0138858+08:00",
+      "t0Ticks": 73708124152,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T13:51:36.1403158+08:00",
+      "t1Ticks": 74029346770,
+      "elapsedSeconds": 32.1222618
+    },
+    "runId": "Q14-P01-r2"
+  },
+  {
+    "source": "rounds/timer-20261121-135926-817.json",
+    "sourceSHA256": "f38fd7338cd5c95884224cd7409d6792bbd315523bf89d3d8bc2dcb566befa94",
+    "raw": {
+      "runId": "Q14-P02-r1",
+      "account": "q14_p02_r1",
+      "t0Wall": "2026-11-21T13:58:28.8953444+08:00",
+      "t0Ticks": 78156938945,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T13:59:26.8053504+08:00",
+      "t1Ticks": 78735995047,
+      "elapsedSeconds": 57.9056102
+    },
+    "runId": "Q14-P02-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-140335-793.json",
+    "sourceSHA256": "629615be67e0cbc756a3ac1c68c837552bfd30bd4977f373bbda783a229f508a",
+    "raw": {
+      "runId": "Q14-P02-r2",
+      "account": "q14_p02_r2",
+      "t0Wall": "2026-11-21T14:03:08.4249968+08:00",
+      "t0Ticks": 80952225587,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:03:35.7828796+08:00",
+      "t1Ticks": 81225770350,
+      "elapsedSeconds": 27.3544763
+    },
+    "runId": "Q14-P02-r2"
+  },
+  {
+    "source": "rounds/timer-20261121-140820-497.json",
+    "sourceSHA256": "a53d89ef3ff01a8c867186ed0b5fd61870bbf12af260480c1b3cb4f5b3f77db2",
+    "raw": {
+      "runId": "Q14-P03-r1",
+      "account": "q14_p03_r1",
+      "t0Wall": "2026-11-21T14:07:48.8708287+08:00",
+      "t0Ticks": 83756692420,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:08:20.4855252+08:00",
+      "t1Ticks": 84072796434,
+      "elapsedSeconds": 31.6104014
+    },
+    "runId": "Q14-P03-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-141319-961.json",
+    "sourceSHA256": "f0cd6ee2baab1b074890dc700c42d787c08efe3255fed6c52a1fb81de94dc0c1",
+    "raw": {
+      "runId": "Q14-P03-r2",
+      "account": "q14_p03_r2",
+      "t0Wall": "2026-11-21T14:12:43.5131938+08:00",
+      "t0Ticks": 86703116604,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:13:19.9505925+08:00",
+      "t1Ticks": 87067447850,
+      "elapsedSeconds": 36.4331246
+    },
+    "runId": "Q14-P03-r2"
+  },
+  {
+    "source": "rounds/timer-20261121-141742-953.json",
+    "sourceSHA256": "c5edb08b0e021b4b186a243b37a6fb0a761fce7611fe1106c8fc45ebdf166d6c",
+    "raw": {
+      "runId": "Q14-P04-r1",
+      "account": "q14_p04_r1",
+      "t0Wall": "2026-11-21T14:17:10.0757263+08:00",
+      "t0Ticks": 89368737887,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:17:42.9422846+08:00",
+      "t1Ticks": 89697364878,
+      "elapsedSeconds": 32.8626991
+    },
+    "runId": "Q14-P04-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-142202-082.json",
+    "sourceSHA256": "2b7e081ae9d1462b0a92a8f720cf5f2a714ad406f2e378648e9c5e6440b723de",
+    "raw": {
+      "runId": "Q14-P04-r2",
+      "account": "q14_p04_r2",
+      "t0Wall": "2026-11-21T14:21:29.2491091+08:00",
+      "t0Ticks": 91960471881,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:22:02.0717714+08:00",
+      "t1Ticks": 92288659268,
+      "elapsedSeconds": 32.8187387
+    },
+    "runId": "Q14-P04-r2"
+  },
+  {
+    "source": "rounds/timer-20261121-142705-490.json",
+    "sourceSHA256": "0d13b98bfd0621e582f40b881e32d3e7b005779f2644425cdd14628b21cbccbb",
+    "raw": {
+      "runId": "Q14-P05-r1",
+      "account": "q14_p05_r1",
+      "t0Wall": "2026-11-21T14:26:39.9916739+08:00",
+      "t0Ticks": 95067899338,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:27:05.4797505+08:00",
+      "t1Ticks": 95322739259,
+      "elapsedSeconds": 25.4839921
+    },
+    "runId": "Q14-P05-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-143157-887.json",
+    "sourceSHA256": "19e0507dd79c4927a95803a69087226be082d8e7d03d7176908a2871c034fa94",
+    "raw": {
+      "runId": "Q14-P05-r2",
+      "account": "q14_p05_r2",
+      "t0Wall": "2026-11-21T14:31:26.5947982+08:00",
+      "t0Ticks": 97933930504,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:31:57.8727470+08:00",
+      "t1Ticks": 98246669835,
+      "elapsedSeconds": 31.2739331
+    },
+    "runId": "Q14-P05-r2"
+  },
+  {
+    "source": "rounds/timer-20261121-144648-971.json",
+    "sourceSHA256": "8b1a94fe744c7527c08d1c04c9050e6f37a5e74dd960e71aa5a52538981aabef",
+    "raw": {
+      "runId": "Q14-P06-r1",
+      "account": "q14_p06_r1",
+      "t0Wall": "2026-11-21T14:46:22.0846825+08:00",
+      "t0Ticks": 106888830606,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:46:48.9603771+08:00",
+      "t1Ticks": 107157545385,
+      "elapsedSeconds": 26.8714779
+    },
+    "runId": "Q14-P06-r1"
+  },
+  {
+    "source": "rounds/timer-20261121-145433-824.json",
+    "sourceSHA256": "7779c5eac769e3811e3575f4fd3318a18e3c0e017669690beb070e17f98031f7",
+    "raw": {
+      "runId": "Q14-P06-r2",
+      "account": "q14_p06_r2",
+      "t0Wall": "2026-11-21T14:53:46.0417086+08:00",
+      "t0Ticks": 111328398387,
+      "frequency": 10000000,
+      "timingMethod": "observer manual first-action mark",
+      "t1Wall": "2026-11-21T14:54:33.8133277+08:00",
+      "t1Ticks": 111806074675,
+      "elapsedSeconds": 47.7676288
+    },
+    "runId": "Q14-P06-r2"
+  }
+]

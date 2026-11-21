@@ -1,0 +1,3 @@
+# Include only the two selected raw evidence logs ignored by the repository default.
+!cleanup/original.log
+!ports/vite-ready-original.log
