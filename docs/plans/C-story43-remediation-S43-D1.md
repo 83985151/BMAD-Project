@@ -1,75 +1,90 @@
-# S43-D1：管理员异常报名处置完整候选方案
+# S43-D2 管理员报名处置已确定实施契约
 
-2026-11-21；状态：待A/B同版确认；仅方案、作者自查，不实施产品、不跑测试、不改故事状态。
+2026-11-22；替代S43-D1候选方案。业务及工程规则已由PR76 A/B原回复确定；文档修订不是实现或测试通过，不标故事完成。Q-05工作量/冲刺容量保持独立未决。
 
-## 基线与已核事实
+固定决定来源：A https://github.com/83985151/BMAD-Project/pull/76#pullrequestreview-6004267523 ；B https://github.com/83985151/BMAD-Project/pull/76#issuecomment-7061650766 。回复所评D1 head96d61fd9360499aeeea1ff31e706b79551ab9fbf，A/B对原D1要求更改不等于批准D1合并；本D2逐条落实，无新业务提问。
 
-origin/main及任务HEAD=4d72d3b2a3d0efb182dfe285b054e81d0cabe309（PR74实际merge）；独立F:/BMAD-C-story43-plan、codex/C-story43-remediation-plan。原入口与所有既有任务工作区、未跟踪文件及stash未动。git merge-base --is-ancestor确认3.3实现4f86694、3.5实现063eac4、4.2实现head3628231均为main祖先；Git log显示3.3 PR61 merge2339509、3.5 PR63 merge1264f92、4.1 PR69 merge839fd7f、4.2 PR72 mergec778781。这些是本地真实Git历史，不用故事draft/done或API候选SHA代替依赖合并事实。
+最新实施基线origin/main=d2320ac027b654bac40630ee29a8063f0d2bb2ab；实施分支将独立从该main建立并包含本次修订。方案分支codex/C-story43-remediation-plan仅提交本任务文档，不创建PR消息。A负责PRD维护：须同步FR-009为本契约唯一类型/动作、ADMIN_CANCELLED终态及隐私和边界，本文是明确待同步条款，不冒称已经修改A的PRD。
 
-已读AGENTS、GIT_WORKFLOW、project-context、分工、confirmed-business-rules、prd FR-009、4.1/4.2/4.3及admin-audit-query-contract。FR-009只有处理异常并留操作者/时间/对象/原因，未给异常分类和允许动作；Story4.3明确“管理员取消有效/候补”仍是未批准候选。4.1只读全局活动且明确不含报名名单；4.2冻结为EVENT审核/下架两来源，REGISTRATION返回空。不能用学生registration_history伪装管理员处置。
+## 确定页面/API与原子结果
 
-## 推荐的有限业务候选（全部待确认）
+管理员活动详情增加报名处置入口，独立列表GET /api/admin/events/{eventId}/registrations，view=effective|waitlisted|history固定50行服务端after游标；响应活动、当前报名、服务端允许动作及不可处置原因，ID/轮次/版本为十进制字符串、时间UTC毫秒。POST /api/admin/events/{eventId}/registrations/{registrationId}/remediations，严格JSON {requestId,expectedRound,expectedVersion,action,abnormalType,reason}，仅action=ADMIN_CANCEL、abnormalType=MANUAL_POLICY_VIOLATION。200返回不可变成功receipt和当前投影；当前投影只能在首次写事务内或成功确认独立RR事务中取得。无任意目标状态、批量、恢复、强制转正。
 
-异常识别推荐仅“管理员基于线下核实登记的违规参与”，非系统自动判违规、不做行为评分或自动修复。界面文案明确人工核实，必须选择MANUAL_POLICY_VIOLATION并填写原因；不能把重复合法报名、正常候补或活动取消自动判异常。数据库人数超额/队列缺损/历史缺失只显示不可处置的完整性告警及人工调查提示，不开放自动修复SQL。
+错误沿现有结构：400 INVALID_REMEDIATION_INPUT；401 AUTH_REQUIRED；403 ACCESS_DENIED/CSRF；404目标不存在；409 REMEDIATION_CONFLICT（轮次版本）、REMEDIATION_REQUEST_MISMATCH（同操作者key异参）、DEADLINE_REACHED、EVENT_CANCELLED、EVENT_NOT_OPEN、REMEDIATION_BUSY。成功receipt先于生命周期判断；重试不第二次副作用。网络不明确保留同requestId手动确认，不将失败请求换新key重放。
 
-最小动作只ADMIN_CANCEL，对象当前EFFECTIVE/PROMOTED/WAITLISTED；无强制报名、强制转正、恢复、改队列优先级、直接改活动/容量、删除记录。推荐仅PUBLISHED且now<deadline时可写，手动关闭允许退出但不递补；截止后、活动取消、其他生命周期拒绝。社团停用历史可查，推荐仍允许此只减参与动作但不触发新增递补；该例外需A确认。若不同意该边界，替换确定状态表，不据猜测开发。
+前端处置前显示目标状态/名额影响/原因/确认，失败不乐观改数据；身份上下文、请求代际、UNKNOWN及精确scope复用既有机制，新私有GET/POST明确纳入，不使用宽松匹配。学生/负责人无内部原因字段，管理员可审计全部内部信息。
 
-有效/已转正→ADMIN_CANCELLED释放一额，正常开放且社团有效且锁后now<deadline时按原wait_seq最小合法候补只转一人；WAITLISTED→ADMIN_CANCELLED只退出队列不释放名额、不递补；手动关闭不转正。新状态推荐阻止该活动自助重报，避免违规取消马上重报绕过；不误用CANCELLED，因为现有REAPPLY只接受学生CANCELLED。若允许再报名必须由A明确资格和轮次，不新增恢复入口。其余候补相对顺序及高水位不回退，展示位置从当前队列重算。
+V11是B已分配，不改写V1–V10。4.2扩展v2游标与来源rank，同时间按REGISTRATION2/CANCELLATION1/REVIEW0及ID降序，旧无版本400明确版本不支持，页面清游标并提供首屏刷新，不静默当首屏。EVENT既有字段筛选不变；REGISTRATION独立objectId并另给eventId。
 
-管理员原因推荐1–1000 Unicode码点、去首尾空白后非空；保留原提交文本用于幂等比对，长度按规范化后文本校验。学生/负责人仅见“管理员取消”及发生时间、不见内部理由或操作者；管理员4.2可见完整理由。活动取消公开原因继续仅按已确认规则披露，不混入管理内部原因。
+## 集中交付及验证
 
-## 页面、接口与错误候选
+C一次集中交付后端应用服务/接口、前端页面、V11、报名状态历史/转正来源、真实审计receipt、4.2数据源和v2游标、本人/名单/Excel/禁止重报、README和证据；C作者自查，正式代码评审A，B工程协调，不安排独立复核代替作者任务。
 
-4.1活动详情增加“报名处置”入口，独立管理员页按活动读取当前报名与真实管理处置历史；不扩4.1原返回字段。仅展示username、报名ID/轮次版本、状态、UTC报名时间、候补位置和服务端eligible/action/blockReason；无姓名学号联系方式。选择动作→显示影响、原因、确认→提交，禁止任意目标状态输入；失败不乐观改名单。401清身份，403提示权限，409刷新并提示对象变化；网络不确定保持同requestId手动确认重试，不生成新requestId重放。身份上下文/请求代际沿用现有App安全规则。
+定向验收：V10升级V11；3参与态转换；正常开放最多FIFO1、手动关闭0、停用社团不阻递补；截止锁等待、活动取消、其他生命周期；同key同异参跨活动/轮次、旧版本；每阶段状态/转正/history/receipt/首次投影失败全部回滚；真实HTTP管理员写入到4.2查真实REGISTRATION，EVENT排序/筛选/v2与旧游标页面；学生名单Excel隐私与禁止重报；匿名/角色/CSRF/Session代际与UNKNOWN重试。真实事务并发使用隔离MySQL及可控屏障，Maven项目-gs/-s，结束验证进程/端口/环境恢复；mock和历史证据不替代新路径真实验证。全部新产品验证执行前NOT_RUN。Q-14沿当前main验收状态不擅改，其他未执行浏览器项目不伪造通过。
 
-候选GET /api/admin/events/{eventId}/registrations?view=current|history&after=...：固定50行、稳定服务端游标，当前按registrationId，历史按时间+唯一ID；不支持客户端任意sort/limit、不承诺跨请求快照。候选POST /api/admin/events/{eventId}/registrations/{registrationId}/remediations：{requestId,expectedRound,expectedVersion,action:'ADMIN_CANCEL',abnormalType,reason}；可信操作者取Session，不能接受userId/role/forceState。响应200 {code,data:{receipt,current,promotedRegistrationId?}}，ID/轮次/版本十进制字符串、UTC毫秒Z时间。
+## A/B决定原文（固定来源的准确摘录）
 
-400 INVALID_REMEDIATION_INPUT；401 AUTH_REQUIRED；403 ACCESS_DENIED（保留CSRF）；404 EVENT_NOT_FOUND/REGISTRATION_NOT_FOUND；409 REMEDIATION_CONFLICT（轮次/版本变化）、REMEDIATION_REQUEST_MISMATCH（同key异参）、EVENT_CANCELLED、DEADLINE_REACHED、EVENT_NOT_OPEN、REMEDIATION_BUSY；500通用失败不泄SQL。动作白名单和参数非法均不能绕鉴权。首次成功或同key同参确认均200且同一receipt；先查成功凭据再判当前截止/取消以确认历史成功，不再次写。不同key过期版本拒绝，不把新一轮目标当旧请求成功；同key异参即使状态已变仍409。
+### A 正式业务决定
+**A 侧正式业务决定（针对 S43-D1 / PR #76 当前版本）**
 
-## 代码复用与数据/事务
+A1–A4 现在给出最终决定，不再作为待确认问题转回 A。C 按以下决定修订方案和 Story 4.3；B 只需处理下列工程核对，不需要再向 A 重复询问业务口径。
 
-复用RegistrationWriteService活动锁约定、StudentCancellationService活动→报名稳定主键锁序/RC写事务与RR只读凭据确认、CapacityPromotionRepository候补选择和转正、BusinessTime锁后时间、MyRegistrations/ManagerRoster投影。不能直接调用学生cancel：其可信用户=学生、STUDENT_CANCEL原因和CANCELLED允许重报语义不适用于ADMIN。新增管理员应用服务协调同事务，报名及队列仅C报名模块写，活动模块只读锁接口，4.2来源扩展经共享契约。
+### A1. 异常类型与允许动作
+首版只处理一种可执行异常：经管理员人工核实的违规参与，类型码固定为 `MANUAL_POLICY_VIOLATION`，唯一动作是 `ADMIN_CANCEL`。不做自动判违规、行为评分、批量纠错或任意改状态。人数/队列/历史不一致等数据完整性问题只作为不可直接处置的告警，另行人工调查，不借本故事执行修复 SQL。
 
-当前V4状态及history action CHECK不含ADMIN_CANCELLED/ADMIN_CANCEL；所以推荐方案确需追加迁移：扩当前/历史状态及动作允许值；追加管理员处置审计/幂等receipt表（主键、requestId+actor唯一、registrationId/eventId、expected/after round/version、from/to、异常类型、原因、可信actor、UTC完成时间），与状态/队列/转正历史同事务。可以一表兼审计receipt，避免重复事实。V9转正source限制也要核对并按需扩新ADMIN_CANCEL来源。不修改V1–V10、不分配新编号，编号由B协调；此阶段不写DDL。不得为管理员改写旧学生历史，不回填虚构管理记录。
+### A2. 处置资格与生命周期
+只允许处置当前状态为 `EFFECTIVE`、`PROMOTED` 或 `WAITLISTED` 的报名；活动必须仍为 `PUBLISHED`，并且在活动锁内重新读取服务器时间后满足 `now < deadline`。
 
-事务：鉴权→参数→成功凭据确认；首次锁活动→稳定报名行→资格/版本/截止重检→状态更新→仅允许时选候补/转正→追加报名变化历史+真实管理员audit/receipt→提交。异常含审计失败整体回滚，事务不拆为异步补审计。提交不明通过同key确认；死锁/超时返回可重试忙，保持同key。测试验证真正DB状态/历史/队列/receipt，不凭HTTP成功推断原子性。
+- 未手动关闭：取消 `EFFECTIVE/PROMOTED` 释放一个名额；如有合法候补，按既有 FIFO 规则最多递补一人。取消 `WAITLISTED` 只退出候补，不释放名额。
+- 已手动关闭但尚未截止：允许管理员执行上述取消；有效报名取消只释放名额，**不得递补**；候补取消只退出队列。此规则不得绕开 BR-03。
+- `now >= deadline`、活动已下架/取消或活动不再是 `PUBLISHED`：拒绝新处置，不恢复活动或报名。
+- **社团停用本身不取消既有活动，也不阻止必要的管理员处置或既有候补递补。** 按已确认的社团管理契约，停用限制新建活动、新报名和取消后重报；既有活动、报名保留，截止前的合规取消及符合既有条件的递补继续。故 S43-D1 当前“社团停用时允许减参与但不递补”的表述与已确认规则冲突，必须改正：只有活动手动关闭等既有条件阻止递补时才不递补，不能仅因社团停用而禁止递补。
 
-4.2扩展需REGISTRATION:<remediationId>来源、objectId=registrationId、eventId独立详情字段，动作ADMIN_CANCEL；合并游标新增来源rank并明确相同时刻顺序、旧游标兼容/失效规则；不能把原Row.eventId直接当全部对象ID。列表公共字段延用，报名标识不放敏感原因给学生；新增详情允许字段由同版contract固定。AdminAuditRecordRepository目前UNION两来源且service只识别现有来源，必须真实扩展repository/service/controller/前端action与objectType白名单，再用真实管理员写入复测。
+### A3. 重报与恢复
+新增独立终态 `ADMIN_CANCELLED`。该状态不等同于学生主动取消的 `CANCELLED`；被管理员处置的学生不得通过自助报名接口重新报名该活动，也不提供恢复/撤销管理员取消入口。BR-05 对学生主动取消后重报的许可保持不变，不适用于 `ADMIN_CANCELLED`。
 
-## 集中交付与验收矩阵
+### A4. 原因与可见范围
+原因去除首尾空白后必须为 1–1000 个 Unicode 码点，保存和幂等比较使用规范化后的原因文本。管理员可在审计详情查看异常类型、原因、操作者和时间；学生本人及社团负责人只看到“管理员取消”状态和发生时间，不展示内部原因、操作者或内部异常分类。活动下架的公开原因规则不受影响。
 
-实施一次交付包含管理员页面/接口/领域服务、必要追加迁移、本人记录/名单/导出新状态、4.2真实审计接入、README、自动化及原始证据；不拆成接口/页面/证据多个未闭环交付。
+### J1–J3. 共享业务契约
+1. 状态转换、名额释放、候补递补、报名历史、管理员处置审计/回执必须作为一个原子业务结果。有效/已转正报名取消时最多递补一名符合条件的候补；候补取消不释放名额；手动关闭后不递补；活动取消后不再接受处置。
+2. 4.2 新增真实 `REGISTRATION` 来源：`recordId=REGISTRATION:<remediationId>`、`objectType=REGISTRATION`、`objectId=registrationId`，另行提供 `eventId`；动作 `ADMIN_CANCEL`。完整原因和操作者字段只进入管理员审计查询，不能泄露到学生本人记录或负责人名单。
+3. 操作者必须从服务端 Session/Principal 取得，不接受请求体声明 userId/role。相同操作者、相同 requestId、相同规范化参数的重试返回原成功回执且不产生第二次副作用；同 key 不同参数返回 409；新 key 携带过期 round/version 返回 409。先确认既有成功回执，再检查当前生命周期，避免成功后活动状态变化导致重试无法确认。当前报名、队列、可能发生的递补、报名历史及审计/回执同事务提交；任一环节失败全部回滚。
 
-|场景|作者补证与预期|复核/真人/NFR边界|
-|---|---|---|
-|真实HTTP授权/CSRF|匿名401、学生负责人403、管理员可操作；目标归属/不存在/伪造actor无越权|A独立代码与证据复核；不扩大为浏览器验收|
-|有效/候补与原因|含PROMOTED的转换、释放/不释放、同事务真实audit；空白/Unicode长度；公开范围|真人确认文案及可见信息|
-|关闭/截止/取消/停用|按批准表锁后边界；关闭不转正、取消不恢复|旧取消关闭规则直接引用，管理员新路径补测|
-|重复/过期/提交不明|同key同参一次副作用、异参409、旧版本409，后续状态变化仍可确认旧成功|不伪造网络断开，故障注入与物理断网分开|
-|并发|隔离MySQL屏障控制新报名/学生取消/扩容/关闭/活动取消/同管理员重复；最终容量队列历史一致|单独NFR阈值沿既定标准；未实际运行NOT_RUN|
-|回滚|审计/转正/receipt注入失败，所有状态/队列/成功审计零提交|真实事务必须MySQL，mock不代替|
-|4.2查询|真正POST处置产生REGISTRATION记录，动作筛选/详情/混合来源相同时间游标无重漏，内部字段不外泄|旧EVENT证据复用仅其原范围|
-|关联页面|本人/负责人刷新新状态、无内部原因；导出真实xlsx兼容新状态，页面身份切换旧响应丢弃|真人浏览器/桌面另记，不以单元测试替代|
+### Q-13 候补顺序
+这部分也不再回问 A：候补序号由服务端在活动锁内、报名事务成功路径分配，使用每活动单调递增且不回收的 `wait_seq`；FIFO 按 `wait_seq ASC`。展示位置是当前 WAITLISTED 集合中的动态名次，取消/转正后重新计算为 1…N；不把展示位置当持久序号，也不使用客户端时间或请求到达时间排序。现有唯一约束保证同一活动的持久 `wait_seq` 不重复。
 
-历史入口：docs/verification/C-student-cancellation-http/summary.json及restart/summary.json可复用原学生路径原子性/重启事实；docs/verification/story28-closeout-audit.md仅活动取消旧范围。4.2对应已合入代码及测试只证明原EVENT范围，不能充当未来REGISTRATION真实动作通过。实施前逐条核对源码hash与证据范围，充分证据不全量重跑。新事务并发测试隔离MySQL，Maven用项目-gs/-s，测试后核实进程端口及环境恢复；不碰日常库。本阶段执行测试0次，所有本表新验收NOT_RUN；作者自查文档一致性，不独立复核。
+### 后续责任与本次评审结论
+- C：按以上决定修订 S43-D1、Story 4.3 的条件 AC，改成确定状态转换/资格/名额/隐私验收；同步列明哪些内容只是计划、哪些尚未实施。不要把本 PR 文档写成产品实现或测试通过。
+- B：独立核实追加迁移及 V4 状态/历史动作约束、V9 转正来源约束、锁顺序、4.2 REGISTRATION 来源与游标版本兼容、接口/Session/CSRF。只能追加新迁移，不得改写已执行的 V1–V10；迁移编号由 B 检查主线后协调。4.2 必须保持现有 EVENT 查询语义，并为新来源定义确定排序及游标兼容/失效规则，不能静默重解释旧游标。
+- A1–A4 和上列业务语义已由 A 正式确定；C 不需要再发起逐项确认。B 的技术核对由 B 直接给出结论。Q-05 团队工作量/冲刺容量仍是独立项目管理事项，本次不将其误记为已关闭。
 
-## 一次转发A/B的完整协调正文
+本次决定关闭 Q-16 中 Story 4.3 的业务规则缺口，并确定本故事相关的截止、手动关闭、活动取消和社团停用边界；不代表其他故事的 Q-06 生命周期问题全部关闭，也不代表产品已实现、测试通过或 Story 4.3 可以标记 done。
 
-A、B：请按S43-D1同版集中回复以下事项，当前全部只是候选，未实施产品。
-
-A业务/页面/PRD：A1是否采纳“人工核实违规参与”唯一类型+ADMIN_CANCEL有效/转正/候补，排除自动判违规和数据修复？推荐采纳，影响白名单及FR-009验收。A2资格推荐PUBLISHED且截止前、手动关闭可取消但不转正、已取消/截止后拒绝；社团停用允许减参与但不递补，是否同意？影响边界矩阵。A3推荐ADMIN_CANCELLED禁止自助重报、无恢复入口，是否同意？影响轮次/页面状态及防绕过验收。A4原因1–1000码点非空，完整理由仅ADMIN，学生负责人只见管理员取消状态时间；是否同意？影响隐私/文案。请A将最终动作/边界/可见信息落实PRD及确定AC，不以旧条件AC当已批准。
-
-B共享工程：B1请确认追加状态/history动作约束和一表审计receipt的必要结构、迁移版本协调，C不预占编号；旧表迁移不可改。B2确认4.2扩REGISTRATION:<id>、objectId报名ID、eventId详情、新动作/来源rank与旧游标兼容方案（推荐新增最高rank，旧合法游标按原rank继续；源码协议需明确版本验证），以及真实动作接入责任边界。B3确认管理员新read/write接口、错误码、expected轮次版本+requestId幂等与Session/CSRF约束不冲突；不把学生取消接口改成管理员接口。影响工程集成和HTTP/游标/回滚验收。
-
-A/B必须同版共同决定：J1完整状态转换与名额递补表（含关闭/截止/取消/停用/禁止重报）；J2公开状态/内部理由和4.2字段模型共享契约；J3幂等凭据与历史/审计原子边界及迁移结构。推荐以上表述作为同版契约初稿。只有两人均明确回复同一版本且一致、A需求条款落地+B契约/迁移协调完成后，才能启动依赖产品实施；一方同意不视为共同批准，分歧集中记录后再定，不以技术默认填业务空白。
-
-C负责集中实现与作者证据，A评审及修复后复核，B协调工程/契约；代码涉及B独立修改仍按B→C评审。已确认截止比较/关闭不递补/取消失效不重开/Session与CSRF/报名唯一不重复询问。
-
-## 待发布的PR材料（本地草稿，不实际发布）
-
-标题：C｜Story 4.3｜提出管理员异常报名处置方案 S43-D1
-源分支codex/C-story43-remediation-plan，目标main。正文：本PR仅供同版业务与共享契约确认，基线4d72d3b；记录有限管理员动作、状态/截止及候补影响、真实管理审计、幂等/事务/迁移及集中验收方案。管理员取消仍为候选。未修改产品、迁移、测试或故事状态，未执行产品测试；待A/B一致决定后另行授权实施。评审安排C→A，B确认工程影响。检查：作者核对Git祖先/实际代码/冻结契约及候选标识；独立复核、真人验收与新功能NFR均NOT_RUN。
-
-作者自查：无API候选基线、无已批准虚构、无测试PASS预填、无新迁移编号、无故事done；仅此文档新增。未创建PR、评论或发送团队消息。
-
-完整Git补记：4.1 merge839fd7f6878661d50d83d3a507eb171adead1156，第二父实现head7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72；4.2 mergec778781e4d4c71a2adccfd2254ef0a05a830f695，第二父实现head3628231795443b988fcbf17d785246f40189f341。完整PR正文已内嵌于上节；额外本地PR草稿不属本次提交范围。
+**评审状态：REQUEST_CHANGES。唯一必须先修正的方案冲突，是上文指出的“社团停用时禁止递补”；其余业务问题已明确，不得再要求 A 重新确认。完成文档修订及 B 的技术核对后，按既定流程推进。**
+### B 正式工程决定
+B 已完成对 S43-D1（96d61fd）及固定主线 24757f6 的工程核对，结论集中如下。请统一修订方案、Story4.3 和相关共享契约，不再逐项征求确认。
+1. 落实已确定的业务规则
+删除“社团停用不递补”和“递补必须社团有效”的条件，按 A 已确定的资格执行。原因须先规范化，再用于长度校验、保存和幂等比较；删除当前“保留原提交文本用于幂等比对”的表述。原有待 A 确认条款改为正式决定，不再保留为未决问题。
+2. 迁移编号与约束
+已核实主线仅有 V1–V10，当前开放 PR 未占用 V11。本次分配 V11__registration_admin_remediation.sql，用于追加约束及管理员处置审计/回执结构；不得改写 V1–V10。
+V4 的当前状态、历史动作、历史前态和后态约束需同步支持新值。V9 的来源约束及结构化转正约束均需扩展，应用层转正来源白名单也须同步。
+直接 ADMIN_CANCEL 历史记录真实管理员，executor/trigger 保持 NULL；由其触发的 PROMOTE 使用 SYSTEM、ADMIN_CANCEL 来源及真实触发管理员。
+3. 审计与回执
+同意一表兼任追加审计和成功回执。以“操作者＋精确 requestId”跨活动、跨轮次唯一，保存目标报名、活动、前置轮次/版本、前后状态、规范化原因、异常类型、完成时间及历史关联。
+原因、异常类型和内部操作者信息只进入管理员私有查询；建议通用 ADMIN_CANCEL 报名历史不保存内部原因，避免后续投影误披露。
+4. 事务及锁序
+沿用非只读 RC 写事务、活动锁优先及当前报名稳定主键锁序。初查回执未命中后，取得活动锁必须再次查询回执，再判断生命周期、截止和当前版本。
+取得可能等待的必要锁后重新读取服务器时间。状态、递补、历史、审计/回执和首次结果投影同事务完成，失败整体回滚。确认既有成功回执时，须在写事务结束、释放锁后进入独立只读 RR 事务。
+不直接调用学生取消或带负责人门禁的容量入口；不得加入社团启用门禁阻止本次合法处置、递补。
+5. Story4.2 接入与游标
+REGISTRATION 使用独立的 objectId＝registrationId，并在列表、详情提供 eventId；不得继续将内部 eventId 通用映射为 objectId。现有 EVENT 字段及筛选语义保留。
+固定来源 rank：REVIEW＝0、CANCELLATION＝1、REGISTRATION＝2，继续按时间、rank、来源 ID 降序。
+新游标使用明确的 v2 格式；旧无版本游标返回 400 和明确的版本不支持错误，页面清空游标并提供首屏刷新入口。不得静默重解释或直接当作首屏。方案及测试应明确这一失效规则。
+6. 接口、安全与关联投影
+新接口保持 ADMIN 优先鉴权、服务端 Principal 取操作者、严格 JSON、POST CSRF 和 no-store，并校验报名确属目标活动。
+新私有 GET/POST 明确加入认证上下文及前端响应元数据处理范围，沿用已合并的身份代际、恢复和未知结果处理机制。
+同步状态枚举、本人查询、负责人名单、导出和重报判断；不能将 ADMIN_CANCELLED 当作学生 CANCELLED，也不能泄露内部原因、分类和操作者。
+7. 推进与验收
+由 C 集中修订并实现，覆盖 V11 升级兼容、真实管理员处置到4.2查询、幂等竞争、锁等待截止、停用社团仍可合法递补、逐阶段回滚、关联投影隐私及新旧游标处理。既有证据只复用其原范围，新场景执行前保持 NOT_RUN。
+**以上完成 B 的工程决策。当前 D1 暂不批准合并；请集中形成修订版本后按原流程做增量核对，不重开业务讨论。**后续实现和测试由 C 负责，正式代码评审由 A 负责。迁移尚未编写或执行，本轮未运行产品测试，不标记 Story4.3 完成，Q-05 保持独立未决。
