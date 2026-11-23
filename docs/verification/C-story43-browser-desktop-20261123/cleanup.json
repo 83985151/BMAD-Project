@@ -1,0 +1,15 @@
+{
+  "taskPorts": [
+    1461,
+    1462,
+    1463
+  ],
+  "initialBuildFailure": "default JAVA_HOME nonexistent, retained; no services started",
+  "listenersRemaining": 0,
+  "checkedAt": "2026-11-23T19:59:42.2882835+08:00",
+  "dailyDatabaseTouched": false,
+  "product": "dfac8ebd80afd9af043d94a074aa8b92c4b336b9",
+  "sequence": "Vite stop; Stop; pre-reset Verify rejected custom extra fixtures (preserved); remove only101-103 after final snapshot; Stop Reset Verify Stop PASS",
+  "ownedProcessesRemaining": 0,
+  "scanNote": "initial unprivileged process enumeration denied; final authorized CIM enumeration succeeded"
+}

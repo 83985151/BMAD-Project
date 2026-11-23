@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "sha256": "C7E7ADF5018BF04F5F707CA30990621837C6361F49C5E49723631CF5F4FDC512",
+      "file": "cleanup.json"
+    },
+    {
+      "sha256": "DED0278E12D3BEF74A470074D3731CD0113280C8A63E9930145B66BCF78F3B15",
+      "file": "report.md"
+    },
+    {
+      "sha256": "DB0B3211C559DF9F164F39D661814FE22628A34BB93A3FF89354AF61CE0F911F",
+      "file": "S43-event101-after-admin-cancel.xlsx"
+    }
+  ],
+  "product": "dfac8ebd80afd9af043d94a074aa8b92c4b336b9",
+  "kind": "sanitized historical derivative, no new execution"
+}

@@ -1,0 +1,14 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/AdminRegistrationRemediation.test.js --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-story43-remediation/frontend
+
+ ✓ src/components/AdminRegistrationRemediation.test.js (19 tests) 216ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  20:07:45
+   Duration  1.39s (transform 142ms, setup 0ms, import 244ms, tests 216ms, environment 733ms)
+

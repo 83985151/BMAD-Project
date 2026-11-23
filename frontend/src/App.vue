@@ -6,6 +6,7 @@ import EventCreation from './components/EventCreation.vue'
 import EventReview from './components/EventReview.vue'
 import StudentEventBrowser from './components/StudentEventBrowser.vue'
 import EventCancellation from './components/EventCancellation.vue'
+import AdminRegistrationRemediation from './components/AdminRegistrationRemediation.vue'
 import AdminGlobalEvents from './components/AdminGlobalEvents.vue'
 import AdminAuditRecords from './components/AdminAuditRecords.vue'
 import MyRegistrations from './components/MyRegistrations.vue'
@@ -232,7 +233,8 @@ onMounted(async () => { const generation = requestGeneration.value; const curren
       <button type="button" :disabled="logoutBusy" @click="logout">{{ logoutBusy ? '退出中…' : '退出登录' }}</button>
     </section>
     <EventCreation v-if="identity?.role === 'CLUB_MANAGER'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" @identity-changed="registrationIdentityChanged" />
-    <nav v-if="identity?.role === 'ADMIN'" aria-label="管理员功能"><button @click="adminSection='events'" :aria-current="adminSection === 'events' ? 'page' : undefined">全局活动</button><button @click="adminSection='review'" :aria-current="adminSection === 'review' ? 'page' : undefined">活动审核</button><button @click="adminSection='audit'" :aria-current="adminSection === 'audit' ? 'page' : undefined">操作记录</button><button @click="openCancellationTab" :aria-current="adminSection === 'cancellation' ? 'page' : undefined">活动下架</button><button @click="adminSection='clubs'" :aria-current="adminSection === 'clubs' ? 'page' : undefined">账号与社团</button></nav>
+    <nav v-if="identity?.role === 'ADMIN'" aria-label="管理员功能"><button @click="adminSection='events'" :aria-current="adminSection === 'events' ? 'page' : undefined">全局活动</button><button @click="adminSection='review'" :aria-current="adminSection === 'review' ? 'page' : undefined">活动审核</button><button @click="adminSection='remediation'" :aria-current="adminSection === 'remediation' ? 'page' : undefined">报名处置</button><button @click="adminSection='audit'" :aria-current="adminSection === 'audit' ? 'page' : undefined">操作记录</button><button @click="openCancellationTab" :aria-current="adminSection === 'cancellation' ? 'page' : undefined">活动下架</button><button @click="adminSection='clubs'" :aria-current="adminSection === 'clubs' ? 'page' : undefined">账号与社团</button></nav>
+    <AdminRegistrationRemediation v-if="identity?.role === 'ADMIN' && adminSection === 'remediation'" :key="identity.userId" :identity="identity" :request="clubRequest" />
     <AdminGlobalEvents v-if="identity?.role === 'ADMIN' && adminSection === 'events'" :key="identity.userId" :request="clubRequest" @cancel-event="openCancellation" />
     <AdminAuditRecords v-if="identity?.role === 'ADMIN' && adminSection === 'audit'" :key="identity.userId" :request="clubRequest" />
     <EventReview v-if="identity?.role === 'ADMIN' && adminSection === 'review'" :key="identity.userId" :user-id="identity.userId" :request="clubRequest" />

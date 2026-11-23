@@ -1,0 +1,967 @@
+{
+  "head": "d2320ac027b654bac40630ee29a8063f0d2bb2ab",
+  "integratedMain": "eca4baae346c2e115b5212da0d3d3cdaa21d2d36",
+  "testedTree": "uncommitted source hashes",
+  "frontendFiles": 33,
+  "frontendExecutions": 389,
+  "httpExecutions": 22,
+  "backendTargetedExecutions": 77,
+  "files": [
+    {
+      "file": "_bmad-output/planning-artifacts/club-event-registration/prd.md",
+      "sha256": "47CA1B9C9AABC1DDA7635C32B85752227AB8A229DC3AB4FE2F859897DBC625A4"
+    },
+    {
+      "file": "_bmad-output/planning-artifacts/club-event-registration/stories/4-3-admin-registration-remediation.md",
+      "sha256": "605FA5B483B5DB3C80A195D56DD62529B0C1F8045B88D2A9F6FECEB29E564A8C"
+    },
+    {
+      "file": "backend/pom.xml",
+      "sha256": "8ADC199EB5D6B2A2999B3020EF1EDA7E86F9DDF6CD70FF80DC8E3D2C87EF31E9"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/event/AdminAuditRecordMvcTest.java",
+      "sha256": "B557F15BA0B8627A44FD567846C30405C47B4A34EF869F1A4BEDC28DA86C6D0A"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/AdminRemediationHttpMySqlTest.java",
+      "sha256": "B14067120861C7DAD2E31556872A88FEB582047B5C5D835DB7425423E050184C"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/application/ManagerRosterWorkbookWriterTest.java",
+      "sha256": "2D601664DBCC510136730F4215A340226703B7023FA4A3D29BA0E1B5DDDCE77B"
+    },
+    {
+      "file": "backend/src/test/java/cn/edu/club/registration/domain/RegistrationDecisionPolicyTest.java",
+      "sha256": "5AA3A94622A093731C4572E6D7B28C9F200052D477429263533CA3B5825284B9"
+    },
+    {
+      "file": "docs/design/admin-registration-remediation-contract.md",
+      "sha256": "B669D18CD6CB1B1267075526304BC2DC291F19C7B2F43403C40194F02109A9E3"
+    },
+    {
+      "file": "docs/plans/C-story43-remediation-S43-D1.md",
+      "sha256": "B669D18CD6CB1B1267075526304BC2DC291F19C7B2F43403C40194F02109A9E3"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\AccountAdministrationController.java",
+      "sha256": "4CB6D845C34E6B4BBE900F3BA28B00CEF612C427704D3FD3050547573443C997"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\AccountAdministrationService.java",
+      "sha256": "8EF9F70ED0865F9C0859BD43B5F68CE788017C8DCD7091E88B01833FBA7B3A80"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\AccountRepository.java",
+      "sha256": "F7D5A89C48C5EE85283EFEFBC3F0C80E738DF1FC3DD3C8F0B4615C1CA63A97A3"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\AccountStatusException.java",
+      "sha256": "A78D802571B84BE3940277256267CBFCD5D9BAC4D4C5A36F3369E4ABF36CC390"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\DevelopmentAccounts.java",
+      "sha256": "79E04973257CD3A1B25277B3B4327171693D7AB02BC99CBAC41F666B25ACB20A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\account\\InitializeDevelopmentAccounts.java",
+      "sha256": "47F15C49B84D1D22AB438397919FECF996F7C3E8C0AE71706F6F1D24D8C79583"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\club\\ClubAdminController.java",
+      "sha256": "A392C0267EEF3C86727D8BC66EE885CABE454E22AAF3E914DBB4ADC343C18255"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\club\\ClubExceptionHandler.java",
+      "sha256": "8219BAB519D65885B58491F118457E33156F553B7DFA9C5CD7C9F710770C6EC1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\club\\ClubFailure.java",
+      "sha256": "3B4CEF756CE5C0D0196551F6CD358079FB65CCF529350536A7CBCF1E3B6BAA9F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\club\\ClubRepository.java",
+      "sha256": "6C82EB2B49EA309C80C3B6B0F5C5BB350859A695C426829763297BF9A7AFE06B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\club\\ClubService.java",
+      "sha256": "0746AB206E6D7BDE490FA810D2AEED6B43E40B6965500EDBF58475746B098C27"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\ClubEventApplication.java",
+      "sha256": "0DA0495E4B8633626822B4A51F32083340165373C6D8C4E3B396FBF1E2488212"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminAuditRecordController.java",
+      "sha256": "5B6BA009C839423834F70EF8384832FB5994EF23770DB048776F657CC038EBE8"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminAuditRecordExceptionHandler.java",
+      "sha256": "7C5C82D1586059480567EA72CCB4F406A26DACD7B3094DED25F98BE7907F8D84"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminAuditRecordQueryFailure.java",
+      "sha256": "5467E5A269D07A98B1E40D03BAB8274EAC3987C676B0120ADBA28B8B8C3839D6"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminAuditRecordRepository.java",
+      "sha256": "2027B187BA2F91665A101D48AC6A373002819AA0ECB9D41CF2576E8432827AE9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminAuditRecordService.java",
+      "sha256": "E8EBFB15E06B901C0BA0128C8E586470ADEBF85405ED88C241CF953C73D427AD"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminEventReviewController.java",
+      "sha256": "8BFA0F392E7EC4EBB3358785AB09B92D6BB2E8E058445FDDDD6F50E8711904BA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminGlobalEventController.java",
+      "sha256": "58EBFDF4EEEBB329597FBE18A9783CDD6FC63D2B465257D1D3EBAD1788B74164"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminGlobalEventExceptionHandler.java",
+      "sha256": "581D36E85C04EB2A27845038791A5EF7F8D2011B7AB02616FABBCC6E5A846570"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminGlobalEventQueryFailure.java",
+      "sha256": "237E56B26DDC496EA8C703C23737EFEE8454084AAE9D8B38FFE128BB2B3705C8"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminGlobalEventRepository.java",
+      "sha256": "E07D6A4A4E84FD56A172FA4CEA2467921E70E5533A8878B5BD38FF537988D5F7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\AdminGlobalEventService.java",
+      "sha256": "3F4D3BF391B62A685CA36BCE4A7CC25A4D50F39DE9CC797F930CB19800A84CCB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCancellationController.java",
+      "sha256": "1A4ADF2C70E83D91C8398CEAE3F783BE8B9E28F2D59F0F00DA38B2958C5B75CC"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCancellationFailure.java",
+      "sha256": "99BD3B7ADD97A9C2F440464C7598802BE4540826CEE62FFD99180062085C8166"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCancellationRegistrationPort.java",
+      "sha256": "932E93DC7C102B69A0E33E6B57D5D56173AA7B077F836EC7AE9FBA18677B92DC"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCancellationRepository.java",
+      "sha256": "552D9AC1D8D68C0F80C195FD71EA8BA4D9E1EFD261418BDB79DCC0F5226FE695"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCancellationService.java",
+      "sha256": "76BE3B2A893F87C858364D88BC3D59DE741BC08E991B9F8B60A1ACF24656DF02"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCapacityController.java",
+      "sha256": "4D00FBC6FEF117CE2D0A786461B88DBBFE0012606E37FACAEED29BE46DBAA1B5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCapacityExceptionHandler.java",
+      "sha256": "8BE7614B0D6A61714EA8B98E37966B4F2B1DDC887A8B6CD00397F4AAC91BF7C2"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCapacityInput.java",
+      "sha256": "9F6DA1394567B8BD8365BD16A7CEB128FCB4C6DAFFE4864B4C5D296C8006986D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCapacityService.java",
+      "sha256": "3023851C59C307664A2F3983B4F9F5C64EDD8ABCFBE24868F5A2386AD85A45CE"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCreationExceptionHandler.java",
+      "sha256": "6EE2C5CB3C60301F30155A4D854256C4D38C11178A258236FC948B17FFAF4D2C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCreationInput.java",
+      "sha256": "41F6004295DAC57AC6A6EBF4310EE699A7CCE4484A4F83D46EB876B59D25636F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCreationRepository.java",
+      "sha256": "8CBA917467533344E7D67AF4AF6477582271F2F82126B81477FF326CBA5B1491"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventCreationService.java",
+      "sha256": "2DB103114F3781410DAB18CD5AB2D47B3C14057E57267C1AA4632522C8C72DFB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventInputFailure.java",
+      "sha256": "4B97282ED4DA521453A0DB2FA9F9A88016A4162B95AA92F1EB47F1B17AF9BE5C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventLifecycle.java",
+      "sha256": "724678F39431C1DCFB62A5CECCCDB49957FCC0719ADB83096F9E475FE8D58BCF"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventNotFoundException.java",
+      "sha256": "7C10C64669D4633E96D54F0FFD827B6C514A2F143E0F0979FE82F155CC69AEBA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventRegistrationAccess.java",
+      "sha256": "8C0AA4168C3FCCCCBD4686568329ED664E366570E98E2D4C4BBDA98A284D9639"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventRegistrationClosureController.java",
+      "sha256": "045F8166C6A94A7DD2D487C660093F1BBD94ED953FDB3D382FA8A8EE29E3D3CF"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventRegistrationClosureService.java",
+      "sha256": "0D580885D4762A1D0B451A442AAA5B2C11B68036598692FDA745CF1400AB1891"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventRegistrationStateException.java",
+      "sha256": "4225B5C70E3965C09F66031683A7A861A59057282621F1E9320ADE6B3C047E1F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventReviewRepository.java",
+      "sha256": "59F4F290CA0DB504E60DFA4B01DEE97C08A38E3B1C74F1CD4391EA58AEC6406D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\EventReviewService.java",
+      "sha256": "CFE6F97BEFBEDD7193AB2189D64CA95125DE9872DE11270E7BF71390FDBFC179"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\JdbcEventRegistrationAccess.java",
+      "sha256": "76F4C79E19551E7B939C87B2129AE7E0573E0F9DC8AC9E6215E957D655894526"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\LockedEvent.java",
+      "sha256": "C130818B50A5A80C0C245FB38E93868F7521AF8B098750E9488BAB5555675EB7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\ManagerEventController.java",
+      "sha256": "890789332D5A68BFE3E90294C93ED63138D16946AF40B5A103A40215C2625F42"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\PendingEventConflict.java",
+      "sha256": "4258AE83040C7200B1904FF9C07262AA694DA7C6BFA7DE783C15B09CC98490FF"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\PendingEventEditService.java",
+      "sha256": "A90395C6D92C0F01249956B6D4004E2B8F7FD74C3DE0E84BC2E09406C06D2523"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\RegistrationCapacitySupport.java",
+      "sha256": "E6349D211E1D615B5861E1F42CBB3720E9EB07B8A68B5C526F379C8A36117E02"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\RejectedEventResubmitService.java",
+      "sha256": "A5B7E7402C2E0D5D1032D2E6FEA4C0BA941BFE9BB852F6C9A1DA9F501555EDD9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\StudentEventQueryController.java",
+      "sha256": "5896844DAA966F27E4ECE3BBA5E0FA03B447DBF950297BD1D7C191E410A6FDF2"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\StudentEventQueryExceptionHandler.java",
+      "sha256": "002331E925E69A9EB9ECBC556BF721375EF73E6936A6CE20DB1B02186A6D2032"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\StudentEventQueryFailure.java",
+      "sha256": "70350F0F03925399741086B4F8FA89E1F1865631B768F0062E88BE213E8445C1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\StudentEventQueryRepository.java",
+      "sha256": "B87D76A89FC9A290EAA03A83ECD163A13E8451B8DA52CD09379A1A55E1796796"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\event\\StudentEventQueryService.java",
+      "sha256": "381A89AD49408E61A91B04A5CDB242BB4E4A028324D33E488CE0142A5C7F9702"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\AdminRemediationService.java",
+      "sha256": "A631C81216466B7BF67003BEF3B54185A7FB450BD0AADD9F2223B920DFD783D8"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\EventRegistrationInvalidationService.java",
+      "sha256": "0218E768CDB9E2DCD1098192FAA1608E3B01DA267DFE14787FAF5967BD170F0B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\ManagerRosterExportService.java",
+      "sha256": "599FCAAF4E106A1517BE191ED23966D6F1A7D0CC582A4FA118BF9CF5AA36517F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\ManagerRosterService.java",
+      "sha256": "766442B06E3D852EB635C28CAF674A859A957C7FE39E68352D768930A0C3B20A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\ManagerRosterWorkbookWriter.java",
+      "sha256": "85029A358626B750CDC9240CFE4BECE9E9D68C04915CB0EFD09A5D415985E91F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\MyRegistrationsService.java",
+      "sha256": "58FEB84F0CC561982EEF93D567799E1C7A7E86015B76D1C201E96C8A6F3251D0"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\RegistrationCapacityService.java",
+      "sha256": "568F7B833366BF8AC369F311C6799B6B0D6D8A74F05FA394B85709D6E72B4085"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\RegistrationHttpService.java",
+      "sha256": "A8F46CBAC6B409CECAC8D9942363A55D17D8BA7EF93F7975A3C789AC44F62797"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\RegistrationView.java",
+      "sha256": "AF850EFAC89B8E910423E196068300C26E898C73BC474E8BEA91A9B17972CCA0"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\RegistrationWriteService.java",
+      "sha256": "CD09C07779F1C36855BEDDED339111087921B5A9A73F62712FD4A87B42B5B60A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\StudentCancellationEligibilityService.java",
+      "sha256": "10101FD8DAEA71730243CB6DBE39BAD8657279D9EA8FE2C4CED8667BAB23D25A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\application\\StudentCancellationService.java",
+      "sha256": "AFC4833EE53F66402F74944155C3718D0A68BC7A7E16A410CDF5F25B970FC912"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\domain\\CapacityPromotionPlan.java",
+      "sha256": "84EB4B4C2F408B0C338ACFA58DEC6F3250F674CA55926FCB86C0E36FFABFA5B7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\domain\\EventInvalidationPlan.java",
+      "sha256": "E3A92299CE810DF7B11B7808215FD9BFB05CA4D340820E282844D2752C44546E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\domain\\RegistrationDecision.java",
+      "sha256": "5AD2C29716EAE2233B1DA0E713EC47BB204AE68987A0B8A859D1024C6F532957"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\domain\\RegistrationDecisionPolicy.java",
+      "sha256": "4CD6F21B8AC51FA02B8E9A1E180AF6B0565526263B564DA302022CDB1F4042B6"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\domain\\RegistrationFacts.java",
+      "sha256": "29259C982314138331238D26831A0A4EBDE74E36E53CB25B74136CFF0116F520"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\AdminRemediationController.java",
+      "sha256": "0017E614E87F23E0353F03FFA74B25F3F8BD814C2BF3DBA42A62F0E132426487"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\ManagerRosterController.java",
+      "sha256": "473E8079FDCDE6189FBD57E32CE892282DD533DF4986A2BCF0285ACA1491118E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\ManagerRosterExceptionHandler.java",
+      "sha256": "9B9E6AB0C879F0275BEA5633018022B2E3725C97B621D05450B815C8DD34386B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\ManagerRosterExportController.java",
+      "sha256": "FD4F5F7D3B7F815B29F733F3519069DBE9C31162223987CEBD7DE71A336B08B1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\ManagerRosterExportExceptionHandler.java",
+      "sha256": "1EE2EAF0F1525BB66F317C4A264224185808B15904A222E1BF047831F55D86E7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\MyRegistrationsController.java",
+      "sha256": "201FA7096AF0BA96D31E5FC78F00F5074DCEFD75CF8F99A5154018DB26E6B859"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\MyRegistrationsExceptionHandler.java",
+      "sha256": "CCCE8B648A4CC3A547EE0D3D6C62F9408731792AA4B45B47D179C0C25FF0F021"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\RegistrationController.java",
+      "sha256": "A4AA730F1CE26A8E94B74454E26F49621721571659C602A6ACE793A03ADC13F5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\RegistrationExceptionHandler.java",
+      "sha256": "8E812F1E71DA5E7F2B8F709FDAD36E33546ECDC8F47E3F380F39552099BE3B2B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\RegistrationInput.java",
+      "sha256": "47EB32A819A1E5FF0580C9AF0BD14FFBE16055A4E0E78349FF6FD21176F16EAA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\RegistrationNoStoreFilter.java",
+      "sha256": "FA924C4CE34E46AAF7B5527C26547170EAA8BBAD2F5AB4C3229E1859AEA4A770"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\StudentCancellationController.java",
+      "sha256": "E2B928F278DE3C646B7FD52659DDAD4F3523BAB8B2D29633437245C7621C0E94"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\http\\StudentCancellationExceptionHandler.java",
+      "sha256": "66E4570D5CE3911A43FE69A8ED31D5FB055177727E5904FD38163648F251F296"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\CancellationRepository.java",
+      "sha256": "BF0DBB0F182D9344BB1C7D2D00D47DD5C8AA30B24F274F0BA38A744B053ECAE1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\CapacityPromotionRepository.java",
+      "sha256": "9E776453ECB45ACE42BFFD1EE2B2484E3A10637DE401CBD0AB588E5112D3E986"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\CapacityWaitlistReader.java",
+      "sha256": "B3D83CCE095A7E8A016493FEF11F81E53047DA891C1681F2575E464C0A7715DA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\EventInvalidationReader.java",
+      "sha256": "BAC5565B043402C7E590D4A06FF70A9424D26F3D60884BFB13292EB0543BD6B4"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\JdbcRegistrationRepository.java",
+      "sha256": "27E3CF5729333712A1B37133BC5E5DF8C2237B0F623B99F32B1FFFF9D0C36C2F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\ManagerRosterRepository.java",
+      "sha256": "F5D635DFEF4B53C09980FAD4DC311710D00048A199FFE2165819492F0FD7371B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\MyRegistrationsRepository.java",
+      "sha256": "6A0261C091F6D5AE5DD4A5A98ECFDB5E431F950F068DA2C044EC0203099C1B49"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\registration\\persistence\\RegistrationViewRepository.java",
+      "sha256": "2B6B5687C98BE199C0B074E24BEE8551C2BE7693A18D3AF0DCAA92E40428F730"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\AccessAuthorizer.java",
+      "sha256": "54396DB6B8161DBB73338DBFB80BD1DA263D6EAC732B0D5961799DED34D1C739"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\AccountStatus.java",
+      "sha256": "32B20380C2A12924FA3AD4517BD1AC1269453FDCD065BCABE27823610316EE8B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\AuthContextFilter.java",
+      "sha256": "8375163F41657CA4EE3BEA8579A7F6ECB21F4E0EBF5FF39C6760A0E9F87999DA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\AuthController.java",
+      "sha256": "C1586658D465A892DFB7D3292F80E205C43E502B3ED18310B115519568F63EB9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\AuthenticatedUser.java",
+      "sha256": "C1EEF1DDCDDE80D1E76511A61AB63A4397BE7ABDB22DA67F0808F63431936DBD"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\ClubMembershipResolver.java",
+      "sha256": "04ECE05AEF11E52C273AF9440472FE1E360327D29DCD480A48A95788DEE39335"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\CurrentUser.java",
+      "sha256": "FE554026B3B91E6945EB5D197D8C9A6A68DEA4470C0AE1DB3D4DDB418CBC0054"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\CurrentUserProvider.java",
+      "sha256": "CE2D2914E5496667F6D98EE622CAAD5E3CFAEC2245739B55B6E9C2CD05711201"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\DatabaseUserDetailsService.java",
+      "sha256": "1B1DCC1D480C7B11C69F248459C2244CD8F64D3033E5FCDA5E411B2D598CDEAC"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\ExpiredSessionFilter.java",
+      "sha256": "7F85FF257FD9CAFB468B3F560884A1CE627B057CFFB3E44F2109FE587AA86913"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\LoginAuthentication.java",
+      "sha256": "179916067378A8B1AE488D5A4CD9E7F034AF8694992BFB54A0E4BBD87E76508E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\ResourceNotFoundException.java",
+      "sha256": "F1922D57989E8861A261DFB4D5D6A30ABC4D3928EDF5BA96D04870E0F1F30655"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\SecurityConfig.java",
+      "sha256": "52D760887647161D979CC3F79187B3EF8A6C56F09AA01E8FBFBD210B1DAC904E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\SecurityExceptionHandler.java",
+      "sha256": "F63DE581D752CF0FF5100D4EDF47346CCF32EDBBD6780499DB7D1633DB33A1B9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\SessionCoordinationFilter.java",
+      "sha256": "B1B1E49330BD96CD2F4C1DA7E52B44B989EFA37D1A3B59DE196313A22EBD163C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\SessionRegistryCleanupListener.java",
+      "sha256": "17ADEB2ACF8E2261C6D712238EDA35591306F269C5C31E534C565F60BD186902"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\SessionRevocationService.java",
+      "sha256": "8522E87C635F7074070D7130E3708C178A28F04870C9005631F8D80B38434ED5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\security\\UserRole.java",
+      "sha256": "292C97C3A7357AB20B3A28075332E79C98C1BEBFA8924E4017B376CDB53DC0D7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\system\\DatabaseHealth.java",
+      "sha256": "0ACCE7A96EA730C8F5DC27B1A8B5FCFB5499973CE406829D6C4F082418E4FD3C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\system\\SystemController.java",
+      "sha256": "8E9688C9738D5B042805A3D5095E1E14E1BEAE860AE60CB0BE0B4412A7E0A72A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\time\\BusinessTime.java",
+      "sha256": "F18AF2BE0BE0AE9C28FC85F22B94F545CFDA92287D3ADBF09361CF181F0B737F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\java\\cn\\edu\\club\\time\\BusinessTimeConfiguration.java",
+      "sha256": "D7DCA590A29F26EAED897E202242F5D4ADF38A0D56DDEAE308FC3EC4D04B26C0"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\application.yml",
+      "sha256": "DA0D5ABA8209801D1A68BBD70300306A941F434F62A288748EF0C4E16F4F935E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V1__baseline.sql",
+      "sha256": "143E09781912572C9F24FFD82B1E28B1F20C5A5105928B7E5C9815A6D7212E65"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V10__registration_cancellation_request.sql",
+      "sha256": "3EB402FDFBEA0C479A0FA4AFA49D802A60698ED1AFBE5C223C9810ADA5558C52"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V11__registration_admin_remediation.sql",
+      "sha256": "3D9F8561C652422F19EDAC052526E6B962F03D7892171E57FAF9D4F29A11E087"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V2__accounts_and_roles.sql",
+      "sha256": "A9F2731D87761BCEFA502A3AED42292779ECC481AE848C414CA81B52181C7CAD"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V3__event_registration_access.sql",
+      "sha256": "567D804B13D1DC3D18E724C2F4C3898B1E6B564E127BF340C982D24470DD1D6E"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V4__registration_storage.sql",
+      "sha256": "37C2B3905A36D2FA2413BD4C40EC11EADEBCADF9BBCEF79483C6A346E22D4890"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V5__club_management.sql",
+      "sha256": "7F16905BD34D1E8B8025EC7DFC1B8962EE2ED2B1E636B3D79B576AF0061E459D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V6__event_creation.sql",
+      "sha256": "B6472BDA648C1D0C2B940783AC5C8E87A5D89FE1B5A02D83D3C346F98ECCEE4A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V7__event_review_history.sql",
+      "sha256": "1244BE35646356221B6559675FE12F7B195EAED3971293DB61A1EF2082D3FBB3"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V8__event_cancellation_history.sql",
+      "sha256": "8B16ACCDF06AFB1A91A0DACA2CCF18C9C59655A090720F32C77412390731B013"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\backend\\src\\main\\resources\\db\\migration\\V9__registration_promotion_audit.sql",
+      "sha256": "094BFF28F3A7FCD3655B29691C55F218563D4095F9D7C240F6A1B23787689C88"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\backend-targeted-delivery.txt",
+      "sha256": "E7EC2A33E10BEA37BE359209BC615E0FBB85E9E2EF8370DEB3DE107B397DE9CE"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\backend-targeted.txt",
+      "sha256": "11436E0B6F6D055C3E29EE6DA52451676AAFAA5289189DFDCA0D2B006D88D519"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\build-delivery.txt",
+      "sha256": "8778E5C17B1709BA660077DA0B46552F0D77B4F96C719EDFB9C01D6C2AA2B819"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\build-final.txt",
+      "sha256": "3A04C91377090D7C1E8DAE08D49B64C5FCDAF1EF90F4142615CB3FE54CBF8430"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\compile-fixed.txt",
+      "sha256": "42CB22FA3E3FDFA7A161265D033F745D95E9FDD320AAE2299DE13C464F894DB0"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-build-fixed.txt",
+      "sha256": "2327C74714A7DEFF62A50BC5DB53F2CB137BE715C4342C49BE8E9A423A900E35"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-delivery.txt",
+      "sha256": "7F94D8DC271CF7C958BDD6B96AF775E512CFA1F6FAC0E82D630EB7F2FA453D28"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-final.txt",
+      "sha256": "C735B5F9EC8632D5C8D91020275937C26A8AC5863081991F21C852840440EEAB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-first-build.txt",
+      "sha256": "47567BD671B39ED2285E0150DE6D8015C1425078FC5924F14365D58F46B892E5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-first-full.txt",
+      "sha256": "5AB0A2F7710F9369E56D5822599DB41D469668A7D1C18494CBB950F4C00DB944"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\frontend-full-fixed.txt",
+      "sha256": "342CE70E2BBD38F0A079DD0D1DCB5F3791F36C5C89AA165184F967127FA9888D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-complete\\maven-output.txt",
+      "sha256": "174A21B9E481D73B04549F88840C40A59D646F356F790B4CC82766E5106A1EA7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-complete\\summary.json",
+      "sha256": "2F9D553539E2A5B9BFE7C001366EDC11E4220E4CFBB919C457A78FAF69145A71"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-concurrency-run.txt",
+      "sha256": "18A3B16C5A069882C4F335CC30A9C4BCA69C1D3A98A0BA4246C6C59FC56163D1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-concurrency\\maven-output.txt",
+      "sha256": "5936C715C9705CAA7E169E010443B157EA4A73BBBB71AF0E124274F7F0C43365"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-concurrency\\summary.json",
+      "sha256": "2A27174B4D7CD6CE79714C19F965C6AA67253A98C395FF484CEF94AC528C938A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-delivery-run.txt",
+      "sha256": "9EA33FE0FC7F0A912E07BA6CDFCADBB23ADE75B1F5AD4A6AA956E0793322D210"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-delivery\\maven-output.txt",
+      "sha256": "B4B26E891EAF6752A77DD42A972104A79EBD1EEBED31AF4FDA7FEC00288AFBC6"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-delivery\\summary.json",
+      "sha256": "71F4686EDD337938D65672F593AF730620447BC4A1C6373C95A4BBD1C00EE192"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-final-run.txt",
+      "sha256": "27EC4E252A69940E2936AA171464E177DA58548D42201345F2D93A4E83F856A9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-final\\maven-output.txt",
+      "sha256": "B5C74616A18B80F9C2AACCE75C677C8534BB6F6CEB8EB1C43E79C441AD0A136B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-final\\summary.json",
+      "sha256": "0DE140C8045E40082DB09C49B52E54691F05C60C08311B7FAB6D07E36FC8F492"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-first-maven.txt",
+      "sha256": "B772C8EECDBDE9024EFF93627C495A1F47506FF962E6060934A401A357B3A1D7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-first-run.txt",
+      "sha256": "B772C8EECDBDE9024EFF93627C495A1F47506FF962E6060934A401A357B3A1D7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-fourth-run.txt",
+      "sha256": "CA780623C24C6EADF32D1D3DD9F845919B505BFA42D7E1F9F45287740AD0E813"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-second-maven.txt",
+      "sha256": "63A301B3733D6CA607BD7D6DC929FDB83C79837DC90BE7E0938C3D9AEFF623A5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-second-run.txt",
+      "sha256": "63A301B3733D6CA607BD7D6DC929FDB83C79837DC90BE7E0938C3D9AEFF623A5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-third-maven.txt",
+      "sha256": "6A2898090DBB1BD5D26673F98F3E96784D0686980CAA42293D31487FABAB789C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-third-run.txt",
+      "sha256": "6A2898090DBB1BD5D26673F98F3E96784D0686980CAA42293D31487FABAB789C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-verified-run.txt",
+      "sha256": "761AA495A361E777B730BF881B2314781C985F9334AADCC839C96776E1271BF5"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-verified\\maven-output.txt",
+      "sha256": "EF8D53AF23C0E59FFFE48792B0BB51E40621B7749A003FF89855FCC7367E3CEA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\http-verified\\summary.json",
+      "sha256": "55CF89D634D7D98E40FA153386318D43169068019F63DFD9D5EFF510575B7200"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\report.md",
+      "sha256": "7F3D4659205F85BE6EB69EA8DEBE16B8BEDA3DD5810825FBA20F47BA90EEFA02"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\sensitive-screen.json",
+      "sha256": "0ED3014B840445321D600194911DEDFB67220EFE9B1029D4DB8B48F1740D97F6"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\test-inventory.json",
+      "sha256": "D4A812B0123CCE9CB1E8332C9850A69B576E09AC576DC7B77BA8C6326A56F15D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\ui-history-final.txt",
+      "sha256": "CB8A9C0403EAFC62B0623DB1C6B83FEEEA88BD6E35C3124966BA50D2D819C40F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\ui-section-targeted.txt",
+      "sha256": "773F071783713C66612363B15BAD10B9F4E0A27B9EF76FDC8E976E219A88D2F4"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\ui-targeted-fixed.txt",
+      "sha256": "856D3D4C1E4062AB37F58D95DF0EA0D70BDB2341976359493C74140DD8927E3F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\docs\\verification\\C-story43-remediation\\ui-targeted.txt",
+      "sha256": "167D761C1E28D551A88D2C35DF6CA0964D33D625BD284F20FCF274F98B67275D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\admin-audit-app.test.js",
+      "sha256": "5455E446A34EE66E5D6025D244ECC2CDE0A02A53DEFDCA1164E02B1AF60DAF58"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\App-identity-sync.test.js",
+      "sha256": "B226F3FD6FDE5A82E659045AF256AC3827BA07722E7C7AAE9CE8539937688B06"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\App.vue",
+      "sha256": "D9D3CB7AD4EDDF1F71C8D24C8167C7C179F028550A978BBA00B093C2D601EAEB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\auth-context.js",
+      "sha256": "2876725DEE22A0A7B1CA1BC41D4FD2338B5059B75B565FED93C1715B8F13F465"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\auth-context.test.js",
+      "sha256": "2F56088765FA7BE19F89A67922E4C9814A65AD8BACED9A5D64E50BD61C6F73D4"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\auth-feedback.js",
+      "sha256": "83315B88E0C9EA47EF6D03B8BF7CFD72ACC198486BC3A10E97CE24CBB7B3B87F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\auth-feedback.test.js",
+      "sha256": "8155FC5C6E6EBFF6B360BB62ECFAA93A8E4CE757532B2132C25E5E2281F26924"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\cancellation-app.test.js",
+      "sha256": "DCB382FF1EA45B844DA3D201524A57903274BC38A7AE4D2DAA2EFB8EDC07F9C8"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\club-app.test.js",
+      "sha256": "2C3193060270317BFC9A473444F2C0FD680E73CA3295BDA47F281BA9DD803459"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminAuditRecords.test.js",
+      "sha256": "B92A9489CBE7789ABA0404614A7E4EC16D4D7162839EB417BAAB06BEA7DF900C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminAuditRecords.vue",
+      "sha256": "A069C20CAA132F10F2F9B6B695179E2DCE5104F6475900EFD738752578FF5733"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminGlobalEvents.test.js",
+      "sha256": "F3EFE9BB41A5BE906B551A64EAE09765053703979E82814DDCAE3D0F5C7D96F6"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminGlobalEvents.vue",
+      "sha256": "B0CCCDB7EBCAF5276E2AF3D722EAF01AD706DFE70FC7E26452DE749DA6771338"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminRegistrationRemediation.test.js",
+      "sha256": "ECB49831DE29DADBBBE713E32AFC8ABB833B95A57079AAB24DAC119FAB341A04"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\AdminRegistrationRemediation.vue",
+      "sha256": "5CF7E7669D860B66717EEC264E4826850EF4631A3E0524B4FBB8A38E28203297"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\ClubManagement.test.js",
+      "sha256": "5D9DFF28008D69765E7060858D85B70160D8B17B1BD09B56F7280BEDB8A5E288"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\ClubManagement.vue",
+      "sha256": "3B08D0FBF6DD64F2BEBBAE690CBF4B4A729546E01E8DACFC1D489F6ACF79DEA2"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCancellation.test.js",
+      "sha256": "F4056F23205AE891A545DA2ACE564A89C5859D44E827147BF8EC563068C149FF"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCancellation.vue",
+      "sha256": "EE02293311AA823C26A02AF13E205484CD06F59B1DA9E28E51CEB116EC8ACABB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCapacity.test.js",
+      "sha256": "DAF73E89863CB382101AE13B12FBBF21AEE3C97FEF42B1861A66A85E56F26FAF"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCapacity.vue",
+      "sha256": "497FA15A2D7906A8E8992914CEBA3B1633D995A755A51EBCC0B73C84682438B7"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCreation.test.js",
+      "sha256": "15544CD12F791C95D4E7A71369C7BF93E1AFAF05A7228452B4BAAAC18B0AB297"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventCreation.vue",
+      "sha256": "448A98A5A931CC91389B3B4E08BF9C8902E6C6BD9495D55CE9EF1A85F2CF30E4"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventEditor.test.js",
+      "sha256": "DBC66767C9587EE2495160954FE44957367FCDE52AFFC89FB6DF8552250CCF30"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventEditor.vue",
+      "sha256": "A03D953DFB02C7C59DE96DD2A40ACBF3E47189E5F5CBCF6DEC3117FA487B604B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventRegistrationClosure.test.js",
+      "sha256": "BC0CF2433BA4A44145EB216E74411E615A6AEBFE20BE57E10B68149EAA4552B3"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventRegistrationClosure.vue",
+      "sha256": "20BD0A7F6272980BEC158A5FDA1D2E58CE1DD00A45FB724E152DBBCB45799114"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventResubmit.test.js",
+      "sha256": "69BA9893D0AD75D5618AFB47BBFB038BA67D091D394C88A53A2BAA4046E50310"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventResubmit.vue",
+      "sha256": "DA80DB7E69A78BAA75B63D4ACB56324C2D61EDE1425FE6987ADA088489B65E8F"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventReview.test.js",
+      "sha256": "425B031597332C47098863F61AEC4AD20B6D357D798AC1A60AF9F17C3973D21C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\EventReview.vue",
+      "sha256": "BF558834F8CC83454D52FF75709373A0062D9FDD2F1B0CA17D5F29EB44DE1F4A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\ManagerRoster.test.js",
+      "sha256": "1931C6DDE434DF437404DBA08F6F3B4202244EC88A6DD5B4EB72168FB78971D8"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\ManagerRoster.vue",
+      "sha256": "AD1EC77F9A9BFD1E554D7BD3FA8DB0A4BA4F9FB2D991C354598CB092ACB0C91D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\ManagerRosterExport.test.js",
+      "sha256": "0DDCC5AB04DDA79D96FA0DC825A7739B3A1B8E6A7981F4EBE05A9A0E35F05E6B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\MyRegistrations.test.js",
+      "sha256": "6CEC836E40FB6899013F07C02146BF33B863B3091CD35FDEDA3A2BA632165265"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\MyRegistrations.vue",
+      "sha256": "BFE237DDC96F4B66C760ECACF958071D17A05631E183807C81FB064D7DE1A91C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\Story31Independent.test.js",
+      "sha256": "269EFE422B07D6BC379BD8B95057E78130312C41000DBD462C63651DFE794553"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentCancellation.test.js",
+      "sha256": "CF58669A36ECB95682C5B3E45064AAF5080CA6055A09771811B954BE0D768587"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentCancellation.vue",
+      "sha256": "B3730DEB8C28DB2D4403F99A5B4BBEF728D37BCBA8A1E47050EDF58B3C776076"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentEventBrowser.test.js",
+      "sha256": "12F6BA3272BE77C57A1481431166CB9750308E587F678AEA37EE5845BEA790FA"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentEventBrowser.vue",
+      "sha256": "8DED5EC46D9F0CEEAF0F67CFE2AD6DCD06738B7D80A811CACBAE2711E573414A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentEventDetail.test.js",
+      "sha256": "7119DD3C127FE12C953AA87A01F400D173EFF3386A15EDFF4A2C9653576A685D"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentEventDetail.vue",
+      "sha256": "3A0CE4322A00A1C273A6E923C93B92F995A6380B19CB3408A32DCF2770BBE73B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentRegistration.test.js",
+      "sha256": "822E3339AFC56838DF4E13746A7C66DE01F0391E2AB20E1EE4563FEFCC649835"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\components\\StudentRegistration.vue",
+      "sha256": "2BEB76B25C6F3E730D3E8F065191E8365EA169135FD58340781BE21A11A7CB3B"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\event-app.test.js",
+      "sha256": "6E8E775D9ADA5485E0230602FF9F94DD58E0C4881F5F3A1E2239D34F829E0AF0"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\LoginFailureRecovery.test.js",
+      "sha256": "A1B9C3625823224024C469CC9147F841A1C9685D5E0FED9D592A4A178D4B736C"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\LoginPublication.test.js",
+      "sha256": "229A9F4459F90E0C3604EFDDA567ACB38DA1601FA6DE63FD8F139A140C6C2597"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\main.js",
+      "sha256": "A95E1FA692B69EDC3C9BB1D4A684F6FBE30617D56BC1F4AD221394CAFA92AC23"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\my-registrations-app.test.js",
+      "sha256": "58A9BA41AC790668A9889AFAEADA28C6674033EE1A4F90793286943FB497B073"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\RecoveryOutcome.test.js",
+      "sha256": "072A56C1B174B45BDB61016CAF9E85D76D2E08C2D10005DF9F1F720668853BB1"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\SessionRecovery.test.js",
+      "sha256": "5DEC53B57C9A3E060FF8937E583F8F09C592B5AF4FDCC3140999F2487303403A"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\workbook-download.js",
+      "sha256": "46A044FBB02096DABBB2EFF6C63229CB20D803AED37E3C8A14EADFB1B6E441A9"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\workbook-download.test.js",
+      "sha256": "4D6EAF81F6A9B1831C7755BFD685296D59BB1558350B40CF5BDD2508EE3960AB"
+    },
+    {
+      "file": "F:\\BMAD-C-story43-remediation\\frontend\\src\\WorkbookRequest.test.js",
+      "sha256": "1E6C924257196ABF5007253C7E646CF6FB0632F2A1A387F159F7CA2B260D22A0"
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "sha256": "899FD3A90137FF3F388C2D4F793A867885F94B5FD6DD7CB333CA9465E1BED4CE"
+    },
+    {
+      "file": "frontend/package.json",
+      "sha256": "BA7965340CCA3BDE14328D8CB17A39932DF2270E31D036B09B045D816E1C6DCC"
+    },
+    {
+      "file": "frontend/vite.config.js",
+      "sha256": "1AC251B3503B83758C298D0B58A7F8D65A66787F00D11E7037548789BFC06BA7"
+    },
+    {
+      "file": "README.md",
+      "sha256": "B69F6528905B6F4155E4953AC7339CDF402EAAE49E7A9265C807BE4876654F4A"
+    },
+    {
+      "file": "scripts/Local-Dev.Common.ps1",
+      "sha256": "D28DBFDA62C492196C19AE5B38231A4E0C1BAFC9053CB8EBC8D3CB69F71B972D"
+    },
+    {
+      "file": "scripts/Test-Story43RemediationHttp.ps1",
+      "sha256": "CA26D74C5C61A9052B8008808CB167DADBBFD8FEA7C29816C6E82C71BC2886CB"
+    },
+    {
+      "file": "tools/maven-central-settings.xml",
+      "sha256": "47C67221F432905A0065D56624CB6FE65B5DFB679291F946A6741E29698B2D69"
+    }
+  ]
+}

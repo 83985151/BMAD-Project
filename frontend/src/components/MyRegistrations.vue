@@ -7,9 +7,9 @@ const emit = defineEmits(['identity-changed'])
 const result = ref(null), busy = ref(false), error = ref(''), blocked = ref(false)
 const selected = ref(null), state = ref(''), page = ref(0), historyPage = ref(0)
 let generation = 0, active = true, controller
-const labels = { EFFECTIVE: '有效报名', PROMOTED: '已转正（有效占额）', WAITLISTED: '候补中', CANCELLED: '已主动取消', EVENT_INVALIDATED: '因活动取消而失效' }
+const labels = { EFFECTIVE: '有效报名', PROMOTED: '已转正（有效占额）', WAITLISTED: '候补中', ADMIN_CANCELLED: '管理员取消', CANCELLED: '已主动取消', EVENT_INVALIDATED: '因活动取消而失效' }
 const lifecycleLabels = { PUBLISHED: '已发布', PENDING_REVIEW: '待审核', REJECTED: '未通过审核', CANCELLED: '已取消' }
-const actions = { REGISTER: '首次报名', REAPPLY: '重新报名', PROMOTE: '候补转正', STUDENT_CANCEL: '本人取消', EVENT_CANCEL: '活动取消' }
+const actions = { REGISTER: '首次报名', REAPPLY: '重新报名', PROMOTE: '候补转正', ADMIN_CANCEL: '管理员取消', STUDENT_CANCEL: '本人取消', EVENT_CANCEL: '活动取消' }
 function time(value) { return value ? new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'medium', hourCycle: 'h23' }).format(new Date(value)) : '未记录' }
 function clearAccount() {
   generation++; controller?.abort(); result.value = null; busy.value = false; blocked.value = true

@@ -1,0 +1,5 @@
+{
+  "scope": "evidence text/json only, pattern screening plus author inspection",
+  "suspectedFiles": [],
+  "notProofOfAllSecretAbsence": true
+}

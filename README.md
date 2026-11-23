@@ -442,3 +442,12 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。`REGISTRATION` 当前按冻结契约返回空记录，不读取学生报名历史，也不提前实现 Story 4.3。
 
+### Story 4.3：管理员异常报名处置（本地实现，待 A 正式评审）
+
+管理员菜单新增“报名处置”，按活动读取有效、候补及历史；唯一处置为人工核实违规参与的管理员取消。当前有效/已转正取消后最多FIFO递补一人，候补取消只退队；手动关闭后不递补，社团停用不阻止合法处置或既有递补。截止、活动取消或非已发布活动拒绝新处置。管理员取消终态禁止学生自助重报或恢复。
+
+管理员原因规范化后1–1000个Unicode码点，只进入真实管理员审计/回执；学生、负责人及Excel只显示管理员取消状态与历史时间，不公开内部原因、分类和操作者。报名状态、可能转正、历史和回执同RC事务；确认已有成功结果在写事务结束后独立只读RR中读取。网络未知保留同requestId，由用户手动核实，不自动生成新写入。
+
+4.2新增真正REGISTRATION来源和独立eventId，游标升为v2；旧无版本游标返回明确版本不支持错误，页面提供首屏刷新。EVENT既有字段与筛选保持。B已分配V11，仅追加升级，V1–V10不改；日常库不要自动运行隔离脚本。
+
+专项命令：`pwsh -NoProfile -File scripts/Test-Story43RemediationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`。脚本创建本次独立MySQL实例/数据库、使用项目双`-gs/-s`配置并验证清理。完整作者结果、源码哈希及未执行边界以[Story4.3本地交付报告](docs/verification/C-story43-remediation/report.md)为准；不把历史README状态文字当本轮故事完成或NFR结论。

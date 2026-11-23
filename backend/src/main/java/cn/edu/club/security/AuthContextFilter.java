@@ -13,9 +13,9 @@ public final class AuthContextFilter extends OncePerRequestFilter {
     public static final String HEADER = "X-Auth-Context";
     @Override protected boolean shouldNotFilter(HttpServletRequest request) {
         return !("GET".equals(request.getMethod()) && request.getServletPath().matches(
-                "/api/manager/events/[^/]+/registrations(?:/export)?|/api/auth/me|/api/registrations/me(?:/[^/]+)?"))
+                "/api/admin/events/[1-9][0-9]*/registrations|/api/manager/events/[^/]+/registrations(?:/export)?|/api/auth/me|/api/registrations/me(?:/[^/]+)?"))
                 && !("POST".equals(request.getMethod()) && request.getServletPath().matches(
-                "/api/events/[^/]+/registrations/cancel"));
+                "/api/admin/events/[1-9][0-9]*/registrations/[1-9][0-9]*/remediations|/api/events/[^/]+/registrations/cancel"));
     }
     @Override protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
             FilterChain chain) throws ServletException, IOException {

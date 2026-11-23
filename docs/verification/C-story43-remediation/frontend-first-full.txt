@@ -1,0 +1,70 @@
+
+> club-event-web@0.1.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-story43-remediation/frontend
+
+ ✓ src/components/EventCreation.test.js (21 tests) 498ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 385ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 239ms
+ ✓ src/components/EventCapacity.test.js (26 tests) 231ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 241ms
+ ✓ src/components/EventEditor.test.js (21 tests) 250ms
+ ✓ src/components/EventReview.test.js (14 tests) 271ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 176ms
+ ✓ src/RecoveryOutcome.test.js (20 tests) 150ms
+ ✓ src/event-app.test.js (12 tests) 320ms
+ ✓ src/cancellation-app.test.js (9 tests) 313ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 99ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 149ms
+ ✓ src/LoginPublication.test.js (12 tests) 122ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 114ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 128ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 150ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 193ms
+ ✓ src/auth-feedback.test.js (9 tests) 152ms
+ ✓ src/my-registrations-app.test.js (5 tests) 173ms
+ ✓ src/components/AdminAuditRecords.test.js (6 tests) 147ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 118ms
+ ✓ src/App-identity-sync.test.js (5 tests) 68ms
+ ❯ src/club-app.test.js (5 tests | 1 failed) 162ms
+   × real child creates with the session token and shows refreshed persisted row 71ms
+   ✓ expired 401 stays visible after child unmount and relogins with fresh token 31ms
+   ✓ expired 403 stays visible after child unmount and relogins with fresh token 28ms
+   ✓ authenticated 403 refreshes token without replaying the write 21ms
+   ✓ non-authentication errors without a server message use club feedback 9ms
+ ✓ src/SessionRecovery.test.js (9 tests) 142ms
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 247ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 156ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 93ms
+ ✓ src/components/AdminRegistrationRemediation.test.js (4 tests) 77ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 143ms
+ ✓ src/workbook-download.test.js (11 tests) 11ms
+ ✓ src/admin-audit-app.test.js (1 test) 98ms
+ ✓ src/auth-context.test.js (10 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/club-app.test.js > real child creates with the session token and shows refreshed persisted row
+AssertionError: expected '学生账号状态时间（UTC）操作' to contain '新社团'
+
+Expected: "新社团"
+Received: "学生账号状态时间（UTC）操作"
+
+ ❯ src/club-app.test.js:30:38
+     28|  await wrapper.get('input').setValue('新社团'); await wrapper.get('form')…
+     29|  expect(fetch.mock.calls.some(([url,options])=>url==='/api/admin/clubs…
+     30|  expect(wrapper.get('table').text()).toContain('新社团')
+       |                                      ^
+     31| })
+     32| test.each([401,403])('expired %s stays visible after child unmount and…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 32 passed (33)
+      Tests  1 failed | 387 passed (388)
+   Start at  13:09:44
+   Duration  39.45s (transform 1.00s, setup 0ms, import 4.65s, tests 5.82s, environment 22.67s)
+

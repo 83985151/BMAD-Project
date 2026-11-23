@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AdminAuditRecordService {
     private static final Set<String> TYPES = Set.of("EVENT", "REGISTRATION");
-    private static final Set<String> ACTIONS = Set.of("APPROVE", "REJECT", "CANCEL");
+    private static final Set<String> ACTIONS = Set.of("APPROVE", "REJECT", "CANCEL", "ADMIN_CANCEL");
     private static final DateTimeFormatter OUTPUT = new DateTimeFormatterBuilder().appendInstant(3).toFormatter();
     private final AdminAuditRecordRepository repository;
     private final AccessAuthorizer access;
@@ -21,14 +21,15 @@ public class AdminAuditRecordService {
         this.repository = repository; this.access = access;
     }
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Record(String recordId, String objectType, String objectId, String objectTitle, String clubId,
                          String clubName, String action, String actorUserId, String actorUsername,
-                         String occurredAt, String reason) {}
+                         String occurredAt, String reason, String eventId) {}
     public record Page(List<Record> records, String nextCursor) {}
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Detail(String recordId, String objectType, String objectId, String objectTitle, String clubId,
                          String clubName, String action, String actorUserId, String actorUsername,
-                         String occurredAt, String reason, String opinion, String publicReason) {}
+                         String occurredAt, String reason, String opinion, String publicReason, String eventId, String abnormalType) {}
 
     @Transactional(readOnly = true)
     public Page find(String objectType, String objectIdText, String action, String actorText,
@@ -44,8 +45,8 @@ public class AdminAuditRecordService {
         if (from != null && to != null && !from.isBefore(to)) errors.put("to", "结束时间必须晚于开始时间");
         AdminAuditRecordRepository.Cursor after = cursor(afterText, errors);
         if (!errors.isEmpty()) throw new AdminAuditRecordQueryFailure(errors);
-        if ("REGISTRATION".equals(objectType)) return new Page(List.of(), null);
-        List<AdminAuditRecordRepository.Row> found = repository.find(objectId, action, actor, from, to, after);
+
+        List<AdminAuditRecordRepository.Row> found = repository.find(objectType, objectId, action, actor, from, to, after);
         boolean more = found.size() > 50;
         List<AdminAuditRecordRepository.Row> pageRows = found.subList(0, Math.min(50, found.size()));
         List<Record> records = pageRows.stream().map(AdminAuditRecordService::record).toList();
@@ -57,7 +58,7 @@ public class AdminAuditRecordService {
     public Detail read(String recordId) {
         access.requireRole(UserRole.ADMIN);
         String[] parts = recordId.split(":", -1);
-        if (parts.length != 2 || !(parts[0].equals("REVIEW") || parts[0].equals("CANCELLATION"))) throw new ResourceNotFoundException();
+        if (parts.length != 2 || !(parts[0].equals("REVIEW") || parts[0].equals("CANCELLATION") || parts[0].equals("REGISTRATION"))) throw new ResourceNotFoundException();
         long id;
         try { if (!parts[1].matches("[1-9][0-9]*")) throw new NumberFormatException(); id = Long.parseLong(parts[1]); }
         catch (NumberFormatException failure) { throw new ResourceNotFoundException(); }
@@ -66,13 +67,13 @@ public class AdminAuditRecordService {
         return new Detail(common.recordId(), common.objectType(), common.objectId(), common.objectTitle(), common.clubId(),
             common.clubName(), common.action(), common.actorUserId(), common.actorUsername(), common.occurredAt(), common.reason(),
             row.sourceType().equals("REVIEW") ? row.reason() : null,
-            row.sourceType().equals("CANCELLATION") ? row.reason() : null);
+            row.sourceType().equals("CANCELLATION") ? row.reason() : null, row.sourceType().equals("REGISTRATION") ? Long.toString(row.eventId()) : null, row.sourceType().equals("REGISTRATION") ? repository.remediationAbnormalType(row.sourceRecordId()) : null);
     }
 
     private static Record record(AdminAuditRecordRepository.Row row) {
-        return new Record(row.sourceType() + ":" + row.sourceRecordId(), "EVENT", Long.toString(row.eventId()),
+        return new Record(row.sourceType() + ":" + row.sourceRecordId(), row.sourceType().equals("REGISTRATION") ? "REGISTRATION" : "EVENT", Long.toString(row.objectId()),
             row.title(), Long.toString(row.clubId()), row.clubName(), row.action(), Long.toString(row.actorUserId()),
-            row.actorUsername(), OUTPUT.format(row.occurredAt()), row.reason());
+            row.actorUsername(), OUTPUT.format(row.occurredAt()), row.reason(), row.sourceType().equals("REGISTRATION") ? Long.toString(row.eventId()) : null);
     }
     private static Long id(String value, String field, Map<String, String> errors) {
         if (value == null) return null;
@@ -95,7 +96,7 @@ public class AdminAuditRecordService {
         if (year < 1000 || year > 9999) throw new DateTimeException("outside MySQL DATETIME range");
     }
     private static String encode(AdminAuditRecordRepository.Row row) {
-        String raw = row.occurredAt().toEpochMilli() + ":" + row.sourceRank() + ":" + row.sourceRecordId();
+        String raw = "v2:" + row.occurredAt().toEpochMilli() + ":" + row.sourceRank() + ":" + row.sourceRecordId();
         return Base64.getUrlEncoder().withoutPadding().encodeToString(raw.getBytes(StandardCharsets.US_ASCII));
     }
     private static AdminAuditRecordRepository.Cursor cursor(String value, Map<String, String> errors) {
@@ -104,10 +105,10 @@ public class AdminAuditRecordService {
             byte[] decoded = Base64.getUrlDecoder().decode(value);
             if (!Base64.getUrlEncoder().withoutPadding().encodeToString(decoded).equals(value)) throw new IllegalArgumentException();
             String[] parts = new String(decoded, StandardCharsets.US_ASCII).split(":", -1);
-            if (parts.length != 3 || !parts[0].matches("-?[0-9]+") || !parts[1].matches("[01]") || !parts[2].matches("[1-9][0-9]*")) throw new IllegalArgumentException();
-            Instant occurredAt = Instant.ofEpochMilli(Long.parseLong(parts[0]));
+            if (parts.length != 4 || !parts[0].equals("v2") || !parts[1].matches("-?[0-9]+") || !parts[2].matches("[012]") || !parts[3].matches("[1-9][0-9]*")) throw new IllegalArgumentException();
+            Instant occurredAt = Instant.ofEpochMilli(Long.parseLong(parts[1]));
             requireDatabaseRange(occurredAt);
-            return new AdminAuditRecordRepository.Cursor(occurredAt, Integer.parseInt(parts[1]), Long.parseLong(parts[2]));
-        } catch (RuntimeException failure) { errors.put("after", "游标无效"); return null; }
+            return new AdminAuditRecordRepository.Cursor(occurredAt, Integer.parseInt(parts[2]), Long.parseLong(parts[3]));
+        } catch (RuntimeException failure) { errors.put("after", "游标版本不支持或游标无效，请刷新首屏"); return null; }
     }
 }
