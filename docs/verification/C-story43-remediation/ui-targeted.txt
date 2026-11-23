@@ -1,0 +1,29 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/AdminRegistrationRemediation.test.js src/auth-context.test.js --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-story43-remediation/frontend
+
+ ❯ src/components/AdminRegistrationRemediation.test.js (4 tests | 1 failed) 69ms
+   ✓ private scope is exact 2ms
+   × unknown write requires manual same-request confirmation 47ms
+   ✓ late roster cannot restore old identity cache 11ms
+   ✓ missing response context is rejected 7ms
+ ✓ src/auth-context.test.js (10 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/AdminRegistrationRemediation.test.js > unknown write requires manual same-request confirmation
+TypeError: Cannot read properties of undefined (reading 'trigger')
+ ❯ src/components/AdminRegistrationRemediation.test.js:7:724
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 13 passed (14)
+   Start at  13:03:31
+   Duration  1.66s (transform 144ms, setup 0ms, import 272ms, tests 77ms, environment 852ms)
+

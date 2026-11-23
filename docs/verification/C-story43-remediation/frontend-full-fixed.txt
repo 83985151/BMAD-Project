@@ -1,0 +1,46 @@
+
+> club-event-web@0.1.0 test
+> vitest run --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-story43-remediation/frontend
+
+ ✓ src/components/EventCreation.test.js (21 tests) 400ms
+ ✓ src/components/EventCancellation.test.js (20 tests) 348ms
+ ✓ src/event-app.test.js (12 tests) 317ms
+ ✓ src/cancellation-app.test.js (9 tests) 292ms
+ ✓ src/components/EventReview.test.js (14 tests) 255ms
+ ✓ src/components/EventEditor.test.js (21 tests) 254ms
+ ✓ src/components/AdminGlobalEvents.test.js (4 tests) 251ms
+ ✓ src/components/EventResubmit.test.js (21 tests) 268ms
+ ✓ src/components/MyRegistrations.test.js (26 tests) 248ms
+ ✓ src/components/EventCapacity.test.js (26 tests) 238ms
+ ✓ src/components/ManagerRosterExport.test.js (16 tests) 176ms
+ ✓ src/components/EventRegistrationClosure.test.js (21 tests) 168ms
+ ✓ src/my-registrations-app.test.js (5 tests) 180ms
+ ✓ src/LoginFailureRecovery.test.js (12 tests) 164ms
+ ✓ src/auth-feedback.test.js (9 tests) 144ms
+ ✓ src/components/ManagerRoster.test.js (15 tests) 150ms
+ ✓ src/RecoveryOutcome.test.js (20 tests) 157ms
+ ✓ src/components/ClubManagement.test.js (8 tests) 150ms
+ ✓ src/components/AdminAuditRecords.test.js (6 tests) 149ms
+ ✓ src/components/Story31Independent.test.js (2 tests) 148ms
+ ✓ src/SessionRecovery.test.js (9 tests) 129ms
+ ✓ src/club-app.test.js (5 tests) 131ms
+ ✓ src/components/StudentEventDetail.test.js (6 tests) 118ms
+ ✓ src/LoginPublication.test.js (12 tests) 135ms
+ ✓ src/components/StudentEventBrowser.test.js (4 tests) 114ms
+ ✓ src/components/StudentRegistration.test.js (11 tests) 106ms
+ ✓ src/components/StudentCancellation.test.js (13 tests) 102ms
+ ✓ src/admin-audit-app.test.js (1 test) 93ms
+ ✓ src/WorkbookRequest.test.js (9 tests) 96ms
+ ✓ src/components/AdminRegistrationRemediation.test.js (4 tests) 76ms
+ ✓ src/App-identity-sync.test.js (5 tests) 64ms
+ ✓ src/workbook-download.test.js (11 tests) 11ms
+ ✓ src/auth-context.test.js (10 tests) 8ms
+
+ Test Files  33 passed (33)
+      Tests  388 passed (388)
+   Start at  13:15:03
+   Duration  39.28s (transform 992ms, setup 0ms, import 4.65s, tests 5.64s, environment 22.74s)
+

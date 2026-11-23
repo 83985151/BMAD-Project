@@ -1,0 +1,15 @@
+
+> club-event-web@0.1.0 test
+> vitest run src/components/AdminRegistrationRemediation.test.js src/auth-context.test.js --maxWorkers=1
+
+
+ RUN  v4.0.18 F:/BMAD-C-story43-remediation/frontend
+
+ ✓ src/components/AdminRegistrationRemediation.test.js (4 tests) 76ms
+ ✓ src/auth-context.test.js (10 tests) 8ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  13:04:00
+   Duration  1.45s (transform 130ms, setup 0ms, import 252ms, tests 84ms, environment 714ms)
+

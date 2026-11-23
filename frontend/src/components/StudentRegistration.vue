@@ -6,7 +6,7 @@ const emit=defineEmits(['changed'])
 const current=ref(null),busy=ref(false),loading=ref(true),message=ref(''),pending=ref(null),verified=ref(false),known=ref(false),identityBlocked=ref(false)
 const key=`registration:${props.userId}:${props.eventId}`
 let active=true,controller,queryGeneration=0
-const labels={EFFECTIVE:'报名成功',PROMOTED:'已转正',WAITLISTED:'候补中',CANCELLED:'已取消报名',EVENT_INVALIDATED:'活动取消，报名已失效'}
+const labels={ADMIN_CANCELLED:'管理员取消，不可重新报名',EFFECTIVE:'报名成功',PROMOTED:'已转正',WAITLISTED:'候补中',CANCELLED:'已取消报名',EVENT_INVALIDATED:'活动取消，报名已失效'}
 const errors={REGISTRATION_CLOSED:'报名已关闭，请核实本人结果。',DEADLINE_REACHED:'报名已截止，请核实本人结果。',EVENT_CANCELLED:'活动已取消，请查看本人结果及公开原因。',CLUB_DISABLED:'社团已停用，不能新增报名。',REQUEST_EXPIRED:'原请求已过期，请刷新本人结果。',REQUEST_MISMATCH:'请求与原意图不一致，请刷新本人结果。',REGISTRATION_CONFLICT:'报名状态已变化，请刷新本人结果。',INVALID_REGISTRATION_INPUT:'报名参数无效，请刷新后重试。'}
 const canSubmit=computed(()=>!identityBlocked.value&&props.open&&known.value&&!pending.value&&!loading.value&&!busy.value&&(!current.value||current.value.participationState==='CANCELLED'))
 function clear(){sessionStorage.removeItem(key);pending.value=null;verified.value=false}

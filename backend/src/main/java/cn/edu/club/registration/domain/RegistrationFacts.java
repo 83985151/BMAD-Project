@@ -114,7 +114,7 @@ public record RegistrationFacts(
         }
     }
 
-    public enum ParticipationState { EFFECTIVE, WAITLISTED, PROMOTED, CANCELLED, EVENT_INVALIDATED }
+    public enum ParticipationState { EFFECTIVE, WAITLISTED, PROMOTED, CANCELLED, EVENT_INVALIDATED, ADMIN_CANCELLED }
 
     /** 仅保存成功创建意图；不在这里规定持久轮次的起始值或递增算法。 */
     public record CreationIntent(String requestId, Preconditions preconditions, long registrationId, long round) {

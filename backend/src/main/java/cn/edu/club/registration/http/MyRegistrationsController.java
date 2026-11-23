@@ -24,7 +24,7 @@ public class MyRegistrationsController {
         int page=number(request,"page",0,Integer.MAX_VALUE), size=number(request,"size",20,50);
         offset(page,size);
         String state=request.getParameter("participationState");
-        if(state!=null&&!Set.of("EFFECTIVE","WAITLISTED","PROMOTED","CANCELLED","EVENT_INVALIDATED").contains(state))throw new InvalidQuery();
+        if(state!=null&&!Set.of("EFFECTIVE","WAITLISTED","PROMOTED","CANCELLED","EVENT_INVALIDATED","ADMIN_CANCELLED").contains(state))throw new InvalidQuery();
         return new Reply("REGISTRATION_LIST",service.list(user.userId(),page,size,state));
     }
     @GetMapping(value="/{registrationId}",produces="application/json")

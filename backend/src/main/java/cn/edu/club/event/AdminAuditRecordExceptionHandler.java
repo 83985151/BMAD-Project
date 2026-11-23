@@ -10,6 +10,6 @@ public class AdminAuditRecordExceptionHandler {
     @ExceptionHandler(AdminAuditRecordQueryFailure.class)
     ResponseEntity<?> invalid(AdminAuditRecordQueryFailure failure) {
         return ResponseEntity.badRequest().body(Map.of(
-            "code", "INVALID_AUDIT_QUERY", "message", failure.getMessage(), "fieldErrors", failure.fields()));
+            "code", failure.fields().containsKey("after") ? "AUDIT_CURSOR_VERSION_UNSUPPORTED" : "INVALID_AUDIT_QUERY", "message", failure.getMessage(), "fieldErrors", failure.fields()));
     }
 }
