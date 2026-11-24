@@ -1,0 +1,60 @@
+{
+  "source": "本轮functions工具stdout；不是独立保存的原始日志，未重新执行测试",
+  "executedAtUtc": null,
+  "timestampReason": "工具返回未提供明确UTC执行时间；不以事后文件时间补填",
+  "experimentExecuted": false,
+  "candidateEvaluation": "NOT_RUN",
+  "evaluator": {
+    "command": "python -m unittest discover -s scripts/experiment-a -p test_evaluate.py -v",
+    "executionContext": "正式审批后的本机上下文，使用私有合成localhost HTTP服务器",
+    "toolOutputSessionId": 91516,
+    "finalToolOutputChunkId": "a94044",
+    "tests": 8,
+    "passed": 8,
+    "elapsedSeconds": 19.699,
+    "reportedOutcome": "OK",
+    "checks": [
+      "两组正常合成响应各恰好十项",
+      "数据库变化不通过第十项",
+      "完整字段夹具核对及未知实际值仅留哈希",
+      "item/envelope/nested/错误payload泄漏、数字ID、错误游标、映射及actor反例",
+      "python -O仍拒绝错误实现",
+      "PowerShell夹具ID/关联/actor与oracle一致，含大于2^53的ID",
+      "snapshot归属及NULL checksum拒绝、只读稳定与修改恢复辅助逻辑",
+      "不可达HTTP不计通过且异常原文不落证据"
+    ]
+  },
+  "powershellDirectedChecks": {
+    "command": "pwsh -NoProfile -File '.local/Test-ExperimentReviewFixes.ps1'",
+    "toolOutputChunkId": "cd6fce",
+    "reportedOutcome": "Changed-tool tests passed",
+    "checks": [
+      "Maven使用的自持进程超时辅助方法只停止目标进程，另一实例保持存活",
+      "Surefire实际tests/failures/errors/skipped数量读取",
+      "冻结迁移字节篡改拒绝",
+      "构建后精确输入清单拒绝新增文件"
+    ],
+    "testScriptPath": ".local/Test-ExperimentReviewFixes.ps1",
+    "rawOutputFile": null,
+    "reusableEntry": "scripts/experiment-a/Test-ReviewFixes.ps1",
+    "entrySha256": "d53b74d812ee87d5ef59141b0cb38d23da8ced88dab626dc8272ec01961f2538",
+    "entryNote": "与实际运行的.local脚本字节一致，仅复制为可交接入口，未冒称额外执行"
+  },
+  "finalStaticChecks": {
+    "toolOutputChunkId": "7e1fba",
+    "commandDescription": "PowerShell Parser.ParseFile解析scripts/experiment-a/Invoke-Smoke.ps1；发现解析错误即抛出；随后刷新交接哈希",
+    "reportedOutcome": "Final smoke parse passed",
+    "rawOutputFile": null
+  },
+  "earlierToolChecks": {
+    "command": "pwsh -NoProfile -File scripts/experiment-a/Test-Tools.ps1 -PackageDirectory '.local/pr48-verification'",
+    "toolOutputChunkId": "8355db",
+    "reportedChecksPassed": 9,
+    "notes": "该命令的九项结果均passed；同一shell随后rg查找evaluate.py的assert未找到，故整条shell返回1，不解释为这九项测试失败。记录仅来自工具stdout。"
+  },
+  "limitations": [
+    "此文件是工具输出的事后摘要，不伪造原始stdout文件或执行时间",
+    "合成HTTP与辅助方法测试不是正式候选验收，也不替代父任务真实MySQL冒烟证据",
+    "首次失败及后续成功证据保持原位，本文件不替换历史结果"
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/prd.md",
+    "source": "b468371b810d51adca5665023e19b035185a9738:_bmad-output/planning-artifacts/club-event-registration/prd.md",
+    "sha256": "ab49d23bf2fcd6c4852c9b9f1edc536c953be101c64980dc29f1459e3a593d1a",
+    "bytes": 8107
+  },
+  {
+    "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/architecture.md",
+    "source": "b468371b810d51adca5665023e19b035185a9738:_bmad-output/planning-artifacts/club-event-registration/architecture.md",
+    "sha256": "8acf970c71fd82f7c04e4caf9099b5d71a73c445935d84ebb554e9500beb03ba",
+    "bytes": 35468
+  },
+  {
+    "path": "X-upstream/project-context.md",
+    "source": "b468371b810d51adca5665023e19b035185a9738:project-context.md",
+    "sha256": "db3945e46d6cd3b7384940410135bf19c1e233e8379ee9c062f449db70c2e0f6",
+    "bytes": 23347
+  },
+  {
+    "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md",
+    "source": "b468371b810d51adca5665023e19b035185a9738:_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md",
+    "sha256": "976a3bc75246a9da1ef3b1efb50a12db2ccea1877ba6edcb3bbdafaf119ed49b",
+    "bytes": 4745
+  },
+  {
+    "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md",
+    "source": "b468371b810d51adca5665023e19b035185a9738:_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md",
+    "sha256": "ee580b5687076f8edb7b88323ad437bb1a8e31525f368f24b834eb505d1666b2",
+    "bytes": 16171
+  }
+]

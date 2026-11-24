@@ -1,0 +1,6 @@
+{
+  "checks": 15,
+  "passed": true,
+  "scope": "Recording helper stage simulations plus two real entry failures before package verification; no candidate, build, database or experiment executed",
+  "evidence": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\recording-test-f74feaec22854b3bac7722a5fceedf9c"
+}

@@ -1,0 +1,434 @@
+{
+  "recordedAtUtc": "2026-11-24T12:28:27.249444+00:00",
+  "baseline": "b468371b810d51adca5665023e19b035185a9738",
+  "expectedFileCount": 34,
+  "archives": [
+    {
+      "label": "X",
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "fileCount": 34,
+      "exactWhitelist": true,
+      "files": [
+        {
+          "path": "backend/pom.xml",
+          "sha256": "9ccbd99aca3327aac25708e424de594edea81ef426971259fb0ec711e479c023",
+          "bytes": 2348,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+          "sha256": "7a80b77317dabfd452ecb7f66551892a43d54f654f43cf2ec718132d56c8d879",
+          "bytes": 320,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+          "sha256": "8c66d1a62f20898247bef5c1fe3e3b50fb19ee87dfc8d57f15a27716e6f5469a",
+          "bytes": 2372,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+          "sha256": "20f6eb44f21baaa22d1a66c2ffe07fa65a3a2e40176e3b0948a11beee723902b",
+          "bytes": 159,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+          "sha256": "33ce1d0aea40e7061d1930e0faacc5557e23ad320347f8e097bdc4a266e6638c",
+          "bytes": 1447,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+          "sha256": "8d5686f3fa8939a0187b5bc0e76a00e6dff523d82a53962465211050833f5612",
+          "bytes": 299,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+          "sha256": "dc600bd36853ef0252325066516bfbe4308287b1f501e97afaf48ef31536d23c",
+          "bytes": 6004,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+          "sha256": "ee1d1d03b05db8001be92223d5326152f36b553fe2f997014ab8a65e8c286f86",
+          "bytes": 1408,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+          "sha256": "30dbcea131691723b6b71685045abd1166c22585096a2cd85046ce7bb1f0d376",
+          "bytes": 138,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+          "sha256": "4477601654bc90ec49ebf9a229aed26cf7f27777fba642f663b7812bf369fe54",
+          "bytes": 551,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+          "sha256": "8be24d1e3fd43ebda6aedebe542c938f794c115f95f7e5bb7b97506327ccfb1f",
+          "bytes": 832,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+          "sha256": "16c76768a25df04be418231909fd589f4655039583f5a3e600c68d4def24eabb",
+          "bytes": 1026,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+          "sha256": "72aee6414769e70ed296ced93b6f5ef8205031a615fe9be9a36b1cf6f5c4dea3",
+          "bytes": 1339,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+          "sha256": "ee53c6e34b14c977f88c2ede43fa48c70dc8e5726eb294d1296f44a0af2f1b54",
+          "bytes": 171,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+          "sha256": "38c3d83d55bd9c9f345303b4925dcae12e7d2e029e73f4850244361ed03ef358",
+          "bytes": 3429,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+          "sha256": "3906dbc3e0ef3f175788c56764bd89d892a81eda526d926e1d1cf71d78cc2ee3",
+          "bytes": 1615,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+          "sha256": "629cdb8942d2f542963c04287aa06b6f8981aa512874770639cbeb9b5914e258",
+          "bytes": 504,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+          "sha256": "e9af44ea1597a5080a520ce11aa2cd33a4e91ce7fe4d5a58a5ceda4ad37965b9",
+          "bytes": 1133,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+          "sha256": "3d58d565c6c9c068606d1f2b3288823052c078bfb2e1e7906b4c59cccf683bcd",
+          "bytes": 300,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+          "sha256": "4cf5f54502901ee408828f45b725bc732ccd43586bdf6ea8634288f37d0e6c9d",
+          "bytes": 562,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+          "sha256": "9b723eb7ae9c389046da37364368e308ee0b7a6bce2e1853ee396b022e9891df",
+          "bytes": 779,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+          "sha256": "4d1222c5ca4a5a2f0c45f626b18dd1673e9bb64357b8076e838a2537fc98c692",
+          "bytes": 573,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+          "sha256": "941d45051013e92408183fecd8a037502fc08caae08714a92e5ce3b5bb98574b",
+          "bytes": 414,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/application.yml",
+          "sha256": "033a006eb58387e735b439460bd79be7442e50cdb848a75cdc9cd7b27411c9b0",
+          "bytes": 514,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+          "sha256": "1bec44092ad70ddbdbb1dff0bc932056a04cd8fcfe6eb7c7ddcaefb5d0a26661",
+          "bytes": 132,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+          "sha256": "470050bd5eebf4e4425d40647efb8b018a2f21c14060ef3cf89b6efd3d3fcb5e",
+          "bytes": 1591,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+          "sha256": "7920d50ec7f17f0784ac0b45ff655d9718eae9f99b80c0ce7525340bd393f778",
+          "bytes": 909,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+          "sha256": "b131e8252dcdb2e26b28d1bd89f628bd0d9f8cbb89442bbabaee56396b053f92",
+          "bytes": 8310,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+          "sha256": "96f9442ca4928c92a5efd43a2568c72561b0dc326cc7f5a1e2e2ec3ed0bf991c",
+          "bytes": 1810,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+          "sha256": "15d2cad479f7f22c14716a213fb6ffff03436077807adba7f0983def761d338a",
+          "bytes": 384,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+          "sha256": "367e29602a48464e4d187d2fdadc697c5b9afa208d82a334059e52d3e83914dc",
+          "bytes": 823,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql",
+          "sha256": "1df0abd4e08b851d03a2e2ef428486a0d8bbb1538cc8c3bb98c7dffcc3f750d8",
+          "bytes": 1228,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V9__registration_promotion_audit.sql",
+          "sha256": "2b13680a8b2504de152853d8cb909637556861e28ff8f5e37f2fb72128ed4b50",
+          "bytes": 1213,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "tools/maven-central-settings.xml",
+          "sha256": "5fa8ef308dc49738f3b405c707cfecc30db3d0e27ea38831aad970e719db3cfc",
+          "bytes": 366,
+          "matchesFrozenGitBlob": true
+        }
+      ]
+    },
+    {
+      "label": "Y",
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "fileCount": 34,
+      "exactWhitelist": true,
+      "files": [
+        {
+          "path": "backend/pom.xml",
+          "sha256": "9ccbd99aca3327aac25708e424de594edea81ef426971259fb0ec711e479c023",
+          "bytes": 2348,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/ClubEventApplication.java",
+          "sha256": "7a80b77317dabfd452ecb7f66551892a43d54f654f43cf2ec718132d56c8d879",
+          "bytes": 320,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountRepository.java",
+          "sha256": "8c66d1a62f20898247bef5c1fe3e3b50fb19ee87dfc8d57f15a27716e6f5469a",
+          "bytes": 2372,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/account/AccountStatusException.java",
+          "sha256": "20f6eb44f21baaa22d1a66c2ffe07fa65a3a2e40176e3b0948a11beee723902b",
+          "bytes": 159,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccessAuthorizer.java",
+          "sha256": "33ce1d0aea40e7061d1930e0faacc5557e23ad320347f8e097bdc4a266e6638c",
+          "bytes": 1447,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AccountStatus.java",
+          "sha256": "8d5686f3fa8939a0187b5bc0e76a00e6dff523d82a53962465211050833f5612",
+          "bytes": 299,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthController.java",
+          "sha256": "dc600bd36853ef0252325066516bfbe4308287b1f501e97afaf48ef31536d23c",
+          "bytes": 6004,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/AuthenticatedUser.java",
+          "sha256": "ee1d1d03b05db8001be92223d5326152f36b553fe2f997014ab8a65e8c286f86",
+          "bytes": 1408,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ClubMembershipResolver.java",
+          "sha256": "30dbcea131691723b6b71685045abd1166c22585096a2cd85046ce7bb1f0d376",
+          "bytes": 138,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUser.java",
+          "sha256": "4477601654bc90ec49ebf9a229aed26cf7f27777fba642f663b7812bf369fe54",
+          "bytes": 551,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/CurrentUserProvider.java",
+          "sha256": "8be24d1e3fd43ebda6aedebe542c938f794c115f95f7e5bb7b97506327ccfb1f",
+          "bytes": 832,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/DatabaseUserDetailsService.java",
+          "sha256": "16c76768a25df04be418231909fd589f4655039583f5a3e600c68d4def24eabb",
+          "bytes": 1026,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ExpiredSessionFilter.java",
+          "sha256": "72aee6414769e70ed296ced93b6f5ef8205031a615fe9be9a36b1cf6f5c4dea3",
+          "bytes": 1339,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/ResourceNotFoundException.java",
+          "sha256": "ee53c6e34b14c977f88c2ede43fa48c70dc8e5726eb294d1296f44a0af2f1b54",
+          "bytes": 171,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityConfig.java",
+          "sha256": "38c3d83d55bd9c9f345303b4925dcae12e7d2e029e73f4850244361ed03ef358",
+          "bytes": 3429,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SecurityExceptionHandler.java",
+          "sha256": "3906dbc3e0ef3f175788c56764bd89d892a81eda526d926e1d1cf71d78cc2ee3",
+          "bytes": 1615,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRegistryCleanupListener.java",
+          "sha256": "629cdb8942d2f542963c04287aa06b6f8981aa512874770639cbeb9b5914e258",
+          "bytes": 504,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/SessionRevocationService.java",
+          "sha256": "e9af44ea1597a5080a520ce11aa2cd33a4e91ce7fe4d5a58a5ceda4ad37965b9",
+          "bytes": 1133,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/security/UserRole.java",
+          "sha256": "3d58d565c6c9c068606d1f2b3288823052c078bfb2e1e7906b4c59cccf683bcd",
+          "bytes": 300,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/DatabaseHealth.java",
+          "sha256": "4cf5f54502901ee408828f45b725bc732ccd43586bdf6ea8634288f37d0e6c9d",
+          "bytes": 562,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/system/SystemController.java",
+          "sha256": "9b723eb7ae9c389046da37364368e308ee0b7a6bce2e1853ee396b022e9891df",
+          "bytes": 779,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTime.java",
+          "sha256": "4d1222c5ca4a5a2f0c45f626b18dd1673e9bb64357b8076e838a2537fc98c692",
+          "bytes": 573,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/java/cn/edu/club/time/BusinessTimeConfiguration.java",
+          "sha256": "941d45051013e92408183fecd8a037502fc08caae08714a92e5ce3b5bb98574b",
+          "bytes": 414,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/application.yml",
+          "sha256": "033a006eb58387e735b439460bd79be7442e50cdb848a75cdc9cd7b27411c9b0",
+          "bytes": 514,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V1__baseline.sql",
+          "sha256": "1bec44092ad70ddbdbb1dff0bc932056a04cd8fcfe6eb7c7ddcaefb5d0a26661",
+          "bytes": 132,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V2__accounts_and_roles.sql",
+          "sha256": "470050bd5eebf4e4425d40647efb8b018a2f21c14060ef3cf89b6efd3d3fcb5e",
+          "bytes": 1591,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V3__event_registration_access.sql",
+          "sha256": "7920d50ec7f17f0784ac0b45ff655d9718eae9f99b80c0ce7525340bd393f778",
+          "bytes": 909,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V4__registration_storage.sql",
+          "sha256": "b131e8252dcdb2e26b28d1bd89f628bd0d9f8cbb89442bbabaee56396b053f92",
+          "bytes": 8310,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V5__club_management.sql",
+          "sha256": "96f9442ca4928c92a5efd43a2568c72561b0dc326cc7f5a1e2e2ec3ed0bf991c",
+          "bytes": 1810,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V6__event_creation.sql",
+          "sha256": "15d2cad479f7f22c14716a213fb6ffff03436077807adba7f0983def761d338a",
+          "bytes": 384,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V7__event_review_history.sql",
+          "sha256": "367e29602a48464e4d187d2fdadc697c5b9afa208d82a334059e52d3e83914dc",
+          "bytes": 823,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V8__event_cancellation_history.sql",
+          "sha256": "1df0abd4e08b851d03a2e2ef428486a0d8bbb1538cc8c3bb98c7dffcc3f750d8",
+          "bytes": 1228,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "backend/src/main/resources/db/migration/V9__registration_promotion_audit.sql",
+          "sha256": "2b13680a8b2504de152853d8cb909637556861e28ff8f5e37f2fb72128ed4b50",
+          "bytes": 1213,
+          "matchesFrozenGitBlob": true
+        },
+        {
+          "path": "tools/maven-central-settings.xml",
+          "sha256": "5fa8ef308dc49738f3b405c707cfecc30db3d0e27ea38831aad970e719db3cfc",
+          "bytes": 366,
+          "matchesFrozenGitBlob": true
+        }
+      ]
+    }
+  ],
+  "experimentExecuted": false,
+  "byteIdentical": true,
+  "candidateImplementationOrTestsIncluded": false
+}

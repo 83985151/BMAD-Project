@@ -1,0 +1,11 @@
+case,expected,actual,passed,evidencePath,sha256,utc
+1,匿名401,,false,,,
+2,学生403,,false,,,
+3,负责人403,,false,,,
+4,管理员跨社团或跨活动成功,,false,,,
+5,枚举筛选正确,,false,,,
+6,默认页及稳定排序,,false,,,
+7,连续分页无漏重及游标正确,,false,,,
+8,合法无匹配空列表,,false,,,
+9,非法输入400且可辨字段,,false,,,
+10,响应字段字符串IDUTC毫秒敏感边界只读,,false,,,

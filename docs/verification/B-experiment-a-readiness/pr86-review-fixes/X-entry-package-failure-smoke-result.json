@@ -1,0 +1,50 @@
+{
+  "runId": "experiment-a-8e93805642174dfd915a927aa6c6d5d5",
+  "startedAt": "2026-11-24T15:11:48.4485508Z",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "checks": {},
+  "cleanup": {
+    "portsReleased": true,
+    "environmentRestored": true
+  },
+  "candidateEvaluation": "NOT_RUN",
+  "candidateEvaluationRecord": "candidate-evaluation.json",
+  "candidatePassed": 0,
+  "candidateScoreable": false,
+  "candidateBlockingStage": "PACKAGE_VERIFICATION",
+  "toolVersion": {
+    "files": [
+      {
+        "sha256": "676d7d56abc1deb746a9d3d883264d53cd5c5e31a7a78e3c425b2349a07ab344",
+        "path": "scripts\\experiment-a\\Invoke-Smoke.ps1"
+      },
+      {
+        "sha256": "b0e0dffdf6ae9176ecb23ed6a3fee089953b10734b185b7926f48e0883453afc",
+        "path": "scripts\\experiment-a\\Fixtures.ps1"
+      },
+      {
+        "sha256": "e32568b8a1e139c03116b1b536240659a7e428d03cf1674bb7e86b36f6101408",
+        "path": "scripts\\experiment-a\\Fixture.java"
+      },
+      {
+        "sha256": "629c3e0c15b9afdfe2f805cca48cc58c0c500a96081260343b6748f51bb535e2",
+        "path": "scripts\\experiment-a\\evaluate.py"
+      },
+      {
+        "sha256": "cfe9be30a214c2fc95738bece89a6aba734475c80b295bb61622c500af425a39",
+        "path": "scripts\\experiment-a\\Verify-Packages.ps1"
+      },
+      {
+        "sha256": "d28dbfda62c492196c19ae5b38231a4e0c1bafc9053cb8ebc8d3cb69f71b972d",
+        "path": "scripts\\Local-Dev.Common.ps1"
+      }
+    ],
+    "dirty": true,
+    "authoritative": "Actual entry/source SHA256; HEAD is repository context, not the version of uncommitted scripts",
+    "gitHead": "313c5b0c105724051263c7a56b34519ceb781a0d"
+  },
+  "preparationSucceeded": false,
+  "failure": "Cannot find path 'E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\recording-test-70b322191abc45e2b231d916bc31f79d\\missing-packages\\shared-manifest.json' because it does not exist.",
+  "endedAt": "2026-11-24T15:11:48.7626836Z"
+}
