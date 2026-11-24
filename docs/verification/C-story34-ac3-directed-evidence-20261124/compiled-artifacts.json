@@ -1,0 +1,1634 @@
+[
+  {
+    "file": "backend/target/classes/application.yml",
+    "sha256": "da0d5aba8209801d1a68bbd70300306a941f434f62a288748ef0c4e16f4f935e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/ClubEventApplication.class",
+    "sha256": "bfa9bf0852b68bdd24061a066daef946e2bf4cd880aa385362f48c691d475f2c"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountAdministrationController$StatusRequest.class",
+    "sha256": "977d32daa959981070027229c6dfe24710109d1e150b0c73c42fea8f0bbaa554"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountAdministrationController.class",
+    "sha256": "87fbd16dc669b99bb41c9b2290e6af07b2590a3af794cee39cefb0900f38a492"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountAdministrationService$1.class",
+    "sha256": "d5d66ca37b9fc517c6628b569725fbeb6324278aa8210205e0c756a0d4940124"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountAdministrationService$AccountView.class",
+    "sha256": "67b33f2cee1603e6ec5e2cc176992bb13d8932167ec04d7b5ff8447113c4290a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountAdministrationService.class",
+    "sha256": "895fe4087fa690ea6524e65518f2c5a265f3ec4c571d0f6bf483f01a242d4487"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountRepository$AccountRecord.class",
+    "sha256": "fcefc772a1b3991a8d3150ba5e25ff841e731ab626cab54ef3cf854d656354ce"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountRepository.class",
+    "sha256": "5ef7ba5a158c3e9418d797c32c245de2f130ac6bda98f36cba34efd1099778bf"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/AccountStatusException.class",
+    "sha256": "c0f7f0f1e902c73d26127ba19ed3d46128251ff840aa771c753588f403685b41"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/DevelopmentAccounts.class",
+    "sha256": "809c82fad09ec60c4669a8ed7996d613b153c5b98d448aa4764e891731df5172"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/account/InitializeDevelopmentAccounts.class",
+    "sha256": "db497ffb71e5dfdb4584c4667e15261a429529df59f8f561099acb565c18b993"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubAdminController$ClubInput.class",
+    "sha256": "9770775c26d347b85f02305c59192524039db5d5799d2a541d8ace1c7fd678c7"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubAdminController$ClubView.class",
+    "sha256": "197a1ac4802ac562b024c226ae10b76230e225572b68bf0c5011882bc4ad3128"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubAdminController$ManagerView.class",
+    "sha256": "066d2b6e3af87890ba657138415baa90a84542aa638607170ed6b402ef2915d1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubAdminController$MembershipInput.class",
+    "sha256": "396a681336d4f301da15262a14291a1de4f011db192c93df931400dc0d3ad892"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubAdminController.class",
+    "sha256": "3d467a483a37b49bbdbf730792711ee384e313075f4c4f22eddfd21014c10fae"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubExceptionHandler.class",
+    "sha256": "35ea2befb3d7076f2faed03f9e6ddb7e907fbf29d844c0beb42bf48c3c2730d3"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubFailure.class",
+    "sha256": "2c0b58c5166ec04e38f345e5d5ea8155f776c1340398092397d36859410662a4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubRepository$Club.class",
+    "sha256": "71ffaf2194fc52adb2a954cf486395e4e8d2068a2843d4fb7b824d4ad2b9b03b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubRepository$Manager.class",
+    "sha256": "c7d53bf977be07579776507b05be6d418897f00f4d520a643bc4af23d9170af0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubRepository$Membership.class",
+    "sha256": "f520c037d0d1d342c08a7a5bc5b0cbefdd630e61f7f2aa3449b4341912b1b645"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubRepository.class",
+    "sha256": "551d215f94a8b633d37498e0a7a9e6c37ea557285eceae217d370723e3bdff28"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/club/ClubService.class",
+    "sha256": "5f5631818e4b59a27c0266ac9f29bfc61fed2c64583bafae7579ca97b3a445f4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordController.class",
+    "sha256": "313b7adce9700dc4582f14225daf5b391440b24c92e3f8358bfc38a56c416068"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordExceptionHandler.class",
+    "sha256": "03f5f336180bd6649243cf338244bc9461132415eb2301634cdf091f10612327"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordQueryFailure.class",
+    "sha256": "d206158279a3bdd5b5ba80e5bdba7309ca32d70a0ede425dafc0a7eab7deee21"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordRepository$Cursor.class",
+    "sha256": "a507ee6362f3d67fdc8642014ea9ecce5446386ff9eecba0f03d0dbaadc82088"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordRepository$Row.class",
+    "sha256": "6117a552faa6d14db607b4024cb9ae72e3e4ad9fc7e6e3e17c7c031049ac1eee"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordRepository.class",
+    "sha256": "944194213ed9ce7ff17dd9c6d792f1bc61bbf9d09e9d1c7d5cb9957e148c84f1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordService$Detail.class",
+    "sha256": "3001900be73265f5b9070d7aa246bafa4ed3b4c113b5a1dfc9efb5aa9ed8f87b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordService$Page.class",
+    "sha256": "50d1c629e6495a31caa8628b63cee356b101a941891266f83a62be76582a98b0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordService$Record.class",
+    "sha256": "d39cb1736e6d1f10e6b0b049cf653b8dac345ba8bf4a5532a9df4e22c515eabe"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminAuditRecordService.class",
+    "sha256": "6318ca411c830f53ed8384771f6cc43cb50dfc1be7348e5b599f7b619bb9ac36"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminEventReviewController.class",
+    "sha256": "69e08afef804b6e556ebdce08cb38e8c7627a31aecdf8e67ee45f6e65337d331"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventController.class",
+    "sha256": "704153d770cc69c2b59c13f3c5877226b9a83118840031a60b791b91c92d63bf"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventExceptionHandler.class",
+    "sha256": "bad70229828858ddad5171ef4560d8453e6be6ca527314c764ff78873e689d98"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventQueryFailure.class",
+    "sha256": "d218156e0d383886873bc1f72f66f2c21f8ad4eef9baed31d43727b2509da06b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventRepository$Row.class",
+    "sha256": "e792e7ccecb6598dbb549b06e1260be430bf25b5f7344565c4bbab917bfe0238"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventRepository.class",
+    "sha256": "75db5d772905c6c359f6d2d9ff79061fdb6deec44f5004067abc14f4f216dc1a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventService$Detail.class",
+    "sha256": "05855d540aa71484673a5bca931437e665b56cab3487bd978cde3127967fc035"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventService$Summary.class",
+    "sha256": "3cc2aa24ae65b440e17738716cb728827cb7dbe2e108e30143b708e54d12fedf"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/AdminGlobalEventService.class",
+    "sha256": "416a11a9dad28cdfc83c54d4b93a0026707eaa74ba20d37ca255dfb9717a766e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationController.class",
+    "sha256": "30880e9fd02711127b2a6d48411a31e0b8499aa2a7ac4557a36b731412874e31"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationFailure.class",
+    "sha256": "220b5286da808523f172ad3633e79726f94c0da542cddefa21afc017de64ae29"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationRegistrationPort.class",
+    "sha256": "121df6a3e83ec58eb89b42ab66505bc7d5ea2f95bf1e05bfb7230d049156fe68"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationRepository$Cancellation.class",
+    "sha256": "f3be7aa6137336e8f14d851b37d684b1b50a33d54717617f157d72bd8545b5c5"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationRepository.class",
+    "sha256": "262c3e10b58ab68a6f39595257d1bcbde55c5dab4ace278e00cfeae3d53b87cd"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationService$Detail.class",
+    "sha256": "e678418337dd4134a29b3df6679b5390a3d82ca637408a0fa02085e0c871051f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationService$Snapshot.class",
+    "sha256": "e8e8dec6a472dcd9e3d1d8a11ab107e11bb4d2a732463ff620a5eb99f1af27cc"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCancellationService.class",
+    "sha256": "b1a023db104b54cde1d762d6a31b0fdf91387cfc4aad2fef773716659145ed09"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityController.class",
+    "sha256": "8fc60f2a77d14e1ebfbf249cf1ce607df61fee0f94041602d6ba5971f00b8d46"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityExceptionHandler.class",
+    "sha256": "103e247213c880cdfc643ea36aaeff8b563fa36a87e532eceecd88d4a0f6807e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityInput.class",
+    "sha256": "47aa68eadb2f9c2c96e7e3fa6082ec04c54e116e96e7869e4d106354f1f06f39"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityService$Authorized.class",
+    "sha256": "3bd379c54fe59b685c5b22ca14bbaff81c840c9d58c30c839596df1c42b651e0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityService$Failure.class",
+    "sha256": "5ffb647a19021756fecb72aa2e51d18024c0032a6a19e08659bcdd4f576a13c4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityService$Snapshot.class",
+    "sha256": "9a6bb61fca90c94dbe8ea1a6f5c1ee7eca8770c73111395423f8a18a9e0be5e9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCapacityService.class",
+    "sha256": "3838e915bbe9b490d5e8054ce6049c5a78d80199e51bed0d79cf6b0b71355688"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCreationExceptionHandler.class",
+    "sha256": "84e8752525c2e0373097bcc1904bc6241d8626dea6659be185cf5ae53bbe6735"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCreationInput.class",
+    "sha256": "a62c1d096074c4c7acf5908404b4f970b18ecccc5d9fe98882cc1d920747a392"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCreationRepository$Event.class",
+    "sha256": "e4b536d2bc563d05881f0e34a49d4e858adc2ab702ce815ac33babda31e0acba"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCreationRepository.class",
+    "sha256": "3af8884e63a23d88ca965795832df95e1e818c1178a6ef8d4f357e1f92ac7a4b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventCreationService.class",
+    "sha256": "3d11c0a185734d31b7743def9e5206c4e6a31ee0012bb46d42bc732a96b72228"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventInputFailure.class",
+    "sha256": "a0501da9c4471a9388d8e9dd7cdb77089dfe40e996a50bba67ae289de54f6cb7"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventLifecycle.class",
+    "sha256": "837d3a41e80b904df906e27fd7c1f62ac4eeccb47d742eae6e1aea769dbd0f57"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventNotFoundException.class",
+    "sha256": "2989f2a607d9ea2958ac6780daf74a469891d7c97561fc2d183bf58bf6e875bf"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventRegistrationAccess.class",
+    "sha256": "a35d268e60b238584da510bc0f18f115d609084f1992f9270c9b95c0233d8058"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventRegistrationClosureController.class",
+    "sha256": "1e7ca56dd353bd5c4cf88fba4e1e7ba0640284a0bc786d6162d8c62d1dcbc59a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventRegistrationClosureService$Result.class",
+    "sha256": "40b5266a2bcbc14e5a5114f663700bb07af9511c48c62bdfebcc6dad6e55b053"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventRegistrationClosureService.class",
+    "sha256": "81fd83f6cbc6ab2a729b2474b5589525b1899d35e01a92a297f3662c14a47f79"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventRegistrationStateException.class",
+    "sha256": "914ecdadc2087eba71c3f21c59331e68a4742d8379ccaed793f8eea4b6ac172f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewRepository$Review.class",
+    "sha256": "58611a826a6dbd6adbe4daa77a1e67d87730f42a25fa5155a031bd8f5399d3f9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewRepository.class",
+    "sha256": "1dbc2819abf779d45d95338e3cd8fc6fcd89cec37b61f99ec66fa589557a5755"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewService$Detail.class",
+    "sha256": "b64af380666d899175e9b69506335ed917b2b7011acb5a84ec16f032089c8ee4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewService$ManagerResult.class",
+    "sha256": "73d4a6f34f055f2889c68a8cfb2b13aac82ef247a0be83914eeaa1a2386d8523"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewService$Outcome.class",
+    "sha256": "ebaaba2fae49f50aedc0c31f6f9a132c0c4cb0d4c4b3afa7be5cffae8c4d10d2"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewService$ReviewSnapshot.class",
+    "sha256": "514f38e210ea57a831d4907efdc78d0f68fb39185e2bea971b1a81782fc5af77"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/EventReviewService.class",
+    "sha256": "a8b6c377195dff7990f94ba923ab13549d8d60f9cc782273d88719bdebb29ae0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/JdbcEventRegistrationAccess.class",
+    "sha256": "5304e9fd817a27f089106c93c642a73025b99249455ebe69ea3efd977924dc2e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/LockedEvent.class",
+    "sha256": "34747608ca4aa471b93b96612fac19fb151b1122845e8428f288839868b5e416"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/ManagerEventController$EventView.class",
+    "sha256": "79fab7166a72e10428726dbbe004c4123452089223072f93f6c206ff4e0e3c82"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/ManagerEventController.class",
+    "sha256": "2b0357a4194f37e7be74c41bea7065a95c3857c7fe9e2055b7407659e79c8c8f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/PendingEventConflict.class",
+    "sha256": "77e8a936a5ec035e7bbd32de935f11b1293cbe6737b2830c9305e301a2ff1187"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/PendingEventEditService.class",
+    "sha256": "ffdc20f904309d9a5eec44e273d8d08850056b8c1a23e654c40a425206e3b70e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/RegistrationCapacitySupport.class",
+    "sha256": "6f949679465f413bb15376db47b16541c9450879f7385660947e5096469eaf6b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/RejectedEventResubmitService.class",
+    "sha256": "b434f8b6eabe0f648163715a1b0adbbb615581599f8858b8509a6042ce4f2065"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryController.class",
+    "sha256": "6e45c33efc49ba4a7fa8f8a9f30ff093fc4b76626149d0453ab1f9b2323f48bc"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryExceptionHandler.class",
+    "sha256": "115708f8cf23cdd35171d419bab7b8031dc3f9a545d1e86b5ee1e85769d78296"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryFailure.class",
+    "sha256": "7a385c1cc4b5bbee1dee610c384161b095a2c8b4bfc54cf9fdde4b07d8af8040"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryRepository$DetailRow.class",
+    "sha256": "7fb94a6e18dd448cb3bdb6abd162c4164dc9c8befbae7156360969c14964cd3f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryRepository$Row.class",
+    "sha256": "f7c218c82fee8bd950de8a76134cab378e0fd606bfc02c41b5c26778edd74b59"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryRepository.class",
+    "sha256": "77e200c4ef20c5e277b31ebf0808ceda86e8a6cb1f23f704dcb72db5cb44ba78"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryService$Detail.class",
+    "sha256": "b115cbd4400eb1f34279846c33c9411d07c76bd27ba93372b85b5f4abec72cae"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryService$Item.class",
+    "sha256": "06408427518fe435c2ebc980245a7eec72497c4b1cd14373ee34665c88b82224"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryService$Page.class",
+    "sha256": "dd98f87d25811624fa6a160c5346b950e8ec2fe96e6e8dea8a472b3e3ced8026"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/event/StudentEventQueryService.class",
+    "sha256": "b6666ea726793e477271263f3668a582abbf4b3dd52f30a8f9a1a932fd7998ab"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AccessAuthorizer.class",
+    "sha256": "3672dafeee4cde775a6dc0d25e49a5a533a50ffef1362940a0db42c2f7439163"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AccountStatus.class",
+    "sha256": "489e152f680dc3052460a57c913482f9bee1c7baea1dca608118650ca7199702"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthContextFilter.class",
+    "sha256": "6c5115de8c8f359109eb9d3eeb6b23105212bb5264cb2e6fc9a3a76c1e08dae3"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthController$CsrfResponse.class",
+    "sha256": "b83e0b0091be93af4a360eec0842447f0c99b66c3ba87bfc25410f806eee3270"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthController$ErrorResponse.class",
+    "sha256": "bc576cd589a95dcc3d4b37924945040d1a6c7c72c263758cc918812b11ed3ff9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthController$LoginRequest.class",
+    "sha256": "1954270f783aee7a05fa6fc3bf12950d3a8b1fa9cbe67d7aaadaa034dca4d012"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthController.class",
+    "sha256": "9fb0a488c03b5dca4d36881259a7c17384a4faf861b202db38c94f988bbee848"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/AuthenticatedUser.class",
+    "sha256": "dc7b1a494cb245414117561f72e793ad94fbcf73898630ca0b280eecf7a5943f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/ClubMembershipResolver.class",
+    "sha256": "6c7576c75dc24d1ec747119e38b790179ba088161bb7c31374e8673b61ae1afd"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/CurrentUser.class",
+    "sha256": "5464b23096d88d3df9e901e1cb3c185479262495df284c3959a59936c024fc33"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/CurrentUserProvider.class",
+    "sha256": "b34036a3f93b48ffd5ba23e2c3ab4a8414790df3bae2c4f37845d54cc14e9e62"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/DatabaseUserDetailsService.class",
+    "sha256": "8901ba269dc72b5a848dc380e2d2a6b7e074c65c4c1ab6953f54d9b566cd8ab8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/ExpiredSessionFilter.class",
+    "sha256": "b2e7e0702771da04dbf9c65a9c8dfed130c228e13c5ee04bd76f0daba2933cbe"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/LoginAuthentication.class",
+    "sha256": "8213e94d98f2db313a4546ae7e4f2eaaa87edf680833c7c88b5422b97bc46f54"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/ResourceNotFoundException.class",
+    "sha256": "2003e48d58ab20d609cc55ef31886afb0d0098c65d38ae8ae8eb4c2462192ee3"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SecurityConfig.class",
+    "sha256": "7ba5c3579e1237201a76b8d54880bb3cffcabc6312941a318b4b82ee73f62cc1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SecurityExceptionHandler$ErrorResponse.class",
+    "sha256": "6223d6b4bed9186e53caa07454a8a0fa7afee7800e3eee5c2dacc434b83483fc"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SecurityExceptionHandler.class",
+    "sha256": "27c731d8dce0c55533e1191ed063c170a2706b68f541eae16fbbf2d3e55b87f1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SessionCoordinationFilter$1.class",
+    "sha256": "dd99bb8c7feafdab6f365db5c29f73a7240da9cab607539d1b4bdac28662f314"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SessionCoordinationFilter$SessionChangedException.class",
+    "sha256": "92c536e4416b0aba1c791f7ebc87a0a8a8c25faa10fc3ce397dbc0ea34f30ed1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SessionCoordinationFilter.class",
+    "sha256": "c56fe169f4cafc21d8a8cfe64af99bb2e6a74b0f39d9f3a1e834b1744570d423"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SessionRegistryCleanupListener.class",
+    "sha256": "ea727925d70b7e3fcce4f2455b1f9515a6384cb193b951b93bec96ce0a646f9d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/SessionRevocationService.class",
+    "sha256": "a610f65c6465f82b7ac31083d374c76b2cce846e2fae0b23819c50e2cab57db9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/security/UserRole.class",
+    "sha256": "6a3645594c8d4e866bc34178c1f3c50a27312252ba751e53133dad47264050e8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/system/DatabaseHealth.class",
+    "sha256": "d64e409f60786a0f4338e5cfe442e12d89a4ac2d0730bee0ffc9bc9a98cec1a8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/system/SystemController$HealthResponse.class",
+    "sha256": "328a99bd92382a02f3608f78b3396cf46344a1e197bca516e28313b12fe7b587"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/system/SystemController.class",
+    "sha256": "a49c5f06b2f813771fabaca4def1b638b7d143e3e6227cfedb41c18aac6350ee"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/time/BusinessTime.class",
+    "sha256": "d3c16767e149cb4e9196532f68f677076a5cf31a76bc896877a963849b4eaad3"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/time/BusinessTimeConfiguration.class",
+    "sha256": "a815ff40d18746042c68515b04ea6c4529dfc3ec82e2bf9b8fdf0589c0f3b562"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/AdminRemediationService$Command.class",
+    "sha256": "1c227051fd992f0faab7fa3aec4ac0ca48009353edf918b55833e77e85425da4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/AdminRemediationService$Failure.class",
+    "sha256": "da2e8688d80bed6628f563ff26b5bf5b16fd6d147f7d52352e7ee27ae66babb9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/AdminRemediationService$Reply.class",
+    "sha256": "8d62375aae91d8a0441a610cea9b9bc9ffaed29042c72852d88225cfc145122f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/AdminRemediationService.class",
+    "sha256": "5a1fe16da9ba260bb51708c484eea05f726097b900b62ea0bfea6b392eeeaf83"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/EventRegistrationInvalidationService.class",
+    "sha256": "9f61959c54bf144e915a305f32ad2652c43bc829efa51f69228f44556038cee5"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterExportService$Download.class",
+    "sha256": "48aef288a873191e3d863203b06081ec12362acfe05fb43182ef373c0e3e4f0e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterExportService$GenerationFailed.class",
+    "sha256": "1c3f7cdef16f569ffef8bf726ca52148a2ea2ed2ba4fc0171a1c268c73d62244"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterExportService.class",
+    "sha256": "52c7250fd7273cdc37ea80d68b81507631b1728cf3ae58fe99dc56a6383e3918"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$Activity.class",
+    "sha256": "1a3e911446ef0d7da54e1016053041a6bb3f3e5d0a9b8179f92f41c9bbc99681"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$Current.class",
+    "sha256": "71550ad6c16237e0f27e0efba098ef3a79d8cc7d331086a3890209688f80c3f8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$ExportSnapshot.class",
+    "sha256": "940ee47da1fde8bedc4ac7df2c6757c7c8201cac60f449d2d3182eb182ae4476"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$History.class",
+    "sha256": "87a46342b9a1594f32e627fbc88e1d0bd623cd2ea2c0a7c497ca2a351e108a10"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$Roster.class",
+    "sha256": "05164353724bbb2d3f42d8988fb870b6a29f98d48c5decec4c620ad2d6c089d0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService$Summary.class",
+    "sha256": "9542f686fce68b5c7bbbb9450d236c715d104e1dcad08c6ceff63b1687a2b42d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterService.class",
+    "sha256": "0ad9919927fe96c8806f6169347a77894144a4e71807cc74597feeafa99d131b"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/ManagerRosterWorkbookWriter.class",
+    "sha256": "1794a4357da3076766d53473940f0fef4d7c78c1ce5d2ddecaf163c6dc0cc384"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService$Activity.class",
+    "sha256": "d9988cebc0569cea5197d675092c70b54df9b1578d491eebc79dd201928d2b2a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService$Detail.class",
+    "sha256": "1d614007bfce74302a9823031d01515d9a28758089de60ba539bae420b562a59"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService$History.class",
+    "sha256": "195b2a051c49b09072ae48638f479d0b37a07a583e7570ed3c76f10d7106ea8c"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService$Item.class",
+    "sha256": "045ac5992e7c427c61d7146a67f3c03ea2196a02706ec22f31f877f303ecc111"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService$Page.class",
+    "sha256": "65906e19a067c27454be83c219c31bb31508987d796e8322162381ec143c1c2d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/MyRegistrationsService.class",
+    "sha256": "7d3c79b39de9b4bb0f946ba50243a11a35a4abd37f7b278f7a42d5bacf599f59"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationCapacityService.class",
+    "sha256": "6ad7c1385e400904a3f5b1aa2cb4537590d0a2598a3c0c50c2b17435bb890864"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationHttpService$1.class",
+    "sha256": "1428479247e35f5edb25d1e5c2fbe71efdbef3ce1e4dc916510933d7e6035a15"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationHttpService$Reply.class",
+    "sha256": "5596201554e6180f89a605d2a45d7ddac2bf43f8c35471209560ea478fd7733d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationHttpService.class",
+    "sha256": "0a9428da9360f46486536d9cc3e367c98079576058dc9535fe3bc26affd94587"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationView.class",
+    "sha256": "35e15221cae87ab9ea848599da73c1f57acbda3ffb58b4d52387357cf7991585"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationWriteService$Command.class",
+    "sha256": "7e438a7e46a71830e5cf27a1fcd8003bd6f62248aee02316d75198849bb2b532"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationWriteService$Outcome.class",
+    "sha256": "d690532be648c4865c3fde649d519ec0bb3a2a66a85d3b495cdd6399c3451683"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationWriteService$Result.class",
+    "sha256": "a253dde881c73903319bbdfb78996e32ca23b6c054f11f04c886fedc148158ad"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/RegistrationWriteService.class",
+    "sha256": "b160fab9799bc9142a71927274807610823b9fe50f61a6eddc2e4fadec89965f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationEligibilityService$Reason.class",
+    "sha256": "ba1fc575a55b2ebe2b790892ab65ac3b82eb7cba4780e37996b38dd593f33e2d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationEligibilityService$Result.class",
+    "sha256": "fbf6a50db50faee692656ff7776cc05a388f680eeb88b39a97bea589e4980de9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationEligibilityService.class",
+    "sha256": "e5d9fc61b7a1312e2b9d73582b068925ce69cf711e57c4a77a1ff7cdd170cbf0"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService$Command.class",
+    "sha256": "17b5c4d917fbc75725d8994594f3f5d6f970c9ecb09302c6c2b92ec94251a03d"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService$Data.class",
+    "sha256": "d5c9a2b8599246e9d676c14e3194f10a1e29977872ed5ebc4d171e00730f1168"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService$Failure.class",
+    "sha256": "40df620baa6322efa26a1aba5f150cfae085a46671384c4554f2f16edbcc90ed"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService$RequestResult.class",
+    "sha256": "acfc709f89526c427e6ca307a1ea0a12ed2d108ae62414c05161eb9cbd2375f8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService$Result.class",
+    "sha256": "d1491b87d72c50274341290d0922c156ff05c0beed0b78a21c6522d4cf584806"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/application/StudentCancellationService.class",
+    "sha256": "4e0fe26f8255e25e0f579517497593bdef7d019be2cd04a3e74bd910a7722116"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/CapacityPromotionPlan$Promotion.class",
+    "sha256": "682e35ce32bbed3580d4fe517149164d6c93cfe08eb28abeb7b13a08a6c973dc"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/CapacityPromotionPlan.class",
+    "sha256": "09e26831bc3a254563d733975fedd70ec1b38f4757215e6f36752e644a2c095c"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/EventInvalidationPlan$Target.class",
+    "sha256": "9061c81335645dffbfe9be91e91a75a53de96056df0074245e0e3fe5d9e29586"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/EventInvalidationPlan.class",
+    "sha256": "2b0793c2d579c64475d7a0e3d5d55c6623ba1038677e0e905fdc7081bed0cfe2"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationDecision$Kind.class",
+    "sha256": "7af313484607feffb4557a01fc6d88b555197753f8f4f96e4414bf50f6d43426"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationDecision$Reason.class",
+    "sha256": "d09d77d4a4d18181b1225de21e43a0d3599fcdae5d2d2101e23e755b7215a8da"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationDecision.class",
+    "sha256": "fd5033b446ea11aff06a74f7e67d836b15e6ea2ed4d7f133d2ac0fdeb2a05fb2"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationDecisionPolicy.class",
+    "sha256": "0b5d06d9089bb3cee408caf7d7399db0cf374ce6f23965f77cd111366b27debb"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$Activity.class",
+    "sha256": "66f7448bec7d226aaa355eed6b2c3d3bfb0d901ea70515f8051f485f56290762"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$CreationIntent.class",
+    "sha256": "c578b6560f1b7c187cb76058b06b008b1c18d26f0ef5f7f0b16e177c8e9298cd"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$CurrentRegistration.class",
+    "sha256": "b90f1dc93b3bf39bf407f19e5f0e1d2ff2154a1941d4dac391047470e4e72241"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$ExpectedState.class",
+    "sha256": "4e8cd3599a5bf4630101c7501bc0a4650feb3bdd0ca3ffd40410966aadabb546"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$ParticipationState.class",
+    "sha256": "55f38e9c4a06bf7a0d89f49e5a83c1dfb7e60e8a46207ca655095460dd21c00e"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$Preconditions.class",
+    "sha256": "c454e6ce82c00cd8e1d901e36ac607e7289547116aa435de4cd5619e2a8bd53f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts$Request.class",
+    "sha256": "efba67d65f88527270f6be6b3c53b1c20110192dfe239b6bbc6e42fb8d3d79ee"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/domain/RegistrationFacts.class",
+    "sha256": "e24082dfd5624175ff8d84e4de96cb4c9d4fb475a2c9b9344bc10cb2ea3e1cb8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/AdminRemediationController.class",
+    "sha256": "3ca8aea274d2bfe8e747adca4e14d3e316dca8fb305fd8db6231a4e6d0d2bb3a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterController$InvalidQuery.class",
+    "sha256": "1f9be7264f3fdcc62a02e40464279ce6706d87e96d2042ac32b843d99203f84a"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterController$Reply.class",
+    "sha256": "166a537114388dd717af5cf7c13caee330a363cef047e57b9a8e6aca88330533"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterController.class",
+    "sha256": "198c66f2d5f320dab52754320b9e04df8e681bd62db66891041e0fe7de3f5de9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterExceptionHandler.class",
+    "sha256": "afe6e16e974038d9ff5e08a1295ebc5cf58bd04f81046fa5c588ef6c7d5a92f8"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterExportController$InvalidInput.class",
+    "sha256": "ca919b54514c126552477f7ab26cdcede2a34ddc59d3d5877609731d43953fac"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterExportController.class",
+    "sha256": "2e752320181ecfb80259fa77a2d2a3c1a5105af655726089a23464dded3f6794"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/ManagerRosterExportExceptionHandler.class",
+    "sha256": "d3ba982b407da37f3a4bd146c82b4e6212d5a0171218cb3371771b57d6068d41"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/MyRegistrationsController$InvalidQuery.class",
+    "sha256": "40714719487d49e1f94ff80d900a8cec15537647cd6788d1119bb5094cb9cc64"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/MyRegistrationsController$Reply.class",
+    "sha256": "bacf081b9a4d1a377aae9b32dbf9d31728dd68847ee2f3cc5227b1b5f9f4a26f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/MyRegistrationsController.class",
+    "sha256": "350e2cf462fbbd163a0fe3581df578895c6f69931521850548608c8ad0b05baa"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/MyRegistrationsExceptionHandler.class",
+    "sha256": "489acc685c4d10dc04fc8b3d7bd7baca096b7ae34ce92b64add9a49ae61f11b9"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationController.class",
+    "sha256": "89f520746e711fceaa3fcc8351b6d1c5957ee65279302115e196b75defde9196"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationExceptionHandler.class",
+    "sha256": "d1d31f320223d4bab3dc7e7b8a0db96d5e97a74b648ce99ae42efc844e2bc3fa"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationInput$Invalid.class",
+    "sha256": "c1fff864c407bb83a5281789719865a398e32f4b1fbfc48aeef4c9f60f122332"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationInput$UnsupportedMedia.class",
+    "sha256": "74d2bc5e177639e26433f6ce7468f0c524cd674cd00ac0bb5c957704de786fab"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationInput.class",
+    "sha256": "3c8df2bfb5ddc54a5c183792b8dcd634abf2dc57b46d06cf253d709bd7946835"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/RegistrationNoStoreFilter.class",
+    "sha256": "d97edbb5eae18b6784eb73f6e2905b0c3b14739ff5535d30fa63766392fcaaa4"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/StudentCancellationController$Invalid.class",
+    "sha256": "1b0514298ecbfcff4d263f07661df9b81bb1aa0895cde71371089ebf87c67453"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/StudentCancellationController$UnsupportedMedia.class",
+    "sha256": "f685015b5c2f4b81089c801a2f77750b8f235d3d1019847e5e9a50189cb3603f"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/StudentCancellationController.class",
+    "sha256": "d69f209ee3b21fdfd4c87e76095bb5f344f0944a2098dbe0c8616864fa457188"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/http/StudentCancellationExceptionHandler.class",
+    "sha256": "27edf97feaccb9132501db98a44deff68a45b6201656e23e2218343cf34fe159"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/CancellationRepository$Receipt.class",
+    "sha256": "3cf6a42cf5bac4e79c8aac9ae027f345fdd0c203d34de1258012edf7089cc393"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/CancellationRepository.class",
+    "sha256": "ca63faff7dce1111de4d42195515800cba4b86c3e4208c4cb48a861c5ee7d5e1"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/CapacityPromotionRepository.class",
+    "sha256": "5b38d78ec37f916d1620732fc2b39c2ffec8e16e30a7b7cad1c38a2fe5f31054"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/CapacityWaitlistReader.class",
+    "sha256": "50fbf458adf0d7d7abb441f4e7290edb2cf45e7e1d921e6c353459d684fb7156"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/EventInvalidationReader.class",
+    "sha256": "d094617b5f4a5afc65c980b0f774454d63a85f060ebf052baca535a09e74b125"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/JdbcRegistrationRepository.class",
+    "sha256": "bd84ef5d032e1b600eb41314ec0fc2a79eb80f9d64b2abe2a8bde3ce84c74f62"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/ManagerRosterRepository.class",
+    "sha256": "47006ab42b2cc3d0978cf88c5a64bcc98eae506d03c558b779f36326d33ea820"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/MyRegistrationsRepository.class",
+    "sha256": "ce1856e5c1e1792743c62ec3ef1243c08e7567992a5b169951713f374d165dce"
+  },
+  {
+    "file": "backend/target/classes/cn/edu/club/registration/persistence/RegistrationViewRepository.class",
+    "sha256": "62eac7ba1638fe94fb849cbab20d60a016896cd6b35e65301dcf303d8c9bc48f"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V10__registration_cancellation_request.sql",
+    "sha256": "3eb402fdfbea0c479a0fa4afa49d802a60698ed1afbe5c223c9810ada5558c52"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V11__registration_admin_remediation.sql",
+    "sha256": "3d9f8561c652422f19edac052526e6b962f03d7892171e57faf9d4f29a11e087"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V1__baseline.sql",
+    "sha256": "143e09781912572c9f24ffd82b1e28b1f20c5a5105928b7e5c9815a6d7212e65"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V2__accounts_and_roles.sql",
+    "sha256": "a9f2731d87761bcefa502a3aed42292779ecc481ae848c414ca81b52181c7cad"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V3__event_registration_access.sql",
+    "sha256": "567d804b13d1dc3d18e724c2f4c3898b1e6b564e127bf340c982d24470dd1d6e"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V4__registration_storage.sql",
+    "sha256": "37c2b3905a36d2fa2413bd4c40ec11eadebcadf9bbcef79483c6a346e22d4890"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V5__club_management.sql",
+    "sha256": "7f16905bd34d1e8b8025ec7dfc1b8962ee2ed2b1e636b3d79b576af0061e459d"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V6__event_creation.sql",
+    "sha256": "b6472bda648c1d0c2b940783ac5c8e87a5d89fe1b5a02d83d3c346f98eccee4a"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V7__event_review_history.sql",
+    "sha256": "1244be35646356221b6559675fe12f7b195eaed3971293db61a1ef2082d3fbb3"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V8__event_cancellation_history.sql",
+    "sha256": "8b16accdf06afb1a91a0daca2ccf18c9c59655a090720f32c77412390731b013"
+  },
+  {
+    "file": "backend/target/classes/db/migration/V9__registration_promotion_audit.sql",
+    "sha256": "094bff28f3a7fcd3655b29691c55f218563d4095f9d7c240f6a1b23787689c88"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/account/AccountAdministrationServiceTest.class",
+    "sha256": "0ec2ddda4201ee4514519fdfe5825deb40ec9f1bf62dea6fe77ada022139c139"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/account/AccountDatabaseMySqlTest$RollbackProbe.class",
+    "sha256": "6ae871a7507f276b5542051d15684b50b52164c3b0c74d0c22365ebead0df230"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/account/AccountDatabaseMySqlTest.class",
+    "sha256": "93aa5564d976d110d4503c7922cf93540d7aec1c4aa7955c2d552dd2ea82e794"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/club/ClubAdminMvcTest.class",
+    "sha256": "b73f826de4c5d1730a92c61e3ee223cf7d4a3a06e4fedd34104f1fbddb940036"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/club/ClubManagementMySqlTest$Config.class",
+    "sha256": "952e0584ddff2272d50474da04eab39b46fd631f951f27a27ca0e53c81910225"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/club/ClubManagementMySqlTest.class",
+    "sha256": "a21be67414dbf785c3b30df5b75dda6950eb6fd7cf3bb369de605540640cadee"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/AdminAuditRecordMvcTest.class",
+    "sha256": "56c423ee216f68dc098bda1908473169f4469c6737102bc1809d240ab34a7c79"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/AdminAuditRecordMySqlTest.class",
+    "sha256": "1364acb6e48c40bbb6f11024ebdc3b6f1fbaab112ba411533761adb6e33d5ed4"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/AdminGlobalEventMvcTest.class",
+    "sha256": "d2c0cd3d856c9568a12eb38706c9575b8e5ede1a7acd54e5249685eedbc85399"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/AdminGlobalEventMySqlTest.class",
+    "sha256": "3f39e12b89f74419e249bc237395cb081fd2296879d972b83acb46229b60e568"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCapacityRaceMySqlTest.class",
+    "sha256": "def9b6d7a204c3266ce61384cad0b28e15702774ec7ec6fc00eb8b1411f4eb33"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$AuditProbe.class",
+    "sha256": "ebb16784b37a460a5dcf963a83165def7fc332271f183caf63767465dfff7e69"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$Client.class",
+    "sha256": "2712189d4b4dd3a3d142d52eb1d028deb0cf64c38975bcdcc364728ece798ebc"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$LockProbe.class",
+    "sha256": "0570f9f7535036a714b37d46f0770dd240bb0be724de7de0efd0699b37bf2fda"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$Probes$1.class",
+    "sha256": "531f0062d77670f5abfebdcb3238cfa0b0db8be545cf1b114fae1ad7902bbb85"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$Probes.class",
+    "sha256": "c118ce2c227a92b746d239669621335b80e353383dc0c3e5bc7a4abcc5020d10"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$RegistrationLockProbe.class",
+    "sha256": "3a9688c4b37f9c22c61fc73c19662bd7041af5fc6f1bb11acb5dc13dba4d624d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$Response.class",
+    "sha256": "0d62987ca247041c996c4c2f7ff0c0532291b760fca0d866d94e3c378153aa0a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest$Switches.class",
+    "sha256": "a6c8c8d77d8b2d3f1b2256a1d88b7431d6b441472121caeba43220e08d6042c0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationCloseoutMySqlTest.class",
+    "sha256": "b0e8db11791ae5e5159e8f91d9efa22fe1f240032fadb0294735da8f6041b145"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMvcTest.class",
+    "sha256": "ed5cdb00e6648c7d3f4dc9b85a97823bd70fec7b487c72c5e5304dcb90623d7d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMySqlTest$Config.class",
+    "sha256": "b1fe11a6c139681a6e553361912312ba53826e15a0288e751b8ab35c8f449a29"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMySqlTest$FixtureAdapter.class",
+    "sha256": "f87c5c7d680b47bc4d6f288a424d6cac234184e2fccb4dd4c397eb96b561fe78"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMySqlTest$FixtureCapacityAdapter.class",
+    "sha256": "4455ae017e1531639baa5017f1e7e6844df3c741c6e080c1d0100e63d6a9ce74"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMySqlTest$ProbeCancellationRepository.class",
+    "sha256": "142b88be34736e6bda9c98149c50109965b9058a20615634a34e863f49a36d96"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationMySqlTest.class",
+    "sha256": "c454f0df49d408e2ca747ee16ac27efac4130a9240bb09cf118541fbd14238a4"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationProductionMySqlTest$Config.class",
+    "sha256": "eae6c03ab189c336a5d4c7efd59866ae717803d5616cb90d8199406d0eb3f787"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationProductionMySqlTest$ProbeCancellationRepository.class",
+    "sha256": "2f3ddb1cfd894b36eea642648c22977c2546ca063adb01f79b242dcfb99ea61e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCancellationProductionMySqlTest.class",
+    "sha256": "373481f897ec41370be6e998c1d7caf718a54e12b55c839ba4e6de7749367aad"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityMvcTest.class",
+    "sha256": "33760f1d20d3ef01ca49eb6b3deba17705eecc0af419ea08bb88c31682703cf6"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityMySqlTest$Config.class",
+    "sha256": "b17b16224c346fea733d1111846d7fb85d01a405fb41b3d9c2d6fa56c9b9252f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityMySqlTest$ProbeClock.class",
+    "sha256": "9f58705700eb0b4e0109760b080c7dd8420c8def8ee720072ffaaa0e1193a967"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityMySqlTest$TestOnlyCapacityAdapter.class",
+    "sha256": "9087105c2056935bcaff6df6851f740405d3d63cec44abd1500bae6858467f95"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityMySqlTest.class",
+    "sha256": "026c1485b26bff24ef51273e1adc911931456ddcd860101d25d2a7fd9e8ac564"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCapacityNotReadyMvcTest.class",
+    "sha256": "4db0b53b9dff843a5de91247f53f7d1a0c3a46996462ee187a853b17a0a717dc"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCreationInputTest.class",
+    "sha256": "942c960222706f8d983c1b114c9ff8b3276425c7c907ecc085b360269ffadcbc"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCreationMvcTest.class",
+    "sha256": "640998e404ea0a08b5d2041c933916eef1576918ce28aa89e800f4d37434d17a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCreationMySqlTest$Config.class",
+    "sha256": "a1504bf0eaa350b9c91cba859d9596898b7b376ef8e6aa694c692e6211a3e897"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCreationMySqlTest$ProbeClock.class",
+    "sha256": "a0044e017205dde88e005af9ecfc94e19341bac495197a1e45ccc51b6eb870a5"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventCreationMySqlTest.class",
+    "sha256": "b7b323fd3abf96b77df78fb5a95a2211ff265b4519d688c9b0a1499227447ee2"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventLifecycleRegistrationPolicyTest.class",
+    "sha256": "a7c148324788e22fec419b18355480fe7db6d997f45c28332d4555064ad0d5bb"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventLifecycleTest.class",
+    "sha256": "7223433a806fa07bd2adad52ad47e6e6bf49ba4a046b4ec8adf89406726288ff"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventLockMySqlTest$1.class",
+    "sha256": "b07b1cd376b1e7d8980b524fafea2d8118dd293d9a41735d8f7ff0e723182146"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventLockMySqlTest$Config.class",
+    "sha256": "98ffd1dda5b315afd3872058e21478643009d782e2d3d2577fdbb50509193b7b"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventLockMySqlTest.class",
+    "sha256": "cf5a6a0dae91f85da00773b69c76421ebbe00632c92740877afbf5e4403970d1"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventRegistrationClosureMvcTest.class",
+    "sha256": "9bfa7b7244d1bbfd041a7f53897cdaef3a3156cfb77d50a475e6537759b69316"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventRegistrationClosureMySqlTest$Config.class",
+    "sha256": "2c8d9bbd5acd5895f439c762372516cb46ea4e554d0ecf60e2cb39083cf3bd54"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventRegistrationClosureMySqlTest$ProbeClock.class",
+    "sha256": "16df413dad6916ce14c4bc78e652396ee693c806b6d345445d2797fbbfaad9d9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventRegistrationClosureMySqlTest$ProbeEventRepository.class",
+    "sha256": "5a8be5ba2fdff268c7e10b5fb2aead8d247f3f1187d50b6e4d09aeb6ab7d1267"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventRegistrationClosureMySqlTest.class",
+    "sha256": "ae10b6cb1816edf0f971c21c971e248ad81f359a2f824200d59f02be78182f67"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewMvcTest.class",
+    "sha256": "e2ecea752184af0e38526f615e6d015eb36d74a88c90bac92275c0f8eebb02fc"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewMySqlTest$Config.class",
+    "sha256": "26a1e3968e49a11c2c369208f620d738d05d097e622df8956c8e6fc8e5b30cce"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewMySqlTest$ProbeClock.class",
+    "sha256": "3d100f44bc8bbedaccef0948f9ded9a32b5174c021618d2ed2e5aef37564b475"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewMySqlTest$ProbeEventRepository.class",
+    "sha256": "6bc8d9b46c28904894f11dc8f70f92e16f330d52311e4e8285a99a10f462436a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewMySqlTest.class",
+    "sha256": "89689271bb4012ada3049937f56a379a3a9ce99cd1a43c7ef25913f90c62c3c1"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/EventReviewRepositoryTest.class",
+    "sha256": "f13ba08f8d2cfc3974863f4a4769929b480804437c973fdc854def9d4530bf67"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/PendingEventEditMvcTest.class",
+    "sha256": "af5472a2454da6c0f9cdcb2ecace8e4e11a413c05271911ffbf6a08de6c204b8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/RegistrationCapacityMySqlTest$Config.class",
+    "sha256": "442546f2ea87237578c0134e3644fff8717d216fe777b31fe00c17ca51ab6205"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/RegistrationCapacityMySqlTest$ProbeClock.class",
+    "sha256": "97176a2cfca75cee7434a4028c698d4d65bacbc09246481fadf54af1886bba55"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/RegistrationCapacityMySqlTest.class",
+    "sha256": "b0a472af517e10b2094ce46c3ad2f504f97aa659180b456674d86ed69ef241e6"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/StudentCancellationEligibilityMySqlTest$Config.class",
+    "sha256": "08867fbbf835b59e5f2a5745419780fe7de315ef0b76299955de097dc6bff7a8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/StudentCancellationEligibilityMySqlTest$TestClock.class",
+    "sha256": "1fbf654b6a2333a79990a2977e8a236d6e188d3276cb0abacad76de641817a2d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/StudentCancellationEligibilityMySqlTest.class",
+    "sha256": "f8c72f4166a3b1097b225158ccd2f806046ac5aeabc63e55ecbb234f21dc4efb"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/StudentEventQueryMvcTest.class",
+    "sha256": "fa4e3af0be2c0e32d945c9563b52cfe8b009ca5a2150cea5b6f7aa0f374d6d8d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/event/StudentEventQueryMySqlTest.class",
+    "sha256": "b235dcfeaa7d8e7c84c390c40b538bfb2ab6787aa53da11f6b5025208fa4f1ff"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest$Client.class",
+    "sha256": "f95ecf3bcb1d05896a6b0b19d37a2ca00f811ebd005d70ad7f6b48f7119886c8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest$Probes$1.class",
+    "sha256": "fd9620000c7c7c88600f82f0c9f02d374ae6ea8bc0328cb9b64b560bd600c85f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest$Probes$2.class",
+    "sha256": "0341243631eb267ebb9bd02dab84f38491f1b85f9535561ac3bbbc68ff8fe54f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest$Probes.class",
+    "sha256": "2a910e2718600505713c6a56c2be8947ede4e03c59b8eb904a9cf15a9a9f7966"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest$Reply.class",
+    "sha256": "ea9313ca13975b0d444e247db9fafb6f19f30e65b5a7a76edb6bb7a407f4e58c"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/AdminRemediationHttpMySqlTest.class",
+    "sha256": "0a50d6fb7532d977c18089d4249dff126426f24db2edde1e17b10cf5ea6b0bbd"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/CapacityPromotionPlanTest.class",
+    "sha256": "7a6c87552c75da5bdbf76d0349c7215314a942b57217ebd67a4f3613311d86fe"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/EventInvalidationPlanTest.class",
+    "sha256": "2ca3a3e1b2fff55073c3a9fd78c7fec5fd5faefa0d98fc69c70b50fcb51c4022"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/EventInvalidationReaderMySqlTest.class",
+    "sha256": "75758406709b31b7224de15f1f2b03a3d0e7228df26d9afa3afd39efdb1df9db"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Binary.class",
+    "sha256": "b7691b4baf44c67c339da0fb389a0e211caa0e2c26ae58346194d735b90bf4d0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Client.class",
+    "sha256": "cb27092497c6759c7737cde93934ed1d46f39dd2b8ceca92a6694c27f77ea411"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Holder.class",
+    "sha256": "79a2ed8cc6d7b9cb0d270ff8a30e1b93e38445117f23ef570d38b8f70d49dd57"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$1.class",
+    "sha256": "3aab3a0958a501d348503976a2d08ce7a752ce9f2cd97103330174d0c04cc6c7"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$2.class",
+    "sha256": "8ad0be7e3eb58e4977e5e0401d1fdb7e57e8006aefb40d1f9cf1eed3fe0e84c8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$3$1.class",
+    "sha256": "7c5393e6167b071bf3fbaaf1126ef61e1d8505f75e9d3112aec901d372b619e9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$3.class",
+    "sha256": "3f4734c51544729a8446dd163b37bc7ec5a15062fbdc522ae91032ad3e8a1a52"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$4.class",
+    "sha256": "2a6eeaa5e9482189f026227e35fb21ed228f7636aeff10b80f6f16f9ba1867ca"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$5.class",
+    "sha256": "889fae83a3906912d842731ab8b67884a945dc111ec9cff1faee18e806ac3c5d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes$6.class",
+    "sha256": "8be1c70a85b82e8ad4d3f32a957ebc56f9f6710e6edbe62734ce4454322036a9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Probes.class",
+    "sha256": "b0310988444b37bcac66fc4d3f98d436fb4ce8d67a47941b09714bec2af866a0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest$Response.class",
+    "sha256": "7d223e280d9f3d98e1b9b0fd0e8ad14fa01bfe0b254af9c51fe4bb7495f13eb8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/LoginContractHttpMySqlTest.class",
+    "sha256": "29b596df3317c4a0448b40fd2d65d1bd71edf502d0056ffa342f6f9fc0611daa"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Binary.class",
+    "sha256": "75dd14bc4a8b55723b548fc9abbde4f757000e37cea12870c4aeb555eb597416"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Client.class",
+    "sha256": "cae583849307267dcee2acd73d4fb607241fce03953ec6c5c74dc0fbb0c9d2b0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Holder.class",
+    "sha256": "6f3eaf75d7f539279b5a96057326c2c8a343af40812edf5fbffb60381d1272a1"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Probes$1$1.class",
+    "sha256": "4bd0c3f29e4f92a4cd6829fe2e75671fbe8644a4d5b9d5f6daab00f79c2299b2"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Probes$1.class",
+    "sha256": "5375bd720d80c9b2b37fc31eccc1c0228f4eda19f94d1b60589191ff18f42876"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Probes$2.class",
+    "sha256": "1802a4d51a32e00cb676a1d27ce79c548b26ca44fbc62e3bd4fd99cc25e323c1"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Probes$3.class",
+    "sha256": "5b8037c898763daf351e5506e2c42bf88e1955fed363251ce5a52bbd6e524901"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Probes.class",
+    "sha256": "bac4fce7338211971fb8ccc221609e8d13abab5d29cd23256013e103e48aadc9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest$Response.class",
+    "sha256": "899b87514369b653af0c4eb9db823ca23835104d3170f5132d228742bdfce10c"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterExportHttpMySqlTest.class",
+    "sha256": "7e83a36eefbbf0e31e2a99823d1ce796ed63271842611ad10f3aeaf7d409ba5d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Client.class",
+    "sha256": "3df0e12dca877d4b71ef12dc77161ac33fe267195a5693bfbe08be2f0a2bc20d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Holder.class",
+    "sha256": "02f4e25c6369cf59cfaa9d19482e6d74914e5facb2efc92f2a322c7830b371cf"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Probes$1$1.class",
+    "sha256": "a8d5cadb208d63b58044c57af2caa95f89d10425409080a275efe4055a05fb11"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Probes$1.class",
+    "sha256": "0ecbb158993dea5d1193223fe49449d2710fb6f3393b6a075edaeae6d2a3fd2d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Probes$2.class",
+    "sha256": "beac4a4b237268043df248e26bec2e5ba532370f5c141139add6478777ca8c6a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Probes.class",
+    "sha256": "52e489caac0515063f7d71fd0e1133d25783e27bd0253e5a0fd6dc8ba101ee64"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest$Response.class",
+    "sha256": "a699d373f41f129d489e65b8566901191a74a371438532fbd7b717061d03f44f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/ManagerRosterHttpMySqlTest.class",
+    "sha256": "a20616edbeb62b65c4aa372e83e694d0bfacf22cd6ec7333d79e89b71d0449ac"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Client.class",
+    "sha256": "bab3fa676510f9da55a473e9226eebecc55b34144a3d8f6178cf4a19610126ed"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Probes$1$1.class",
+    "sha256": "bd75bb07714d47412883210a81c4611360387e523323ef703a8a05e4807e180e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Probes$1.class",
+    "sha256": "2aa2daa2426ce5dcd19a9628586ef2ed7133ce90e22f8bb3e9ae063a6ff170fb"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Probes$2.class",
+    "sha256": "13d1846db7e74370c1e41b082ecad19af44573d18c52a4a6ebd2e9ecbfe6be46"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Probes.class",
+    "sha256": "47c7043a2f34bc0781d3a57d4d8b59f06eabbdf2773c7cedeff5ad9a6823da6e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest$Response.class",
+    "sha256": "11354e8077090f75adc29dbeb64ab874e053e21ca7703c5bae2b7c0fa6e0ee61"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/MyRegistrationsHttpMySqlTest.class",
+    "sha256": "79696da4fdc18f3446bb80fa1323cb6da9960082ba5e987336bc66946711bdf4"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationHttpMySqlTest$Client.class",
+    "sha256": "b03d73ae2ccd2f46668afffb010a75b68d97d3180aa9bc0351b9b1c6f8686e7f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationHttpMySqlTest$Probes$1.class",
+    "sha256": "241b9e9b402607d10dcfe238c99bf9ee633e9fb59f52a1fc09999548eac92a56"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationHttpMySqlTest$Probes.class",
+    "sha256": "5e963bb9dfcd47a5033f7e594501320bee891ae414e3928bb4f5caa8b76ddd14"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationHttpMySqlTest$Response.class",
+    "sha256": "009c358a98841321f7a59539d9b4dfeb212bc6861a695065b33a5b71e2a3b8bf"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationHttpMySqlTest.class",
+    "sha256": "6ab3fbca1717ff07d5ae23d44dc4821b348523f816a78ac3b7c923320962a0f1"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest$Client.class",
+    "sha256": "1322ef104821a3cfb01f621caf58340fdc56462a0a3798543e48cc6cb2ee977c"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest$Probes$1.class",
+    "sha256": "bc6dfccc41a1a8f39b38a55c0ddf8789f80dafab559347721353609db7a0546c"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest$Probes.class",
+    "sha256": "ad9754d3e07e7b9272456aa4516e085d17ee64061a8600e8e22435be9806b4bf"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest$Response.class",
+    "sha256": "7fb134dd941462687fd7a3b20789eee805b13dc5951fdabf9c0e81924d2697d4"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyHttpMySqlTest.class",
+    "sha256": "9b68da76fc0140fc206d37e602ecd14d8cc45dc610c3df2779e5b197995ee919"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyMySqlTest$Config$1.class",
+    "sha256": "d87858b9b6d74a59e34b31790b13a25d484b1242a86a9eefde9866d66843e7b7"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyMySqlTest$Config.class",
+    "sha256": "0606ccef620c060d90dc23a935a755b9bde70e37991bd76e7d6b85e3dd43745e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyMySqlTest$FaultRepository.class",
+    "sha256": "fc523e41ef390f646add98f84c2ecd2fc32736f89ce3153b4ec927d37842929a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyMySqlTest$InjectedFailure.class",
+    "sha256": "cd582678618b5071bc8d54c6f4f7ed42446c995e65e8eebe7baa3aa5a67e2077"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationReapplyMySqlTest.class",
+    "sha256": "1ccc5dd1bee0c88bd400a78c85b9b7ab732cd5b0ecbc2ea3a694c022fbbc0777"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationStorageMySqlTest.class",
+    "sha256": "18475942fa247f52ce52b9cb7a483ec57a133a5ae434381507d0023fdcff2ee9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest$1.class",
+    "sha256": "6ac9652fc901e0d6ffe2bf293b335a44c86c4903324219dc1bfef73f68905929"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest$Config$1.class",
+    "sha256": "eea8c54d1b2175e9ac14ca91cadec6bfe9fdd177d978ce116256537a5871a795"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest$Config.class",
+    "sha256": "78f6da5414c216d78c9f735cfecdf04c02bd03e441ca40047e07cd4fb65dea2e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest$FaultRepository.class",
+    "sha256": "72629ec01a9208a6ef99d7d744523ca1c9ddd0927cad5bf45892ec920d6bcbd3"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest$InjectedFailure.class",
+    "sha256": "ef7301418d8c42b598b691e15600e449e5e494953caf5e6d565c94084764ff46"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/RegistrationWriteMySqlTest.class",
+    "sha256": "5fe73b36c49b6ec8ab9f967639ccb95f4ef9b54c7a9b7e44e51b000296347b13"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$CapacityObservation$1.class",
+    "sha256": "0dbd7f877064049bbb03ec70af1466ca8da89cd5b4ff527f52576fd606833d8f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$CapacityObservation$2.class",
+    "sha256": "27e3eeba2541205039e5d977cef689b98a28f291c943e527a84d40c746901cde"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$CapacityObservation$3.class",
+    "sha256": "919bbd227fce2356dac45ea2cb169f06024e3b0b80007c68ff2f5f1213fc2867"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$CapacityObservation.class",
+    "sha256": "608fee8954288ec301201c2bf076d20535b319713b0bc77ce97ebf16f7654306"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Client.class",
+    "sha256": "61775b60df9a7a05d61076d7c2719488799581da709243cac4bc6c50fbb08718"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Probes$1.class",
+    "sha256": "da6438eef83f7eb64548595a6ae32d3546441265807600c2393ee67366fc2b8c"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Probes$2$1.class",
+    "sha256": "38cc0afd66d5704caf8582ca3fda0112df5856c07e79127c9948a506e22db496"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Probes$2.class",
+    "sha256": "16c24da69b3b9ef83c99e3fad06ebecce121e1415eae9351a9f1156d74a448b9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Probes$3.class",
+    "sha256": "336d0bdeff27e539057adeb77f107128ccac1f0bb368fe83f60ea3d66f4b1c88"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Probes.class",
+    "sha256": "3738f3972eb9e6bfe1e9a959a8fe4272879f5870603d28f7a5420a359fdc5813"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReceiptProbe$1.class",
+    "sha256": "04157fb86e4f4efea68fee299078afbc4227a4b19a611a469238d50a1d6e3ef0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReceiptProbe$2$1.class",
+    "sha256": "ef64795e338300328738fc23b71d250a547589195da0405c30876b5c91db0c3d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReceiptProbe$2.class",
+    "sha256": "7b85fac9b922dfac35040b83144ff9818fc6a24a0748e8d7572858fe2f8ecbb9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReceiptProbe.class",
+    "sha256": "f5aafe0030e7a952f67d96dbdb10a2ddaf7cf35cbafeaf991302eb001ca9958b"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$Response.class",
+    "sha256": "e908f73882ab94ac67a816fd816e855362a5f81ae307fe2bbcf1d86885e48485"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReverseProbe$1.class",
+    "sha256": "dafa0b83845672931d6fdd0931e3555df7a059925db4a291df406aa1a71a0c65"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest$ReverseProbe.class",
+    "sha256": "47aa248c01fd65acb03e48a73f59bb58166d68e65d75115ddfbe1168e64021e8"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/Story34Ac3HttpMySqlTest.class",
+    "sha256": "69ff7f19b89222bd44e69a043b70681ab4b75311b48f9f7871ee9ea89c8c8293"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Client.class",
+    "sha256": "8fcefc2aece011290fd9b527fc9146d0b59b0a5e5e9b0cbfcd14a0f8054225c6"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Probes$1.class",
+    "sha256": "8d0cb4cbfb4d5417248c3a40fa3553b7a76a5d55582d81398c55681f07820d45"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Probes$2$1.class",
+    "sha256": "9bf9ea6caa0ffd52b235996ff042b17130494ed3715dddc786ea846518fb3dd4"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Probes$2.class",
+    "sha256": "346f50334b198cf6a95b7e9784b521e870870eec0b643238b77654a58960d97a"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Probes$3.class",
+    "sha256": "1312055d1ec6567b024f103d95fb57bf19970f6de12fd089c6a9cc4188f45489"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Probes.class",
+    "sha256": "1502be4aa550be525c4d9a339cd5bcad9b8f1c66d6dce48d8cabcbebdbe6a3e9"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReceiptProbe$1.class",
+    "sha256": "256067e17171a71a1cf5174a0cc91d99153aeacc2d24a7ddb0afa918c85be2ae"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReceiptProbe$2$1.class",
+    "sha256": "34e17537c31575d32342ff19f0d1fd95c1109ce1c58c87c87753d985096e7ebc"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReceiptProbe$2.class",
+    "sha256": "0ef1e5d01d8da0fb7745445d7a234307fd1168bf4b362e59e9ef346ea963b36d"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReceiptProbe.class",
+    "sha256": "767ae461c0e67e9e857dd331d1d028ff101de3cd3cc827cc1451cc8b3c6fd9b5"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$Response.class",
+    "sha256": "d1bc6ca340f663f7213694357b4acab6c3fa675a22089658e8a34a4da3c38065"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReverseProbe$1.class",
+    "sha256": "ca4b571f68bcb80c7fcaf70ea9ba858513b6c82a1d8ba43dd6fa986e32bc6091"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest$ReverseProbe.class",
+    "sha256": "a6a6ad5056b02b72f8a2bf8406d5b8739c4b6509df549e2c1be58e5a108b4a11"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationHttpMySqlTest.class",
+    "sha256": "99066c949f3aa734bbd783160025b2237ad86b3ec4a224a1339d2639c87838e5"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationRestartMySqlTest$Client.class",
+    "sha256": "39373f746ec1be2071bec1e6c7a51e371ce4c06b3220dbc828c941fc7741f72e"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationRestartMySqlTest$Response.class",
+    "sha256": "dc1bfb9a794d8f6c159699ffb2e4a87c5826976fed85d04ea9edba8a1e6fade0"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/StudentCancellationRestartMySqlTest.class",
+    "sha256": "925520b3e2946e8a257f1bbde43f02215bf106c9cc8b424a524043fd46bce25b"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/AuthContextFilterTest.class",
+    "sha256": "de30b4d197a4688cfe7205b37f65333cae6ac51c55b430742f9e94bd5b18a792"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/AuthControllerTest.class",
+    "sha256": "452a93b87ac10e8be11de05405457b140cb7661a61cd94c957df0519ccf82abb"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SecurityAccessMvcTest.class",
+    "sha256": "0107118cf4a88110ab3ab9e1fed7c72fdd0adf877ef46260030b0896081e5953"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SecurityAccessTestController.class",
+    "sha256": "fb54bd7f7a36389483ead5b04fef66cc8c07b5a3c7ebb7d3f8aaede993c3d7ef"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SecurityFoundationTest.class",
+    "sha256": "656efa34ba383affcce290aaa1c5dc52dfe1e493c56354a9713dc15008b004c7"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest$1.class",
+    "sha256": "8fa4b6684e5a5400e760b2e08d19a83752b4ea2e635f3de2158ec734a6c50e39"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest$2.class",
+    "sha256": "798d3e9af1b46785e304d5abd4feed42ee30ab0318ee4198b14928e751877940"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest$3.class",
+    "sha256": "13ac0b3d2a25a46b935c19efcd698a76865cfd78fa5aac88b4a428ec1fce7a2f"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest$4.class",
+    "sha256": "26753fd4bf215782b5033cada7e68ce38404fa01fe8087634c2b5c0f70caa483"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest$5.class",
+    "sha256": "ee422c24d467c9ee6904b6caa7c30e2def40d0844a257942a8016379eb8ff129"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionCoordinationFilterTest.class",
+    "sha256": "eb3e82dcf93b7b26584cced1a0f7508736629da1900a835d2ba15bc611e18565"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/security/SessionRegistryCleanupListenerTest.class",
+    "sha256": "f404d99865742e4ebf56145152d36a999cec52777b1c8a4278b1310249bc239b"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/system/SystemControllerTest.class",
+    "sha256": "b40c3aa26c22b52f9f582a6932efe6308ee7cf1c44d32f6f7f8ea80b0a8cc917"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/time/BusinessTimeTest.class",
+    "sha256": "3e3685615e1423f961631b0a119cf4a7a829806be6fa53fcf035cc4bfe57a2fb"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/application/ManagerRosterWorkbookWriterTest.class",
+    "sha256": "e4b92ccac7830cd54edc0b0a7dcbcc965c71049e21ca0026c1e8a74af65b478b"
+  },
+  {
+    "file": "backend/target/test-classes/cn/edu/club/registration/domain/RegistrationDecisionPolicyTest.class",
+    "sha256": "a4d85cf7eba6a0ce62f9a434702ea32c4125a0f5cb47be118e8eac9468586880"
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "testedCommit": "d502e151fffe614d69b75ea3f42d78832d20e591",
+  "preparationBase": "d502e151fffe614d69b75ea3f42d78832d20e591",
+  "originalArchiveSha256": "eb32b2eb13c8a06e35939d4dc79a6a9b9fb85d28ba03bf84fa693942cc8b2fdf",
+  "sourceFiles": 1371,
+  "trackedBaselineFiles": 1369,
+  "overlayFiles": 2,
+  "sourceComparison": "Every original archive file matches run manifest; 1369 tracked files equal fixed commit blobs after CRLF/LF normalization only; Exact overlay bytes are in source/overlays.zip; readable mirrors normalize LF/trailing whitespace.",
+  "redactionAliases": [
+    "<RUN_WORKTREE>",
+    "<MAVEN_REPOSITORY>",
+    "<MYSQL_HOME>",
+    "<OS_USER>"
+  ],
+  "files": [
+    {
+      "source": "scenarios/EXPAND.json",
+      "originalSha256": "9a2e407b16aac4c5a276e7d153745046bcfcb557d1fded906f68495d43c3bb2c",
+      "shared": "scenarios/EXPAND.json",
+      "sharedSha256": "16868508f7a297ba4bace1f2c59e79d84ddb117eed7b9d3e74fd18a6589100ad",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "scenarios/SHRINK.json",
+      "originalSha256": "1eecf57dc04054b3bbece91c1c66cb3c5994efe52fc66f37d1ad20892234b3e1",
+      "shared": "scenarios/SHRINK.json",
+      "sharedSha256": "055af4b0c9c20258eb040551089ee784f888036ef35864e3cd35458c429db9cb",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "cleanup-check.json",
+      "originalSha256": "4a3de81766e2230168995e26c9252d79c1a5a1ac6ea93a1fb35fe062e0dec48f",
+      "shared": "cleanup-check.json",
+      "sharedSha256": "36a02d1d72278c6f59969389764f5529691a71ddb607bf6dd95916d1cc364987",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "failure.json",
+      "originalSha256": "4090f94a052ea0577aded68670bcf095e8dbbeeb57e08fe846f592e6a60450fa",
+      "shared": "failure.json",
+      "sharedSha256": "e5ab464a7d5338d28d42bf2cf7cacb6c894ab0210d4b2c5541ef69b123ac04c1",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "test-results.json",
+      "originalSha256": "2e629069b1c571b4d9a51d79ade0097d209be1e4444d8d7503921333f2da8d3b",
+      "shared": "test-results.json",
+      "sharedSha256": "74e15812222c275416e4cc1bfe490f0512714659ca1a152a846d8b1b5543545c",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "full-source-manifest.json",
+      "originalSha256": "b1dae92820e8a35458c32f4045ba69cacc009c4ca74deb2a60996e0298021657",
+      "shared": "full-source-manifest.json",
+      "sharedSha256": "4818f83c9bc322dcadbecd6452c2b52c2a4f63de8c55848a3f4e495aa86dc5fe",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "compiled-artifacts.json",
+      "originalSha256": "52dc86a45e84d8f15fb28630a93a257043b32f9c695734245be925dc18222dab",
+      "shared": "compiled-artifacts.json",
+      "sharedSha256": "9451f6ecae1994986831b59379b75875022e54cc09b27a73056807e4e344c19f",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "loaded-classpath-files.json",
+      "originalSha256": "332dfe89dd1fb3dd2a469715b21220d86759747d2fa273d8fa27d0a84cdc8588",
+      "shared": "loaded-classpath-files.json",
+      "sharedSha256": "3e33176a847e79de876878a995a9f372f6d5dd180891076720b91efe080c9b57",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "maven-arguments.json",
+      "originalSha256": "87271e154f0f77fe11c05ecf3c694a92a61a2ae655fd9aa9d9a42aad3315e969",
+      "shared": "maven-arguments.json",
+      "sharedSha256": "f98672b2b61ec829ddc2bea58449d94c8e3c91005ae0073558c9b1f416725eac",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "summary.json",
+      "originalSha256": "d6cf78c7559d4939d8750206c522b1811403c3013efa1c1e9dcc3bc5b7c35870",
+      "shared": "summary.json",
+      "sharedSha256": "4980246d78468f830da0ccc98365de5a7d5f35f1a97be617ffe53d7a55604538",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "maven.log",
+      "originalSha256": "bea7300d81a0a90d466a131540b83613f18607458eb89f27c1c177348c02a88e",
+      "shared": "maven-output.txt",
+      "sharedSha256": "cc83d621e69f6fc4b0e7972d2ddbd633d1b60f2b605baff93bf6064ddbbd4e6d",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "mysql.log",
+      "originalSha256": "a7f9299a1441320db52f47e2b89391a8978f31c6db32d144f28cb6749ce82dfb",
+      "shared": "mysql-output.txt",
+      "sharedSha256": "c7cf7cbd368e4a9e6d1ca02f3efcea29e49d29318f433434abed6c640f009d82",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    },
+    {
+      "source": "runtime-config-preserved.ini",
+      "originalSha256": "40a2dc36720c109f1ecbdce20f1ba8797d6283cc260f27f80c87ed35eeb19b2f",
+      "shared": "runtime-config-preserved.ini",
+      "sharedSha256": "d0f931676ca15d95d977fd024a24177b0a7cb6e3d27394d978ac91d5ff629cb1",
+      "transformation": "JSON reformat/path aliases; text path and OS-user aliases, LF and trailing whitespace normalization; no business values changed"
+    }
+  ],
+  "overlays": [
+    {
+      "path": "source/overlays.zip",
+      "sha256": "6e1274addb4b217362a525eb37f7a705bb37d0796cbdb72698db62b8d0878674"
+    },
+    {
+      "path": "source/Story34Ac3HttpMySqlTest.java",
+      "sha256": "7dc817199f410226117ea4e83211977b884cb2587d0279840782ccf190c8b89a"
+    },
+    {
+      "path": "source/Test-Story34Ac3.ps1",
+      "sha256": "7f307da1b7a472ef3789f2a9cf4d7a951c61ab15b7182cfccf3ce3ae1fbbd0a1"
+    }
+  ]
+}

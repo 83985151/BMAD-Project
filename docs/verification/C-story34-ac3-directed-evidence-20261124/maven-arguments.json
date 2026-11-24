@@ -1,0 +1,12 @@
+[
+  "--batch-mode",
+  "--no-transfer-progress",
+  "-gs",
+  "<RUN_WORKTREE>\\tools\\maven-central-settings.xml",
+  "-s",
+  "<RUN_WORKTREE>\\tools\\maven-central-settings.xml",
+  "-Dtest=Story34Ac3HttpMySqlTest#ac3ThreeWriters",
+  "-Dmaven.repo.local=<MAVEN_REPOSITORY>",
+  "-o",
+  "test"
+]

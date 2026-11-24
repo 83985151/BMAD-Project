@@ -1,0 +1,2121 @@
+{
+  "baseline": "d502e151fffe614d69b75ea3f42d78832d20e591",
+  "group": "EXPAND",
+  "before": [
+    {
+      "table": "registration_current",
+      "registration_id": 1,
+      "event_id": 1,
+      "user_id": 101,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 2,
+      "event_id": 1,
+      "user_id": 102,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 3,
+      "event_id": 1,
+      "user_id": 103,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 1
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 4,
+      "event_id": 1,
+      "user_id": 104,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 2
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 5,
+      "event_id": 1,
+      "user_id": 105,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "WAITLISTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 3
+    },
+    {
+      "table": "registration_history",
+      "history_id": 1,
+      "registration_id": 1,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 2,
+      "registration_id": 2,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 102,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 3,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 103,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 4,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 104,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 5,
+      "registration_id": 5,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 105,
+      "wait_seq": 3,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 6,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 7,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_request",
+      "user_id": 101,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313031",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 1,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 102,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313032",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 2,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 103,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313033",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 3,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 104,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313034",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 4,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 105,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313035",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 5,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_queue",
+      "event_id": 1,
+      "last_seq": 3
+    },
+    {
+      "table": "club_event",
+      "event_id": 1,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 5,
+      "public_cancellation_reason": null,
+      "title": "活动1",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 2,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动2",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 3,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动3",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 4,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动4",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 5,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动5",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 6,
+      "club_id": 8,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动6",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "fixtureNote": "capacity alone set to 5 after real HTTP enrollment and manager FIFO promotion; no participation state written by SQL",
+  "identities": {
+    "new": 106,
+    "cancel": 101,
+    "manager": 202
+  },
+  "requests": {
+    "new": {
+      "requestId": "ac3-new",
+      "expectedState": "ABSENT"
+    },
+    "cancel": {
+      "expectedRound": "1",
+      "requestId": "ac3-cancel",
+      "expectedVersion": "1"
+    },
+    "capacity": 6
+  },
+  "locks": [
+    {
+      "waiting_connection": 14,
+      "blocking_connection": 12,
+      "OBJECT_SCHEMA": "c_student_cancellation_http_3097c2e87922",
+      "OBJECT_NAME": "club_event",
+      "INDEX_NAME": "PRIMARY",
+      "LOCK_DATA": "1",
+      "LOCK_STATUS": "WAITING",
+      "held_status": "GRANTED"
+    },
+    {
+      "waiting_connection": 15,
+      "blocking_connection": 12,
+      "OBJECT_SCHEMA": "c_student_cancellation_http_3097c2e87922",
+      "OBJECT_NAME": "club_event",
+      "INDEX_NAME": "PRIMARY",
+      "LOCK_DATA": "1",
+      "LOCK_STATUS": "WAITING",
+      "held_status": "GRANTED"
+    }
+  ],
+  "requestConnections": {
+    "PATCH /api/manager/events/1/capacity": 15,
+    "POST /api/events/1/registrations/cancel": 12,
+    "POST /api/events/1/registrations": 14
+  },
+  "responses": {
+    "new": {
+      "code": "REGISTRATION_CREATED",
+      "data": {
+        "registrationId": "6",
+        "eventId": "1",
+        "round": "1",
+        "version": "1",
+        "participationState": "EFFECTIVE",
+        "registeredAt": "2030-01-01T00:00:00.123Z",
+        "waitlistPosition": null,
+        "publicCancellationReason": null
+      }
+    },
+    "cancel": {
+      "code": "REGISTRATION_CANCELLED",
+      "data": {
+        "requestResult": {
+          "action": "STUDENT_CANCEL",
+          "registrationId": "1",
+          "eventId": "1",
+          "round": "1",
+          "versionBefore": "1",
+          "versionAfter": "2",
+          "stateAfter": "CANCELLED",
+          "completedAt": "2030-01-01T00:00:00.123Z",
+          "reason": null
+        },
+        "current": {
+          "registrationId": "1",
+          "eventId": "1",
+          "round": "1",
+          "version": "2",
+          "participationState": "CANCELLED",
+          "registeredAt": "2030-01-01T00:00:00.123Z",
+          "waitlistPosition": null,
+          "publicCancellationReason": null
+        }
+      }
+    },
+    "capacity": {
+      "event": {
+        "eventId": "1",
+        "clubId": "7",
+        "title": "活动1",
+        "content": "内容",
+        "location": "教室",
+        "startsAt": "2030-01-03T00:00:00Z",
+        "deadline": "2030-01-02T00:00:00Z",
+        "capacity": 6,
+        "createdAt": "2029-12-01T00:00:00Z",
+        "lifecycle": "PUBLISHED",
+        "registrationClosed": false,
+        "publicCancellationReason": null,
+        "editToken": "\"ea6ff3c21a878b08cd18df38a1c3760c249f36c082f6239ad399ba95231c7af6\""
+      },
+      "registrationCapacityReady": true,
+      "occupied": 5,
+      "remaining": 1,
+      "adjustable": true
+    }
+  },
+  "statuses": {
+    "new": 201,
+    "cancel": 200,
+    "capacity": 200
+  },
+  "capacityLockedOccupied": 0,
+  "capacityLockedBefore": [
+    {
+      "table": "registration_cancellation_request",
+      "user_id": 101,
+      "request_id": "6163332d63616e63656c",
+      "event_id": 1,
+      "registration_id": 1,
+      "expected_round": 1,
+      "expected_version": 1,
+      "reason_normalized": null,
+      "cancelled_version": 2,
+      "cancel_history_id": 8,
+      "completed_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 1,
+      "event_id": 1,
+      "user_id": 101,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "CANCELLED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 2,
+      "event_id": 1,
+      "user_id": 102,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 3,
+      "event_id": 1,
+      "user_id": 103,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 1
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 4,
+      "event_id": 1,
+      "user_id": 104,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 2
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 5,
+      "event_id": 1,
+      "user_id": 105,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 3
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 6,
+      "event_id": 1,
+      "user_id": 106,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 1,
+      "registration_id": 1,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 2,
+      "registration_id": 2,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 102,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 3,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 103,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 4,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 104,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 5,
+      "registration_id": 5,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 105,
+      "wait_seq": 3,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 6,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 7,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 8,
+      "registration_id": 1,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "STUDENT_CANCEL",
+      "from_state": "EFFECTIVE",
+      "to_state": "CANCELLED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 9,
+      "registration_id": 5,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": 3,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "STUDENT_CANCEL"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 10,
+      "registration_id": 6,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 106,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_request",
+      "user_id": 101,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313031",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 1,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 102,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313032",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 2,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 103,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313033",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 3,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 104,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313034",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 4,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 105,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313035",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 5,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 106,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "6163332d6e6577",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 6,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_queue",
+      "event_id": 1,
+      "last_seq": 3
+    },
+    {
+      "table": "club_event",
+      "event_id": 1,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 5,
+      "public_cancellation_reason": null,
+      "title": "活动1",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 2,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动2",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 3,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动3",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 4,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动4",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 5,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动5",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 6,
+      "club_id": 8,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动6",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "after": [
+    {
+      "table": "registration_cancellation_request",
+      "user_id": 101,
+      "request_id": "6163332d63616e63656c",
+      "event_id": 1,
+      "registration_id": 1,
+      "expected_round": 1,
+      "expected_version": 1,
+      "reason_normalized": null,
+      "cancelled_version": 2,
+      "cancel_history_id": 8,
+      "completed_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 1,
+      "event_id": 1,
+      "user_id": 101,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "CANCELLED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 2,
+      "event_id": 1,
+      "user_id": 102,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 3,
+      "event_id": 1,
+      "user_id": 103,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 1
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 4,
+      "event_id": 1,
+      "user_id": 104,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 2
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 5,
+      "event_id": 1,
+      "user_id": 105,
+      "round_no": 1,
+      "version_no": 2,
+      "state": "PROMOTED",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": 3
+    },
+    {
+      "table": "registration_current",
+      "registration_id": 6,
+      "event_id": 1,
+      "user_id": 106,
+      "round_no": 1,
+      "version_no": 1,
+      "state": "EFFECTIVE",
+      "registered_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "wait_seq": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 1,
+      "registration_id": 1,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 2,
+      "registration_id": 2,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 102,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 3,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 103,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 4,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 104,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 5,
+      "registration_id": 5,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "WAITLISTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 105,
+      "wait_seq": 3,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 6,
+      "registration_id": 3,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 1,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 7,
+      "registration_id": 4,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 202,
+      "wait_seq": 2,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "CAPACITY_INCREASE"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 8,
+      "registration_id": 1,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "STUDENT_CANCEL",
+      "from_state": "EFFECTIVE",
+      "to_state": "CANCELLED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_history",
+      "history_id": 9,
+      "registration_id": 5,
+      "round_no": 1,
+      "version_after": 2,
+      "action": "PROMOTE",
+      "from_state": "WAITLISTED",
+      "to_state": "PROMOTED",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 101,
+      "wait_seq": 3,
+      "reason": null,
+      "executor_type": "SYSTEM",
+      "trigger_source": "STUDENT_CANCEL"
+    },
+    {
+      "table": "registration_history",
+      "history_id": 10,
+      "registration_id": 6,
+      "round_no": 1,
+      "version_after": 1,
+      "action": "REGISTER",
+      "from_state": null,
+      "to_state": "EFFECTIVE",
+      "occurred_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ],
+      "operator_user_id": 106,
+      "wait_seq": null,
+      "reason": null,
+      "executor_type": null,
+      "trigger_source": null
+    },
+    {
+      "table": "registration_request",
+      "user_id": 101,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313031",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 1,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 102,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313032",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 2,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 103,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313033",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 3,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 104,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313034",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 4,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 105,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "73657475702d313035",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 5,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_request",
+      "user_id": 106,
+      "event_id": 1,
+      "action": "REGISTER",
+      "request_id": "6163332d6e6577",
+      "intent_type": "FIRST",
+      "expected_state": "ABSENT",
+      "expected_round": null,
+      "expected_version": null,
+      "registration_id": 6,
+      "success_round": 1,
+      "created_at": [
+        2030,
+        1,
+        1,
+        0,
+        0,
+        0,
+        123000000
+      ]
+    },
+    {
+      "table": "registration_queue",
+      "event_id": 1,
+      "last_seq": 3
+    },
+    {
+      "table": "club_event",
+      "event_id": 1,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 6,
+      "public_cancellation_reason": null,
+      "title": "活动1",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 2,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动2",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 3,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动3",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 4,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动4",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 5,
+      "club_id": 7,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动5",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "table": "club_event",
+      "event_id": 6,
+      "club_id": 8,
+      "lifecycle": "PUBLISHED",
+      "registration_closed": false,
+      "deadline": [
+        2030,
+        1,
+        2,
+        0,
+        0
+      ],
+      "capacity": 2,
+      "public_cancellation_reason": null,
+      "title": "活动6",
+      "content": "内容",
+      "location": "教室",
+      "starts_at": [
+        2030,
+        1,
+        3,
+        0,
+        0
+      ],
+      "created_at": [
+        2029,
+        12,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "serialExplanation": "cancel holds activity lock first; remaining order derived from new state and history keys, all requests returned only after commit",
+  "execution": "PASS"
+}
