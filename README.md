@@ -440,9 +440,9 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 管理员登录后可在“操作记录”页统一查看审核通过、驳回和活动下架历史，按对象、动作、操作者及带时区时间范围组合筛选，并查看来源专属详情。接口为 `GET /api/admin/audit-records` 与 `GET /api/admin/audit-records/{recordId}`；固定每页 50 条，使用服务端复合游标，不返回 snapshot、凭据、编辑令牌或报名人信息。
 
-真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。`REGISTRATION` 当前按冻结契约返回空记录，不读取学生报名历史，也不提前实现 Story 4.3。
+真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。该记录对应原EVENT切片；PR79现已接入真实管理员处置的`REGISTRATION`来源及v2游标，不将学生主动报名/取消历史冒充管理员处置，详见下方Story4.3。
 
-### Story 4.3：管理员异常报名处置（本地实现，待 A 正式评审）
+### Story 4.3：管理员异常报名处置（done，A已正式签收）
 
 管理员菜单新增“报名处置”，按活动读取有效、候补及历史；唯一处置为人工核实违规参与的管理员取消。当前有效/已转正取消后最多FIFO递补一人，候补取消只退队；手动关闭后不递补，社团停用不阻止合法处置或既有递补。截止、活动取消或非已发布活动拒绝新处置。管理员取消终态禁止学生自助重报或恢复。
 
@@ -451,3 +451,7 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 4.2新增真正REGISTRATION来源和独立eventId，游标升为v2；旧无版本游标返回明确版本不支持错误，页面提供首屏刷新。EVENT既有字段与筛选保持。B已分配V11，仅追加升级，V1–V10不改；日常库不要自动运行隔离脚本。
 
 专项命令：`pwsh -NoProfile -File scripts/Test-Story43RemediationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`。脚本创建本次独立MySQL实例/数据库、使用项目双`-gs/-s`配置并验证清理。完整作者结果、源码哈希及未执行边界以[Story4.3本地交付报告](docs/verification/C-story43-remediation/report.md)为准；不把历史README状态文字当本轮故事完成或NFR结论。
+
+PR79最终实现`560bb61`已由A批准并合并；[PR80正式签收](https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297)已明确接受[七条AC证据及边界](docs/verification/C-story43-signoff-20261123/signoff-matrix.md)，B据此同步Story4.3为done。[状态登记索引](docs/verification/B-story43-status-registration.json)区分代码批准与整故事签收；本次仅同步文字与索引，没有重跑测试。
+
+最终pending修复的真实浏览器导航/刷新恢复、结构完整旧游标页面及跨页、本批下载HTTP状态码/响应头、物理断网、压力及未覆盖的全部成对并发仍为NOT_RUN；旧浏览器/WPS材料不证明最终pending浏览器复验。A确认这些不追加为本次签收前置阻断。Q-05独立未决，其他故事、Epic4及项目整体完成状态不随本次登记改变。
