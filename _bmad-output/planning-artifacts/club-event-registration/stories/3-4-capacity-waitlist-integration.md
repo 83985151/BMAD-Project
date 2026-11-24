@@ -2,7 +2,7 @@
 story_id: '3.4'
 epic: 3
 title: 负责人调整容量后保持报名和候补一致
-status: draft
+status: in-progress
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,13 +13,23 @@ priority_confirmed: false
 depends_on: ['2.6', '2.7', '2.8', '3.3']
 requirements: ['FR-003', 'FR-006', 'FR-007', 'NFR-001', 'NFR-004', 'NFR-005']
 architecture: ['ADR-002', 'ADR-003', 'ADR-004', 'ADR-005']
-open_questions: ['Q-13']
+open_questions: [] # PR85已签收本故事功能范围；项目全局问题保持独立
 resolved_question_scope: '本故事容量资格已确认；不关闭项目全部Q-06'
 resolved_questions: ['Q-01', 'Q-02', 'Q-03', 'Q-09']
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-11-11
+updated: 2026-11-24
 ---
 # Story 3.4: 负责人调整容量后保持报名和候补一致
+
+## 当前功能签收与剩余验证（2026-11-24）
+
+A 在 [PR85正式评审](https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839) 中签收 AC1–AC6；固定证据提交 `a06b7a38ea50efdc79b474f6e1ec0827125d3ed0`，合并提交 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9`。B仅登记既有签收，本次新增测试执行和独立复核均为0。
+
+AC3沿用 [PR82正式ACCEPT](https://github.com/83985151/BMAD-Project/pull/82#pullrequestreview-6035830951)。SHRINK限定PASS仅指锁内占额下限拒绝，不代表成功缩容；历史首轮失败、修正版结果、各被测提交/执行人/范围及runner查询权限错误与后续单独清理核验均保留。功能签收不将浏览器端到端、压力或其他NFR的NOT_RUN/PARTIAL改为PASS。
+
+Story保持 `in-progress`，不以功能矩阵直接登记整故事done。NFR-005由C在另一台真实电脑按固定版本README独立复现，B交接版本、文档及协调设备窗口；设备和排期尚未落实。详见[功能登记](../../../../docs/verification/B-story34-functional-signoff.json)及[跨机交接](../../../../docs/testing/B-nfr005-cross-machine-handoff.md)。
+
+以下原始准备说明与工作拆解保留历史语境；其中“尚未实现/未签收”及待确认措辞不覆盖本节正式功能签收，也不重新发起已确认规则的审批。
 
 As a 社团负责人，
 I want 在已有真实报名后按规则调整本社团活动容量，
