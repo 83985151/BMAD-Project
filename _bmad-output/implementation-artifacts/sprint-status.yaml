@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-11-19'
+last_updated: '2026-11-24'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -65,7 +65,7 @@ development_status:
   epic-4: in-progress
   4-1-管理员查询全局活动并定位违规活动: in-progress
   4-2-管理员查询审核下架及处理记录: in-progress
-  4-3-管理员按明确规则处置异常报名并留痕: backlog
+  4-3-管理员按明确规则处置异常报名并留痕: done # PR80已获A正式签收；NOT_RUN边界和Q-05保留
   epic-4-retrospective: optional
 planning_readiness:
   gate: CONCERNS
@@ -746,7 +746,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-3-admin-registration-remediation.md
     proposed_sprint: 2
     proposed_owner: C
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: C已实现并交付；PR79获A批准，PR80获A整故事正式签收
     reviewer: A
     proposed_priority: P1
     priority_confirmed: false
@@ -759,23 +759,25 @@ story_metadata:
     - 4-2-管理员查询审核下架及处理记录
     open_questions:
     - 'Q-05'
-    - 'Q-06'
-    - 'Q-13'
-    - 'Q-16'
-    blocking_items:
-    - 'Q-05'
-    - 'Q-06'
-    - 'Q-13'
-    - 'Q-16'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    blocking_items: []
+    readiness: done
+    readiness_note: A在PR80接受七条AC证据及限制并正式签收；Q-05不关闭，其他故事及全部NFR不连带完成
+    decision_record: docs/design/admin-registration-remediation-contract.md
+    signoff_record: docs/verification/B-story43-status-registration.json
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 560bb6163c46e3a3974bdc05309b724712bf9576 (PR79 final approved implementation)
+      - 678666cff59f194b88e0cc7aa24a06d95d92e270 (PR79 merge)
+      - d502e151fffe614d69b75ea3f42d78832d20e591 (PR80 signoff evidence merge)
+      tests:
+      - docs/verification/C-story43-signoff-20261123/signoff-matrix.md
+      - docs/verification/C-story43-remediation/report.md
+      - docs/verification/C-story43-pending-recovery-20261123/report.md
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/79#pullrequestreview-6021629793
+      - https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297
+      fix_verification:
+      - A独立复核final定向19/19、完整前端403/403及构建；后端22/77按原绑定范围引用，不累计为独立场景，本次B仅登记状态
 blocking_items:
 - id: Q-05
   title: 任务领取与团队容量

@@ -1,0 +1,46 @@
+{
+  "registeredOn": "2026-11-24",
+  "recordKind": "B-state-registration-of-A-formal-story-signoff",
+  "storyId": "4.3",
+  "status": "done",
+  "scope": "Only Story4.3 status, evidence index and current README wording; no new test execution",
+  "implementation": {
+    "pr": 79,
+    "approvedCommit": "560bb6163c46e3a3974bdc05309b724712bf9576",
+    "mergeCommit": "678666cff59f194b88e0cc7aa24a06d95d92e270",
+    "reviewer": "A (83985151)",
+    "reviewUrl": "https://github.com/83985151/BMAD-Project/pull/79#pullrequestreview-6021629793"
+  },
+  "wholeStorySignoff": {
+    "pr": 80,
+    "approvedDocumentCommit": "1de33d3c57431bd0d2b0e04f986cbc0c157640ce",
+    "mergeCommit": "d502e151fffe614d69b75ea3f42d78832d20e591",
+    "signer": "A (83985151)",
+    "reviewUrl": "https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297",
+    "decision": "正式签收Story4.3，接受PR80七条AC映射及已披露限制；请B登记状态，无需重复确认"
+  },
+  "evidence": {
+    "acMatrix": "docs/verification/C-story43-signoff-20261123/signoff-matrix.md",
+    "implementationReport": "docs/verification/C-story43-remediation/report.md",
+    "pendingRecoveryReport": "docs/verification/C-story43-pending-recovery-20261123/report.md",
+    "historicalBrowserDesktopReport": "docs/verification/C-story43-browser-desktop-20261123/report.md",
+    "authorBackendEvidence": "22 real Boot/MySQL HTTP executions and 77 other targeted backend executions; historical scopes overlap and are not 99 independent acceptance scenarios",
+    "reviewerIndependentExecution": "A on final implementation: targeted19/19, full frontend403/403 and production build passed; backend not rerun by A in final increment",
+    "newExecutionsForThisRegistration": 0
+  },
+  "retainedNotRun": [
+    "Final pending fix real-browser navigation/refresh recovery",
+    "Structurally valid legacy-cursor page flow and cross-page real-browser verification",
+    "Download HTTP status and response headers for the signoff batch",
+    "Physical network disconnection",
+    "Load/stress verification and all unexecuted pairwise concurrency scenarios"
+  ],
+  "versionBoundary": "Historical browser/WPS evidence is bound to dfac8ebd80afd9af043d94a074aa8b92c4b336b9; archiving it in final does not verify final pending browser behavior",
+  "acceptedLimitations": "A explicitly did not add the retained NOT_RUN items as prerequisites for this Story4.3 signoff",
+  "q05Closed": false,
+  "otherStoryStatusesChanged": false,
+  "epic4MarkedDone": false,
+  "wholeProjectNfrComplete": false,
+  "experimentAReadinessChanged": false,
+  "productOrMigrationChanged": false
+}
