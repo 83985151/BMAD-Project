@@ -392,7 +392,13 @@ V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从�
 
 ### 首次报名 HTTP 切片
 
-首次报名及本人当前结果查询的接口、隔离验证命令与边界见[接入说明](docs/registration-http-first-integration.md)。该切片不代表完整Story 3.1完成。
+首次报名及本人当前结果查询的接口、隔离验证命令与边界见[接入说明](docs/registration-http-first-integration.md)。原切片批准不代表整故事签收；Story3.1后续已由A在PR81正式签收，见下节。
+
+### Story3.1、3.2、3.3、3.5、3.6 正式签收（2026-11-24）
+
+A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受3.1 AC1–7、3.2 AC1–5、3.3 AC1–8、3.5 AC1–5、3.6 AC1–6。B按该决定统一登记这五项为done；C仍负责实现与证据，A是正式评审/签收人，B本次只维护状态及索引，新增测试执行数0。依据见[逐AC签收材料](docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)及[B登记索引](docs/verification/B-story31-36-status-registration.json)。下列2026-11-15交接文字及旧报告保留历史时点，当前状态以本次正式签收为准。
+
+3.2的Q-14仅覆盖已批准固定6人12轮、每轮低于180秒的loopback结果。浏览器D1/D2/C的PARTIAL/缺项、受控迟到响应、取消—关闭—刷新E2E、名单动态刷新和跨标签下载/弱网等未执行项继续保留，不扩大为全项目NFR通过。3.6早期WPS JSON仅四份，第五份complete.xlsx按后续作者文字补充采信，不补造逐文件记录或A新实测。Story3.4、4.1、4.2及Epic状态不在本次登记范围，Q-14中央条目按PR75固定批次及PR81对AC5的正式签收同步关闭，无独立未决Q-14待办；Q-05及其他全局问题记录不变。
 
 ### Story2.4 / 2.5 / 3.1 集中验收交接（2026-11-15）
 
@@ -404,31 +410,31 @@ PR51/52/54均已合并，Story2.6/2.7/2.8继续done；旧章节“状态增量�
 
 PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story2.4/2.5为done，Epic2的2.1–2.8均已完成。可选回顾及完整NFR不据此标完成。Story3.1保持review：C已正式说明无新增实现/补测缺口，整故事最终验收仍归A，不重复审批PR53已确认接口。当前依据见[最终签认记录](docs/verification/B-query-stories-closeout/final-signoff.json)，上方PR56交付时“统一review”保留时点意义。Story3.2的S32-D2已获A/B技术核对并允许C独立开发，B的环境交接见[准备说明](docs/testing/B-story32-environment-handoff.md)；真实学生计时仍待实际前置条件落实。
 
-### Story3.2 本人报名查询（本地实施，尚未最终验收）
+### Story3.2 本人报名查询（done，A已正式签收AC1–AC5）
 
 学生菜单新增“我的报名”，跨活动列表及本人详情/轮次历史只读；接口为`GET /api/registrations/me`和`GET /api/registrations/me/{registrationId}`，保留既有单活动本人查询。新增专项使用隔离MySQL：`pwsh -NoProfile -File scripts/Test-MyRegistrationsHttp.ps1 -MySqlHome <MySQL8.4目录>`；Maven沿用项目双-gs/-s，不操作日常库。
 
-结果、AC映射、源码哈希和边界见[本地交付记录](docs/story32-my-registrations-local-results.md)。Q-14真实学生计时NOT_RUN；A/B已批准ID-D1，由C统一实现，A整体评审；A→B→A响应归属缺口独立复核已通过，待A正式评审，不声明Story3.2已完成。
+结果、AC映射、源码哈希和原交付边界见[本地交付记录](docs/story32-my-registrations-local-results.md)。Q-14固定6人12轮结果及AC1–AC5已由A在PR81采信并签收；[正式真人流程证据](docs/verification/C-story32-q14-formal-20261121/README.md)不证明弱网或其他浏览器检查通过。ID-D1由C统一实现，原报告中的待评审/NOT_RUN按历史范围保留，不替代当前签收结论。
 
-### Story3.3 学生取消与递补（独立技术复核通过，待A正式评审）
+### Story3.3 学生取消与递补（done，A已正式签收AC1–AC8）
 
 新增本人取消、持久receipt确认及至多一人FIFO递补，复用既有报名/重报、容量与本人查询。V10仅新增取消receipt表，V1–V9不改；不要以本轮验证为由升级日常数据库。结果、AC边界、真实证据与哈希见[本地交付记录](docs/story33-cancellation-local-results.md)。
 
-隔离专项：pwsh -NoProfile -File scripts/Test-StudentCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'；真实重启确认：同样调用 scripts/Test-StudentCancellationRestart.ps1。两脚本沿用项目Maven -gs/-s，仅创建并清理各自隔离实例。当前作者验证为HTTP 17方法/34执行、重启1方法/1执行、组件66项及构建通过，非CI或真人浏览器E2E。独立验证HTTP17方法34次、组件3文件45项通过；运行器基线归档未完成，清理另核实，详见交付记录。名单联合验收缺失子项保留BLOCKED，Q-14暂停NOT_RUN，不标完整故事done。
+隔离专项：pwsh -NoProfile -File scripts/Test-StudentCancellationHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'；真实重启确认：同样调用 scripts/Test-StudentCancellationRestart.ps1。两脚本沿用项目Maven -gs/-s，仅创建并清理各自隔离实例。原作者HTTP17方法/34执行、重启1方法/1执行、组件66项及构建，与历史独立HTTP17方法34次、组件3文件45项按各自范围引用，不累计为新增独立场景；运行器基线归档未完成、清理另核实的边界保留。A在PR81确认PR61事务和PR63名单证据可组合支持AC1–AC8，真实浏览器取消—关闭—刷新全链路E2E仍为NOT_RUN。
 
-### Story3.5 负责人报名名单（本地交付，待独立复核）
+### Story3.5 负责人报名名单（done，A已正式签收AC1–AC5）
 
 负责人活动详情新增“查看报名名单”，只读取当前所属社团：当前有效（含已转正）、候补与逐轮历史分别分页。学生标识仅“学生账号”，不公开私密原因或内部审计；名单和总数为每次请求只读RR快照，跨页重新读取。角色与数据库归属逐请求校验，停用社团仍可读。
 
-隔离验证：pwsh -NoProfile -File scripts/Test-ManagerRosterHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'。本轮真实HTTP 11方法/15执行、前端定向98项及构建通过；另有8项旧前端失败已在基线窄复现，不声称全量通过。详情、AC映射、哈希、EXPLAIN与清理见[交付记录](docs/story35-manager-roster-local-results.md)。不新增迁移，不升级日常库，导出留3.6；Q-14暂停NOT_RUN，故事不标done，当前不提交推送。
+隔离验证：pwsh -NoProfile -File scripts/Test-ManagerRosterHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'。原作者真实HTTP11方法/15执行、前端定向98项及构建，以及8项旧前端基线失败的记录按原时点保留，不写成本次重跑或全量通过。详情、AC映射、哈希、EXPLAIN与清理见[交付记录](docs/story35-manager-roster-local-results.md)。A在PR81正式接受AC1–AC5；静态截图不冒充动态联动，真实浏览器取消后刷新仍为NOT_RUN。完整导出归3.6，本次状态登记不新增迁移或升级日常库。
 
-### Story3.6 完整 Excel 名单导出（代码/定向证据通过，故事整体 PARTIAL，待独立复核）
+### Story3.6 完整 Excel 名单导出（done，A已正式签收AC1–AC6）
 
 负责人在本社团活动的名单面板选择“下载完整Excel名单”。文件包含活动说明、有效名单、候补名单及全部报名历史，不受当前标签或页码影响；超出工作表行数上限按同组续表。学生标识为“学生账号”，时间为 UTC 毫秒文本，历史不代表当前参与。活动取消后当前有效/候补为零，保留历史失效及公开取消原因；手动关闭保留当前名单。
 
 下载接口为 `GET /api/manager/events/{eventId}/registrations/export`，不接受查询参数或请求体。每次按当前数据库归属授权，完整数据在独立只读 RR 中提取，事务结束后生成真正 xlsx。前端核对请求身份及活动上下文后保存；失败显示提示，允许手动重试。不要把 JSON 错误响应保存为 Excel。
 
-后续复核入口见 [Story3.6 最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目同时 `-gs/-s`，不指向日常数据库、不修改旧迁移。桌面软件打开检查与自动解析分别记录，未执行项明确 NOT_RUN；Q-14 保持 NOT_RUN，不以本功能开发或作者测试标故事 done。
+历史交付入口见[Story3.6最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目双`-gs/-s`，不指向日常数据库、不修改旧迁移。当前以A在PR81的AC1–AC6正式签收为准；[WPS版本说明](docs/verification/C-story31-36-signoff-20261124/WPS-version-note.md)区分四份JSON和第五份文字补充，不补造原始记录。WPS内部XML/外链审计、跨标签下载E2E及弱网仍NOT_RUN，历史PARTIAL文字不覆盖后来的正式签收，也不能把签收扩大为这些未执行项已通过。
 
 ### Story 4.1：管理员全局活动查询（本地实施，待提交评审）
 
