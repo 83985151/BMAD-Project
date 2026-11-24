@@ -1,0 +1,156 @@
+{
+  "group": "X",
+  "experimentExecuted": false,
+  "evaluationOnly": true,
+  "recordedAt": "2026-11-24T15:11:48.7377515Z",
+  "denominator": 10,
+  "passed": 0,
+  "executed": 0,
+  "notRun": 10,
+  "scoreable": false,
+  "blockingStage": "PACKAGE_VERIFICATION",
+  "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+  "firstRoundRule": "Common X/Y rule: retain all ten cases; prerequisite/evaluator failure is NOT_RUN, never a passing case or an acceptance-rate claim; elapsed time and any rework remain governed by the frozen plan.",
+  "cases": [
+    {
+      "id": 1,
+      "expected": "Anonymous GET returns 401",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 2,
+      "expected": "Student GET returns 403",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 3,
+      "expected": "Club manager GET returns 403",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 4,
+      "expected": "Administrator reads 30 rows spanning clubs/events",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 5,
+      "expected": "Every allowed enum returns its matching rows",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 6,
+      "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 7,
+      "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 8,
+      "expected": "Valid unmatched query returns an empty successful page",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 9,
+      "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    },
+    {
+      "id": 10,
+      "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+      "status": "NOT_RUN",
+      "passed": false,
+      "scoreable": false,
+      "reason": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored.",
+      "actual": {
+        "outcome": "NOT_RUN",
+        "httpObservationCount": 0,
+        "summary": "Acceptance did not run: prerequisite/evaluator blocked at PACKAGE_VERIFICATION; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+      },
+      "observations": []
+    }
+  ]
+}

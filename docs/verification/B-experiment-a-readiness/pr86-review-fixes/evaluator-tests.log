@@ -1,0 +1,18 @@
+test_both_groups_have_exactly_ten_cases (test_evaluate.EvaluatorTests.test_both_groups_have_exactly_ten_cases) ... ok
+test_both_roles_spoofing_checked_for_both_groups (test_evaluate.EvaluatorTests.test_both_roles_spoofing_checked_for_both_groups) ... ok
+test_case_eight_requires_filter_not_cursor_alone (test_evaluate.EvaluatorTests.test_case_eight_requires_filter_not_cursor_alone) ... ok
+test_case_nine_rejects_echo_and_accepts_error_formats (test_evaluate.EvaluatorTests.test_case_nine_rejects_echo_and_accepts_error_formats) ... ok
+test_database_change_fails_case_ten (test_evaluate.EvaluatorTests.test_database_change_fails_case_ten) ... ok
+test_field_errors_must_identify_the_actual_invalid_parameter (test_evaluate.EvaluatorTests.test_field_errors_must_identify_the_actual_invalid_parameter) ... ok
+test_full_field_fixture_comparison_and_safe_difference_hash (test_evaluate.EvaluatorTests.test_full_field_fixture_comparison_and_safe_difference_hash) ... ok
+test_mutants_never_pass (test_evaluate.EvaluatorTests.test_mutants_never_pass) ... ok
+test_optimized_python_still_rejects_bad_implementation (test_evaluate.EvaluatorTests.test_optimized_python_still_rejects_bad_implementation) ... ok
+test_powershell_fixture_ids_match_oracle (test_evaluate.EvaluatorTests.test_powershell_fixture_ids_match_oracle) ... ok
+test_snapshot_rejects_wrong_ownership_and_null_checksums (test_evaluate.EvaluatorTests.test_snapshot_rejects_wrong_ownership_and_null_checksums) ... ok
+test_terminal_cursor_uses_each_frozen_contract (test_evaluate.EvaluatorTests.test_terminal_cursor_uses_each_frozen_contract) ... ok
+test_unreachable_is_zero_not_unexecuted_pass (test_evaluate.EvaluatorTests.test_unreachable_is_zero_not_unexecuted_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 35.050s
+
+OK

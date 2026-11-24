@@ -1,0 +1,61 @@
+{
+  "recordedAtUtc": "2026-11-24T13:43:43.551320+00:00",
+  "baseline": "b468371b810d51adca5665023e19b035185a9738",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "technicalPreparation": {
+    "sourceArchives": "PASS_34_FILES_EACH_IDENTICAL",
+    "runtimeSmoke": "PASS",
+    "migrations": "V1-V9_PASS",
+    "fixtures": "30_X_AND_30_Y",
+    "authentication": "ADMIN_STUDENT_CLUB_MANAGER_SESSION_CSRF_PASS",
+    "failureCleanup": "PASS_INJECTED_AFTER_FIXTURE",
+    "initialPromptMechanism": "PASS_B_HOST_ONLY",
+    "filesystemCanaryMechanism": "PASS_B_HOST_ONLY",
+    "configuredMcpInventory": "EMPTY_B_PROBE_HOME_ONLY",
+    "externalEvaluatorTests": "PASS_13_SYNTHETIC_TESTS_NOT_EXPERIMENT_RESULTS",
+    "realFixtureContract": "PASS_ALL_FIELDS_BOTH_30_ROWS",
+    "realSnapshotProbe": "PASS_STABLE_CHANGE_RESTORE",
+    "csrfNegative": "MISSING_AND_INVALID_403",
+    "buildTimeoutCleanup": "PASS_EXPECTED_FAILURE_SELF_OWNED_TREE",
+    "blockedEvaluationRecording": "PASS_43_DIRECTED_CHECKS_NOT_EXPERIMENT_RESULTS"
+  },
+  "records": {
+    "sourceAudit": "source-audit.json",
+    "firstSmokeFailure": "smoke-result.json",
+    "successfulSmoke": "experiment-a-3405988b64f1467e9fa5fcc041b83ffb/smoke-result.json",
+    "injectedFailureCleanup": "experiment-a-14ce9ba71c7e4a17b3a318c9bf684754/smoke-result.json",
+    "initialPrompt": "initial-prompt-probe.json",
+    "filesystemCanary": "filesystem-probe-success.json",
+    "isolationLimits": "isolation-assessment.md",
+    "mavenTimeout": "experiment-a-b589498031f5456a8a1a4c72c3a19b8c/smoke-result.json",
+    "directedTests": "review-fix-tests.json",
+    "pr86DirectedReviewFixes": "pr86-review-fixes/summary.json"
+  },
+  "remainingGates": [
+    {
+      "id": "C_FINAL_HOST_CONFIGURATION",
+      "owner": "B coordinates with C operator",
+      "required": "Same final profile: clean initial context, external Y directory, upstream/X/evaluator/session denied paths, tools/cache/loopback usability, MCP/apps/browser inventory, original approvals preserved."
+    },
+    {
+      "id": "EXACT_MODEL_REASONING",
+      "owner": "B records, C supplies actual execution settings",
+      "required": "Exact available model identity/reasoning/host/tool settings for both actual sessions, not current preparation chat or template null."
+    },
+    {
+      "id": "X_BMAD_RUNTIME",
+      "owner": "B prepares with C host",
+      "required": "Allowed BMAD skill/runtime version and actual injected instructions without exposing current product source."
+    },
+    {
+      "id": "COMMON_WINDOW",
+      "owner": "B and C",
+      "required": "New same-day execution/review window; original 2026-11-16 was not executed. Y before X, each120min/max2rework unchanged."
+    }
+  ],
+  "productCodeChanged": false,
+  "storyStatusesChanged": false,
+  "safetyOrGlobalSettingsChanged": false,
+  "internalReview": "15 findings recorded and addressed; not C formal cross-review"
+}

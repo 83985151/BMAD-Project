@@ -1,0 +1,9 @@
+test_both_groups_have_exactly_ten_cases (test_evaluate.EvaluatorTests.test_both_groups_have_exactly_ten_cases) ... ok
+test_database_change_fails_case_ten (test_evaluate.EvaluatorTests.test_database_change_fails_case_ten) ... ok
+test_mutants_never_pass (test_evaluate.EvaluatorTests.test_mutants_never_pass) ... ok
+test_unreachable_is_zero_not_unexecuted_pass (test_evaluate.EvaluatorTests.test_unreachable_is_zero_not_unexecuted_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 14.925s
+
+OK

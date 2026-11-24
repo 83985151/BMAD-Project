@@ -2,7 +2,7 @@
 story_id: '3.1'
 epic: 3
 title: 学生获得可靠的有效报名或候补结果
-status: review
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,16 +13,25 @@ priority_confirmed: false
 depends_on: ['1.2', '2.3', '2.5', '2.6', '2.7', '2.8']
 requirements: ['FR-005', 'FR-006', 'NFR-001', 'NFR-004', 'NFR-005']
 architecture: ['ADR-002', 'ADR-003', 'ADR-004', 'ADR-005', 'ADR-006']
-open_questions: ['Q-06', 'Q-13']
+open_questions: []
 resolved_questions: ['Q-01', 'Q-03', 'Q-04', 'Q-11']
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-11-15
+updated: 2026-11-24
 ---
 # Story 3.1: 学生获得可靠的有效报名或候补结果
 
-## 当前交付状态（2026-11-15）
+## 当前正式签收状态（2026-11-24）
 
-当前为review。PR33首次HTTP、PR49重报事务及PR53重报HTTP/学生页面均已合并；A已批准PR53的9942bea，该批准明确仅覆盖切片，不等同完整故事done。用户转述C已完成AC1–AC7收尾核对、无新增实现或补测缺口，B现统一登记其结论与证据来源，见[集中验收交接](../../../../docs/verification/B-query-stories-closeout/README.md)。
+A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受本故事AC1–AC7，B按该决定登记done。C仍是实现及证据负责人，A是正式评审/签收人，B本次只同步状态与索引，新增测试执行数为0。
+
+依据：[逐AC矩阵](../../../../docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)、[B状态登记索引](../../../../docs/verification/B-story31-36-status-registration.json)。下文历史计划及原交付时点的待确认/未签收描述不替代本次正式决定；本故事签收前置项已解除，不据此关闭项目全局问题或改变其他故事状态。
+
+签收边界：AC7按故事既定范围使用合法已取消记录验证重报；真实学生取消动作由3.3承接，不重复计作3.1实现。 本次done不代表全部浏览器、弱网、压力或全项目NFR通过。
+
+
+## 历史交付状态（2026-11-15）
+
+当时为review。PR33首次HTTP、PR49重报事务及PR53重报HTTP/学生页面均已合并；A已批准PR53的9942bea，该批准明确仅覆盖切片，不等同完整故事done。用户转述C已完成AC1–AC7收尾核对、无新增实现或补测缺口，B现统一登记其结论与证据来源，见[集中验收交接](../../../../docs/verification/B-query-stories-closeout/README.md)。
 
 已有10项重报HTTP、31项前端及独立补充5项分别按原记录引用，旧42/49/14项不重跑或相加。2.6/2.7/2.8已done；PR56已合并，2.5已由B最终签认done，当前仅保留A对3.1整故事的最终验收。保留C作者、A评审及原正式依赖，整故事最终验收不由B把PR53切片批准扩大代替。已确认的接口字段、页面接线和排序方向不重新逐项审批。
 
@@ -117,7 +126,7 @@ So that 即使多人同时报名，我的结果和活动名额仍然可信。
 
 ## 交付与评审要求
 
-- 当前review：C已交付实现并完成作者AC核对，原切片获A批准；整故事最终验收保持独立，不重复审批既定接口方案。
+- 2026-11-15历史review：C已交付实现并完成作者AC核对，原切片获A批准；整故事最终验收保持独立，不重复审批既定接口方案。
 - 负责人 C，评审人 A；B 协调工程、数据库、活动接口及容量契约；A 配合登录和查询页面集成。3.4 中 B 自己编写的变更仍交 C 评审。
 - 交付本功能页面、后端、数据库访问、必要迁移及自动化测试；只新增本故事需要的数据结构。原始数据、测试输出和修复后复测必须真实保存。
 - 每条 NFR 的证据记录环境、输入、步骤/命令、通过标准、实际结果、结论；不得把有脚本但未执行写成测试通过。

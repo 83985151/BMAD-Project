@@ -1,0 +1,4 @@
+# 实验准备材料按原始字节封存，避免 checkout 换行转换破坏 SHA256。
+scripts/experiment-a/** -text
+docs/testing/experiment-a/** -text
+docs/verification/B-experiment-a-readiness/** -text

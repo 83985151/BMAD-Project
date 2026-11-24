@@ -2,7 +2,7 @@
 story_id: '3.2'
 epic: 3
 title: 学生查看本人报名和历史状态
-status: draft
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,12 +13,21 @@ priority_confirmed: false
 depends_on: ['3.1']
 requirements: ['FR-007', 'NFR-003', 'NFR-004', 'NFR-005']
 architecture: ['ADR-002', 'ADR-004', 'ADR-005']
-open_questions: ['Q-06', 'Q-13', 'Q-14']
+open_questions: []
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-11-01
+updated: 2026-11-24
 resolved_questions: ['Q-09']
 ---
 # Story 3.2: 学生查看本人报名和历史状态
+
+## 当前正式签收状态（2026-11-24）
+
+A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受本故事AC1–AC5，B按该决定登记done。C仍是实现及证据负责人，A是正式评审/签收人，B本次只同步状态与索引，新增测试执行数为0。
+
+依据：[逐AC矩阵](../../../../docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)、[B状态登记索引](../../../../docs/verification/B-story31-36-status-registration.json)。下文历史计划及原交付时点的待确认/未签收描述不替代本次正式决定；本故事签收前置项已解除，不据此关闭项目全局问题或改变其他故事状态。
+
+签收边界：Q-14只采信固定6人12轮全部小于180秒的loopback批次，不扩大为弱网或普遍性能。D1浏览器PARTIAL、D2部分HTTP状态缺失、C名单HTTP缺失及受控迟到响应NOT_RUN继续保留。 本次done不代表全部浏览器、弱网、压力或全项目NFR通过。
+
 
 As a 学生，
 I want 集中查看本人有效报名、候补和历史结果，
@@ -79,7 +88,7 @@ So that 不用重复报名就能确认活动参与状态。
 
 ## 实现约束
 
-本人记录以服务端当前身份限制查询，禁止仅前端过滤全量数据。报名状态和活动状态分开返回。再报名不能覆盖或抹去已有取消历史；当前结果与历史轮次区分展示，不能把历史有效状态重复计为当前名额。Q-14 新增待确认：三分钟测试的具体方法；阈值来自 NFR-003，样本与环境不能伪称上游已规定。
+本人记录以服务端当前身份限制查询，禁止仅前端过滤全量数据。报名状态和活动状态分开返回。再报名不能覆盖或抹去已有取消历史；当前结果与历史轮次区分展示，不能把历史有效状态重复计为当前名额。Q-14按已批准方法及固定6人12轮证据由A在PR81签收；仅本批loopback条件成立，不能扩大为其他环境或普遍性能。
 
 ## 工作拆解
 

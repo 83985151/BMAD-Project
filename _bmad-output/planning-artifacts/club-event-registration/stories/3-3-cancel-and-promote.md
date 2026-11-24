@@ -2,7 +2,7 @@
 story_id: '3.3'
 epic: 3
 title: 学生取消报名并自动释放或递补名额
-status: draft
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,12 +13,21 @@ priority_confirmed: false
 depends_on: ['3.1', '3.2']
 requirements: ['FR-006', 'FR-007', 'NFR-001', 'NFR-004', 'NFR-005']
 architecture: ['ADR-002', 'ADR-003', 'ADR-004', 'ADR-005']
-open_questions: ['Q-06', 'Q-13']
+open_questions: []
 resolved_questions: ['Q-01', 'Q-04', 'Q-09']
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-10-29
+updated: 2026-11-24
 ---
 # Story 3.3: 学生取消报名并自动释放或递补名额
+
+## 当前正式签收状态（2026-11-24）
+
+A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受本故事AC1–AC8，B按该决定登记done。C仍是实现及证据负责人，A是正式评审/签收人，B本次只同步状态与索引，新增测试执行数为0。
+
+依据：[逐AC矩阵](../../../../docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)、[B状态登记索引](../../../../docs/verification/B-story31-36-status-registration.json)。下文历史计划及原交付时点的待确认/未签收描述不替代本次正式决定；本故事签收前置项已解除，不据此关闭项目全局问题或改变其他故事状态。
+
+签收边界：真实浏览器取消—关闭—刷新全链路E2E仍为NOT_RUN；PR61事务与PR63名单证据按原固定版本组合引用，不冒称新执行。 本次done不代表全部浏览器、弱网、压力或全项目NFR通过。
+
 
 As a 学生，
 I want 在允许时间内取消自己的报名或候补，

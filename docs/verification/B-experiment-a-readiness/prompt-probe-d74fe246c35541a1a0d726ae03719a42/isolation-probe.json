@@ -1,0 +1,33 @@
+{
+  "timestampUtc": "2026-11-24T13:17:14.5900182Z",
+  "kind": "no-model-initial-prompt-probe",
+  "codexVersion": "codex-cli 0.163.0",
+  "command": "codex debug prompt-input ISOLATION_PREFLIGHT_ONLY",
+  "taskSpecificCodexHome": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\home-5571fb5e",
+  "cwd": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\work-5571fb5e",
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "filesystemIsolation": "NOT_VERIFIED",
+  "mcpIsolation": "NOT_VERIFIED",
+  "safetyPoliciesChanged": false,
+  "skillDiscovery": "Filename metadata only; no skill content read",
+  "exitCode": 0,
+  "failure": null,
+  "jsonParsed": true,
+  "disabledSkillPathCount": 0,
+  "checks": {
+    "agentsMarker": false,
+    "skillsCatalogMarker": false,
+    "memoryMarker": false,
+    "promptCanaryPresent": true
+  },
+  "rawSha256": "981042bd7dcb2b4ae8b3854577a8eca2fe9708a3282b9565b38f0d48f643cc6a",
+  "limitations": [
+    "Only checks initial prompt injection; not filesystem or MCP isolation.",
+    "No claim that this configuration is a complete Y execution environment.",
+    "No authentication configured or validated; no credentials copied."
+  ]
+}

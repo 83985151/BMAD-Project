@@ -1,0 +1,67 @@
+{
+  "runId": "experiment-a-b589498031f5456a8a1a4c72c3a19b8c",
+  "startedAt": "2026-11-24T13:35:43.7439799Z",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "checks": {
+    "packages": {
+      "verified": true,
+      "fileCount": 34,
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "experimentExecuted": false
+    },
+    "datadirOwnership": true,
+    "buildInputsUnchanged": true
+  },
+  "cleanup": {
+    "portsReleased": true,
+    "databaseRemoved": true,
+    "environmentRestored": true
+  },
+  "toolVersion": {
+    "gitHead": "85fac488b710a544881bf7b76443c776ea35bf4a",
+    "files": [
+      {
+        "path": "scripts\\experiment-a\\Invoke-Smoke.ps1",
+        "sha256": "88dd560f479669bb51f02b6f02b22f1be7e70dfd1478a0b55d845b7f923c7dd5"
+      },
+      {
+        "path": "scripts\\experiment-a\\Fixtures.ps1",
+        "sha256": "b0e0dffdf6ae9176ecb23ed6a3fee089953b10734b185b7926f48e0883453afc"
+      },
+      {
+        "path": "scripts\\experiment-a\\Fixture.java",
+        "sha256": "e32568b8a1e139c03116b1b536240659a7e428d03cf1674bb7e86b36f6101408"
+      },
+      {
+        "path": "scripts\\experiment-a\\evaluate.py",
+        "sha256": "895c8a1e31c4bf908dea46da5b822e943c0f0c7dfd2efdd557bd789c2d3f6611"
+      },
+      {
+        "path": "scripts\\experiment-a\\Verify-Packages.ps1",
+        "sha256": "a7ce834090978cb9ea4cf8137a52d1c861a736559f1c107db1a39e67d8c7cf5c"
+      },
+      {
+        "path": "scripts\\Local-Dev.Common.ps1",
+        "sha256": "d28dbfda62c492196c19ae5b38231a4e0c1bafc9053cb8ebc8d3cb69f71b972d"
+      }
+    ],
+    "authoritative": "Actual entry/source SHA256; HEAD is repository context, not the version of uncommitted scripts",
+    "dirty": true
+  },
+  "mode": "frozen-base-smoke",
+  "candidateEvaluation": "NOT_RUN",
+  "tempStrategy": {
+    "createdNew": true,
+    "reason": "Short path for Java PipeImpl Unix-domain sockets",
+    "retained": true,
+    "scope": "Process and inherited child processes only",
+    "path": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\t-ba9b0c58"
+  },
+  "dbPort": 14536,
+  "httpPort": 14537,
+  "buildTimeoutSeconds": 1,
+  "preparationSucceeded": false,
+  "failure": "Owned Maven build timed out; only its process tree stopped",
+  "endedAt": "2026-11-24T13:38:44.9766833Z"
+}

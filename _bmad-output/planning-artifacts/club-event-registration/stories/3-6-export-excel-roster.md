@@ -2,7 +2,7 @@
 story_id: '3.6'
 epic: 3
 title: 负责人下载本社团完整 Excel 名单
-status: draft
+status: done
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -13,11 +13,20 @@ priority_confirmed: false
 depends_on: ['3.5']
 requirements: ['FR-008', 'NFR-004', 'NFR-005']
 architecture: ['ADR-002', 'ADR-004', 'ADR-007']
-open_questions: ['Q-10', 'Q-15']
+open_questions: []
 business_rules: '../confirmed-business-rules.md'
-updated: 2026-10-29
+updated: 2026-11-24
 ---
 # Story 3.6: 负责人下载本社团完整 Excel 名单
+
+## 当前正式签收状态（2026-11-24）
+
+A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受本故事AC1–AC6，B按该决定登记done。C仍是实现及证据负责人，A是正式评审/签收人，B本次只同步状态与索引，新增测试执行数为0。
+
+依据：[逐AC矩阵](../../../../docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)、[B状态登记索引](../../../../docs/verification/B-story31-36-status-registration.json)。下文历史计划及原交付时点的待确认/未签收描述不替代本次正式决定；本故事签收前置项已解除，不据此关闭项目全局问题或改变其他故事状态。
+
+签收边界：早期WPS JSON仅四份，第五份complete.xlsx按后续作者文字补充采信，不补造逐文件JSON或A新实测；WPS内部XML/外链审计、跨标签下载E2E及弱网仍NOT_RUN。 本次done不代表全部浏览器、弱网、压力或全项目NFR通过。
+
 
 As a 社团负责人，
 I want 下载由服务端生成的完整 Excel 名单，

@@ -1,0 +1,18 @@
+{
+  "timestampUtc": "2026-11-24T12:46:20.2643841Z",
+  "kind": "no-model-canary-filesystem-probe",
+  "command": "codex sandbox --permission-profile experiment-y --include-managed-config -C <allowed> -- pwsh -NoProfile -File Read-Canaries.ps1 -AllowedFile <allowed/canary.txt> -DeniedFile <denied/canary.txt>",
+  "taskSpecificCodexHome": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\codex-filesystem-probe-home",
+  "requestedWindowsImplementation": "mxc",
+  "exitCode": -2147450747,
+  "jsonParsed": false,
+  "checks": null,
+  "error": "Failed to resolve full path of the current executable [C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell\\pwsh.exe]\r\n",
+  "realUpstreamOrSessionRead": false,
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "aclOrManagedPolicyModifiedByUs": false,
+  "fullIsolation": "NOT_VERIFIED",
+  "limitation": "Harmless local canaries only; no claim about actual C host, session injection, MCP, browser or tool parity."
+}

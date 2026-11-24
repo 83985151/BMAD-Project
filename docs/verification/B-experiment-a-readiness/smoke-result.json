@@ -1,0 +1,25 @@
+{
+  "runId": "experiment-a-4af156b19a2f4a0d95244b67f61e488d",
+  "startedAt": "2026-11-24T12:34:31.1519127Z",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "checks": {
+    "packages": {
+      "verified": true,
+      "fileCount": 34,
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "experimentExecuted": false
+    },
+    "datadirOwnership": true,
+    "build": true
+  },
+  "cleanup": {
+    "portsReleased": true,
+    "databaseRemoved": true
+  },
+  "dbPort": 47936,
+  "httpPort": 47937,
+  "preparationSucceeded": false,
+  "failure": "Owned Boot process exited",
+  "endedAt": "2026-11-24T12:34:53.3168729Z"
+}
