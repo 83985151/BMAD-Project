@@ -7,7 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
-from evaluate import evaluate, oracle, mysql_snapshot, CheckFailure, expected_database_rows, verify_fixture_database, verify_snapshot_roundtrip, value_hash
+from evaluate import evaluate, oracle, mysql_snapshot, CheckFailure, expected_database_rows, verify_fixture_database, verify_snapshot_roundtrip, value_hash, field_error_identifies
 
 
 class EvaluatorTests(unittest.TestCase):
@@ -27,13 +27,21 @@ class EvaluatorTests(unittest.TestCase):
                 if parsed.path=='/api/auth/csrf': return self.respond(200,{'token':'synthetic-token'})
                 cookie=self.headers.get('Cookie','')
                 if not cookie: return self.respond(401,{'details':{'snapshot':'private'}} if mutation=='error-envelope' else {})
-                if cookie!='role=ADMIN': return self.respond(403,{})
+                manager_spoof = mutation in ('manager-spoof','role-only-spoof') and cookie=='role=CLUB_MANAGER' and query.get('role')==['ADMIN'] and (mutation!='role-only-spoof' or 'actorUserId' not in query)
+                if cookie!='role=ADMIN' and not manager_spoof: return self.respond(403,{})
                 for field in (filter_key,'afterId','size'):
                     if field not in query: continue
                     value=query[field][0]
                     if field==filter_key: valid=value in {r[field] for r in rows}
                     else: valid=value.isdigit() and (int(value)>=0 if field=='afterId' else 1<=int(value)<=50)
-                    if not valid: return self.respond(400,{'fieldErrors':{field:'invalid'}})
+                    if not valid:
+                        if mutation=='error-echo': return self.respond(400,{'request':query,'message':'Invalid request'})
+                        if mutation=='error-text-echo': return self.respond(400,{'message':'Invalid request; request query: '+field+'='+value})
+                        if mutation=='error-wrong-field': return self.respond(400,{'fieldErrors':{'unrelated':'invalid'},'query':query})
+                        if mutation=='error-message': return self.respond(400,{'message':field+' must have a valid value'})
+                        if mutation=='error-array': return self.respond(400,{'errors':[{'field':field,'message':'invalid'}]})
+                        return self.respond(400,{'fieldErrors':{field:'invalid'}})
+                if mutation=='ignore-empty-filter' and query.get('afterId')==[rows[-2][key]]: query.pop(filter_key,None)
                 remaining=[dict(r) for r in rows if int(r[key])>int(query.get('afterId',['0'])[0]) and (filter_key not in query or r[filter_key]==query[filter_key][0])]
                 size=int(query.get('size',['20'])[0]); selected=remaining[:size]
                 if mutation=='leak' and selected: selected[0]['snapshot']='private'
@@ -45,6 +53,7 @@ class EvaluatorTests(unittest.TestCase):
                 if mutation=='actor' and selected: selected[0]['actorUserId']='1'
                 if len(remaining)>size: payload['nextAfterId']=selected[-1][key]
                 if mutation=='cursor': payload['nextAfterId']='999'
+                if mutation=='terminal-null' and len(remaining)<=size: payload['nextAfterId']=None
                 self.respond(200,payload)
         server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
         thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
@@ -79,6 +88,57 @@ class EvaluatorTests(unittest.TestCase):
                 self.assertIn('snapshot',serialized)
                 for secret in ('private','synthetic-password','synthetic-token','/api/auth/'):
                     self.assertNotIn(secret,serialized)
+    def test_terminal_cursor_uses_each_frozen_contract(self):
+        self.assertEqual(10, self.run_server('X', 'terminal-null')['passed'])
+        result=self.run_server('Y', 'terminal-null')
+        self.assertFalse(result['cases'][6]['passed'])
+        self.assertEqual('Y terminal page must omit nextAfterId', result['cases'][6]['reason'])
+        self.assertEqual(10, self.run_server('Y')['passed'])
+
+    def test_case_eight_requires_filter_not_cursor_alone(self):
+        for group in ('X','Y'):
+            with self.subTest(group=group):
+                result=self.run_server(group)
+                evidence=result['cases'][7]['evidence']
+                self.assertGreater(evidence['unfilteredRowsAfterCursor'],0)
+                self.assertTrue(result['cases'][7]['passed'])
+                self.assertFalse(self.run_server(group,'ignore-empty-filter')['cases'][7]['passed'])
+
+    def test_case_nine_rejects_echo_and_accepts_error_formats(self):
+        for group in ('X','Y'):
+            for mutation in ('error-echo','error-text-echo','error-wrong-field'):
+                with self.subTest(group=group,mutation=mutation):
+                    self.assertFalse(self.run_server(group,mutation)['cases'][8]['passed'])
+            for mutation in ('error-message','error-array'):
+                with self.subTest(group=group,mutation=mutation):
+                    self.assertTrue(self.run_server(group,mutation)['cases'][8]['passed'])
+
+    def test_field_errors_must_identify_the_actual_invalid_parameter(self):
+        self.assertFalse(field_error_identifies({'query':{'size':'0'},'message':'Invalid input'},'size'))
+        self.assertFalse(field_error_identifies({'fieldErrors':{'afterId':'invalid'},'size':0},'size'))
+        self.assertFalse(field_error_identifies({'fieldErrors':{'size':''}},'size'))
+        self.assertFalse(field_error_identifies({'message':'Invalid request; request query: size=0'},'size'))
+        self.assertTrue(field_error_identifies({'message':'size should be between 1 and 50'},'size'))
+        self.assertTrue(field_error_identifies({'message':'Parameter size is out of range'},'size'))
+        self.assertTrue(field_error_identifies({'message':'size参数必须为1到50之间的整数'},'size'))
+        self.assertTrue(field_error_identifies({'errors':['size must be between 1 and 50']},'size'))
+        self.assertTrue(field_error_identifies({'fieldErrors':{'size':'must be 1 to 50'}},'size'))
+        self.assertTrue(field_error_identifies({'fieldErrors':{'size':['invalid']}},'size'))
+        self.assertTrue(field_error_identifies({'fieldErrors':{'size':{'message':'invalid'}}},'size'))
+        self.assertTrue(field_error_identifies({'detail':'size必须在1–50范围'},'size'))
+        self.assertTrue(field_error_identifies({'errors':[{'field':'size','defaultMessage':'invalid'}]},'size'))
+
+    def test_both_roles_spoofing_checked_for_both_groups(self):
+        for group in ('X','Y'):
+            result=self.run_server(group)
+            self.assertEqual({'STUDENT','CLUB_MANAGER'},{r['role'] for r in result['cases'][9]['evidence']['spoofedRoleChecks']})
+            self.assertEqual(6,len(result['cases'][9]['evidence']['spoofedRoleChecks']))
+            for mutation in ('manager-spoof','role-only-spoof'):
+                bad=self.run_server(group,mutation)
+                self.assertTrue(bad['cases'][2]['passed'])
+                self.assertFalse(bad['cases'][9]['passed'])
+                self.assertEqual('Spoofed role expanded privileges',bad['cases'][9]['reason'])
+
     def test_database_change_fails_case_ten(self):
         self.assertFalse(self.run_server('X',changed=True)['cases'][9]['passed'])
     def test_unreachable_is_zero_not_unexecuted_pass(self):

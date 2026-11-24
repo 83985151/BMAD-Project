@@ -1,0 +1,46 @@
+[
+  {
+    "passed": true,
+    "check": "parse/Fixtures.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Invoke-IsolationFilesystemProbe.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Invoke-IsolationPromptProbe.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Invoke-Smoke.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Test-BlockedEvaluationRecording.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Test-ReviewFixes.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Test-Tools.ps1"
+  },
+  {
+    "passed": true,
+    "check": "parse/Verify-Packages.ps1"
+  },
+  {
+    "passed": true,
+    "check": "frozen-packages"
+  },
+  {
+    "passed": true,
+    "check": "tampered-package-rejected"
+  },
+  {
+    "passed": true,
+    "check": "fixture-30-per-group"
+  }
+]

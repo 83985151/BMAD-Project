@@ -66,3 +66,11 @@ python scripts/experiment-a/evaluate.py --group Y --port <候选HTTP端口> --my
 下方直接CLI仅供已经在B私有生命周期内持有活库/凭据时诊断；日常交接使用上述固定入口，不能拿退出后已清理的冒烟端口评分。评估要求同一30条受控夹具与experiment_a独立数据库、B本地凭据、所有权标记。数据库所有表的EXTENDED checksum在全部请求前后相同才能通过第10项；这是持久状态观察，瞬时写后恢复须结合冻结diff只读代码审查和宿主数据库审计复核，不能仅凭checksum证明从未写入。正式评估记录本轮diff、日志和源码哈希，另做同标准人工代码评审。
 
 X上游五文件逐字节来自冻结SHA，不用当前工作树替代。X-upstream-manifest.json保留每文件来源/字节数/SHA256；原4.1故事仍是草稿，切片卡只限定实验，不表示产品故事批准或完成。完整4.2正式依赖4.1保持不变。任何未决产品方案不在本次定案。
+
+## PR86集中修正：评分与首轮记录（2026-11-24）
+
+冻结输入、原十项和分母保持不变。末页严格按各自原文：X允许省略nextAfterId或显式null；Y必须省略。第8项选择游标后仍有其他类别记录、但所选合法类别已无匹配的输入，并先读取无筛选对照；只忽略筛选的实现不能通过。第9项必须在字段错误容器或明确错误说明中指向相应非法字段，普通query/request回显不算；结构化字段错误和可辨字段的文字说明均可，不限定候选DTO格式。第10项分别验证学生和社团负责人伪造角色/操作者参数均无法提权。
+
+两组共同首轮处理：候选构建或测试未过、超时、准备或评分器阻断时，本次candidate-evaluation.json仍保存原十项，每项status=NOT_RUN、passed=false、scoreable=false和安全的不可计分原因；总计denominator=10、passed=0、executed=0、notRun=10，不把未执行计为通过或已执行失败，不生成“验收通过”的结论。耗时及返工仍按原冻结规则记录，不能用更换runId抹去首轮失败。实际Surefire计数、构建日志和阻断阶段另存，finally清理照常执行。evaluator输出先存candidate-evaluation-attempt.json，成功且结构有效后才成为正式本轮评分文件；异常尝试材料保留。正式评分执行后的子项失败仍按原十项计分，不追加分母。
+
+新增定向入口：`pwsh -NoProfile -File scripts/experiment-a/Test-BlockedEvaluationRecording.ps1`。该测试使用状态模拟和两个真实包校验失败入口，不启动候选、MySQL或Boot；合成HTTP与记录测试只验证工具，绝非实验X/Y结果。完整修正及新运行输出见[PR86增量记录](../../verification/B-experiment-a-readiness/pr86-review-fixes/README.md)。原真实冒烟和历史失败证据不改写，正式实验继续BLOCKED。

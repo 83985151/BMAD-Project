@@ -1,12 +1,12 @@
 {
-  "generatedUtc": "2026-11-24T13:52:09.038410+00:00",
+  "generatedUtc": "2026-11-24T15:15:33.870820+00:00",
   "baseline": "b468371b810d51adca5665023e19b035185a9738",
   "experimentExecuted": false,
   "files": [
     {
       "path": "scripts/experiment-a/evaluate.py",
-      "bytes": 21246,
-      "sha256": "895c8a1e31c4bf908dea46da5b822e943c0f0c7dfd2efdd557bd789c2d3f6611"
+      "bytes": 24768,
+      "sha256": "3a0f9759cfadb8f81f5c1f75d4a10d175abdb0b82e8e2310a01c8a03e6d943eb"
     },
     {
       "path": "scripts/experiment-a/Fixture.java",
@@ -30,13 +30,18 @@
     },
     {
       "path": "scripts/experiment-a/Invoke-Smoke.ps1",
-      "bytes": 22195,
-      "sha256": "e385c21a83656a83cbda4bdf55ac432b3f3bb1179a9261626e5a559111df3e27"
+      "bytes": 27079,
+      "sha256": "676d7d56abc1deb746a9d3d883264d53cd5c5e31a7a78e3c425b2349a07ab344"
     },
     {
       "path": "scripts/experiment-a/refresh_hashes.py",
       "bytes": 1101,
       "sha256": "7460d21216c25037942740ef19f2cce7a7020a0e89e9d60c24f6669432061717"
+    },
+    {
+      "path": "scripts/experiment-a/Test-BlockedEvaluationRecording.ps1",
+      "bytes": 6793,
+      "sha256": "02fdddc2741d75132af167358f5aee47c852cba14e0d5bb5e66fcd6602887032"
     },
     {
       "path": "scripts/experiment-a/Test-ReviewFixes.ps1",
@@ -50,8 +55,8 @@
     },
     {
       "path": "scripts/experiment-a/test_evaluate.py",
-      "bytes": 9882,
-      "sha256": "56fcd4109721a678d6f7531940fda652d37f661e57f2802fbb6a48fbbf345e62"
+      "bytes": 14571,
+      "sha256": "7c305e9997e372cd39f3043df0ff1f9c791d9ea2dca01b6be1df12b13008a641"
     },
     {
       "path": "scripts/experiment-a/Verify-Packages.ps1",
@@ -100,8 +105,8 @@
     },
     {
       "path": "docs/testing/experiment-a/README.md",
-      "bytes": 10237,
-      "sha256": "4da847c69d28fa6bd660e5d8cffc20e590506aaf99681dcd6490e846fba78923"
+      "bytes": 12145,
+      "sha256": "3fe2ceaeb5811d402f5d0ab985552b8bc4d1b502abc56ac9a456638091ea31e0"
     },
     {
       "path": "docs/testing/experiment-a/rework.template.csv",

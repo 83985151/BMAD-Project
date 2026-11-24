@@ -46,6 +46,55 @@ def sensitive_fields(value, path='$'):
         for index,item in enumerate(value): found.extend(sensitive_fields(item,f'{path}[{index}]'))
     return found
 
+def field_error_identifies(payload, field):
+    """Require a field-linked error, not a generic error plus a request echo."""
+    def nonempty(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def explanatory(message):
+        if not isinstance(message, str):
+            return False
+        name = r"['\"]?" + re.escape(field) + r"['\"]?"
+        boundary = r'(?<![A-Za-z0-9_])' + name + r'(?![A-Za-z0-9_])'
+        after = r"\s*(?:(?:的?(?:参数|字段|值)|parameter|field|value)\s*)?(?:[:：]\s*)?(?:(?:is|was)\s+)?(?:must|should|invalid|required|illegal|unsupported|malformed|missing|not|cannot|can.not|requires?|has.to|out.of.range|应|必须|不能|不得|无效|非法|错误|需要|超出|不合法|只能|范围)"
+        before = r"(?:invalid|illegal|missing|required|unsupported)\s+(?:(?:query\s+)?(?:parameter|field)\s+)?" + boundary
+        chinese = r'(?:非法|无效|错误|缺少|不支持)(?:的)?(?:参数|字段)?\s*' + boundary
+        return bool(re.search(boundary + after, message, re.I) or re.search(before, message, re.I) or re.search(chinese, message))
+
+    def description(value):
+        if nonempty(value):
+            return True
+        if isinstance(value, list):
+            return any(description(item) for item in value)
+        if isinstance(value, dict):
+            return any(nonempty(value.get(key)) for key in ('message', 'reason', 'detail', 'error', 'defaultMessage', 'code'))
+        return False
+
+    def error_entry(value):
+        if isinstance(value, str):
+            return explanatory(value)
+        if isinstance(value, list):
+            return any(error_entry(item) for item in value)
+        if not isinstance(value, dict):
+            return False
+        if field in value and description(value[field]):
+            return True
+        named = any(value.get(key) == field for key in ('field', 'name', 'parameter', 'property', 'propertyPath'))
+        return named and any(nonempty(value.get(key)) for key in ('message', 'reason', 'detail', 'error', 'defaultMessage'))
+
+    if not isinstance(payload, dict):
+        return False
+    if any(error_entry(payload.get(key)) for key in ('fieldErrors', 'errors', 'violations')):
+        return True
+    for key in ('message', 'detail', 'reason', 'error'):
+        value = payload.get(key)
+        if isinstance(value, dict) and field_error_identifies(value, field):
+            return True
+        if explanatory(value):
+            return True
+    return False
+
+
 def fixture_ids():
     return [i if i <= 15 else 9007199254740993+i-16 for i in range(1,31)]
 
@@ -191,6 +240,8 @@ def evaluate(group, base, password, snapshot, client_factory=Client):
         compare_known(len(rows[:size]),len(data['items']),'items.count','Page cardinality mismatch')
         compare_known([r[id_key] for r in rows[:size]],[str(r.get(id_key)) for r in data['items']],'items.'+id_key,'Row IDs/order mismatch')
         cursor = rows[size - 1][id_key] if len(rows) > size else None
+        if cursor is None and group == 'Y':
+            require('nextAfterId' not in data, 'Y terminal page must omit nextAfterId')
         actual_cursor = data.get('nextAfterId')
         compare_known(cursor,None if actual_cursor is None else str(actual_cursor),'nextAfterId','Next cursor mismatch')
         return data
@@ -239,23 +290,33 @@ def evaluate(group, base, password, snapshot, client_factory=Client):
     case(7, pagination)
 
     def empty():
-        page({'afterId': int(expected[-1][id_key]), filter_key: expected[0][filter_key]}, [], 20)
-        return dict(rows=0, validFilter=True)
+        # Choose a valid class exhausted before the end; cursor alone must leave other rows.
+        selected = expected[-2][filter_key]
+        after = max(int(row[id_key]) for row in expected if row[filter_key] == selected)
+        suffix = [row for row in expected if int(row[id_key]) > after]
+        require(suffix and not any(row[filter_key] == selected for row in suffix), 'Empty-filter fixture precondition missing')
+        page({'afterId': after}, suffix, 20)
+        page({'afterId': after, filter_key: selected}, [], 20)
+        return dict(rows=0, validFilter=selected, afterId=str(after), unfilteredRowsAfterCursor=len(suffix))
     case(8, empty)
 
     def invalid():
         for key, value in [(filter_key, 'INVALID'), ('afterId', -1), ('afterId', 'abc'), ('afterId', '1.5'), ('size', 0), ('size', 51), ('size', 'abc')]:
             status, payload = admin.call(path + '?' + urllib.parse.urlencode({key: value}))
-            require(status == 400 and key in json.dumps(payload), 'Field-identifiable 400 required')
+            require(status == 400 and field_error_identifies(payload, key), 'Field-identifiable 400 required')
         return dict(invalidInputs=7, status=400)
     case(9, invalid)
 
     def boundaries():
         page({'size': 50}, expected, 50)
-        student = make_client()
-        student.login('STUDENT', password)
-        status, _ = student.call(path + '?role=ADMIN&actorUserId=1')
-        require(status in (400, 403), 'Spoofed role expanded privileges')
+        spoofing = []
+        for role in ('STUDENT', 'CLUB_MANAGER'):
+            client = make_client()
+            client.login(role, password)
+            for params in ({'role': 'ADMIN'}, {'actorUserId': '1'}, {'role': 'ADMIN', 'actorUserId': '1'}):
+                status, _ = client.call(path + '?' + urllib.parse.urlencode(params))
+                require(status in (400, 403), 'Spoofed role expanded privileges')
+                spoofing.append(dict(role=role, parameters=sorted(params), actualStatus=status))
         require(not any(item.get('sensitiveFieldPaths') for client in clients for item in getattr(client,'observations',[])), 'Sensitive response field present')
         require(observed and before is not None and (before == snapshot()), 'Missing/changed database snapshot')
         expected_by_id = {r[id_key]: r for r in expected}
@@ -280,7 +341,7 @@ def evaluate(group, base, password, snapshot, client_factory=Client):
                 except ValueError: parsed=None
                 if parsed is None or parsed.utcoffset() is None or parsed.utcoffset().total_seconds()!=0 or parsed != wanted or parsed.microsecond%1000:
                     raise CheckFailure('UTC millisecond timestamp mismatch',dict(field=time_key,expectedKnownFixtureValue=reference[time_key],expectedValueSha256=value_hash(reference[time_key]),actualType=type(actual).__name__,actualValueSha256=value_hash(actual)))
-        return dict(requiredFields=True, stringIds=True, utcMilliseconds=True, databaseUnchanged=True, snapshotSha256=before)
+        return dict(requiredFields=True, stringIds=True, utcMilliseconds=True, databaseUnchanged=True, snapshotSha256=before, spoofedRoleChecks=spoofing)
     case(10, boundaries)
     return dict(group=group, experimentExecuted=False, evaluationOnly=True, executedAt=datetime.now(timezone.utc).isoformat(), denominator=10, passed=sum((r['passed'] for r in results)), cases=results)
 

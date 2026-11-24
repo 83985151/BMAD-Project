@@ -1,0 +1,131 @@
+{
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "baseReviewCommit": "313c5b0c105724051263c7a56b34519ceb781a0d",
+  "evaluatorTests": {
+    "passed": 13,
+    "total": 13,
+    "scope": "合成loopback HTTP/数据库适配器测试；非候选实验",
+    "log": "final-evaluator-tests.log"
+  },
+  "recordingTests": {
+    "initialPassed": 15,
+    "initialTotal": 15,
+    "scope": "共享实际catch持久化、评分校验/提升、12项阶段模拟、2次真实入口失败、原十项描述一致性；不启动候选或数据库",
+    "log": "final-blocked-recording-tests.log",
+    "passed": 43,
+    "total": 43
+  },
+  "existingToolChecks": {
+    "passed": true,
+    "scope": "自持进程超时、Surefire计数、迁移及构建输入保护",
+    "log": "existing-tool-regression.log"
+  },
+  "frozenInputs": [
+    {
+      "path": "docs/testing/C-experiment-A-plan.md",
+      "gitBlob": "4962e96cf29d070b8fc5ddefbc6a076f75e817b5",
+      "workingFileSha256": "a9fde42d87764efd578a42d56b97f69f1c709b5f725060dc24503e34125b76ad",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-slice-card.md",
+      "gitBlob": "3147812f860ecae02eeadbfaeda7d89754a9dbf1",
+      "workingFileSha256": "b661a0bfa27a48519d1987feab9fca92376df5be6c7955d7a74e305db64d6ecf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/Y-initial-prompt.txt",
+      "gitBlob": "5999901b8c2ee895ea2a078071e507be86d9412f",
+      "workingFileSha256": "a13d80c2cb1d4a4ba815660bae5be77dcf0473966f1624d85c50d1db2e402b86",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/input-mapping.md",
+      "gitBlob": "9c02c390faf9ef8b495cd6065d7dac3c1f914348",
+      "workingFileSha256": "8e86c25aea639b8f991c976a18b84fda27afddcfce972df04ae398d355d9216f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/project-context.md",
+      "gitBlob": "c768bf111b9feacbd1ed03627faa9a084c496f16",
+      "workingFileSha256": "db3945e46d6cd3b7384940410135bf19c1e233e8379ee9c062f449db70c2e0f6",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/architecture.md",
+      "gitBlob": "4e367651f907c1d934b97ae99733bfda6d33e61a",
+      "workingFileSha256": "8acf970c71fd82f7c04e4caf9099b5d71a73c445935d84ebb554e9500beb03ba",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md",
+      "gitBlob": "e2b6379fb4463f5e9e50bbf9bc32242ee81cd7c0",
+      "workingFileSha256": "ee580b5687076f8edb7b88323ad437bb1a8e31525f368f24b834eb505d1666b2",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/prd.md",
+      "gitBlob": "58069e4a8a9ac0348fd4346f7b70cd6735060e4d",
+      "workingFileSha256": "ab49d23bf2fcd6c4852c9b9f1edc536c953be101c64980dc29f1459e3a593d1a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md",
+      "gitBlob": "3ecd1ba37cc0f484f2e2ef93a5c73b5b43f9b86f",
+      "workingFileSha256": "976a3bc75246a9da1ef3b1efb50a12db2ccea1877ba6edcb3bbdafaf119ed49b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/packages/shared-base-X.zip",
+      "gitBlob": "551acf4dbeded10828818c26ec79dfc28f9ad77d",
+      "workingFileSha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/packages/shared-base-Y.zip",
+      "gitBlob": "551acf4dbeded10828818c26ec79dfc28f9ad77d",
+      "workingFileSha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "unchanged": true
+    },
+    {
+      "path": "docs/testing/experiment-a/packages/shared-manifest.json",
+      "gitBlob": "97878c49a97243147160237fd8bb8ebadac22dca",
+      "workingFileSha256": "429e72aff885690407b561b4cf0497cd86e3d8390b848000c496f953bbf3eeec",
+      "unchanged": true
+    }
+  ],
+  "realCandidateEvaluation": "NOT_RUN",
+  "newBootMySqlSmoke": "NOT_RUN",
+  "toolStartup": {
+    "result": "PASS",
+    "failure": "uv无法写入沙箱临时目录",
+    "remedy": "仅本次执行使用项目.local/bmad-tool-temp作为TEMP/TMP，正常执行上下文，finally恢复；不改ACL/全局环境或安全策略"
+  },
+  "initialSyntheticRun": {
+    "result": "FAILED_LOOPBACK_SANDBOX_BLOCKED",
+    "followup": "同一测试在获批准的正常本机上下文通过；首轮工具测试失败不计实验结果"
+  },
+  "toolParseAndPackageChecks": {
+    "passed": true,
+    "log": "final-tool-tests.log"
+  },
+  "testedToolFiles": [
+    {
+      "path": "scripts/experiment-a/evaluate.py",
+      "sha256": "3a0f9759cfadb8f81f5c1f75d4a10d175abdb0b82e8e2310a01c8a03e6d943eb"
+    },
+    {
+      "path": "scripts/experiment-a/test_evaluate.py",
+      "sha256": "7c305e9997e372cd39f3043df0ff1f9c791d9ea2dca01b6be1df12b13008a641"
+    },
+    {
+      "path": "scripts/experiment-a/Invoke-Smoke.ps1",
+      "sha256": "676d7d56abc1deb746a9d3d883264d53cd5c5e31a7a78e3c425b2349a07ab344"
+    },
+    {
+      "path": "scripts/experiment-a/Test-BlockedEvaluationRecording.ps1",
+      "sha256": "02fdddc2741d75132af167358f5aee47c852cba14e0d5bb5e66fcd6602887032"
+    }
+  ]
+}

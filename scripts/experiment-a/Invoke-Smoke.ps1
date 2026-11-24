@@ -22,6 +22,39 @@ New-Item -ItemType Directory -Force -Path $EvidenceDirectory | Out-Null
 $evidenceRun = Join-Path $EvidenceDirectory $runId
 New-Item -ItemType Directory -Path $evidenceRun | Out-Null
 $snapshot=@{}; foreach ($key in @('JAVA_HOME','PATH','TEMP','TMP')) { $snapshot[$key]=[Environment]::GetEnvironmentVariable($key,'Process') }
+function New-BlockedCandidateEvaluation([string]$Group,[string]$Stage) {
+  # Same frozen ten cases as evaluate.py; the recording test guards this list against drift.
+  $expectations=@('Anonymous GET returns 401', 'Student GET returns 403', 'Club manager GET returns 403', 'Administrator reads 30 rows spanning clubs/events', 'Every allowed enum returns its matching rows', 'Default page contains 20 stable ascending IDs and correct cursor', 'All tested page sizes/filters have no missing/duplicate IDs and correct cursors', 'Valid unmatched query returns an empty successful page', 'Invalid enum/cursor/size returns field-identifiable 400', 'Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes')
+  $reason="Acceptance did not run: prerequisite/evaluator blocked at $Stage; see sanitized smoke-result.json and retained build/process evidence. NOT_RUN cannot pass or be scored."
+  $cases=@(for($index=0;$index -lt 10;$index++) {
+    [ordered]@{id=$index+1;expected=$expectations[$index];status='NOT_RUN';passed=$false;scoreable=$false;reason=$reason;actual=@{outcome='NOT_RUN';summary=$reason;httpObservationCount=0};observations=@()}
+  })
+  return [ordered]@{group=$Group;experimentExecuted=$false;evaluationOnly=$true;recordedAt=[datetime]::UtcNow.ToString('o');denominator=10;passed=0;executed=0;notRun=10;scoreable=$false;blockingStage=$Stage;reason=$reason;firstRoundRule='Common X/Y rule: retain all ten cases; prerequisite/evaluator failure is NOT_RUN, never a passing case or an acceptance-rate claim; elapsed time and any rework remain governed by the frozen plan.';cases=$cases}
+}
+function Save-BlockedCandidateEvaluation([Collections.IDictionary]$Report,[string]$Group,[string]$Stage,[string]$Path) {
+  New-BlockedCandidateEvaluation $Group $Stage | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $Path
+  $Report.candidateEvaluation='NOT_RUN'; $Report.candidateEvaluationRecord='candidate-evaluation.json'
+  $Report.candidatePassed=0; $Report.candidateScoreable=$false; $Report.candidateBlockingStage=$Stage
+}
+function Promote-CandidateEvaluation([string]$AttemptPath,[string]$Destination,[string]$Group) {
+  # Validate before replacing the conservative NOT_RUN record; retain the attempt even on rejection.
+  $score=Get-Content -Raw -LiteralPath $AttemptPath | ConvertFrom-Json
+  if ($score.group -cne $Group -or ($score.denominator -isnot [long] -and $score.denominator -isnot [int]) -or $score.denominator -ne 10 -or $score.cases -isnot [array] -or $score.cases.Count -ne 10) {throw 'Invalid candidate group, denominator or case inventory'}
+  if ($score.experimentExecuted -isnot [bool] -or $score.experimentExecuted -or $score.evaluationOnly -isnot [bool] -or -not $score.evaluationOnly) {throw 'Invalid candidate evaluation scope'}
+  if (($score.passed -isnot [long] -and $score.passed -isnot [int]) -or $score.passed -lt 0 -or $score.passed -gt 10) {throw 'Invalid candidate total'}
+  $expected=(New-BlockedCandidateEvaluation $Group 'VALIDATION').cases
+  $ids=[Collections.Generic.HashSet[int]]::new(); $passed=0
+  foreach ($case in $score.cases) {
+    if (($case.id -isnot [long] -and $case.id -isnot [int]) -or $case.id -lt 1 -or $case.id -gt 10 -or -not $ids.Add([int]$case.id)) {throw 'Candidate case IDs must be unique integers 1 through 10'}
+    if ($case.passed -isnot [bool] -or $case.expected -cne $expected[$case.id-1].expected) {throw 'Invalid candidate passed flag or frozen expectation'}
+    $outcome=if ($case.passed) {'PASSED'} else {'FAILED'}
+    if ($case.actual.outcome -cne $outcome) {throw 'Candidate outcome contradicts passed flag or did not execute'}
+    if ($case.passed) {$passed++}
+  }
+  if ($passed -ne $score.passed) {throw 'Candidate total does not equal case results'}
+  Copy-Item -LiteralPath $AttemptPath -Destination $Destination
+  return $score
+}
 function Free-Port {
   $listener=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,0)
   $listener.Start(); try { return $listener.LocalEndpoint.Port } finally { $listener.Stop() }
@@ -107,6 +140,11 @@ function Copy-CandidateInputs([string]$Candidate,[string]$Destination) {
   if (-not (Test-Path -LiteralPath (Join-Path $Destination 'backend/pom.xml')) -or -not (Test-Path -LiteralPath (Join-Path $Destination 'tools/maven-central-settings.xml'))) { throw 'Candidate build inputs incomplete' }
   return $records.ToArray()
 }
+$candidateStage='PACKAGE_VERIFICATION'
+$evaluationPath=Join-Path $evidenceRun 'candidate-evaluation.json'
+if ($CandidateDirectory) {
+  Save-BlockedCandidateEvaluation $report $EvaluationGroup $candidateStage $evaluationPath
+}
 try {
   $toolFiles=@($PSCommandPath,(Join-Path $PSScriptRoot 'Fixtures.ps1'),(Join-Path $PSScriptRoot 'Fixture.java'),(Join-Path $PSScriptRoot 'evaluate.py'),(Join-Path $PSScriptRoot 'Verify-Packages.ps1'),(Join-Path $PSScriptRoot '../Local-Dev.Common.ps1'))
   $toolHashes=@($toolFiles | ForEach-Object { @{path=[IO.Path]::GetRelativePath($repo,$_) ;sha256=(Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()} })
@@ -135,6 +173,7 @@ try {
   $frozenSource=$source
   $buildInputHashes=@((Get-Content -Raw -LiteralPath (Join-Path $PackageDirectory 'shared-manifest.json') | ConvertFrom-Json).files)
   if ($CandidateDirectory) {
+    $candidateStage='CANDIDATE_INPUT_VALIDATION'
     $candidateSource=Join-Path $runRoot 'candidate-input'
     $inputHashes=Copy-CandidateInputs $CandidateDirectory $candidateSource
     $inputHashes | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $evidenceRun 'candidate-input-hashes.json')
@@ -144,6 +183,7 @@ try {
     $buildInputHashes=$inputHashes
     $source=$candidateSource
   }
+  $candidateStage='DATABASE_PREPARATION'
   $dbPort=Free-Port; $httpPort=Free-Port
   if ($dbPort -eq $httpPort) { throw 'Port allocation collision' }
   $report.dbPort=$dbPort; $report.httpPort=$httpPort
@@ -169,6 +209,7 @@ try {
   if ($launcher.Count -ne 1) { throw 'Selected Maven launcher not found' }
   $buildArguments=@('-classpath',$launcher[0].FullName,"-Dclassworlds.conf=$mavenHome/bin/m2.conf","-Dmaven.home=$mavenHome","-Dmaven.multiModuleProjectDirectory=$backend",'org.codehaus.plexus.classworlds.launcher.Launcher','-gs',$settings,'-s',$settings,'clean','package')
   if ($CandidateDirectory) { $buildArguments+=@('-DskipTests=false','-Dmaven.test.skip=false') } else { $buildArguments+='-DskipTests' }
+  $candidateStage='BUILD_AND_TEST'
   $buildProcess=Start-Owned (Join-Path $JavaHome 'bin/java.exe') $buildArguments @{DB_URL="jdbc:mysql://127.0.0.1:$dbPort/experiment_a?serverTimezone=UTC";DB_USERNAME='experiment_app';DB_PASSWORD=$password} $backend
   $report.buildTimeoutSeconds=$BuildTimeoutSeconds
   $finished=Wait-OwnedProcess $buildProcess $BuildTimeoutSeconds
@@ -179,8 +220,11 @@ try {
   Assert-InputHashes $source $buildInputHashes
   $report.checks.buildInputsUnchanged=$true
   if ($CandidateDirectory) { Assert-FrozenMigrations $frozenSource $source }
-  if (-not $finished) { throw 'Owned Maven build timed out; only its process tree stopped' }
-  if ($buildProcess.ExitCode -ne 0) { throw 'Build or candidate tests failed; inspect private build log and Surefire counts' }
+  if (-not $finished) { $candidateStage='BUILD_TIMEOUT'; throw 'Owned Maven build timed out; only its process tree stopped' }
+  if ($buildProcess.ExitCode -ne 0) {
+    $candidateStage=if ($report.candidateTests -and ($report.candidateTests.failures -gt 0 -or $report.candidateTests.errors -gt 0)) {'CANDIDATE_TEST_FAILURE'} else {'BUILD_FAILURE'}
+    throw 'Build or candidate tests failed; inspect private build log and Surefire counts'
+  }
   if ($CandidateDirectory) {
     if ($db.HasExited) {throw 'Owned MySQL exited before evaluation database reset'}
     $actualData=Invoke-LocalSql $runtime root $password 'SELECT @@datadir;'
@@ -188,6 +232,7 @@ try {
     $null=Invoke-LocalSql $runtime root $password 'DROP DATABASE experiment_a; CREATE DATABASE experiment_a CHARACTER SET utf8mb4;'
     $report.checks.candidateTestDatabaseReset=$true
   }
+  $candidateStage='APPLICATION_STARTUP'
   $report.checks.build=$true
   if ($FailurePoint -eq 'AfterBuild') { throw 'Injected AfterBuild failure' }
   $jar=@(Get-ChildItem (Join-Path $source 'backend/target/*.jar'))[0].FullName
@@ -203,6 +248,7 @@ try {
   if ($health.status -ne 'UP') { throw 'Health startup timeout' }; $report.checks.health=$health
   $migrations=Invoke-LocalSql $runtime root $password 'SELECT GROUP_CONCAT(version ORDER BY installed_rank) FROM experiment_a.flyway_schema_history WHERE success=1 AND version IS NOT NULL;'
   if ($migrations -ne '1,2,3,4,5,6,7,8,9') { throw 'Expected nine successful migrations' }; $report.checks.migrations=$migrations
+  $candidateStage='FIXTURE_PREPARATION'
   $hash=Native-Checked $java @('--class-path',(Join-Path $libs 'BOOT-INF/lib/*'),(Join-Path $PSScriptRoot 'Fixture.java')) $password
   $fixture=New-ExperimentFixtureSql $hash.Trim()
   $null=Invoke-LocalSql $runtime root $password ("USE experiment_a;`n"+$fixture)
@@ -214,6 +260,7 @@ try {
   if ($selfCheck.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $selfCheckPath)) { throw 'Real fixture/snapshot self-check failed' }
   $report.checks.realFixtureAndSnapshot=Get-Content -Raw -LiteralPath $selfCheckPath | ConvertFrom-Json
   if ($FailurePoint -eq 'AfterFixture') { throw 'Injected AfterFixture failure' }
+  $candidateStage='AUTHENTICATION_PREPARATION'
   $roles=@()
   $csrfSession=[Microsoft.PowerShell.Commands.WebRequestSession]::new()
   $csrf=Invoke-RestMethod "$base/api/auth/csrf" -WebSession $csrfSession
@@ -234,16 +281,20 @@ try {
   }
   $report.checks.authentication=$roles
   if ($CandidateDirectory) {
-    $evaluationPath=Join-Path $evidenceRun 'candidate-evaluation.json'
-    $evaluation=Start-Owned $PythonCommand @((Join-Path $PSScriptRoot 'evaluate.py'),'--group',$EvaluationGroup,'--port',"$httpPort",'--mysql',(Join-Path $MySqlHome 'bin/mysql.exe'),'--db-port',"$dbPort",'--ownership-directory',$runRoot,'--output',$evaluationPath) @{EXPERIMENT_A_PASSWORD=$password;EXPERIMENT_A_DB_PASSWORD=$password}
+    $candidateStage='EVALUATOR_EXECUTION'
+    $evaluationAttemptPath=Join-Path $evidenceRun 'candidate-evaluation-attempt.json'
+    $evaluation=Start-Owned $PythonCommand @((Join-Path $PSScriptRoot 'evaluate.py'),'--group',$EvaluationGroup,'--port',"$httpPort",'--mysql',(Join-Path $MySqlHome 'bin/mysql.exe'),'--db-port',"$dbPort",'--ownership-directory',$runRoot,'--output',$evaluationAttemptPath) @{EXPERIMENT_A_PASSWORD=$password;EXPERIMENT_A_DB_PASSWORD=$password}
     if (-not $evaluation.WaitForExit(120000)) { throw 'Candidate evaluation timed out' }
-    if ($evaluation.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $evaluationPath)) { throw 'Candidate evaluator failed; no passing score inferred' }
-    $score=Get-Content -Raw -LiteralPath $evaluationPath | ConvertFrom-Json
-    if ($score.denominator -ne 10 -or $score.cases.Count -ne 10) { throw 'Invalid candidate score evidence' }
-    $report.candidateEvaluation='EXECUTED_B_PRIVATE'; $report.candidatePassed=$score.passed
+    if ($evaluation.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $evaluationAttemptPath)) { throw 'Candidate evaluator failed; no passing score inferred' }
+    $score=Promote-CandidateEvaluation $evaluationAttemptPath $evaluationPath $EvaluationGroup
+    $report.candidateEvaluation='EXECUTED_B_PRIVATE'; $report.candidatePassed=$score.passed; $report.candidateScoreable=$true; $report.candidateBlockingStage=$null; $report.candidateScoreable=$true
+    $report.Remove('candidateBlockingStage')
   }
   $report.preparationSucceeded=$true
 } catch {
+  if ($CandidateDirectory -and $report.candidateEvaluation -ne 'EXECUTED_B_PRIVATE') {
+    Save-BlockedCandidateEvaluation $report $EvaluationGroup $candidateStage $evaluationPath
+  }
   $report.preparationSucceeded=$false; $report.failure=$_.Exception.Message
 } finally {
   $stopOrder=$held.ToArray()

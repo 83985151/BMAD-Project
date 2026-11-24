@@ -13,11 +13,12 @@
     "initialPromptMechanism": "PASS_B_HOST_ONLY",
     "filesystemCanaryMechanism": "PASS_B_HOST_ONLY",
     "configuredMcpInventory": "EMPTY_B_PROBE_HOME_ONLY",
-    "externalEvaluatorTests": "PASS_8_SYNTHETIC_TESTS_NOT_EXPERIMENT_RESULTS",
+    "externalEvaluatorTests": "PASS_13_SYNTHETIC_TESTS_NOT_EXPERIMENT_RESULTS",
     "realFixtureContract": "PASS_ALL_FIELDS_BOTH_30_ROWS",
     "realSnapshotProbe": "PASS_STABLE_CHANGE_RESTORE",
     "csrfNegative": "MISSING_AND_INVALID_403",
-    "buildTimeoutCleanup": "PASS_EXPECTED_FAILURE_SELF_OWNED_TREE"
+    "buildTimeoutCleanup": "PASS_EXPECTED_FAILURE_SELF_OWNED_TREE",
+    "blockedEvaluationRecording": "PASS_43_DIRECTED_CHECKS_NOT_EXPERIMENT_RESULTS"
   },
   "records": {
     "sourceAudit": "source-audit.json",
@@ -28,7 +29,8 @@
     "filesystemCanary": "filesystem-probe-success.json",
     "isolationLimits": "isolation-assessment.md",
     "mavenTimeout": "experiment-a-b589498031f5456a8a1a4c72c3a19b8c/smoke-result.json",
-    "directedTests": "review-fix-tests.json"
+    "directedTests": "review-fix-tests.json",
+    "pr86DirectedReviewFixes": "pr86-review-fixes/summary.json"
   },
   "remainingGates": [
     {
