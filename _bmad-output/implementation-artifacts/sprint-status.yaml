@@ -57,7 +57,7 @@ development_status:
   3-1-学生获得可靠的有效报名或候补结果: done # A已在PR81正式分项签收；限定边界保留
   3-2-学生查看本人报名和历史状态: done # A已在PR81正式分项签收；限定边界保留
   3-3-学生取消报名并自动释放或递补名额: done # A已在PR81正式分项签收；限定边界保留
-  3-4-负责人调整容量后保持报名和候补一致: backlog
+  3-4-负责人调整容量后保持报名和候补一致: in-progress # PR85 AC1–AC6功能签收；剩余NFR/端到端范围未完成，不标done
   3-5-负责人查看本社团有效与候补名单: done # A已在PR81正式分项签收；限定边界保留
   3-6-负责人下载本社团完整-excel-名单: done # A已在PR81正式分项签收；限定边界保留
   epic-3-retrospective: optional
@@ -596,7 +596,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/3-4-capacity-waitlist-integration.md
     proposed_sprint: 2
     proposed_owner: C
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: C交付，A在PR85签收AC1–AC6；B登记功能验收与剩余验证
     reviewer: A
     proposed_priority: P0
     priority_confirmed: false
@@ -606,20 +606,36 @@ story_metadata:
     - 2-7-负责人手动关闭本社团活动报名
     - 2-8-管理员填写原因下架已发布活动
     - 3-3-学生取消报名并自动释放或递补名额
-    open_questions:
-    - 'Q-06'
-    - 'Q-13'
-    blocking_items:
-    - 'Q-06'
-    - 'Q-13'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    open_questions: [] # 仅本故事功能范围按PR85签收；不关闭项目全局问题
+    blocking_items: [] # 不保留已签收功能的旧准备阻塞；剩余验证单列
+    readiness: in-progress
+    functional_acceptance:
+      status: ACCEPT
+      accepted_acs: [AC1, AC2, AC3, AC4, AC5, AC6]
+      review: https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839
+      ac3_review: https://github.com/83985151/BMAD-Project/pull/82#pullrequestreview-6035830951
+      evidence_commit: a06b7a38ea50efdc79b474f6e1ec0827125d3ed0
+      merge_commit: c73d1ce57b3b43a7f4f622a384070ae91d7b29b9
+      record: docs/verification/B-story34-functional-signoff.json
+      boundary: SHRINK仅签收锁内占额下限拒绝，不代表成功缩容；各历史执行保持原提交、执行人和范围，runner权限报错及后续单独清理核验保留。
+    remaining_verification:
+      nfr005_cross_machine:
+        status: NOT_RUN
+        owner: C
+        coordinator: B
+        prerequisites: 另一台真实电脑、操作人及使用时段未落实
+        handoff: docs/testing/B-nfr005-cross-machine-handoff.md
+      browser_e2e_stress_other_nfr:
+        status: NOT_RUN/PARTIAL
+        scope: 沿用各自原始记录，不由功能签收升级为PASS；不新增或扩大原验收要求。
     evidence:
-      commits: []
+      commits:
+      - a06b7a38ea50efdc79b474f6e1ec0827125d3ed0 (PR85 static evidence)
+      - c73d1ce57b3b43a7f4f622a384070ae91d7b29b9 (PR85 merge)
       tests: []
-      reviews: []
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839
+      - https://github.com/83985151/BMAD-Project/pull/82#pullrequestreview-6035830951
       fix_verification: []
   3-5-负责人查看本社团有效与候补名单:
     story_id: '3.5'

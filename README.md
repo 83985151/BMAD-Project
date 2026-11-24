@@ -165,6 +165,12 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 本机全局阿里云镜像超时，Maven命令同时指定 `-gs` 与 `-s` 为项目 `tools/maven-central-settings.xml`。不更改全局设置；个人带凭据的配置不得提交。启动脚本可传 `-MavenRepository` 指定本机缓存目录。
 
+## Story 3.4 功能签收与跨机复现交接（2026-11-24）
+
+A已在[PR85](https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839)正式签收AC1–AC6；PR85已合并，完整SHA为 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9`。AC3沿用PR82，SHRINK仅为锁内占额下限拒绝。B登记[功能验收与剩余验证](docs/verification/B-story34-functional-signoff.json)，未新增测试或独立复核；Story保持in-progress，浏览器、压力及其他NFR沿用原NOT_RUN/PARTIAL边界。
+
+NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testing/B-nfr005-cross-machine-handoff.md)。另一台真实电脑及使用时段尚未确认，不声明已安排或已复现。本节不覆盖历史报告的原始测试范围。
+
 ## 接续工作
 
 A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3、2.2 已分别通过 C 对最终提交的正式批准并随 PR #15、#23 合入 main，状态同步为 done，证据及边界见[交付收尾记录](docs/verification/B-story-1.3-2.2-closeout.md)。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。

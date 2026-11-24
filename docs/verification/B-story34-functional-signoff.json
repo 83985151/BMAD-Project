@@ -1,0 +1,47 @@
+{
+  "registeredOn": "2026-11-24",
+  "registrar": "B",
+  "implementationAndHistoricalEvidenceOwner": "C/B as recorded in original evidence",
+  "formalSigner": "A",
+  "story": "3.4",
+  "functionalAcceptance": "ACCEPT",
+  "acceptedACs": [
+    "AC1",
+    "AC2",
+    "AC3",
+    "AC4",
+    "AC5",
+    "AC6"
+  ],
+  "storyStatus": "in-progress",
+  "formalReview": "https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839",
+  "ac3FormalReview": "https://github.com/83985151/BMAD-Project/pull/82#pullrequestreview-6035830951",
+  "evidenceCommit": "a06b7a38ea50efdc79b474f6e1ec0827125d3ed0",
+  "mergeCommit": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
+  "fixedEvidenceUrl": "https://github.com/83985151/BMAD-Project/blob/a06b7a38ea50efdc79b474f6e1ec0827125d3ed0/docs/verification/C-story34-signoff-20261124/README.md",
+  "newTestExecutions": 0,
+  "newIndependentVerifications": 0,
+  "boundaries": [
+    "AC3 SHRINK PASS only covers rejection below lock-time occupancy, not successful shrink.",
+    "Historical results retain original source commit, overlay, executor and scope; not a unified rerun on current main.",
+    "Keep runner cleanup-query permission error and subsequent separate cleanup verification; do not claim whole-run success.",
+    "Browser E2E, stress and other NFR records retain their original NOT_RUN/PARTIAL states."
+  ],
+  "remainingVerification": {
+    "nfr005CrossMachine": {
+      "status": "NOT_RUN",
+      "executor": "C",
+      "coordinator": "B",
+      "machine": "UNCONFIRMED",
+      "operator": "UNCONFIRMED",
+      "window": "UNCONFIRMED",
+      "handoff": "docs/testing/B-nfr005-cross-machine-handoff.md"
+    },
+    "otherNfrAndBrowser": "Original NOT_RUN/PARTIAL scopes preserved; no new acceptance requirements introduced."
+  },
+  "globalQuestionsChanged": false,
+  "otherStoriesChanged": false,
+  "localPreparationBase": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
+  "remoteMainVerified": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
+  "preparationNote": "Git transport recovered; branch rebased onto verified PR85 merge before publication. Only functional registration and NFR handoff documentation changed."
+}
