@@ -398,7 +398,7 @@ V8已由A确认分配给Story2.8，将club_event.public_cancellation_reason从�
 
 A已在[PR81正式分项签收](https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794)中接受3.1 AC1–7、3.2 AC1–5、3.3 AC1–8、3.5 AC1–5、3.6 AC1–6。B按该决定统一登记这五项为done；C仍负责实现与证据，A是正式评审/签收人，B本次只维护状态及索引，新增测试执行数0。依据见[逐AC签收材料](docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md)及[B登记索引](docs/verification/B-story31-36-status-registration.json)。下列2026-11-15交接文字及旧报告保留历史时点，当前状态以本次正式签收为准。
 
-3.2的Q-14仅覆盖已批准固定6人12轮、每轮低于180秒的loopback结果。浏览器D1/D2/C的PARTIAL/缺项、受控迟到响应、取消—关闭—刷新E2E、名单动态刷新和跨标签下载/弱网等未执行项继续保留，不扩大为全项目NFR通过。3.6早期WPS JSON仅四份，第五份complete.xlsx按后续作者文字补充采信，不补造逐文件记录或A新实测。Story3.4、4.1、4.2及Epic状态不在本次登记范围，Q-05和全局问题记录不变。
+3.2的Q-14仅覆盖已批准固定6人12轮、每轮低于180秒的loopback结果。浏览器D1/D2/C的PARTIAL/缺项、受控迟到响应、取消—关闭—刷新E2E、名单动态刷新和跨标签下载/弱网等未执行项继续保留，不扩大为全项目NFR通过。3.6早期WPS JSON仅四份，第五份complete.xlsx按后续作者文字补充采信，不补造逐文件记录或A新实测。Story3.4、4.1、4.2及Epic状态不在本次登记范围，Q-14中央条目按PR75固定批次及PR81对AC5的正式签收同步关闭，无独立未决Q-14待办；Q-05及其他全局问题记录不变。
 
 ### Story2.4 / 2.5 / 3.1 集中验收交接（2026-11-15）
 

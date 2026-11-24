@@ -923,7 +923,7 @@ blocking_items:
   evidence: []
 - id: Q-14
   title: 三分钟用户流程验收
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - A
@@ -931,10 +931,17 @@ blocking_items:
   owner_confirmed: false
   affected_stories:
   - '3.2'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 2026-11-24（按PR75固定批次及PR81正式签收登记关闭）
   resolution_criteria: 明确起止点、账号、初始数据、计时和通过标准，记录真实执行结果。
-  resolution:
-  evidence: []
+  resolution: '2026-11-24：PR75归档固定产品版本4d72d3b2a3d0efb182dfe285b054e81d0cabe309下，6名非作者真实学生各执行OPEN/FULL两轮，共12轮，12/12均低于180秒（25.4839921–57.9056102秒）；A在PR75批准该固定批次，并在PR81正式签收Story3.2 AC1–AC5。本条按单工作站、loopback条件下的Q-14范围关闭，无独立未决Q-14待办；不扩大为弱网、远程网络或普遍性能结论。D1浏览器PARTIAL、D2部分HTTP状态码缺失、C名单HTTP缺失及受控迟到响应NOT_RUN等额外检查保留原边界，不作为本条未关闭项。本次仅登记，未新增测试执行。'
+  evidence:
+  - 'https://github.com/83985151/BMAD-Project/pull/75#pullrequestreview-6004205973'
+  - 'PR75 evidence commit bf6576ed70d83dec2725596a410d65955a4e3fd0; merge 24757f6b55213d379eac2460d62c9d9b41501a54'
+  - 'docs/verification/C-story32-q14-formal-20261121/README.md'
+  - 'docs/verification/C-story32-q14-formal-20261121/trials.csv'
+  - 'docs/verification/C-story32-q14-formal-20261121/source-binding.json'
+  - 'https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794'
+  - 'docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md'
 - id: Q-15
   title: 名单与导出口径
   status: open

@@ -59,9 +59,29 @@
   "story34Changed": false,
   "story41Or42Changed": false,
   "epicStatusesChanged": false,
-  "globalQuestionRecordsChanged": false,
+  "globalQuestionRecordsChanged": true,
   "q05Closed": false,
   "experimentAReadinessChanged": false,
   "versionAndCountRule": "Keep original producer/reviewer, fixed source and historical execution scopes. Do not sum methods, executions and acceptance scenarios or claim historical evidence as a new run.",
-  "historicalStateRule": "C PR81 material and older reports preserve their original pending/PARTIAL descriptions; A formal PR81 ACCEPT is authoritative for these five current statuses only."
+  "historicalStateRule": "C PR81 material and older reports preserve their original pending/PARTIAL descriptions; A formal PR81 ACCEPT is authoritative for these five current statuses only.",
+  "changedGlobalQuestions": [
+    "Q-14"
+  ],
+  "q14Registration": {
+    "status": "closed",
+    "productCommit": "4d72d3b2a3d0efb182dfe285b054e81d0cabe309",
+    "participants": 6,
+    "rounds": 12,
+    "roundsBelow180Seconds": 12,
+    "durationSecondsRange": [
+      25.4839921,
+      57.9056102
+    ],
+    "scope": "Fixed batch, single workstation, loopback only; no independent remaining Q-14 item. Other browser/weak-network/NFR limitations remain unchanged.",
+    "evidenceCommit": "bf6576ed70d83dec2725596a410d65955a4e3fd0",
+    "batchApproval": "https://github.com/83985151/BMAD-Project/pull/75#pullrequestreview-6004205973",
+    "ac5Signoff": "https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794",
+    "evidenceDirectory": "docs/verification/C-story32-q14-formal-20261121",
+    "newProductTestExecutions": 0
+  }
 }
