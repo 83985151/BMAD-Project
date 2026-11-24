@@ -1,0 +1,37 @@
+2026-11-24T07:28:17.527864Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+
+2026-11-24T07:28:17.533876Z 0 [System] [MY-013169] [Server] <MYSQL_HOME>\bin\mysqld.exe (mysqld 8.4.13) initializing of server in progress as process 7528
+
+2026-11-24T07:28:17.533885Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+
+2026-11-24T07:28:17.557271Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+
+2026-11-24T07:28:17.803744Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+
+2026-11-24T07:28:18.809720Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+
+2026-11-24T07:28:20.261394Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+
+2026-11-24T07:28:20.397910Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+
+2026-11-24T07:28:20.546481Z 0 [System] [MY-010116] [Server] <MYSQL_HOME>\bin\mysqld.exe (mysqld 8.4.13) starting as process 21616
+
+2026-11-24T07:28:20.546491Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+
+2026-11-24T07:28:20.557121Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+
+2026-11-24T07:28:20.793756Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+
+2026-11-24T07:28:21.119292Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+
+2026-11-24T07:28:21.119604Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+
+2026-11-24T07:28:21.165098Z 0 [System] [MY-010931] [Server] <MYSQL_HOME>\bin\mysqld.exe: ready for connections. Version: '8.4.13'  socket: ''  port: 58793  MySQL Community Server - GPL.
+
+2026-11-24T07:29:06.590589Z 22 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.4.13).
+
+2026-11-24T07:29:06.591503Z 0 [System] [MY-013105] [Server] <MYSQL_HOME>\bin\mysqld.exe: Normal shutdown.
+
+2026-11-24T07:29:07.470852Z 0 [System] [MY-010910] [Server] <MYSQL_HOME>\bin\mysqld.exe: Shutdown complete (mysqld 8.4.13)  MySQL Community Server - GPL.
+
+2026-11-24T07:29:07.471470Z 0 [System] [MY-015016] [Server] MySQL Server - end.

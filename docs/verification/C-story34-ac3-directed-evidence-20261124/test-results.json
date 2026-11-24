@@ -1,0 +1,25 @@
+{
+  "suite": {
+    "{http://www.w3.org/2001/XMLSchema-instance}noNamespaceSchemaLocation": "https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd",
+    "version": "3.0.2",
+    "name": "cn.edu.club.registration.Story34Ac3HttpMySqlTest",
+    "time": "20.919",
+    "tests": "2",
+    "errors": "0",
+    "skipped": "0",
+    "failures": "0",
+    "flakes": "0"
+  },
+  "cases": [
+    {
+      "name": "ac3ThreeWriters(String)[1]",
+      "classname": "cn.edu.club.registration.Story34Ac3HttpMySqlTest",
+      "time": "3.156"
+    },
+    {
+      "name": "ac3ThreeWriters(String)[2]",
+      "classname": "cn.edu.club.registration.Story34Ac3HttpMySqlTest",
+      "time": "1.303"
+    }
+  ]
+}

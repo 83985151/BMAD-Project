@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-24T15:30:48.2647783+08:00",
+  "exactConfigProcessesRemaining": 0,
+  "bootPid22620Remaining": 0,
+  "listeningPortsRemaining": 0,
+  "configs": [
+    "<RUN_WORKTREE>\\.local\\student-cancellation-http-tests\\1181e957022e\\my.ini",
+    "<RUN_WORKTREE>\\.local\\student-cancellation-http-tests\\3097c2e87922\\my.ini",
+    "<RUN_WORKTREE>\\.local\\student-cancellation-http-tests\\6fc328140446\\my.ini"
+  ]
+}

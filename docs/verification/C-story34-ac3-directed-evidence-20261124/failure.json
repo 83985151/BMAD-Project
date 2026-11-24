@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-24T15:29:07.8667111+08:00",
+  "succeeded": false,
+  "testsPassed": true,
+  "stage": "测试、清理检查或证据发布失败",
+  "diagnosticDirectory": "<RUN_WORKTREE>\\.local\\student-cancellation-http-tests\\3097c2e87922"
+}
