@@ -1,7 +1,7 @@
 # 文档索引与上传范围
 
 维护人：谭园园（角色B）  
-更新日期：2026-11-10
+更新日期：2026-11-25
 
 ## 平时从哪里看
 
@@ -9,6 +9,7 @@
 | --- | --- |
 | 启动项目、了解目录 | [根README](../README.md) |
 | 阅读技术版本和实现约束 | [project-context.md](../project-context.md) |
+| A决策日志、C复盘及A录屏需要B提供的事实 | [B技术收尾交接包](handoff/B-technical-closeout-20261125/README.md)（非新测试、非整项目签收） |
 | 阅读A的需求/架构、B的史诗/故事与冲刺安排 | [规划目录](../_bmad-output/planning-artifacts/club-event-registration/) |
 | 更新实际开发进度 | [sprint-status.yaml](../_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | 确认社团管理开工条件 | [社团管理对接约定](design/club-management-contract.md)（Q-11 已确认，实施与验证另行跟踪） |

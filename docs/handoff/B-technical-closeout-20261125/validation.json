@@ -1,0 +1,22 @@
+{
+  "checkedOn": "2026-11-25",
+  "baseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "passed": true,
+  "checks": [
+    "10 technical facts have existing source files and fixed Git blobs",
+    "7 B-owned stories are done and reviewer C per sprint metadata",
+    "No inferred AI-rejection count; missing effort/token/cost/ROI remain null",
+    "Local Markdown links resolve",
+    "project-context frontmatter and declared Excel/migration state consistent with repository",
+    "No product/AGENTS/manifest/sprint or frozen experiment input changes",
+    "git diff --check"
+  ],
+  "newProductTestExecutions": 0,
+  "aiSuggestionProvenance": "UNRECORDED_PER_ENTRY",
+  "doesNotReplace": [
+    "A decision-log.md",
+    "C retrospective.md",
+    "C NFR or experiment execution",
+    "A final demo recording"
+  ]
+}

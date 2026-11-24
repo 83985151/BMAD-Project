@@ -1,0 +1,372 @@
+{
+  "recordedOn": "2026-11-25",
+  "baseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "scope": "B technical facts for A decision log, C retrospective and A demo; not final project acceptance",
+  "newProductTestExecutions": 0,
+  "newDecisionMeetingsClaimed": 0,
+  "automaticallyCountedRejectedAiSuggestions": 0,
+  "planningHours": null,
+  "historicalTokenCost": null,
+  "roi": null,
+  "missingMetricsRule": "无原始记录即未知；不以单故事差异乘12宣称回本",
+  "bOwnedStories": [
+    {
+      "story": "1.3",
+      "title": "管理员维护社团及负责人归属",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md"
+    },
+    {
+      "story": "2.1",
+      "title": "负责人创建活动并提交待审核",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-1-create-event.md"
+    },
+    {
+      "story": "2.2",
+      "title": "负责人修改本社团待审核活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-2-edit-pending-event.md"
+    },
+    {
+      "story": "2.3",
+      "title": "管理员审核通过或驳回活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-3-review-event.md"
+    },
+    {
+      "story": "2.6",
+      "title": "负责人按规则修改已发布活动与容量",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-6-edit-published-capacity.md"
+    },
+    {
+      "story": "2.7",
+      "title": "负责人手动关闭本社团活动报名",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md"
+    },
+    {
+      "story": "2.8",
+      "title": "管理员填写原因下架已发布活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/2-8-take-down-event.md"
+    }
+  ],
+  "technicalDecisions": [
+    {
+      "id": "B-T01",
+      "title": "项目级Maven配置",
+      "trigger": "机器全局镜像超时，单传-s仍未解决",
+      "documentedEngineeringChoice": "脚本同时传-gs/-s到tools/maven-central-settings.xml，不修改机器全局配置",
+      "originalEvidenceScope": "项目命令与实际基础联调记录可追溯；不是本轮重新构建",
+      "evidence": [
+        "scripts/verify.ps1",
+        "scripts/Start-Dev.ps1",
+        "docs/database-integration-report.md"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T02",
+      "title": "独立数据库与本机凭据",
+      "trigger": "团队不能共享本机数据目录/加密凭据或依赖统一明文密码",
+      "documentedEngineeringChoice": "本机独立实例、角色账号初始化、DPAPI当前用户凭据；进程环境传入秘密",
+      "originalEvidenceScope": "既有数据库/账号联调按原版本保留；跨机复现结果仍待C",
+      "evidence": [
+        "scripts/Initialize-LocalMySql.ps1",
+        "scripts/Initialize-DevAccounts.ps1",
+        "docs/login-database-contract.md"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T03",
+      "title": "权限从服务端取身份",
+      "trigger": "不能信任客户端角色/操作者/社团参数",
+      "documentedEngineeringChoice": "保留CLUB_MANAGER正式角色，后端实时查归属；Session写操作保留CSRF",
+      "originalEvidenceScope": "社团HTTP/存储及正式收尾记录，而非仅菜单隐藏",
+      "evidence": [
+        "docs/design/club-management-contract.md",
+        "docs/verification/club-management-http-checks.json",
+        "docs/verification/B-story-1.3-2.2-closeout.md"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T04",
+      "title": "实际锁等待证据",
+      "trigger": "仅凭线程启动先后不能证明并发请求确实等同一行锁",
+      "documentedEngineeringChoice": "容量/取消/报名共享活动锁，锁内重检时间和人数；用实际锁等待观测支撑结论",
+      "originalEvidenceScope": "活动锁及R03/R04/3.4证据各按自身版本引用；不声称所有交错压力已跑",
+      "evidence": [
+        "docs/event-lock-integration.md",
+        "docs/verification/B-event-access/event-summary.json",
+        "docs/verification/B-story28-r03-r04/README.md"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T05",
+      "title": "关闭与取消分离",
+      "trigger": "手动关闭不能等同活动取消或自动清空报名",
+      "documentedEngineeringChoice": "关闭保留参与，截止前可合规取消但不递补；活动取消则原子失效并保留历史",
+      "originalEvidenceScope": "B/C跨模块共同交付；PR54/51等正式状态按各索引，不把全部实现归B",
+      "evidence": [
+        "docs/design/event-cancellation-contract.md",
+        "docs/verification/B-story26-27-closeout/final.json",
+        "docs/verification/B-story28-main-acceptance/README.md"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T06",
+      "title": "固定迁移集合而非硬改数字",
+      "trigger": "Prepare迁移数硬编码9导致固定V10实例失败；receipt外键也影响Reset",
+      "documentedEngineeringChoice": "由固定源码归档确定迁移集合，用Flyway validate与校验和；V10按外键先处理回执",
+      "originalEvidenceScope": "V1–V9与V1–V10原两固定版本工具链及18检查见原交付；不是当前V11再验",
+      "evidence": [
+        "docs/testing/B-story32-environment-baseline-fix.md",
+        "docs/verification/B-story32-environment-baseline-fix/delivery-summary.json"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T07",
+      "title": "非空详情性能及清理更正",
+      "trigger": "空报名性能不能替代真实非空占额查询；启动器退出不能证明子进程退出",
+      "documentedEngineeringChoice": "保留原空报名样本，单独补非空7记录100次串行；独立核查精确所属MySQL残留并清理",
+      "originalEvidenceScope": "原P95=5.1591ms，清理原判断与补充结果均保留；不是本轮新执行或全部NFR",
+      "evidence": [
+        "docs/verification/B-query-stories-closeout/story25-nonempty/README.md",
+        "docs/verification/B-query-stories-closeout/story25-nonempty/cleanup.json",
+        "docs/verification/B-query-stories-closeout/final-signoff.json"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T08",
+      "title": "实验冻结材料与正式隔离",
+      "trigger": "当前main已有候选实现，普通新聊天不证明干净Y",
+      "documentedEngineeringChoice": "双包来自b468371b810d51adca5665023e19b035185a9738、各34文件字节相同；官方能力验证上下文/文件/工具隔离，不绕过认证审批",
+      "originalEvidenceScope": "B主机准备探测和真实基础冒烟仅准备证据；C最终宿主/配置未齐时保持BLOCKED",
+      "evidence": [
+        "docs/testing/experiment-a/README.md",
+        "docs/testing/experiment-a/packages/shared-manifest.json",
+        "docs/verification/B-experiment-a-readiness/readiness.json"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T09",
+      "title": "评分不能凭回显或未执行得分",
+      "trigger": "PR86发现末页差异、游标掩盖筛选、字段回显得分、负责人提权漏检和失败无十项记录",
+      "documentedEngineeringChoice": "分别按X/Y原文验证；有效空筛选对照；字段关联错误；双角色单独/组合参数；保留10项NOT_RUN及原因",
+      "originalEvidenceScope": "fcc03a6546e921bd8546b5789be1374b7c1a031e中13项合成测试、43记录检查；不是X/Y实验成绩",
+      "evidence": [
+        "docs/verification/B-experiment-a-readiness/pr86-review-fixes/README.md",
+        "docs/verification/B-experiment-a-readiness/pr86-review-fixes/summary.json"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    },
+    {
+      "id": "B-T10",
+      "title": "实现批准与功能签收分开",
+      "trigger": "代码合并不能代替整故事AC签收或关闭全部NFR",
+      "documentedEngineeringChoice": "按A在PR80/81/85明确签收登记，保留原NOT_RUN/PARTIAL、WPS/runner边界；Q-14仅固定loopback批次",
+      "originalEvidenceScope": "B只登记，C仍负责其原实现/验证；3.4功能ACCEPT但故事in-progress",
+      "evidence": [
+        "docs/verification/B-story43-status-registration.json",
+        "docs/verification/B-story31-36-status-registration.json",
+        "docs/verification/B-story34-functional-signoff.json"
+      ],
+      "aiOriginalSuggestion": null,
+      "countsAsRejectedAiSuggestion": false,
+      "aiProvenanceNote": "原始prompt/模型或建议归属未在本条证据中完整保存；不自动认定为否决AI条目",
+      "newExecution": false
+    }
+  ],
+  "declaredVersions": {
+    "java": "17",
+    "springBoot": "3.5.16",
+    "poiOoxml": "6.0.0",
+    "vue": "3.5.44",
+    "vite": "8.3.5",
+    "vitePluginVue": "6.0.10",
+    "nodeRequirement": "^20.19.0 || >=22.12.0"
+  },
+  "migrations": [
+    "V1__baseline.sql",
+    "V2__accounts_and_roles.sql",
+    "V3__event_registration_access.sql",
+    "V4__registration_storage.sql",
+    "V5__club_management.sql",
+    "V6__event_creation.sql",
+    "V7__event_review_history.sql",
+    "V8__event_cancellation_history.sql",
+    "V9__registration_promotion_audit.sql",
+    "V10__registration_cancellation_request.sql",
+    "V11__registration_admin_remediation.sql"
+  ],
+  "versionSeparation": {
+    "materialsBaseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+    "nfr005ExistingHandoffProduct": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
+    "experimentFrozenBase": "b468371b810d51adca5665023e19b035185a9738"
+  },
+  "unfinishedWorkReference": "https://github.com/83985151/BMAD-Project/pull/88",
+  "sourceBlobs": [
+    {
+      "path": "docs/database-integration-report.md",
+      "gitBlob": "d0a8cd4b6301836ad9a919ee3c75903fe6948582"
+    },
+    {
+      "path": "docs/design/club-management-contract.md",
+      "gitBlob": "8f57fadbe79f7f770ed5560e890852b47b0e9629"
+    },
+    {
+      "path": "docs/design/event-cancellation-contract.md",
+      "gitBlob": "b52e4475a1c32eb1935164aba6807e985c4753c6"
+    },
+    {
+      "path": "docs/event-lock-integration.md",
+      "gitBlob": "367163fbd408452e0525175debea913912443fd7"
+    },
+    {
+      "path": "docs/login-database-contract.md",
+      "gitBlob": "6afec75809b15b67db4712432aeeb3849ea41922"
+    },
+    {
+      "path": "docs/testing/B-story32-environment-baseline-fix.md",
+      "gitBlob": "8de7c6f4a20858ad05369992cd0f766a92fef331"
+    },
+    {
+      "path": "docs/testing/experiment-a/README.md",
+      "gitBlob": "6cb4352a2802b04c7ab9c7d7c3e309a78d6b9e4b"
+    },
+    {
+      "path": "docs/testing/experiment-a/packages/shared-manifest.json",
+      "gitBlob": "97878c49a97243147160237fd8bb8ebadac22dca"
+    },
+    {
+      "path": "docs/verification/B-event-access/event-summary.json",
+      "gitBlob": "ec7ea5eb523dd7aef250e540f532225c52310499"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/pr86-review-fixes/README.md",
+      "gitBlob": "87150b8c92ed35f5ecb49ac446586bc51b059ecd"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/pr86-review-fixes/summary.json",
+      "gitBlob": "2b3946df3a3e6bdf1afb768070abb3fc22b4e7d9"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/readiness.json",
+      "gitBlob": "10bd85783e9a7980ece2fc99f855704bba09f515"
+    },
+    {
+      "path": "docs/verification/B-query-stories-closeout/final-signoff.json",
+      "gitBlob": "748156372f2f631afc16fbc133f94bb4b976b890"
+    },
+    {
+      "path": "docs/verification/B-query-stories-closeout/story25-nonempty/README.md",
+      "gitBlob": "ca8e073670136bfc10cabc98e87546d81ddbf16e"
+    },
+    {
+      "path": "docs/verification/B-query-stories-closeout/story25-nonempty/cleanup.json",
+      "gitBlob": "d6fe62953f1eb4e582f070317a0453ef242d99e1"
+    },
+    {
+      "path": "docs/verification/B-story-1.3-2.2-closeout.md",
+      "gitBlob": "a5af8244b7c6d2a50b21d506229799ba17e611af"
+    },
+    {
+      "path": "docs/verification/B-story26-27-closeout/final.json",
+      "gitBlob": "f71e68e972291daf85f4156a2e29ad28b4bb11b6"
+    },
+    {
+      "path": "docs/verification/B-story28-main-acceptance/README.md",
+      "gitBlob": "7e22c6f0af5e0b5edf62231dcf074d8f74168e75"
+    },
+    {
+      "path": "docs/verification/B-story28-r03-r04/README.md",
+      "gitBlob": "86c4454b440209c200b9db1b1a0b63fef5cdc2a2"
+    },
+    {
+      "path": "docs/verification/B-story31-36-status-registration.json",
+      "gitBlob": "21f0adaa528e0163d6a67c3e21cd800921031509"
+    },
+    {
+      "path": "docs/verification/B-story32-environment-baseline-fix/delivery-summary.json",
+      "gitBlob": "0f34c1263a3c8fbe5810f506fec967c86888e1ea"
+    },
+    {
+      "path": "docs/verification/B-story34-functional-signoff.json",
+      "gitBlob": "2bd78c88d153e6b487a43ac6f69b79466e9f68b2"
+    },
+    {
+      "path": "docs/verification/B-story43-status-registration.json",
+      "gitBlob": "1e42e4753c07d2108bc0901d76090f96992fc510"
+    },
+    {
+      "path": "docs/verification/club-management-http-checks.json",
+      "gitBlob": "6e46606104e73d11d023001af831a9e60ecfd7df"
+    },
+    {
+      "path": "scripts/Initialize-DevAccounts.ps1",
+      "gitBlob": "3358e4ff1a7dfbfcc465c4f543c134948fc65e94"
+    },
+    {
+      "path": "scripts/Initialize-LocalMySql.ps1",
+      "gitBlob": "624b0290616a2974292ed59431910fa10fe8bb64"
+    },
+    {
+      "path": "scripts/Start-Dev.ps1",
+      "gitBlob": "1759c77b5556705a1fcca4a295c793745d6008d1"
+    },
+    {
+      "path": "scripts/verify.ps1",
+      "gitBlob": "905e5e4f777bf147af272f4b8f46e1421a6ec348"
+    }
+  ]
+}
