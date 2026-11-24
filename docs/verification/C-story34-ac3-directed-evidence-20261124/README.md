@@ -1,10 +1,10 @@
 # Story 3.4 AC3 定向补证专项签收申请
 
-状态：**PARTIAL，申请 A 专项签收 AC3，尚未签收**。目标 main，评审人 A。C 作者执行与本次作者自查；未新增 A 独立执行或内部独立复核。后续清理核验是 C 另行执行，不是另一位评审人的独立测试。
+状态：**AC3 专项正式 ACCEPT；Story 3.4 整体 PARTIAL**。发布于 [PR #82](https://github.com/83985151/BMAD-Project/pull/82)，目标 main，评审人 A。C 作者执行与本次作者自查；未新增 A 独立执行或内部独立复核。后续清理核验是 C 另行执行，不是另一位评审人的独立测试。
 
 ## 被测提交与 PR 基线
 
-本轮唯一被测提交：[`d502e151fffe614d69b75ea3f42d78832d20e591`](https://github.com/83985151/BMAD-Project/commit/d502e151fffe614d69b75ea3f42d78832d20e591)。本次通过 Clash7890、HTTP/1.1 fetch 核实 origin/main 仍为该提交。独立材料分支 `codex/C-story34-ac3-directed-evidence`，仅本目录新增文件；未提交、推送、创建 PR。即使未来 PR 基线更新，测试结果仍只绑定上述提交及保存的两份测试覆盖文件，不归到更新后的提交。
+本轮唯一被测提交：[`d502e151fffe614d69b75ea3f42d78832d20e591`](https://github.com/83985151/BMAD-Project/commit/d502e151fffe614d69b75ea3f42d78832d20e591)。材料初次准备时通过 Clash7890、HTTP/1.1 fetch 核实的 origin/main 为该提交。独立材料分支 `codex/C-story34-ac3-directed-evidence` 已提交并推送，发布于 [PR #82](https://github.com/83985151/BMAD-Project/pull/82)；本次修订前核实 PR 头与原分支均为既有证据提交 [`a761999ed695ceca579586f243d02884c35bbf03`](https://github.com/83985151/BMAD-Project/commit/a761999ed695ceca579586f243d02884c35bbf03)。即使未来 PR 基线更新，测试结果仍只绑定上述提交及保存的两份测试覆盖文件，不归到更新后的提交。
 
 [Story AC3](https://github.com/83985151/BMAD-Project/blob/d502e151fffe614d69b75ea3f42d78832d20e591/_bmad-output/planning-artifacts/club-event-registration/stories/3-4-capacity-waitlist-integration.md)、[已确认业务规则](https://github.com/83985151/BMAD-Project/blob/d502e151fffe614d69b75ea3f42d78832d20e591/_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md)、[项目约定](https://github.com/83985151/BMAD-Project/blob/d502e151fffe614d69b75ea3f42d78832d20e591/project-context.md)。
 
@@ -41,10 +41,10 @@ Java17、Maven3.9.9、MySQL8.4.13；隔离库 `c_student_cancellation_http_3097c
 
 ## 历史、签收边界
 
-[固定旧归档](https://github.com/83985151/BMAD-Project/tree/5f6e82860a02faf18b69da3d8bdc9f2aa11b6cd2/docs/verification/C-story34-ac3-partial-20261121) 及其 [证据索引](https://github.com/83985151/BMAD-Project/blob/5f6e82860a02faf18b69da3d8bdc9f2aa11b6cd2/docs/verification/C-story34-ac3-partial-20261121/evidence-index.md)：首轮258f766a7737 EXPAND PASS、SHRINK FAIL；修正版59c59847b4e4仅 SHRINK 下限拒绝限定 PASS，未重跑 EXPAND。历史引用、C本轮作者执行与未来 A 签收严格分开，不以历史静态评审冒充本轮独立实测。
+[固定旧归档](https://github.com/83985151/BMAD-Project/tree/5f6e82860a02faf18b69da3d8bdc9f2aa11b6cd2/docs/verification/C-story34-ac3-partial-20261121) 及其 [证据索引](https://github.com/83985151/BMAD-Project/blob/5f6e82860a02faf18b69da3d8bdc9f2aa11b6cd2/docs/verification/C-story34-ac3-partial-20261121/evidence-index.md)：首轮258f766a7737 EXPAND PASS、SHRINK FAIL；修正版59c59847b4e4仅 SHRINK 下限拒绝限定 PASS，未重跑 EXPAND。历史引用、C本轮作者执行与 A 专项签收严格分开，不以历史静态评审冒充本轮独立实测。
 
-三个定向缺口已有本轮新证据，申请 A 专项判断 AC3。当前仍为 PARTIAL；不预先宣布 AC3或整Story完成；不外推成功缩容、压力、NFR、其他 AC 或全部调度。脚本尾部错误及另行清理记录均是验收边界。未修改产品、PR #81、Story 或 sprint 状态。
+三个定向缺口已有本轮新证据，AC3 专项正式 ACCEPT；Story 3.4 整体仍为 PARTIAL，不据此宣布整 Story 完成；不外推成功缩容、压力、NFR、其他 AC 或全部调度。脚本尾部错误及另行清理记录均是验收边界。未修改产品、PR #81、Story 或 sprint 状态。
 
 源代码阅读副本仅规范空白；[两覆盖文件原始字节](source/overlays.zip)匹配运行manifest，详见source-binding。日志仅脱敏本地路径/OS用户名及规范换行空白，业务值与错误/成功行未改。
 
-共享文件清单见 [FILES](FILES.txt)，作者自查见 [self-check](self-check.md)。本包未提交，暂无新材料固定提交链接；使用本包相对链接，提交后再绑定实际 SHA，绝不虚构 URL。本机目录不是共享依据。
+共享文件清单见 [FILES](FILES.txt)，作者自查见 [self-check](self-check.md)。本包已随 [PR #82](https://github.com/83985151/BMAD-Project/pull/82) 发布；[修订前既有证据固定入口](https://github.com/83985151/BMAD-Project/blob/a761999ed695ceca579586f243d02884c35bbf03/docs/verification/C-story34-ac3-directed-evidence-20261124/README.md) 对应完整 SHA `a761999ed695ceca579586f243d02884c35bbf03`。本次发布信息修订引用既有提交，不引用尚未产生的自身 SHA。本机目录不是共享依据。
