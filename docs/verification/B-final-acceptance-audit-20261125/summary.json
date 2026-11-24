@@ -1,0 +1,216 @@
+{
+  "checkedOn": "2026-11-25",
+  "baseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "kind": "B acceptance-evidence inventory and source inspection; not a new product execution or automatic whole-story signoff",
+  "newProductTestExecutions": 0,
+  "productCodeChanged": false,
+  "newGlobalQuestionDecisions": false,
+  "storyStatesChangedToDone": false,
+  "stories": {
+    "4.1": {
+      "implementationOwner": "A",
+      "formalReviewerAndAcceptanceRegistrar": "B",
+      "status": "in-progress",
+      "functionalSignoff": "NOT_GRANTED_BY_THIS_INVENTORY",
+      "matrix": [
+        {
+          "ac": "AC1",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "跨社团/停用社团/未知生命周期/字段由MySQL3项及MVC覆盖",
+          "evidence": "PR69固定实现；docs/story41-admin-global-events-local-results.md",
+          "boundary": "既有报告与测试来源，非本轮HTTP执行"
+        },
+        {
+          "ac": "AC2",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "组合筛选、字面LIKE、大小写/重音、生命周期尾空白已补",
+          "evidence": "PR69作者修复评论6999694343；AdminGlobalEventMySqlTest.filtersAndPaginatesByNumericId",
+          "boundary": "3/3为作者历史执行；未发现要求重跑该矩阵的依据"
+        },
+        {
+          "ac": "AC3",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "数值ID100/5分页及前端筛选/游标消费已有覆盖",
+          "evidence": "AdminGlobalEventMySqlTest.filtersAndPaginatesByNumericId；AdminGlobalEvents.test.js",
+          "boundary": "静态/自动化覆盖不冒充真人浏览器"
+        },
+        {
+          "ac": "AC4",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "ADMIN先鉴权、字段最小化及404边界已有MVC/源码证据",
+          "evidence": "AdminGlobalEventMvcTest.protectsBeforeQuery/returnsFrozenFields/blankAndMissingDetail",
+          "boundary": "MVC为受控身份；不冒充真实Session HTTP"
+        },
+        {
+          "ac": "AC5",
+          "inventoryStatus": "EVIDENCE_GAP",
+          "finding": "App预选第二活动及重复页签修复可复用；真实下架后HTTP列表/详情与DB对照仍未归档",
+          "evidence": "PR69 B评论6999495208及作者回复6999694343；docs/story41-admin-global-events-local-results.md",
+          "boundary": "下架服务历史通过不能替代新增全局查询链路；A先查已有执行材料，确无才补一条定向链"
+        },
+        {
+          "ac": "AC6",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "匿名401/学生负责人403、鉴权先解析已有MVC与服务端角色核对",
+          "evidence": "AdminGlobalEventMvcTest.protectsBeforeQuery；AdminGlobalEventService",
+          "boundary": "不把组件或MockMvc写成真实跨标签/Session验收"
+        },
+        {
+          "ac": "AC7",
+          "inventoryStatus": "PARTIAL",
+          "finding": "已提交状态读取与活动全业务列前后快照有DB证据；真实下架后的HTTP/DB同批对照仍缺",
+          "evidence": "AdminGlobalEventMySqlTest.queriesAreReadOnly；docs/story41-admin-global-events-local-results.md",
+          "boundary": "既有MySQL只比较club_event全业务列，不能写成全部报名/审核/审计表全字段快照；优先与AC5同一链闭合"
+        }
+      ],
+      "reviewArchiveBoundary": "PR69 merged; reviews API empty and only B change request plus A fix reply found among two issue comments. No final B APPROVE receipt located in that PR; do not infer a product defect or invent a missing approval."
+    },
+    "4.2": {
+      "implementationOwner": "A",
+      "formalReviewerAndAcceptanceRegistrar": "B",
+      "status": "in-progress",
+      "functionalSignoff": "NOT_GRANTED_BY_THIS_INVENTORY",
+      "matrix": [
+        {
+          "ac": "AC1",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "多审核/下架记录及来源详情有原MySQL证据；真实管理员处置来源另有HTTP",
+          "evidence": "PR72固定实现及docs/story42-admin-audit-local-results.md；PR79/80 docs/verification/C-story43-signoff-20261123/signoff-matrix.md",
+          "boundary": "原EVENT查询以直接SQL夹具为主；不能称全部来自本轮真实审核/驳回/下架HTTP"
+        },
+        {
+          "ac": "AC2",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "55条同来源同毫秒跨50边界、to排除/from包含已获B复核；4.3补v2/混合57记录",
+          "evidence": "PR72 review5986972896/comment7029224563；AdminRemediationHttpMySqlTest.auditV2MixedSourcesAndOldCursorRejected",
+          "boundary": "各自原版本/运行分别引用，不把旧游标静默重解释或要求重跑旧分页专项"
+        },
+        {
+          "ac": "AC3",
+          "inventoryStatus": "TECHNICAL_EVIDENCE_AVAILABLE",
+          "finding": "ADMIN鉴权优先与DTO最小披露，当前REGISTRATION内部原因只管理员可见",
+          "evidence": "AdminAuditRecordMvcTest.authorizationPrecedesParsingAndReading/returnsMinimalListAndSourceSpecificDetails；PR79/80隐私证据",
+          "boundary": "不同层次证据不冒充统一最新main复验"
+        },
+        {
+          "ac": "AC4",
+          "inventoryStatus": "EVIDENCE_MAPPING_REQUIRED",
+          "finding": "查询专项已验证SQL事务提交/回滚/唯一约束；业务服务并发/回滚历史另存，尚需跨版本逐动作映射",
+          "evidence": "AdminAuditRecordMySqlTest.committedHistoryIsVisibleButRollbackAndDuplicateConstraintFailureLeaveNoFalseRecord；EventReviewMySqlTest；B-story28-main-acceptance；C-story43-remediation",
+          "boundary": "不能把直接SQL回滚证明成Story2.3/2.8写服务全流程重验；A整理已有成功/失败记录来源，B核对，确有缺口才定向补证"
+        },
+        {
+          "ac": "AC5",
+          "inventoryStatus": "INCREMENT_EVIDENCE_AVAILABLE",
+          "finding": "REGISTRATION已真实接入，非永远预留空集；真实ADMIN_CANCEL到审计查询及v2排序有证据",
+          "evidence": "PR79固定560bb6163c46e3a3974bdc05309b724712bf9576；PR80正式签收AC6；docs/verification/C-story43-signoff-20261123/signoff-matrix.md",
+          "boundary": "4.3 AC6签收不能自动扩大为4.2五条全部签收；4.2正式依赖4.1保持不变"
+        }
+      ],
+      "reviewArchiveBoundary": "PR72 formal B APPROVED at 3628231795443b988fcbf17d785246f40189f341; B comment7029224563 limits acceptance to implementation slice, keeps story in-progress."
+    }
+  },
+  "evidenceSources": [
+    {
+      "path": "docs/story41-admin-global-events-local-results.md",
+      "gitBlob": "bd2ecb503a867e3534c1b795d040ceec96c468ee"
+    },
+    {
+      "path": "docs/story42-admin-audit-local-results.md",
+      "gitBlob": "5abb62167cb8add0fda074cd3b2c51ff09cd1901"
+    },
+    {
+      "path": "docs/verification/C-story43-signoff-20261123/signoff-matrix.md",
+      "gitBlob": "d34e80e764dbee574a5ed199ae730f7b11761088"
+    },
+    {
+      "path": "docs/verification/C-story43-remediation/http-delivery/summary.json",
+      "gitBlob": "5c8b19ed192cc779b9f48ea384a3a6d067e8d669"
+    },
+    {
+      "path": "docs/verification/C-story43-remediation/http-delivery/maven-output.txt",
+      "gitBlob": "4a3ce390e75f678578722b4cfd3dbde39d092e9f"
+    },
+    {
+      "path": "backend/src/test/java/cn/edu/club/event/AdminGlobalEventMySqlTest.java",
+      "gitBlob": "0f4bc50f5ed0e7b09e8b289f8b6a38ff8c7e03c5"
+    },
+    {
+      "path": "backend/src/test/java/cn/edu/club/event/AdminGlobalEventMvcTest.java",
+      "gitBlob": "6657628ab28a71396b68a22e9cbfbe9bb0521842"
+    },
+    {
+      "path": "backend/src/test/java/cn/edu/club/event/AdminAuditRecordMySqlTest.java",
+      "gitBlob": "b59187f04caefbc556ebf5b3ecaffd058cd6decc"
+    },
+    {
+      "path": "backend/src/test/java/cn/edu/club/event/AdminAuditRecordMvcTest.java",
+      "gitBlob": "bab77eff4239dec18e9be2c716c765b730880e60"
+    },
+    {
+      "path": "backend/src/test/java/cn/edu/club/registration/AdminRemediationHttpMySqlTest.java",
+      "gitBlob": "7aa9f395e3101f5981b46b6182eeac6ce4adb0e1"
+    },
+    {
+      "path": "docs/verification/B-query-stories-closeout/final-signoff.json",
+      "gitBlob": "748156372f2f631afc16fbc133f94bb4b976b890"
+    },
+    {
+      "path": "docs/verification/B-story34-functional-signoff.json",
+      "gitBlob": "2bd78c88d153e6b487a43ac6f69b79466e9f68b2"
+    },
+    {
+      "path": "docs/verification/B-story31-36-status-registration.json",
+      "gitBlob": "21f0adaa528e0163d6a67c3e21cd800921031509"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/readiness.json",
+      "gitBlob": "10bd85783e9a7980ece2fc99f855704bba09f515"
+    }
+  ],
+  "nfr005Availability": {
+    "source": "user conversation, not repository execution evidence",
+    "anotherMachineReportedAvailable": true,
+    "reportedWindow": "14:00–17:00 Asia/Shanghai",
+    "actualExecutionDateAndOperator": "NOT_RECORDED_IN_EVIDENCE",
+    "result": "NOT_RECEIVED",
+    "action": "B向C收取实际结果/卡点；只有窗口未用上时再协调时段，不重复询问业务判据"
+  },
+  "storyInventory": {
+    "1-1-三类用户在可运行工程中完成登录": "done",
+    "1-2-按角色与资源归属限制访问": "done",
+    "1-3-管理员维护社团及负责人归属": "done",
+    "1-4-管理员维护三类账号状态": "done",
+    "2-1-负责人创建活动并提交待审核": "done",
+    "2-2-负责人修改本社团待审核活动": "done",
+    "2-3-管理员审核通过或驳回活动": "done",
+    "2-4-学生浏览和搜索已发布活动": "done",
+    "2-5-学生查看活动详情与权威状态": "done",
+    "2-6-负责人按规则修改已发布活动与容量": "done",
+    "2-7-负责人手动关闭本社团活动报名": "done",
+    "2-8-管理员填写原因下架已发布活动": "done",
+    "3-1-学生获得可靠的有效报名或候补结果": "done",
+    "3-2-学生查看本人报名和历史状态": "done",
+    "3-3-学生取消报名并自动释放或递补名额": "done",
+    "3-4-负责人调整容量后保持报名和候补一致": "in-progress",
+    "3-5-负责人查看本社团有效与候补名单": "done",
+    "3-6-负责人下载本社团完整-excel-名单": "done",
+    "4-1-管理员查询全局活动并定位违规活动": "in-progress",
+    "4-2-管理员查询审核下架及处理记录": "in-progress",
+    "4-3-管理员按明确规则处置异常报名并留痕": "done"
+  },
+  "rootDeliverables": {
+    "decision-log.md": {
+      "presentInBaseline": false,
+      "owner": "A汇总，B/C供事实"
+    },
+    "retrospective.md": {
+      "presentInBaseline": false,
+      "owner": "C主责，A/B供事实"
+    },
+    "README.md": {
+      "presentInBaseline": true,
+      "owner": "B维护，C跨机复现"
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "checkedOn": "2026-11-25",
+  "scope": "GitHub API公开评审/评论及合并回执，仅引用实际存在的记录",
+  "prs": [
+    {
+      "pr": 69,
+      "head": "7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72",
+      "mergeCommit": "839fd7f6878661d50d83d3a507eb171adead1156",
+      "merged": true,
+      "reviews": [],
+      "comments": [
+        {
+          "id": 6999495208,
+          "author": "Ran0615",
+          "url": "https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999495208",
+          "body": "B 已完成对固定提交 49459dd 的正式评审，当前请先不要合并。请在本 PR 集中处理以下三项：\r\n1. 生命周期筛选需保证精确匹配。\r\n当前 e.lifecycle=? 使用现有 ascii_bin 排序规则，尾随空格可能被忽略，导致 lifecycle=PUBLISHED%20 匹配 PUBLISHED，不符合冻结的精确代码筛选。请拒绝不规范的尾随空格输入，或采用严格比较，并补真实 MySQL 回归；保留未知生命周期的既定读取能力，不修改旧迁移。[MySQL 比较规则](https://dev.mysql.com/doc/refman/8.0/en/charset-binary-collations.html)\r\n2. 重复点击当前下架页签会丢失操作状态。\r\n从全局活动预选目标进入下架页、填写原因后，再点击已选中的“活动下架”页签，openCancellationTab() 会清空预选 ID，触发组件重建，目标和原因随之丢失；提交期间还会中断前端等待。本项已通过独立复现测试确认。请让当前页签重复点击保持现有组件，同时保留从其他页面手动进入时清除旧预选目标的行为。\r\n3. 加强预选目标的集成测试。\r\n当前测试对任意详情 URL 都返回同一个活动，只断言详情存在，不能证明选中了正确目标。请使用两个不同活动及按 URL 区分的响应，验证选择第二个活动后，请求、展示和取消提交均指向该活动。\r\n修复由 A 在现有 PR 完成，更新后由 B 集中复核，无需另开 PR或重新讨论业务契约。\r\n真实下架提交后的 HTTP 列表、详情及数据库对照仍作为 AC5/AC7 未完成验收项保留，不把导航测试当成该项通过。故事继续保持 in-progress；本轮无需重跑无关全量测试。"
+        },
+        {
+          "id": 6999694343,
+          "author": "83985151",
+          "url": "https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999694343",
+          "body": "已按 B 对固定提交 `49459dd` 的三项意见修复并推送，最新提交：`7df3a86`。\n\n本次修改：\n\n1. 生命周期筛选拒绝首尾 Unicode 空白，并在 SQL 使用 `BINARY e.lifecycle = BINARY ?` 严格比较；未知生命周期读取能力不变。真实 MySQL 8.4.13 已覆盖 `PUBLISHED ` 不命中。\n2. 重复点击当前“活动下架”页签时保持现有组件、目标、原因及进行中的请求；只有从其他页面手动进入时才清除旧预选目标。\n3. 预选集成测试改为两个不同活动并按 URL 返回不同详情，已验证选择第二个活动后，详情请求、页面展示和最终取消提交 URL 均指向第二个活动。\n\n针对性复测：\n\n- `AdminGlobalEventMvcTest`：6/6 通过。\n- `cancellation-app.test.js`：9/9 通过。\n- MySQL 8.4.13 隔离测试：3/3 通过，0 失败/错误/跳过；随机库已删除。\n\n按评审要求未重跑无关全量测试。真实下架提交后的 HTTP 列表、详情及数据库对照仍保留为 AC5/AC7 未完成验收，不将导航测试记为该项通过。Story 继续保持 `in-progress`，PR 暂不合并，请 B 集中复核。"
+        }
+      ]
+    },
+    {
+      "pr": 72,
+      "head": "3628231795443b988fcbf17d785246f40189f341",
+      "mergeCommit": "c778781e4d4c71a2adccfd2254ef0a05a830f695",
+      "merged": true,
+      "reviews": [
+        {
+          "id": 5986972896,
+          "author": "Ran0615",
+          "state": "APPROVED",
+          "commit": "3628231795443b988fcbf17d785246f40189f341",
+          "url": "https://github.com/83985151/BMAD-Project/pull/72#pullrequestreview-5986972896",
+          "body": ""
+        }
+      ],
+      "comments": [
+        {
+          "id": 7015070271,
+          "author": "Ran0615",
+          "url": "https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7015070271",
+          "body": "B 已完成对固定提交 bce9873 的集中评审，权限边界、字段最小披露、组合筛选、复合游标及详情处理未发现明确实现问题。\r\n请在本 PR 一次补齐两项 MySQL 定向验证：\r\n1. 同来源、同毫秒跨页：准备超过 50 条同来源、同时间记录，按游标连续遍历，断言记录 ID 降序、无遗漏、无重复。现有 REVIEW 夹具每条时间不同，尚未覆盖这一分页分支。\r\n2. 结束时间排除边界：加入满足其他筛选条件、时间恰好等于 to 的记录，明确断言它被排除。现有测试的 to时刻没有记录，不能直接证明该边界；from 包含边界已有覆盖，无需重复补测。\r\n本轮暂不批准合并。上述由你集中补充并运行相关 MySQL 专项，更新结果后由 B 增量复核；无需重新确认方案或重跑无关全量测试。\r\nStory4.2 继续保持 in-progress，真人浏览器验收及既有未决项保留，不因本 PR 合并自动标记完成。"
+        },
+        {
+          "id": 7028992324,
+          "author": "83985151",
+          "url": "https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7028992324",
+          "body": "已按本轮集中评审补齐并推送提交 `3628231`：\n\n1. 新增 55 条同来源 REVIEW、同一毫秒夹具，使页边界落在第 50 条并列记录中；连续遍历两页，按数据库期望序列断言来源记录 ID 严格降序、55 条无遗漏且无重复。\n2. 在组合筛选中插入一条时间恰好等于 `to`、且其他条件全部匹配的记录，明确断言该记录不返回；既有 `from` 包含边界继续保留。\n\n实际重跑：`Test-AdminAuditRecordsMySql.ps1`，MySQL 8.4.13，6/6 通过，0 失败、0 错误、0 跳过，随机隔离库已删除。按要求未重跑无关全量测试；Story 4.2 和 Sprint 仍保持 in-progress，未合并 PR。请 B 增量复核。"
+        },
+        {
+          "id": 7029224563,
+          "author": "Ran0615",
+          "url": "https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7029224563",
+          "body": "B 已完成对 3628231 的增量复核，上轮两项意见均已解决：\r\n1. 55 条同来源、同毫秒记录跨越分页边界，测试按数据库期望 ID 序列核对顺序、完整性及无重复。\r\n2. 已加入恰好等于 to、其余筛选条件全部匹配的记录，并明确断言其被排除。\r\n已核对测试源码及本轮 MySQL 专项 6/6 通过的提交记录；本次 B 未独立重跑 MySQL 或无关全量测试。\r\n评审结论：APPROVE，可以合并，无需再补测或重复确认。\r\n本批准针对当前实现范围。Story4.2 与 Sprint 继续保持 in-progress，真人浏览器验收及既有未决项继续保留，不因本 PR 合并自动标记完成。"
+        }
+      ]
+    },
+    {
+      "pr": 79,
+      "head": "560bb6163c46e3a3974bdc05309b724712bf9576",
+      "mergeCommit": "678666cff59f194b88e0cc7aa24a06d95d92e270",
+      "merged": true,
+      "reviews": [
+        {
+          "id": 6020519663,
+          "author": "83985151",
+          "state": "CHANGES_REQUESTED",
+          "commit": "dfac8ebd80afd9af043d94a074aa8b92c4b336b9",
+          "url": "https://github.com/83985151/BMAD-Project/pull/79#pullrequestreview-6020519663",
+          "body": "本轮集中评审结论：暂不批准，请一次补齐“未知写入保留原请求”的闭环；除此之外未发现需要阻止当前实现方向的问题。\n\n1. `AdminRegistrationRemediation.vue` 当前把除 `SESSION_CHANGED` 外的所有 4xx 都视为确定失败并清空 `pending`。后端的 `REMEDIATION_BUSY` 也是 409，但它可能表示同一 `requestId` 的并发调用仍在提交或提交边界尚未确认。此时清空原请求后，管理员只能生成新 UUID，失去原幂等键，无法按页面承诺“以原请求核实结果”。请把 `REMEDIATION_BUSY`（以及其他明确属于结果未知的响应）保留为 pending，只允许使用原请求继续确认；仅对确定未写入的输入错误、请求不匹配或明确业务冲突清除 pending。\n\n2. 当前 pending 只保存在组件内存中。网络结果未知后，只要刷新页面、切换导航或组件卸载，原 `requestId` 就永久丢失。请按管理员身份/认证上下文隔离，将完整待确认意图持久化（可沿用项目现有 sessionStorage 方式），重新进入时恢复“以原请求核实结果”；确定成功或确定失败后再清除。身份切换不得让新身份执行旧身份的 pending。补充刷新/重新挂载恢复、身份隔离，以及 `REMEDIATION_BUSY` 保留同一请求体的回归测试。\n\nA 本机独立执行：前端 33 文件、389 项全部通过，生产构建通过。现有 unknown-network 同组件重试测试通过，但没有覆盖上述 busy 响应和组件生命周期丢失，所以不能关闭这一阻断。后端本轮未在 A 本机冒称重跑；作者提供的 MySQL/HTTP 结果仅按固定源码和报告静态核对。\n\n其余事务锁序、权限/CSRF、ADMIN_CANCELLED 投影、审计来源与游标变更未发现明确阻止修订继续推进的问题。真实浏览器、xlsx 桌面打开、物理断网及压力边界继续按 PR 原说明保留。本次不合并。"
+        },
+        {
+          "id": 6021629793,
+          "author": "83985151",
+          "state": "APPROVED",
+          "commit": "560bb6163c46e3a3974bdc05309b724712bf9576",
+          "url": "https://github.com/83985151/BMAD-Project/pull/79#pullrequestreview-6021629793",
+          "body": "增量复核通过，批准当前 head `560bb61`。\r\n\r\n原评审阻断已闭合：\r\n- `REMEDIATION_BUSY`、`SESSION_CHANGED`、未知错误、网络/5xx 和非法回执均保留完整原请求，不生成新幂等键。\r\n- pending 在首次 POST 前写入并回读 sessionStorage，组件卸载/重新进入后可按原 requestId 恢复。\r\n- 存储键按管理员 userId 与可信 auth context 隔离，新登录上下文不会读取旧 pending。\r\n- 明确成功回执与确定业务拒绝才清理记录；存储读写删失败会阻止继续写入。\r\n- generation/identity 检查可阻止迟到响应清除旧身份保存的请求。\r\n\r\nA 本机独立执行：\r\n- 定向 1 文件、19 项：全部通过。\r\n- 完整前端 33 文件、403 项（--maxWorkers=1）：全部通过。\r\n- 生产构建：通过。\r\n\r\n未发现阻止本次增量合并的问题。非阻断建议：后续可补一条“合法确认回执后成功提示、sessionStorage 清空、确认按钮消失”的显式断言，并为损坏存储记录提供受控清理入口；不要求本轮继续修改。后端未变化，本轮未冒称重跑历史 22/77 项；浏览器/WPS、旧游标、HTTP 头、物理断网及压力边界继续按 PR 说明保留。\r\n"
+        }
+      ]
+    },
+    {
+      "pr": 80,
+      "head": "1de33d3c57431bd0d2b0e04f986cbc0c157640ce",
+      "mergeCommit": "d502e151fffe614d69b75ea3f42d78832d20e591",
+      "merged": true,
+      "reviews": [
+        {
+          "id": 6023002297,
+          "author": "83985151",
+          "state": "APPROVED",
+          "commit": "1de33d3c57431bd0d2b0e04f986cbc0c157640ce",
+          "url": "https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297",
+          "body": "已完成审阅，结论：**批准 PR #80，并同意按本 PR 明确列出的证据范围与限制，正式签收 Story 4.3。无需再向 A 逐项核对或重复确认。**\n\n决定依据：\n1. PR #79 的最终实现提交 `560bb6163c46e3a3974bdc05309b724712bf9576` 已由 A 完成增量独立复核并批准。此前关于 `REMEDIATION_BUSY`、未知结果保留原 requestId、sessionStorage 恢复及身份上下文隔离的阻断已闭合。\n2. A 对最终版本独立执行的定向测试 19/19、完整前端测试 403/403 和生产构建均通过；C 提供的真实 MySQL/HTTP、后端定向及迁移升级证据按各自绑定版本和实际执行范围采信，不重复累加为独立场景。\n3. 七条 AC 的实现与证据映射清楚，NFR-001、NFR-004、NFR-005、NFR-006 有对应验证依据。PR #80 对证据身份、版本边界及未执行项的披露准确，没有把历史证据冒充为最终版本复验。\n\n签收边界同时固定如下，后续不得扩大表述：\n- 最终 pending 修复尚未做真实浏览器导航/刷新恢复复验；\n- 结构完整的旧游标页面流程及跨页未做真人浏览器验证；\n- 本批下载 HTTP 状态码/响应头未采集；\n- 物理断网、压力测试及未覆盖的全部成对并发场景未执行；\n- 历史浏览器/WPS证据仅绑定旧实现提交，不作为最终 pending 修复的浏览器证据。\n\n上述项目保留为 NOT_RUN，不得写成已通过；但结合现有自动化、真实后端验证和 A 对最终前端版本的独立复核，本次不将其追加为 Story 4.3 签收前置阻断，也不要求为此全量重跑。\n\n`Q-05` 仍是独立未决事项，本次签收不代表关闭它。请 B 按既定流程登记 Story 4.3 的状态；不要连带修改 Q-05 或其他故事状态。\n\n**C：本次决定为最终结论。请按 PR #80 的证据边界继续后续工作，不要再就已确定的业务规则、验收口径或本次签收申请向 A 发起重复核对。只有出现新的、可定位到具体 AC 的实质性阻断时，才提交对应证据和最小修复方案。**"
+        }
+      ]
+    }
+  ]
+}
