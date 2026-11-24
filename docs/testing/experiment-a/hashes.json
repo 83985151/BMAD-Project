@@ -1,0 +1,142 @@
+{
+  "generatedUtc": "2026-11-24T13:43:43.701312+00:00",
+  "baseline": "b468371b810d51adca5665023e19b035185a9738",
+  "experimentExecuted": false,
+  "files": [
+    {
+      "path": "scripts/experiment-a/evaluate.py",
+      "bytes": 21246,
+      "sha256": "895c8a1e31c4bf908dea46da5b822e943c0f0c7dfd2efdd557bd789c2d3f6611"
+    },
+    {
+      "path": "scripts/experiment-a/Fixture.java",
+      "bytes": 444,
+      "sha256": "e32568b8a1e139c03116b1b536240659a7e428d03cf1674bb7e86b36f6101408"
+    },
+    {
+      "path": "scripts/experiment-a/Fixtures.ps1",
+      "bytes": 1776,
+      "sha256": "b0e0dffdf6ae9176ecb23ed6a3fee089953b10734b185b7926f48e0883453afc"
+    },
+    {
+      "path": "scripts/experiment-a/Invoke-IsolationFilesystemProbe.ps1",
+      "bytes": 6572,
+      "sha256": "b8d0c514a440c69a3a565b5987b9df548e952bffe0fe0bd7cee2ad12414ba515"
+    },
+    {
+      "path": "scripts/experiment-a/Invoke-IsolationPromptProbe.ps1",
+      "bytes": 5516,
+      "sha256": "884c2cc2288e7216bba31eca1ea628dd0436648ff2135f81d617f8fb861a8435"
+    },
+    {
+      "path": "scripts/experiment-a/Invoke-Smoke.ps1",
+      "bytes": 22185,
+      "sha256": "88dd560f479669bb51f02b6f02b22f1be7e70dfd1478a0b55d845b7f923c7dd5"
+    },
+    {
+      "path": "scripts/experiment-a/refresh_hashes.py",
+      "bytes": 1101,
+      "sha256": "7460d21216c25037942740ef19f2cce7a7020a0e89e9d60c24f6669432061717"
+    },
+    {
+      "path": "scripts/experiment-a/Test-ReviewFixes.ps1",
+      "bytes": 2791,
+      "sha256": "d53b74d812ee87d5ef59141b0cb38d23da8ced88dab626dc8272ec01961f2538"
+    },
+    {
+      "path": "scripts/experiment-a/Test-Tools.ps1",
+      "bytes": 1991,
+      "sha256": "b037a44758b5778c8a88ffd802ff5f9234cf808d15aa64d0bcdadbefffe3eeda"
+    },
+    {
+      "path": "scripts/experiment-a/test_evaluate.py",
+      "bytes": 9882,
+      "sha256": "56fcd4109721a678d6f7531940fda652d37f661e57f2802fbb6a48fbbf345e62"
+    },
+    {
+      "path": "scripts/experiment-a/Verify-Packages.ps1",
+      "bytes": 1782,
+      "sha256": "a7ce834090978cb9ea4cf8137a52d1c861a736559f1c107db1a39e67d8c7cf5c"
+    },
+    {
+      "path": "docs/testing/experiment-a/acceptance.template.csv",
+      "bytes": 431,
+      "sha256": "d345f3de16521c9b725ca72c7fa16f8ce9927d956fb7e15c90431c72d6dfa345"
+    },
+    {
+      "path": "docs/testing/experiment-a/defects.template.csv",
+      "bytes": 101,
+      "sha256": "2d3ca6df317ad25ee1d1c69f954f437e3945737e7443f5ff00253381f6c649bd"
+    },
+    {
+      "path": "docs/testing/experiment-a/events.template.csv",
+      "bytes": 110,
+      "sha256": "4052794d555a0743e5a62a48696b7853a1c900ff69d0e51a3c430fd3d4c34a01"
+    },
+    {
+      "path": "docs/testing/experiment-a/input-mapping.md",
+      "bytes": 1800,
+      "sha256": "8e86c25aea639b8f991c976a18b84fda27afddcfce972df04ae398d355d9216f"
+    },
+    {
+      "path": "docs/testing/experiment-a/isolation-checklist.md",
+      "bytes": 1494,
+      "sha256": "2f32fd953a8fdf0a947eb345c2760170e3f4b71a8e99442e8040527769c77318"
+    },
+    {
+      "path": "docs/testing/experiment-a/README.md",
+      "bytes": 10266,
+      "sha256": "e7a957492780436237df619890368b450ffa7becc0678b3de97fcfbd1388c61a"
+    },
+    {
+      "path": "docs/testing/experiment-a/rework.template.csv",
+      "bytes": 94,
+      "sha256": "0cff1b936a7c7c94022ba8d7e90b000280c9850795579c2fce87af43f57e7d00"
+    },
+    {
+      "path": "docs/testing/experiment-a/run-record.template.json",
+      "bytes": 1603,
+      "sha256": "77516f87b3e12424ac49a171a81c5a2803af9984c0e4edea5d5c19d1bf444824"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-slice-card.md",
+      "bytes": 1702,
+      "sha256": "b661a0bfa27a48519d1987feab9fca92376df5be6c7955d7a74e305db64d6ecf"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/architecture.md",
+      "bytes": 35468,
+      "sha256": "8acf970c71fd82f7c04e4caf9099b5d71a73c445935d84ebb554e9500beb03ba"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md",
+      "bytes": 16171,
+      "sha256": "ee580b5687076f8edb7b88323ad437bb1a8e31525f368f24b834eb505d1666b2"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/prd.md",
+      "bytes": 8107,
+      "sha256": "ab49d23bf2fcd6c4852c9b9f1edc536c953be101c64980dc29f1459e3a593d1a"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md",
+      "bytes": 4745,
+      "sha256": "976a3bc75246a9da1ef3b1efb50a12db2ccea1877ba6edcb3bbdafaf119ed49b"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream/project-context.md",
+      "bytes": 23347,
+      "sha256": "db3945e46d6cd3b7384940410135bf19c1e233e8379ee9c062f449db70c2e0f6"
+    },
+    {
+      "path": "docs/testing/experiment-a/X-upstream-manifest.json",
+      "bytes": 1661,
+      "sha256": "8c717ba8d893b1943e8e54bd5aaf5fb4ddc76c01fe704c4d5e4a7007e93bbab3"
+    },
+    {
+      "path": "docs/testing/experiment-a/Y-initial-prompt.txt",
+      "bytes": 1462,
+      "sha256": "a13d80c2cb1d4a4ba815660bae5be77dcf0473966f1624d85c50d1db2e402b86"
+    }
+  ]
+}

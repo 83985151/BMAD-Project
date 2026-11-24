@@ -1,0 +1,47 @@
+{
+  "runId": "experiment-a-47e24be496494764a00f940d65d39679",
+  "startedAt": "2026-11-24T12:50:36.0493449Z",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "checks": {
+    "packages": {
+      "verified": true,
+      "fileCount": 34,
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "experimentExecuted": false
+    },
+    "datadirOwnership": true,
+    "build": true,
+    "health": {
+      "status": "UP"
+    },
+    "migrations": "1,2,3,4,5,6,7,8,9",
+    "fixtureCounts": {
+      "Y": 30,
+      "X": 30
+    },
+    "authentication": [
+      "ADMIN",
+      "STUDENT",
+      "CLUB_MANAGER"
+    ]
+  },
+  "cleanup": {
+    "portsReleased": true,
+    "databaseRemoved": true,
+    "environmentRestored": true
+  },
+  "mode": "frozen-base-smoke",
+  "candidateEvaluation": "NOT_RUN",
+  "tempStrategy": {
+    "path": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\t-331b4b09",
+    "retained": true,
+    "createdNew": true,
+    "reason": "Short path for Java PipeImpl Unix-domain sockets",
+    "scope": "Process and inherited child processes only"
+  },
+  "dbPort": 2310,
+  "httpPort": 2311,
+  "preparationSucceeded": true,
+  "endedAt": "2026-11-24T12:50:58.1215494Z"
+}

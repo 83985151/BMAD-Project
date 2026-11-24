@@ -1,0 +1,114 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-24T20:34:46.218+08:00  INFO 24740 --- [club-event-api] [           main] cn.edu.club.ClubEventApplication         : Starting ClubEventApplication v0.1.0-SNAPSHOT using Java 17.0.18 with PID 24740 (E:\Users\Administrator\Documents\GitHub\BMAD-Project\.local\experiment-a-4af156b19a2f4a0d95244b67f61e488d\source\backend\target\club-event-api-0.1.0-SNAPSHOT.jar started by Administrator in E:\Users\Administrator\Documents\GitHub\BMAD-Project)
+2026-11-24T20:34:46.221+08:00  INFO 24740 --- [club-event-api] [           main] cn.edu.club.ClubEventApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-11-24T20:34:47.928+08:00  INFO 24740 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 47937 (http)
+2026-11-24T20:34:47.944+08:00  INFO 24740 --- [club-event-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-24T20:34:47.944+08:00  INFO 24740 --- [club-event-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-24T20:34:47.986+08:00  INFO 24740 --- [club-event-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-24T20:34:47.993+08:00  INFO 24740 --- [club-event-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1728 ms
+2026-11-24T20:34:48.445+08:00  INFO 24740 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-24T20:34:48.911+08:00  INFO 24740 --- [club-event-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@34c76167
+2026-11-24T20:34:48.915+08:00  INFO 24740 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-24T20:34:48.983+08:00  INFO 24740 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:47936/experiment_a?serverTimezone=UTC (MySQL 8.4)
+2026-11-24T20:34:49.037+08:00  WARN 24740 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-24T20:34:49.088+08:00  INFO 24740 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `experiment_a`.`flyway_schema_history` does not exist yet
+2026-11-24T20:34:49.095+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.038s)
+2026-11-24T20:34:49.119+08:00  INFO 24740 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `experiment_a`.`flyway_schema_history` ...
+2026-11-24T20:34:49.195+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `experiment_a`: << Empty Schema >>
+2026-11-24T20:34:49.203+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "1 - baseline"
+2026-11-24T20:34:49.212+08:00  INFO 24740 --- [club-event-api] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-11-24T20:34:49.263+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "2 - accounts and roles"
+2026-11-24T20:34:49.311+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "3 - event registration access"
+2026-11-24T20:34:49.361+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "4 - registration storage"
+2026-11-24T20:34:49.487+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "5 - club management"
+2026-11-24T20:34:49.636+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "6 - event creation"
+2026-11-24T20:34:49.686+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "7 - event review history"
+2026-11-24T20:34:49.732+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "8 - event cancellation history"
+2026-11-24T20:34:49.774+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `experiment_a` to version "9 - registration promotion audit"
+2026-11-24T20:34:49.828+08:00  INFO 24740 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `experiment_a`, now at version v9 (execution time 00:00.447s)
+2026-11-24T20:34:49.954+08:00  INFO 24740 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-24T20:34:50.765+08:00  WARN 24740 --- [club-event-api] [           main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-11-24T20:34:50.767+08:00  INFO 24740 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-24T20:34:50.780+08:00  INFO 24740 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-24T20:34:50.803+08:00  INFO 24740 --- [club-event-api] [           main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-24T20:34:50.829+08:00 ERROR 24740 --- [club-event-api] [           main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:408) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:394) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:586) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) ~[na:na]
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:364) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:310) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:1010) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:631) ~[spring-context-6.2.19.jar!/:6.2.19]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at cn.edu.club.ClubEventApplication.main(ClubEventApplication.java:9) ~[!/:0.1.0-SNAPSHOT]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:106) ~[club-event-api-0.1.0-SNAPSHOT.jar:0.1.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.Launcher.launch(Launcher.java:64) ~[club-event-api-0.1.0-SNAPSHOT.jar:0.1.0-SNAPSHOT]
+	at org.springframework.boot.loader.launch.JarLauncher.main(JarLauncher.java:40) ~[club-event-api-0.1.0-SNAPSHOT.jar:0.1.0-SNAPSHOT]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat server
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.start(TomcatWebServer.java:251) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.web.servlet.context.WebServerStartStopLifecycle.start(WebServerStartStopLifecycle.java:44) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:405) ~[spring-context-6.2.19.jar!/:6.2.19]
+	... 21 common frames omitted
+Caused by: java.lang.IllegalArgumentException: standardService.connector.startFailed
+	at org.apache.catalina.core.StandardService.addConnector(StandardService.java:220) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.addPreviouslyRemovedConnectors(TomcatWebServer.java:310) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	at org.springframework.boot.web.embedded.tomcat.TomcatWebServer.start(TomcatWebServer.java:236) ~[spring-boot-3.5.16.jar!/:3.5.16]
+	... 23 common frames omitted
+Caused by: org.apache.catalina.LifecycleException: Protocol handler start failed
+	at org.apache.catalina.connector.Connector.startInternal(Connector.java:1115) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:164) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.catalina.core.StandardService.addConnector(StandardService.java:217) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	... 25 common frames omitted
+Caused by: java.io.IOException: Unable to establish loopback connection
+	at java.base/sun.nio.ch.PipeImpl$Initializer.run(PipeImpl.java:101) ~[na:na]
+	at java.base/sun.nio.ch.PipeImpl$Initializer.run(PipeImpl.java:67) ~[na:na]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569) ~[na:na]
+	at java.base/sun.nio.ch.PipeImpl.<init>(PipeImpl.java:195) ~[na:na]
+	at java.base/sun.nio.ch.WEPollSelectorImpl.<init>(WEPollSelectorImpl.java:78) ~[na:na]
+	at java.base/sun.nio.ch.WEPollSelectorProvider.openSelector(WEPollSelectorProvider.java:33) ~[na:na]
+	at java.base/java.nio.channels.Selector.open(Selector.java:295) ~[na:na]
+	at org.apache.tomcat.util.net.NioEndpoint$Poller.<init>(NioEndpoint.java:626) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint.startInternal(NioEndpoint.java:300) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.tomcat.util.net.AbstractEndpoint.start(AbstractEndpoint.java:1520) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.coyote.AbstractProtocol.start(AbstractProtocol.java:948) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	at org.apache.catalina.connector.Connector.startInternal(Connector.java:1112) ~[tomcat-embed-core-10.1.55.jar!/:na]
+	... 27 common frames omitted
+Caused by: java.net.SocketException: Invalid argument: connect
+	at java.base/sun.nio.ch.UnixDomainSockets.connect0(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.UnixDomainSockets.connect(UnixDomainSockets.java:148) ~[na:na]
+	at java.base/sun.nio.ch.UnixDomainSockets.connect(UnixDomainSockets.java:144) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:851) ~[na:na]
+	at java.base/java.nio.channels.SocketChannel.open(SocketChannel.java:285) ~[na:na]
+	at java.base/sun.nio.ch.PipeImpl$Initializer$LoopbackConnector.run(PipeImpl.java:131) ~[na:na]
+	at java.base/sun.nio.ch.PipeImpl$Initializer.run(PipeImpl.java:83) ~[na:na]
+	... 38 common frames omitted
+
+

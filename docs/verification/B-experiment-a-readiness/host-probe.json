@@ -1,0 +1,12 @@
+{
+  "recordedAtUtc": "2026-11-24T12:28:56.5144175Z",
+  "scope": "B准备主机版本探测，不替代C执行主机或模型记录",
+  "powershell": "7.6.9",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "java": "java version \"17.0.18\" 2026-01-20 LTS\r\nJava(TM) SE Runtime Environment (build 17.0.18+8-LTS-264)\r\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.18+8-LTS-264, mixed mode, sharing)",
+  "mysql": "C:\\Users\\Administrator\\Documents\\Codex\\2026-10-28\\3090-a100\\work\\mysql-runtime\\mysql-8.4.13-winx64\\bin\\mysqld.exe  Ver 8.4.13 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "maven": "Access is denied.\r\nApache Maven 3.9.2 (c9616018c7a021c1c39be70fb2843d6f5f9b8a1c)\r\nMaven home: D:\\maven\\meaven\\apache-meaven-3.9.2-bin\\apache-maven-3.9.2\r\nJava version: 17.0.18, vendor: Oracle Corporation, runtime: C:\\Program Files\\Java\\jdk-17.0.18\r\nDefault locale: zh_CN, platform encoding: GBK\r\nOS name: \"windows 11\", version: \"10.0\", arch: \"amd64\", family: \"windows\"",
+  "executionModel": "NOT_CAPTURED",
+  "reasoningSetting": "NOT_CAPTURED",
+  "experimentExecuted": false
+}

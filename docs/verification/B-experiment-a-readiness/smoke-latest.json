@@ -1,0 +1,7 @@
+{
+  "resultPath": "experiment-a-b589498031f5456a8a1a4c72c3a19b8c/smoke-result.json",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "preparationSucceeded": false,
+  "runId": "experiment-a-b589498031f5456a8a1a4c72c3a19b8c"
+}

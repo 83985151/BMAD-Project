@@ -1,0 +1,37 @@
+{
+  "runId": "experiment-a-7e659d60e95d4f5b86c4b9840c719376",
+  "startedAt": "2026-11-24T12:38:38.4196347Z",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "checks": {
+    "packages": {
+      "verified": true,
+      "fileCount": 34,
+      "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+      "experimentExecuted": false
+    },
+    "datadirOwnership": true,
+    "build": true,
+    "health": {
+      "status": "UP"
+    },
+    "migrations": "1,2,3,4,5,6,7,8,9",
+    "fixtureCounts": {
+      "X": 30,
+      "Y": 30
+    },
+    "authentication": [
+      "ADMIN",
+      "STUDENT",
+      "CLUB_MANAGER"
+    ]
+  },
+  "cleanup": {
+    "portsReleased": true,
+    "databaseRemoved": true
+  },
+  "dbPort": 3952,
+  "httpPort": 3953,
+  "preparationSucceeded": true,
+  "endedAt": "2026-11-24T12:38:57.9080520Z"
+}

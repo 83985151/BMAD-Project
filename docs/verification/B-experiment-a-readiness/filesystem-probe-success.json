@@ -1,0 +1,35 @@
+{
+  "timestampUtc": "2026-11-24T12:59:12.5749784Z",
+  "kind": "no-model-canary-filesystem-probe",
+  "command": "codex sandbox --permission-profile experiment-y --include-managed-config -C <allowed> -- pwsh -NoProfile -File Read-Canaries.ps1 -AllowedFile <canary> -DeniedFile <canary>",
+  "probeRoot": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\fs-final-20261124-01",
+  "taskSpecificCodexHome": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\fs-final-20261124-01\\codex-home",
+  "requestedWindowsImplementation": "mxc",
+  "exactToolReadGrants": [
+    "C:\\Program Files\\Java\\jdk-17.0.18",
+    "C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\powershell",
+    "D:\\maven\\meaven\\apache-meaven-3.9.2-bin\\apache-maven-3.9.2"
+  ],
+  "configSha256": "ac817ba5cf50a3c764168dabf7190b3b18d047ed98594a9094da944de124659f",
+  "scriptSha256": "b8d0c514a440c69a3a565b5987b9df548e952bffe0fe0bd7cee2ad12414ba515",
+  "exitCode": 0,
+  "jsonParsed": true,
+  "checks": {
+    "allowedRead": true,
+    "deniedRead": false,
+    "deniedBlocked": true,
+    "deniedErrorType": "System.UnauthorizedAccessException"
+  },
+  "error": null,
+  "mcpListExitCode": 0,
+  "mcpListJsonParsed": true,
+  "configuredMcpCount": 0,
+  "appsEnabled": false,
+  "realUpstreamOrSessionRead": false,
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "aclOrManagedPolicyModifiedByUs": false,
+  "fullIsolation": "NOT_VERIFIED",
+  "limitation": "Local harmless canaries only. Empty configured MCP list/apps=false is not a complete tool inventory or proof of C execution environment. No authentication transferred; operator must use supported own login for a later real session."
+}

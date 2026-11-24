@@ -1,0 +1,37 @@
+{
+  "timestampUtc": "2026-11-24T12:36:54.4942076Z",
+  "kind": "no-model-initial-prompt-probe",
+  "codexVersion": "0.163.0",
+  "command": "codex debug prompt-input ISOLATION_PREFLIGHT_ONLY",
+  "taskSpecificCodexHome": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\codex-probe-home",
+  "cwd": "E:\\Users\\Administrator\\Documents\\GitHub\\BMAD-Project\\.local\\experiment-A-preparation\\empty-probe-workspace",
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "exitCode": 0,
+  "jsonParsed": true,
+  "disabledSkillPathCount": 82,
+  "checks": {
+    "agentsMarker": false,
+    "skillsCatalogMarker": false,
+    "memoryMarker": false,
+    "promptCanaryPresent": true
+  },
+  "rawSha256": "34945aca23e484102ccf2d6e419ce2ed6abfb8ebab213fe48ab04da5c7843169",
+  "limitations": [
+    "Only checks initial prompt injection; not filesystem or MCP isolation.",
+    "No claim that this configuration is a complete Y execution environment.",
+    "No authentication configured or validated; no credentials copied."
+  ],
+  "status": "INITIAL_PROMPT_CHECK_PASS_ONLY",
+  "fullIsolation": "NOT_VERIFIED",
+  "initialSandboxAttempt": {
+    "exitCode": 1,
+    "rawLength": 0,
+    "jsonParsed": false,
+    "error": "failed to canonicalize task-specific CODEX_HOME: access denied (os error 5)",
+    "approvalRetry": "require_escalated approved; identical script retry returned 0"
+  },
+  "rawLength": 10629,
+  "promptItemCount": 5
+}

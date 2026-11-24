@@ -1,0 +1,67 @@
+# 实验A技术交接（B准备包，禁止整体交给Y）
+
+本目录是B/C的操作资料，不是干净实验会话。`experimentExecuted=false`，准备就绪不能等同正式开展。冻结日期2026-11-16已过，不补填执行日期；新的共同窗口未确认、正式Y隔离证明或精确模型实际值缺失时一律BLOCKED。保留Y先X、同一C/宿主/模型与设置/工具权限、每组120分钟、最多两轮返工及原方案停止规则；不得以准备脚本改变规则。
+
+## 分发边界
+
+|材料|B/C|X会话|Y会话|
+|---|---|---|---|
+|核验过的34文件共同源码包|允许|仅X包解压结果|仅Y包解压结果|
+|Y-initial-prompt.txt（逐字提取冻结原文）|允许|不提供|唯一业务口述|
+|X-slice-card.md、X-upstream/及其manifest|允许|允许|禁止|
+|scripts/experiment-a/、本README、映射、模板、评估答案/夹具/报告|允许|禁止|禁止|
+|原仓库、其他会话、另一组目录、候选实现|污染核查用途|不提供Y结果|禁止|
+
+不要把整个本目录、整个仓库或B私有工具挂载给Y。Y真实文件访问限制与初始注入清单必须由宿主正式能力留证；仅提示不要读取不足以证明。保留系统安全规则、认证、CSRF、审批和审计。双方同等开发工具权限，不通过减少Y权限制造差异。X使用bmad-build并记录实际技能版本/注入；Y不调用该技能。
+
+## 可执行入口
+
+从仓库根目录以PowerShell 7运行；不修改全局Maven配置、PATH持久值或ACL：
+
+新checkout不包含`.local`封存材料。先将此前已交给C的`B-operator-handoff-20261123.zip`解压到一个全新本地目录；该目录顶层须有`shared-base-X.zip`、`shared-base-Y.zip`、`shared-manifest.json`。以下所有包核验/冒烟命令用`-PackageDirectory '<该解压目录绝对路径>'`，不要把交接外层ZIP误当源码包。原双源码ZIP必须仍符合固定SHA256；重新压缩源码不会得到同一ZIP哈希，不能冒称原封存包。无需将原ZIP提交产品仓库。
+
+```powershell
+pwsh -NoProfile -File scripts/experiment-a/Verify-Packages.ps1 -PackageDirectory '<交接包解压目录>'
+pwsh -NoProfile -File scripts/experiment-a/Test-Tools.ps1 -PackageDirectory '<交接包解压目录>'
+pwsh -NoProfile -File scripts/experiment-a/Test-ReviewFixes.ps1
+python -m unittest discover -s scripts/experiment-a -p test_evaluate.py -v
+pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -PackageDirectory '<交接包解压目录>' -BuildTimeoutSeconds 300
+pwsh -NoProfile -File scripts/experiment-a/Invoke-IsolationPromptProbe.ps1 -TaskHome '<全新任务专属home绝对路径>' -Workspace '<全新空工作目录绝对路径>'
+```
+
+冒烟先核验双包固定SHA及精确34文件清单，创建本次随机`.local/experiment-a-GUID`，分配独立端口，初始化全新MySQL；首次写入前核对@@datadir及自持进程。仅本次新空库短暂使用初始化空root，立即设置进程内随机密码；不连接日常库。Maven同时使用`-gs/-s`指定封存项目配置。Boot自动应用V1–V9，B私有脚本再装载X的30活动和Y的30审核记录，验证健康、三角色Session/CSRF认证，finally停止本次Process实例、验证端口释放及所有权后只删除本次data目录。源码解压/构建目录及非秘密日志保留审计；不生成候选接口。
+
+新版夹具仍各30条，含大于2^53的合法BIGINT；审核ID与活动ID不同、多个审核关联同一活动，合法管理员1/4交替。基础冒烟用同一Python内部方法逐字段核对两表全部数据、验证真实MySQL全表checksum两次只读相同、修改列表不可见content后hash改变并恢复原值，再核对全字段恢复；此为工具准备探测，不计候选验收。归属路径不符或checksum为NULL会拒绝。真实HTTP额外验证缺失/无效CSRF均403，正确token仍可登录，只归档状态不存token。
+
+Maven通过所选安装的Java/plexus launcher作为本次自持Process运行，保留`-gs/-s`；`-BuildTimeoutSeconds`可配置（默认300秒），超时只停止该树并进入finally。基础模式继续跳过测试，候选模式执行测试并记录Surefire实际测试/失败/错误/跳过数量，作为共同代码评审证据，固定十项分母不变。运行开始绑定入口/夹具/评分器/共享脚本实际SHA256、完整git HEAD及dirty状态；未提交工具以实际hash为准，HEAD只表示仓库上下文。构建后核对输入文件精确清单/字节；被修改则证据不能采信。
+
+真实首次运行曾因默认沙箱TEMP路径过长触发Java `PipeImpl / UnixDomainSockets connect: Invalid argument`而失败；父任务仅将TEMP/TMP设为仓库`.local/jtmp`后，原脚本真实冒烟通过。该首次失败和成功记录均保留，不以成功覆盖失败。现入口自动创建全新短路径`.local/t-<随机值>`，仅为本次进程及继承的子进程设置TEMP/TMP，finally恢复原值（包括未设置状态）；不改全局、不覆盖或删除已有临时内容，并在结果记录实际策略和路径。
+
+每次冒烟证据独立写入`EvidenceDirectory/<runId>/`，包括失败构建日志和进程日志；`smoke-latest.json`只指向最新runId，不替代历史结果。旧版已归档的首次失败/成功文件保留原位。工具冒烟通过只证明共同基础技术准备；正式Y文件/MCP隔离、初始注入、精确模型实际设置和新共同窗口仍须分别证明，目前不声明全部READY。
+
+`Invoke-IsolationPromptProbe.ps1`是可复制的无模型初始注入准备探测入口。它拒绝已有或互相嵌套的home/workspace，使用新任务home及空workspace，不复制认证资料；技能禁用清单仅通过文件名元数据发现，不读取技能内容。仅执行`codex --version`与`codex debug prompt-input`，保留系统安全/沙箱/审批/认证策略，不启动模型或实验。脱敏摘要在独立`prompt-probe-<GUID>/`中归档，原始prompt/stderr仅留在任务home的probe-private中，不提交或共享，明确`filesystemIsolation=NOT_VERIFIED`、`mcpIsolation=NOT_VERIFIED`、`readiness=BLOCKED`；初始提示未出现污染标记不等于完整正式Y隔离通过。
+
+`-FailurePoint AfterDatabase|AfterBuild|AfterFixture`用于独立失败路径实测，结果写到单独`-EvidenceDirectory`，预期退出失败并保留finally证据。端口保留存在TOCTOU窗口，datadir身份检查在任何SQL写之前拒绝误连。未能核验所有权或释放端口就拒绝删除。凭据仅执行进程内；不写JSON或命令行，标准日志脱敏后归档。MySQL账号只限本次数据库。
+
+## B私有外部评估
+
+评分器只在C实际交付候选实现并冻结diff之后，由B针对隔离本机HTTP端口运行；基础冒烟不调用候选路径。`evaluate.py`不写业务表，依真实Session/CSRF登录，恰好10个计分项；子断言不拆分，任何异常/超时/缺证据均不通过。`test_evaluate.py`是独立合成HTTP服务器验证评分逻辑，其通过绝非实验结果。
+
+B固定评估入口在同一次自有MySQL/Boot/30条夹具生命周期内运行评分器，并在结束后统一清理。两个参数必须同时给出；不提供候选目录时始终只运行封存基础冒烟：
+
+```powershell
+pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -PackageDirectory '<交接包解压目录>' -CandidateDirectory '<C已冻结交付目录>' -EvaluationGroup Y
+```
+
+先核验原封存双包，再复制候选`backend/`及`tools/`到本次新目录；排除`target/.git/.local`、拒绝reparse，归档精确输入哈希。用复制输入构建、验证原9迁移及30+30夹具后，B以仅子进程环境传递凭据调用评分器，保存`candidate-input-hashes.json`、`candidate-evaluation.json`和清理结果到本次runId证据。评分低于10仍保留实际分数，不冒称通过；准备成功字段不代表候选验收全过。实际候选评分目前为NOT_RUN，等待正式两组交付；合成HTTP评分测试仅验证工具。
+
+候选V1–V9必须与封存包逐文件字节相同，禁止增删迁移。候选测试结果归档后、Boot启动前再次核验自持MySQL进程与@@datadir，只重建本次固定experiment_a空库，避免候选测试残留污染评分；不操作日常库。评分显式检查不依赖Python assert，`-O/PYTHONOPTIMIZE`不能移除权限/所有权/验收检查；对所有业务响应（包括错误payload）递归检查敏感字段，第9项包含游标文本和小数。失败保留已知夹具期望值/字段名、未知实际值类型与逐值SHA256、HTTP状态/结构/计数，不把未知响应值、snapshot值、凭据、Cookie、CSRF或异常原文写入证据。
+
+```powershell
+# B在本机私有执行进程设置EXPERIMENT_A_PASSWORD、EXPERIMENT_A_DB_PASSWORD；禁止复制秘密到记录。
+python scripts/experiment-a/evaluate.py --group Y --port <候选HTTP端口> --mysql '<mysql.exe>' --db-port <独立库端口> --ownership-directory '<本次experiment-a-GUID目录>' --output '<私有结果.json>'
+```
+
+下方直接CLI仅供已经在B私有生命周期内持有活库/凭据时诊断；日常交接使用上述固定入口，不能拿退出后已清理的冒烟端口评分。评估要求同一30条受控夹具与experiment_a独立数据库、B本地凭据、所有权标记。数据库所有表的EXTENDED checksum在全部请求前后相同才能通过第10项；这是持久状态观察，瞬时写后恢复须结合冻结diff只读代码审查和宿主数据库审计复核，不能仅凭checksum证明从未写入。正式评估记录本轮diff、日志和源码哈希，另做同标准人工代码评审。
+
+X上游五文件逐字节来自冻结SHA，不用当前工作树替代。X-upstream-manifest.json保留每文件来源/字节数/SHA256；原4.1故事仍是草稿，切片卡只限定实验，不表示产品故事批准或完成。完整4.2正式依赖4.1保持不变。任何未决产品方案不在本次定案。
