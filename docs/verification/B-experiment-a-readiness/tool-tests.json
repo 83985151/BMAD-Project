@@ -1,38 +1,42 @@
 [
   {
-    "check": "parse/Fixtures.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Fixtures.ps1"
   },
   {
-    "check": "parse/Invoke-IsolationFilesystemProbe.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Invoke-IsolationFilesystemProbe.ps1"
   },
   {
-    "check": "parse/Invoke-IsolationPromptProbe.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Invoke-IsolationPromptProbe.ps1"
   },
   {
-    "check": "parse/Invoke-Smoke.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Invoke-Smoke.ps1"
   },
   {
-    "check": "parse/Test-Tools.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Test-ReviewFixes.ps1"
   },
   {
-    "check": "parse/Verify-Packages.ps1",
-    "passed": true
+    "passed": true,
+    "check": "parse/Test-Tools.ps1"
   },
   {
-    "check": "frozen-packages",
-    "passed": true
+    "passed": true,
+    "check": "parse/Verify-Packages.ps1"
   },
   {
-    "check": "tampered-package-rejected",
-    "passed": true
+    "passed": true,
+    "check": "frozen-packages"
   },
   {
-    "check": "fixture-30-per-group",
-    "passed": true
+    "passed": true,
+    "check": "tampered-package-rejected"
+  },
+  {
+    "passed": true,
+    "check": "fixture-30-per-group"
   }
 ]

@@ -18,14 +18,15 @@
 
 从仓库根目录以PowerShell 7运行；不修改全局Maven配置、PATH持久值或ACL：
 
-新checkout不包含`.local`封存材料。先将此前已交给C的`B-operator-handoff-20261123.zip`解压到一个全新本地目录；该目录顶层须有`shared-base-X.zip`、`shared-base-Y.zip`、`shared-manifest.json`。以下所有包核验/冒烟命令用`-PackageDirectory '<该解压目录绝对路径>'`，不要把交接外层ZIP误当源码包。原双源码ZIP必须仍符合固定SHA256；重新压缩源码不会得到同一ZIP哈希，不能冒称原封存包。无需将原ZIP提交产品仓库。
+仓库已提供`packages/shared-base-X.zip`、`shared-base-Y.zip`和`shared-manifest.json`，均从此前封存材料逐字节复制，没有重新压缩。新checkout可直接运行下列命令，默认从仓库的`packages/`读取；无需私发文件或复制B本机.local。原双包SHA256仍为`5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa`。如使用此前已收到的外部包，可显式传入`-PackageDirectory '<解压目录绝对路径>'`，校验规则相同。
 
+C作为操作人可读取此仓库的交接工具。真正Y实验会话只能读取单独解压的Y基础文件与冻结口述，不能读取本仓库、评估器、上游或X材料；把材料存入仓库不改变这一隔离要求。
 ```powershell
-pwsh -NoProfile -File scripts/experiment-a/Verify-Packages.ps1 -PackageDirectory '<交接包解压目录>'
-pwsh -NoProfile -File scripts/experiment-a/Test-Tools.ps1 -PackageDirectory '<交接包解压目录>'
+pwsh -NoProfile -File scripts/experiment-a/Verify-Packages.ps1
+pwsh -NoProfile -File scripts/experiment-a/Test-Tools.ps1
 pwsh -NoProfile -File scripts/experiment-a/Test-ReviewFixes.ps1
 python -m unittest discover -s scripts/experiment-a -p test_evaluate.py -v
-pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -PackageDirectory '<交接包解压目录>' -BuildTimeoutSeconds 300
+pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -BuildTimeoutSeconds 300
 pwsh -NoProfile -File scripts/experiment-a/Invoke-IsolationPromptProbe.ps1 -TaskHome '<全新任务专属home绝对路径>' -Workspace '<全新空工作目录绝对路径>'
 ```
 
@@ -50,7 +51,7 @@ Maven通过所选安装的Java/plexus launcher作为本次自持Process运行，
 B固定评估入口在同一次自有MySQL/Boot/30条夹具生命周期内运行评分器，并在结束后统一清理。两个参数必须同时给出；不提供候选目录时始终只运行封存基础冒烟：
 
 ```powershell
-pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -PackageDirectory '<交接包解压目录>' -CandidateDirectory '<C已冻结交付目录>' -EvaluationGroup Y
+pwsh -NoProfile -File scripts/experiment-a/Invoke-Smoke.ps1 -JavaHome '<JDK17目录>' -Maven '<mvn.cmd绝对路径>' -MySqlHome '<MySQL8.4目录>' -CandidateDirectory '<C已冻结交付目录>' -EvaluationGroup Y
 ```
 
 先核验原封存双包，再复制候选`backend/`及`tools/`到本次新目录；排除`target/.git/.local`、拒绝reparse，归档精确输入哈希。用复制输入构建、验证原9迁移及30+30夹具后，B以仅子进程环境传递凭据调用评分器，保存`candidate-input-hashes.json`、`candidate-evaluation.json`和清理结果到本次runId证据。评分低于10仍保留实际分数，不冒称通过；准备成功字段不代表候选验收全过。实际候选评分目前为NOT_RUN，等待正式两组交付；合成HTTP评分测试仅验证工具。

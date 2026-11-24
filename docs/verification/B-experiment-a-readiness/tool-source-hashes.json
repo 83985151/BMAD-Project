@@ -26,8 +26,8 @@
   },
   {
     "path": "scripts/experiment-a/Invoke-Smoke.ps1",
-    "bytes": 22185,
-    "sha256": "88dd560f479669bb51f02b6f02b22f1be7e70dfd1478a0b55d845b7f923c7dd5"
+    "bytes": 22195,
+    "sha256": "e385c21a83656a83cbda4bdf55ac432b3f3bb1179a9261626e5a559111df3e27"
   },
   {
     "path": "scripts/experiment-a/refresh_hashes.py",
@@ -41,8 +41,8 @@
   },
   {
     "path": "scripts/experiment-a/Test-Tools.ps1",
-    "bytes": 1991,
-    "sha256": "b037a44758b5778c8a88ffd802ff5f9234cf808d15aa64d0bcdadbefffe3eeda"
+    "bytes": 2001,
+    "sha256": "b80e3bcc69035334420f2c01b64b8360f4ebed8c8881d844ed9885f3f2489204"
   },
   {
     "path": "scripts/experiment-a/test_evaluate.py",
@@ -51,8 +51,8 @@
   },
   {
     "path": "scripts/experiment-a/Verify-Packages.ps1",
-    "bytes": 1782,
-    "sha256": "a7ce834090978cb9ea4cf8137a52d1c861a736559f1c107db1a39e67d8c7cf5c"
+    "bytes": 1792,
+    "sha256": "cfe9be30a214c2fc95738bece89a6aba734475c80b295bb61622c500af425a39"
   },
   {
     "path": "docs/testing/experiment-a/acceptance.template.csv",
@@ -80,9 +80,24 @@
     "sha256": "2f32fd953a8fdf0a947eb345c2760170e3f4b71a8e99442e8040527769c77318"
   },
   {
+    "path": "docs/testing/experiment-a/packages/shared-base-X.zip",
+    "bytes": 23681,
+    "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa"
+  },
+  {
+    "path": "docs/testing/experiment-a/packages/shared-base-Y.zip",
+    "bytes": 23681,
+    "sha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa"
+  },
+  {
+    "path": "docs/testing/experiment-a/packages/shared-manifest.json",
+    "bytes": 7260,
+    "sha256": "429e72aff885690407b561b4cf0497cd86e3d8390b848000c496f953bbf3eeec"
+  },
+  {
     "path": "docs/testing/experiment-a/README.md",
-    "bytes": 10266,
-    "sha256": "e7a957492780436237df619890368b450ffa7becc0678b3de97fcfbd1388c61a"
+    "bytes": 10237,
+    "sha256": "4da847c69d28fa6bd660e5d8cffc20e590506aaf99681dcd6490e846fba78923"
   },
   {
     "path": "docs/testing/experiment-a/rework.template.csv",

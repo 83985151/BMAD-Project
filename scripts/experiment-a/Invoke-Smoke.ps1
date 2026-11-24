@@ -3,7 +3,7 @@ param(
   [Parameter(Mandatory)][string]$Maven,
   [Parameter(Mandatory)][string]$MySqlHome,
   [string]$EvidenceDirectory = (Join-Path $PSScriptRoot '../../docs/verification/B-experiment-a-readiness'),
-  [string]$PackageDirectory = (Join-Path $PSScriptRoot '../../.local/pr48-verification'),
+  [string]$PackageDirectory = (Join-Path $PSScriptRoot '../../docs/testing/experiment-a/packages'),
   [ValidateSet('None','AfterDatabase','AfterBuild','AfterFixture')][string]$FailurePoint='None',
   [string]$CandidateDirectory,
   [ValidateSet('X','Y')][string]$EvaluationGroup,

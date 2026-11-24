@@ -1,4 +1,4 @@
-param([string]$PackageDirectory=(Join-Path $PSScriptRoot '../../.local/pr48-verification'))
+param([string]$PackageDirectory=(Join-Path $PSScriptRoot '../../docs/testing/experiment-a/packages'))
 $ErrorActionPreference='Stop'
 $results=[Collections.Generic.List[object]]::new()
 foreach ($file in Get-ChildItem -LiteralPath $PSScriptRoot -Filter '*.ps1') {

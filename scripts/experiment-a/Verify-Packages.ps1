@@ -1,4 +1,4 @@
-param([string]$PackageDirectory = (Join-Path $PSScriptRoot '../../.local/pr48-verification'))
+param([string]$PackageDirectory = (Join-Path $PSScriptRoot '../../docs/testing/experiment-a/packages'))
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $expected = '5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa'
