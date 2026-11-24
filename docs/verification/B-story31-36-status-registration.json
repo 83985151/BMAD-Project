@@ -1,0 +1,67 @@
+{
+  "registeredOn": "2026-11-24",
+  "recordKind": "B-registration-of-A-PR81-formal-story-signoffs",
+  "signer": "A (83985151)",
+  "implementationAndEvidenceOwner": "C",
+  "registrar": "B",
+  "signoff": {
+    "pr": 81,
+    "reviewUrl": "https://github.com/83985151/BMAD-Project/pull/81#pullrequestreview-6035756794",
+    "approvedDocumentCommit": "345431dd38fbee81917fa66f9610b215d534c27d",
+    "mergeCommit": "0522aa07cd4b127c42a532095d0d31f50108801a"
+  },
+  "evidence": {
+    "acMatrix": "docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md",
+    "evidenceIndex": "docs/verification/C-story31-36-signoff-20261124/evidence-index.md",
+    "reviewScopeIndex": "docs/verification/C-story31-36-signoff-20261124/review-scope-index.md",
+    "wpsVersionNote": "docs/verification/C-story31-36-signoff-20261124/WPS-version-note.md"
+  },
+  "stories": {
+    "3.1": {
+      "status": "done",
+      "acceptedAC": "AC1–AC7",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/3-1-register-and-waitlist.md",
+      "report": "docs/story31-registration-local-results.md",
+      "acceptedBoundary": "AC7按故事既定范围使用合法已取消记录验证重报；真实学生取消动作由3.3承接，不重复计作3.1实现。"
+    },
+    "3.2": {
+      "status": "done",
+      "acceptedAC": "AC1–AC5",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/3-2-my-registrations.md",
+      "report": "docs/story32-my-registrations-local-results.md",
+      "acceptedBoundary": "Q-14只采信固定6人12轮全部小于180秒的loopback批次，不扩大为弱网或普遍性能。D1浏览器PARTIAL、D2部分HTTP状态缺失、C名单HTTP缺失及受控迟到响应NOT_RUN继续保留。"
+    },
+    "3.3": {
+      "status": "done",
+      "acceptedAC": "AC1–AC8",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/3-3-cancel-and-promote.md",
+      "report": "docs/story33-cancellation-local-results.md",
+      "acceptedBoundary": "真实浏览器取消—关闭—刷新全链路E2E仍为NOT_RUN；PR61事务与PR63名单证据按原固定版本组合引用，不冒称新执行。"
+    },
+    "3.5": {
+      "status": "done",
+      "acceptedAC": "AC1–AC5",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/3-5-view-registration-roster.md",
+      "report": "docs/story35-manager-roster-local-results.md",
+      "acceptedBoundary": "静态截图不证明动态联动，未执行的真实浏览器取消后刷新流程仍为NOT_RUN。"
+    },
+    "3.6": {
+      "status": "done",
+      "acceptedAC": "AC1–AC6",
+      "storyFile": "_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md",
+      "report": "docs/verification/C-story36-export/story36-final-delivery-summary.md",
+      "acceptedBoundary": "早期WPS JSON仅四份，第五份complete.xlsx按后续作者文字补充采信，不补造逐文件JSON或A新实测；WPS内部XML/外链审计、跨标签下载E2E及弱网仍NOT_RUN。"
+    }
+  },
+  "newProductTestExecutions": 0,
+  "productOrMigrationChanged": false,
+  "wholeProjectNfrComplete": false,
+  "story34Changed": false,
+  "story41Or42Changed": false,
+  "epicStatusesChanged": false,
+  "globalQuestionRecordsChanged": false,
+  "q05Closed": false,
+  "experimentAReadinessChanged": false,
+  "versionAndCountRule": "Keep original producer/reviewer, fixed source and historical execution scopes. Do not sum methods, executions and acceptance scenarios or claim historical evidence as a new run.",
+  "historicalStateRule": "C PR81 material and older reports preserve their original pending/PARTIAL descriptions; A formal PR81 ACCEPT is authoritative for these five current statuses only."
+}
