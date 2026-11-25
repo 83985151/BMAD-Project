@@ -16,10 +16,12 @@
 | 准备情况及尚未解决的问题 | [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md) |
 | Git提交、PR与评审约定 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
+| 项目关键决策与 AI 辅助方案审查 | [decision-log.md](decision-log.md) |
 
 ```text
 BMAD-Project/
 ├─ README.md                 项目入口、启动与文档导航
+├─ decision-log.md           课程决策日志：关键取舍、AI建议审查与证据索引
 ├─ project-context.md        课程要求的实现规则
 ├─ GIT_WORKFLOW.md           团队协作约定
 ├─ AGENTS.md                 AI使用的精简项目规则
@@ -42,7 +44,7 @@ BMAD-Project/
 
 课程核心文件、运行工程和辅助报告的上传范围见 [文档分类](docs/README.md#哪些是必需哪些只是辅助)；历史准备/接入报告已集中到 `docs/archive/`，日常无需阅读。
 
-根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。将来新增课程要求的decision-log.md、retrospective.md时按分工放根目录；当前不创建空文件冒充完成。
+根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。`decision-log.md` 已作为课程决策日志建立，整理了18条项目关键决策，覆盖架构、业务规则、接口、测试和团队协作，并链接到对应ADR、Story、PR及验证材料。AI参与过程依据现有ADR作回顾性概括，不是逐字对话；正式提交时应将真实AI对话记录与对应决策编号关联，不能用回顾性文字替代原始证据。`retrospective.md` 尚未创建；如课程要求提交，应依据真实冲刺记录和团队复盘补充，不虚构过程。
 
 ## 环境
 
