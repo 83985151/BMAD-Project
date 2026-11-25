@@ -48,6 +48,37 @@ BMAD-Project/
 
 Windows 本地脚本使用 PowerShell 7、Java 17、Maven≥3.6.3、Node ^20.19.0 或≥22.12.0、MySQL 8.4。实际验证版本为 Java17.0.18、Maven3.9.2、Node24.18.0、MySQL8.4.13。前端与后端依赖以 manifest 和锁文件为准。
 
+## Git 与 npm 下载排错（按需使用）
+
+仅在遇到 HTTP/2 framing error、连接重置或 npm `EIDLETIMEOUT` 时使用。先确认本机已获授权的代理确实运行，并输入该机实际地址；不照抄其他电脑端口、不在地址中放凭据，不关闭 TLS 校验，不修改全局 Git/npm 配置。
+
+```powershell
+# 从目标父目录执行；选择全新且未占用的克隆目录，失败目录保留排查，不覆盖
+$cloneTarget = Read-Host '输入未占用的克隆目录名或绝对路径'
+if (Test-Path -LiteralPath $cloneTarget) { throw '目标已存在，请选择其他目录；不要覆盖失败现场' }
+$taskProxy = Read-Host '输入本机已获授权的代理地址（如 http://127.0.0.1:实际端口）'
+git -c http.version=HTTP/1.1 -c "http.proxy=$taskProxy" clone https://github.com/83985151/BMAD-Project.git $cloneTarget
+if ($LASTEXITCODE -ne 0) { throw '克隆失败，保留错误记录，不继续后续步骤' }
+Set-Location -LiteralPath $cloneTarget
+# 跨机复现仍须检出交接指定的完整 SHA，并核对 HEAD 与工作树
+```
+
+npm 下载超时后，可在仓库根目录使用同一个缓存重试。已有缓存时输入原缓存绝对路径；首次可用 `.local/npm-cache` 的绝对路径。保留锁文件，不切换 registry、不删除缓存来掩盖原错误：
+
+```powershell
+# 开发服务器正在运行时先按“检查与证据”停止它，再安装依赖
+$taskProxy = Read-Host '输入本机已获授权的代理地址'
+$taskNpmCache = Read-Host '输入本机 npm 缓存绝对路径（重试沿用原缓存）'
+if (-not [System.IO.Path]::IsPathFullyQualified($taskNpmCache)) { throw '缓存需要绝对路径' }
+Push-Location frontend
+try {
+  npm.cmd ci --cache $taskNpmCache --prefer-offline --https-proxy $taskProxy --no-progress
+  if ($LASTEXITCODE -ne 0) { throw 'npm ci 失败，请保留脱敏错误和退出码' }
+} finally { Pop-Location }
+```
+
+`--prefer-offline` 优先使用缓存，缺少的包仍需网络。参数只作用于该次命令，保持 npm 的锁文件完整性检查与 TLS 校验。配置依据：[Git 命令级配置](https://git-scm.com/docs/git)、[npm 配置](https://docs.npmjs.com/cli/v11/using-npm/config/)。
+
 ## 本机一键启动（项目独立数据库）
 
 在项目根目录的 PowerShell 7 中执行：
@@ -147,19 +178,52 @@ PR #18 已完成 B 的 APPROVED 评审、必要修复和合并；Story 1.4 已�
 
 ## 检查与证据
 
+`verify.ps1` 会执行 `npm ci`（重新安装前端依赖）、前端测试/构建和后端测试。Windows 上正在运行的 Vite 或其他本项目进程可能占用 Rolldown 原生模块，导致 `EPERM`。先停止本项目开发环境；手动启动的本项目进程应在原终端正常退出。不要强杀其他项目进程，也不要删除 `.local` 数据、凭据或证据。
+
 ```powershell
-# 构建与3项MVC测试：使用项目Maven配置，不修改全局镜像
+# 先停止本项目的前端、后端、独立 MySQL，保留数据和凭据
+./scripts/Stop-Dev.ps1
+if (-not $?) { throw '停止失败，请先核实本项目进程，不继续安装依赖' }
+# 前端测试/构建与后端测试：使用项目Maven配置，不修改全局镜像
 ./scripts/verify.ps1
-# Story 1.1 完整后端测试（本机 Maven 3.9+）
-cd backend
-mvn -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settings.xml test
-cd ..
-# 已启动环境的真实数据库、HTTP及前端代理检查
+if (-not $?) { throw 'verify失败，保留日志并处理后再继续' }
+# verify成功后重新启动；该步骤打包后端，避免沿用旧JAR
+./scripts/Start-Dev.ps1
+# 环境就绪后检查真实数据库、HTTP及前端代理
 ./scripts/Test-LocalDev.ps1
-# 加测数据库停止时503、重启恢复200、迁移记录保持唯一
-# 会暂时停止并恢复本项目独立数据库；请避开正在操作数据的开发时段
-./scripts/Test-LocalDev.ps1 -ExerciseDatabaseOutage
+# 检查结束停止本次环境，保留日志、数据及凭据
+./scripts/Stop-Dev.ps1
 ```
+
+可选：仅在明确需要验证数据库中断恢复、且没有其他人操作本项目独立实例时，单独执行下面的代码块。它会临时停止并恢复数据库，不属于上面的默认运行态检查，也不是NFR-005复验的默认步骤。默认流程已停止环境，因此此处先重新启动，检查后再停止；结果单独记录。
+
+```powershell
+./scripts/Start-Dev.ps1
+if (-not $?) { throw '启动失败，不执行停库恢复检查' }
+try {
+  # 验证停库时503、重启恢复200及迁移记录保持唯一
+  ./scripts/Test-LocalDev.ps1 -ExerciseDatabaseOutage
+} finally {
+  ./scripts/Stop-Dev.ps1
+}
+```
+
+如果 `verify.ps1` 内部的 `npm ci` 仍需要代理/原缓存，可在仓库根目录启动一次独立 PowerShell 执行下列命令。配置仅存在于该子进程，结束后不影响父终端或全局设置；先完成上面的停止步骤：
+
+```powershell
+pwsh -NoProfile -Command {
+  $ErrorActionPreference = 'Stop'
+  $env:npm_config_https_proxy = Read-Host '输入本机已获授权的代理地址'
+  $env:npm_config_cache = Read-Host '输入本机 npm 原缓存绝对路径'
+  if (-not [System.IO.Path]::IsPathFullyQualified($env:npm_config_cache)) { throw '缓存需要绝对路径' }
+  $env:npm_config_prefer_offline = 'true'
+  $env:npm_config_progress = 'false'
+  ./scripts/verify.ps1
+}
+if ($LASTEXITCODE -ne 0) { throw 'verify失败，请归档脱敏输出，不登记通过' }
+```
+
+若停止后仍有 `EPERM`，保留日志并核实具体文件及所属进程，不据此断言一定是 Vite 占用。环境恢复/清理警告与通过数量分别记录；后端条件跳过不算 MySQL 专项通过。
 
 Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离测试），全部通过；前端生产构建成功，真实环境已验证 MySQL 8.4.13、后端 8080、前端 5173、CSRF、登录、Session 和退出。原始测试结果与运行环境记录见 `docs/verification/A-login-test-results.md`。这些检查不替代后续权限故事、报名并发或NFR验收，三台组员电脑也尚未独立复现。详情见 `docs/database-integration-report.md`。
 
@@ -169,7 +233,7 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 A已在[PR85](https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839)正式签收AC1–AC6；PR85已合并，完整SHA为 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9`。AC3沿用PR82，SHRINK仅为锁内占额下限拒绝。B登记[功能验收与剩余验证](docs/verification/B-story34-functional-signoff.json)，未新增测试或独立复核；Story保持in-progress，浏览器、压力及其他NFR沿用原NOT_RUN/PARTIAL边界。
 
-NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testing/B-nfr005-cross-machine-handoff.md)。另一台真实电脑及使用时段尚未确认，不声明已安排或已复现。本节不覆盖历史报告的原始测试范围。
+NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testing/B-nfr005-cross-machine-handoff.md)。C在[PR90](https://github.com/83985151/BMAD-Project/pull/90)提交固定版本 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9` 的跨机结果：排错后启动、三类登录、verify重试及8项运行态检查通过，停止与端口释放已记录；原始失败、后端298项条件跳过及环境恢复警告保留。B本轮补充下载排错与测试前停机说明，修订步骤仍待C定向复验，不自动关闭NFR-005或修改故事状态。本节不覆盖历史报告的原始测试范围。
 
 ## 项目剩余验收与交付（2026-11-25盘点）
 
