@@ -74,3 +74,7 @@ X上游五文件逐字节来自冻结SHA，不用当前工作树替代。X-upstr
 两组共同首轮处理：候选构建或测试未过、超时、准备或评分器阻断时，本次candidate-evaluation.json仍保存原十项，每项status=NOT_RUN、passed=false、scoreable=false和安全的不可计分原因；总计denominator=10、passed=0、executed=0、notRun=10，不把未执行计为通过或已执行失败，不生成“验收通过”的结论。耗时及返工仍按原冻结规则记录，不能用更换runId抹去首轮失败。实际Surefire计数、构建日志和阻断阶段另存，finally清理照常执行。evaluator输出先存candidate-evaluation-attempt.json，成功且结构有效后才成为正式本轮评分文件；异常尝试材料保留。正式评分执行后的子项失败仍按原十项计分，不追加分母。
 
 新增定向入口：`pwsh -NoProfile -File scripts/experiment-a/Test-BlockedEvaluationRecording.ps1`。该测试使用状态模拟和两个真实包校验失败入口，不启动候选、MySQL或Boot；合成HTTP与记录测试只验证工具，绝非实验X/Y结果。完整修正及新运行输出见[PR86增量记录](../../verification/B-experiment-a-readiness/pr86-review-fixes/README.md)。原真实冒烟和历史失败证据不改写，正式实验继续BLOCKED。
+
+## 正式桌面现场核验增量（2026-11-25）
+
+用户已提供Codex桌面宿主及2026-11-27 14:00–19:00（北京时间）计划。参见[正式现场交接与固定离线核验入口](formal-preflight.md)、[记录模板](formal-preflight.template.json)。这补齐采集与检查入口，不冒充C现场证据或READY；原冻结包、方法与评分器不变。

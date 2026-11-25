@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "C_FINAL_EXECUTION_HOST",
+  "runId": null,
+  "operator": null,
+  "host": {
+    "machineAlias": null,
+    "surface": "codex-desktop",
+    "version": null
+  },
+  "experimentExecuted": false,
+  "profileSet": {
+    "path": null,
+    "sha256": null
+  },
+  "groups": {
+    "X": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "Y": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    }
+  },
+  "commonWindow": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "bConfirmed": false,
+    "cConfirmed": false
+  },
+  "checks": {
+    "FROZEN_INPUTS": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_INITIAL_CONTEXT": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_FILESYSTEM_DENIAL": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_OTHER_TOOLS": {
+      "path": null,
+      "sha256": null
+    },
+    "X_INITIAL_CONTEXT_AND_BMAD": {
+      "path": null,
+      "sha256": null
+    },
+    "X_RUNTIME": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_RUNTIME": {
+      "path": null,
+      "sha256": null
+    },
+    "EQUAL_CAPABILITIES": {
+      "path": null,
+      "sha256": null
+    },
+    "MODEL_SETTINGS": {
+      "path": null,
+      "sha256": null
+    },
+    "COMMON_WINDOW": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "note": "用户已提供Codex桌面及11月27日14–19时计划；具体电脑、现场配置与双方最终核验尚未记录，模板不代表开跑批准。仅填非秘密元数据，不放凭据或令牌。"
+}

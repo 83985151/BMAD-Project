@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-25",
+  "baseline": "0aa94c702ad82009444b496ea342b35b0a88fbb1",
+  "kind": "B正式现场核验准备工具；非C现场证据",
+  "startupRecovery": {
+    "temporaryDirectory": "项目.local内独立目录，仅本次进程TEMP/TMP",
+    "normalExecutionContext": "经正式审批启动渲染器成功",
+    "aclOrGlobalSettingsChanged": false
+  },
+  "plannedHost": "codex-desktop",
+  "plannedWindow": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "source": "用户明确提供，非执行记录"
+  },
+  "directedToolTests": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "errors": 0,
+    "log": "tests.log"
+  },
+  "existingEvaluatorRegression": {
+    "tests": 13,
+    "passed": 13,
+    "context": "受审批正常执行上下文，本机合成HTTP服务，无Boot/MySQL",
+    "initialRestrictedSandboxAttempt": {
+      "tests": 13,
+      "failures": 7,
+      "errors": 3,
+      "observed": "认证探测不可用，返回Administrator authentication unavailable；相同源码在正常上下文通过",
+      "rawOutputLocation": "本次工具调用记录，未导出完整文本日志，不补造日志"
+    }
+  },
+  "independentReview": {
+    "findings": 5,
+    "patched": 5,
+    "followup": "五项均解决；子代理复核不替代C正式评审"
+  },
+  "files": [
+    {
+      "path": "scripts/experiment-a/check_formal_preflight.py",
+      "sha256": "90d2514ddaf5a0777a820fdaa2049f9e549fb11084b46d2888c5b2f9b1b68266"
+    },
+    {
+      "path": "scripts/experiment-a/test_formal_preflight.py",
+      "sha256": "42a36dbc104426292ff0111d6a628b2db307ba5d377b2ea11d50d361dad7b5d1"
+    },
+    {
+      "path": "docs/testing/experiment-a/formal-preflight.md",
+      "sha256": "cf478ba5bc055a00f65386fdb95b01c0595ead2b33ab8002f0afcb3221affe46"
+    },
+    {
+      "path": "docs/testing/experiment-a/formal-preflight.template.json",
+      "sha256": "bdb2f63ca1c5e6478f548304a8617372c6e98eeb501d1e7eb6c7511658d4934e"
+    }
+  ],
+  "readiness": "BLOCKED",
+  "formalCPreflight": "NOT_RUN",
+  "experimentExecuted": false,
+  "newProductTestExecutions": 0,
+  "frozenInputsChanged": false
+}

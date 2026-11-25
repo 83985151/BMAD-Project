@@ -57,5 +57,20 @@
   "productCodeChanged": false,
   "storyStatusesChanged": false,
   "safetyOrGlobalSettingsChanged": false,
-  "internalReview": "15 findings recorded and addressed; not C formal cross-review"
+  "internalReview": "15 findings recorded and addressed; not C formal cross-review",
+  "formalPreflightPreparation": {
+    "updatedOn": "2026-11-25",
+    "guide": "docs/testing/experiment-a/formal-preflight.md",
+    "validator": "scripts/experiment-a/check_formal_preflight.py",
+    "plannedHost": "Codex桌面应用",
+    "plannedWindow": {
+      "start": "2026-11-27T14:00:00+08:00",
+      "end": "2026-11-27T19:00:00+08:00",
+      "source": "用户会话明确提供的计划，非执行记录"
+    },
+    "finalHostEvidence": "NOT_RECEIVED",
+    "actualModelAndReasoning": "NOT_RECORDED",
+    "jointPreflightConclusion": "NOT_RUN",
+    "note": "窗口计划已提供；COMMON_WINDOW仍待现场可执行性核对，不以原三小时跨机时段代替。本轮不自动更新为READY。"
+  }
 }
