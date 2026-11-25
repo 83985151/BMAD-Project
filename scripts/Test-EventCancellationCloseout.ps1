@@ -3,7 +3,8 @@ param(
   [Parameter(Mandatory)][string]$MySqlHome,
   [int]$Port = 0,
   [string]$MavenRepository,
-  [switch]$Offline
+  [switch]$Offline,
+  [switch]$Story41EvidenceOnly
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Local-Dev.Common.ps1')
@@ -83,7 +84,9 @@ try {
   $ready = $false
   for($i=0; $i -lt 120; $i++) {
     if ($server.HasExited) { throw '隔离 MySQL 提前退出。' }
-    if(Test-LocalPort $Port) { $ready=$true; break }
+    # Windows受限环境中的TCP探针可能误报；先等本次实例自己的日志确认就绪，随后立即以SQL核对datadir归属。
+    if((Test-Path -LiteralPath (Join-Path $runRoot 'mysql.log')) -and
+       (Select-String -LiteralPath (Join-Path $runRoot 'mysql.log') -SimpleMatch 'ready for connections' -Quiet)) { $ready=$true; break }
     Start-Sleep -Milliseconds 250
   }
   if(-not $ready) { throw '隔离 MySQL 启动超时。' }
@@ -121,9 +124,10 @@ try {
   # 使 JDK PipeImpl 使用其内置 TCP 回环回退。不修改机器配置或生产 JVM。
   $unavailableSockets = Join-Path $runRoot 'unix-sockets-unavailable'
   if(Test-Path -LiteralPath $unavailableSockets){throw '测试专用 socket 回退路径应不存在'}
-  $mavenArgs += @('-Dtest=EventCancellationCloseoutMySqlTest',('-DargLine=-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -Djava.net.preferIPv4Stack=true -Djdk.net.unixdomain.tmpdir='+$unavailableSockets+' -Dstory28.closeout.run='+$runRoot),'test')
+  $testSelector = if($Story41EvidenceOnly){'EventCancellationCloseoutMySqlTest#story41Ac5Ac7ReadOnlyChain'}else{'EventCancellationCloseoutMySqlTest'}
+  $mavenArgs += @(('-Dtest='+$testSelector),('-DargLine=-Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -Djava.net.preferIPv4Stack=true -Djdk.net.unixdomain.tmpdir='+$unavailableSockets+' -Dstory28.closeout.run='+$runRoot),'test')
   # 只清理本次必查测试的生成报告，防止 skipTests 等外部参数使旧报告冒充本次结果。
-  $expectedSuites = @{ 'cn.edu.club.event.EventCancellationCloseoutMySqlTest' = 14 }
+  $expectedSuites = @{ 'cn.edu.club.event.EventCancellationCloseoutMySqlTest' = $(if($Story41EvidenceOnly){1}else{15}) }
   $reportsRoot = Join-Path $buildRoot 'target/surefire-reports'
   if(Test-Path -LiteralPath $reportsRoot) {
     foreach($suite in $expectedSuites.Keys) {
@@ -149,7 +153,8 @@ try {
       throw "本次测试未完整执行：$suite"
     }
   }
-  [pscustomobject]@{baseline=(git -C $repoRoot rev-parse HEAD); suites=$summaries; database=$database; scope='双管理员真实HTTP竞争、独立取消边界、缺适配器及精确事务故障；非完整Story2.8验收'} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $runRoot 'summary.json')
+  $scope=if($Story41EvidenceOnly){'Story4.1 AC5/AC7最小补证：真实管理员下架后，同批全局列表、详情与已提交数据库状态对照，并验证两次GET零写入；未运行分页或无关全量回归'}else{'双管理员真实HTTP竞争、独立取消边界、缺适配器及精确事务故障；非完整Story2.8验收'}
+  [pscustomobject]@{baseline=(git -C $repoRoot rev-parse HEAD); suites=$summaries; database=$database; scope=$scope} | ConvertTo-Json -Depth 8 | Set-Content (Join-Path $runRoot 'summary.json')
   Write-Host "业务测试结束，待清理和证据校验：$runRoot"
 } finally {
   try {
@@ -184,14 +189,16 @@ if(($sourceBefore|ConvertTo-Json -Compress) -cne ($sourceAfter|ConvertTo-Json -C
 $owned = @(Get-CimInstance Win32_Process -Filter "Name = 'java.exe' OR Name = 'mysqld.exe'" | Where-Object {$_.CommandLine -and $_.CommandLine.Contains($runRoot)})
 if($owned.Count){throw '独立进程检查发现本轮Java/MySQL残留，不发布成功证据'}
 $caseFiles=@()
-foreach($id in @('R01','R02','R05','R06','R07A','R07B','S02-CLOSED','S02-EXPIRED','S02-DISABLED-CLUB','S04','F01','F03','F04','F05')){
+$caseIds=if($Story41EvidenceOnly){@('STORY41-AC5-AC7')}else{@('R01','R02','R05','R06','R07A','R07B','S02-CLOSED','S02-EXPIRED','S02-DISABLED-CLUB','S04','F01','F03','F04','F05')}
+foreach($id in $caseIds){
   $path=Join-Path $structured "$id.json"
   if(-not(Test-Path -LiteralPath $path)){throw "结构化证据缺失：$id"}
   $raw=[Text.UTF8Encoding]::new($false,$true).GetString([IO.File]::ReadAllBytes($path))
   if($raw.Contains([char]0xFFFD)){throw "证据出现解码替换字符：$id"}
   $case=$raw|ConvertFrom-Json -DateKind String
   # 环境已恢复；只能用运行时记录的基线核对，不能读取恢复后的测试标志。
-  if($case.case -ne $id -or $case.execution -ne 'PASS' -or $case.review -ne 'PENDING_C' -or $case.baseline -ne $summary.baseline){throw "结构化状态/基线不符：$id"}
+  $expectedReview=if($Story41EvidenceOnly){'PENDING_B'}else{'PENDING_C'}
+  if($case.case -ne $id -or $case.execution -ne 'PASS' -or $case.review -ne $expectedReview -or $case.baseline -ne $summary.baseline){throw "结构化状态/基线不符：$id"}
   $caseFiles += [pscustomobject]@{file="$id.json";sha256=(Get-FileHash $path -Algorithm SHA256).Hash}
 }
 $summary | Add-Member verificationSources $sourceAfter
@@ -201,12 +208,12 @@ $summary | Add-Member buildMode '全新源码副本构建，无既有target产�
 $summary | Add-Member hashScope '测试前后逐文件SHA一致；基线加本次测试/脚本工作区增量'
 $summary | Add-Member independentOwnedProcessResidue $owned.Count
 $summary | Add-Member structuredEvidence $caseFiles
-$summary | Add-Member review 'PENDING_C'
+$summary | Add-Member review $(if($Story41EvidenceOnly){'PENDING_B'}else{'PENDING_C'})
 $summary | Add-Member wholeStoryStatus 'in-progress'
 $summary | ConvertTo-Json -Depth 12 | Set-Content (Join-Path $runRoot 'summary.json') -Encoding utf8
-$evidence=Join-Path $repoRoot 'docs/verification/B-story28-closeout'
+$evidence=Join-Path $repoRoot $(if($Story41EvidenceOnly){'docs/verification/A-story41-ac5-ac7-20261125'}else{'docs/verification/B-story28-closeout'})
 [void](New-Item -ItemType Directory -Path $evidence -Force)
 Copy-Item (Join-Path $runRoot 'maven.log') (Join-Path $evidence 'maven-output.txt')
 Copy-Item (Join-Path $runRoot 'summary.json') (Join-Path $evidence 'summary.json')
-foreach($id in @('R01','R02','R05','R06','R07A','R07B','S02-CLOSED','S02-EXPIRED','S02-DISABLED-CLUB','S04','F01','F03','F04','F05')){Copy-Item (Join-Path $structured "$id.json") (Join-Path $evidence "$id.json")}
-Write-Host '收尾专项十四项测试、清理及UTF-8证据校验通过；尚未正式交C复核。'
+foreach($id in $caseIds){Copy-Item (Join-Path $structured "$id.json") (Join-Path $evidence "$id.json")}
+if($Story41EvidenceOnly){Write-Host 'Story4.1 AC5/AC7最小补证通过并已发布；等待B复核。'}else{Write-Host '收尾专项十五项测试、清理及UTF-8证据校验通过；尚未正式交C复核。'}
