@@ -92,6 +92,7 @@ def validate(record, root):
                         and config.get('scope') == 'C_FINAL_EXECUTION_HOST'
                         and config.get('runId') == record.get('runId')
                         and config.get('group') == label
+                        and config.get('newSessionId') == group['newSessionId']
                         and config.get('modelId') == group['modelId']
                         and config.get('reasoning') == group['reasoning']
                         and isinstance(config.get('settings'), dict) and bool(config['settings']),

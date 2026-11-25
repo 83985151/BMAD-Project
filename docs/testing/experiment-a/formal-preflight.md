@@ -40,7 +40,7 @@ python scripts/experiment-a/check_formal_preflight.py (Join-Path $preflightDir '
 
 所有引用为本轮目录内的相对JSON路径和SHA256；工具拒绝越界、绝对路径、符号链接、目录联接及超过1MiB的单文件。使用该机非秘密别名/会话标识，不把真实Session Cookie当会话ID。模板中bConfirmed/cConfirmed指**最终现场共同核对**，不是重复征求已给出的日历窗口。
 
-1. `record.json`登记实际宿主、操作人、本轮runId、新会话标识、模型与推理、每组effectiveConfigSha256及capabilitiesSha256，以及对应effectiveConfig/capabilities的JSON相对路径与SHA256。host.surface固定为`codex-desktop`，不能用CLI代替。只记录非秘密有效设置清单的哈希；能力清单应说明两组可用工具/权限，排除预定的材料差异。不能只照抄模板填写PASS。每组effectiveConfig指向本轮脱敏JSON（scope、runId、group、modelId、reasoning、非空settings）；模型与推理须与record一致。共享capabilities JSON包含scope、runId及非空capabilities字符串列表，内容为实际终端/编辑/网络/工具权限说明，两组引用同一份实际能力清单。工具会读取并核验这些脱敏文件，不接受只有哈希而没有文件。
+1. `record.json`登记实际宿主、操作人、本轮runId、新会话标识、模型与推理、每组effectiveConfigSha256及capabilitiesSha256，以及对应effectiveConfig/capabilities的JSON相对路径与SHA256。host.surface固定为`codex-desktop`，不能用CLI代替。只记录非秘密有效设置清单的哈希；能力清单应说明两组可用工具/权限，排除预定的材料差异。不能只照抄模板填写PASS。每组effectiveConfig指向本轮脱敏JSON（scope、runId、group、newSessionId、modelId、reasoning、非空settings）；newSessionId必须是实际采集该配置时的脱敏会话标识，并与record中该组newSessionId一致，模型与推理也须一致。使用[配置模板](effective-config.template.json)分别建立X/Y配置文件。会话重建后须重新采集实际配置，不能只修改旧配置的会话字段；更新配置哈希、profiles及受影响的check证据绑定。缺失或不匹配返回INCOMPLETE/BLOCKED；即使完整也仅PENDING_JOINT_REVIEW，实际采集归属仍由B/C核对原始记录。共享capabilities JSON包含scope、runId及非空capabilities字符串列表，内容为实际终端/编辑/网络/工具权限说明，两组引用同一份实际能力清单。工具会读取并核验这些脱敏文件，不接受只有哈希而没有文件。
 2. `profiles.json`为脱敏最终配置集合清单，包含与record完全一致的scope、runId、host、groups及commonWindow；两组配置本身可不同，但模型、推理及工具能力必须相同。`record.profileSet`记录它的路径和实际文件SHA256。有效配置或共同窗口改变后，重新采集受影响证据并更新集合哈希；不沿用旧成功片段。
 3. 每个check引用一份脱敏现场摘要。格式如下；相应原始输出/截图的脱敏索引、哈希、发生时间（observedAt含时区）、实际命令或桌面动作（commandOrAction）、结果（result）、原始证据索引/哈希（rawEvidence）分别填写；其余说明写入observations，原始私密上下文仅在C受控位置保存、不上传。摘要声明不能代替B/C查看原始现场记录。
 

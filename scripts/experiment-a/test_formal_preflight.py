@@ -27,7 +27,8 @@ class PreflightTest(unittest.TestCase):
         for label, group in self.record['groups'].items():
             cfg = self.save('config-'+label+'.json', {'scope':'C_FINAL_EXECUTION_HOST',
                        'runId':'synthetic-only','group':label,'modelId':group['modelId'],
-                       'reasoning':group['reasoning'],'settings':{'synthetic':True}})
+                       'reasoning':group['reasoning'],'newSessionId':group['newSessionId'],
+                       'settings':{'synthetic':True}})
             group['effectiveConfig'] = cfg
             group['effectiveConfigSha256'] = cfg['sha256']
             group['capabilities'] = caps
@@ -54,6 +55,26 @@ class PreflightTest(unittest.TestCase):
         r=self.check()
         self.assertEqual(r['readiness'],'PENDING_JOINT_REVIEW')
         self.assertFalse(r['experimentExecuted'])
+
+    def test_config_session_mismatch_is_incomplete(self):
+        # Recreate a session within the same run, keeping config hashes valid.
+        for label in ('X', 'Y'):
+            with self.subTest(group=label):
+                group = self.record['groups'][label]
+                original = group['newSessionId']
+                group['newSessionId'] = original + '-recreated'
+                profile = {k:self.record[k] for k in ('scope','runId','host','groups','commonWindow')}
+                self.record['profileSet'] = self.save('profiles.json', profile)
+                for key in CHECKS:
+                    evidence = json.loads((self.root/(key+'.json')).read_text(encoding='utf-8'))
+                    evidence['profileSetSha256'] = self.record['profileSet']['sha256']
+                    self.record['checks'][key] = self.save(key+'.json', evidence)
+                result = self.check()
+                self.assertEqual(result['recordCompleteness'], 'INCOMPLETE')
+                self.assertEqual(result['readiness'], 'BLOCKED')
+                self.assertEqual(result['issues'], ['CONFIG_BINDING:' + label])
+                self.assertFalse(result['experimentExecuted'])
+                group['newSessionId'] = original
 
     def test_empty_template_is_blocked(self):
         p=Path(__file__).resolve().parents[2]/'docs/testing/experiment-a/formal-preflight.template.json'
