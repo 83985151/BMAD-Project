@@ -751,10 +751,8 @@ story_metadata:
     - 4-1-管理员查询全局活动并定位违规活动
     open_questions:
     - 'Q-05'
-    - 'Q-16'
     blocking_items:
     - 'Q-05'
-    - 'Q-16'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
@@ -832,7 +830,10 @@ blocking_items:
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  evidence: []
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务；估算及成员可用容量仍缺，保持open，不以done或相同故事数代替容量确认。
+  evidence:
+  - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
+  - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
 - id: Q-06
   title: 剩余活动生命周期
   status: open
@@ -995,21 +996,26 @@ blocking_items:
   evidence: []
 - id: Q-16
   title: 管理员异常报名动作
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
   - C
-  owner_confirmed: false
+  owner_confirmed: true
   affected_stories:
   - '4.2'
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 分别明确 4.1 全局活动查询字段/筛选、4.2 审计查询筛选，以及 4.3 异常类型、允许动作、权限、原因与审计；4.3验收不再保留未决分支。
-  resolution:
-  partial_resolution: '2026-11-18：Story 4.1 的全局活动字段、筛选、匹配、排序、游标分页、详情字段及 Story 2.8 下架复用边界已冻结，见 _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md。Q-16 保持 open；Story 4.2 审计筛选和 Story 4.3 异常报名类型/允许动作仍未解决。'
+  resolution: 2026-11-25按既有批准同步关闭规则缺口：4.1冻结查询、4.2审计筛选契约、PR76固定8601da69953302156adf87c57ae5da1138f91898的S43-D2均已确认；不代表4.1/4.2整故事或全部NFR完成，Q-05与其他生命周期问题独立保留。
+  partial_resolution: '历史登记（已由上述正式结论更新，不再代表当前待决状态）：2026-11-18：Story 4.1 的全局活动字段、筛选、匹配、排序、游标分页、详情字段及 Story 2.8 下架复用边界已冻结，见 _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md。Q-16 保持 open；Story 4.2 审计筛选和 Story 4.3 异常报名类型/允许动作仍未解决。'
   evidence:
   - _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md
+  - docs/design/admin-audit-query-contract.md
+  - docs/plans/C-story43-remediation-S43-D1.md
+  - docs/verification/B-final-acceptance-audit-20261125/q16-decision-registration.md
+  - https://github.com/83985151/BMAD-Project/pull/76#pullrequestreview-6012414908
+  - https://github.com/83985151/BMAD-Project/pull/76#issuecomment-7079461938
 - id: R-UPSTREAM
   title: 已确认规则同步上游
   status: open

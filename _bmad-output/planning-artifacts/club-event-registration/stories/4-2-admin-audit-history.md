@@ -14,7 +14,7 @@ priority_confirmed: false
 depends_on: ['1.2', '2.3', '2.8', '4.1']
 requirements: ['FR-009', 'NFR-004', 'NFR-005', 'NFR-006']
 architecture: ['ADR-002', 'ADR-004', 'ADR-006']
-open_questions: ['Q-05', 'Q-16']
+open_questions: ['Q-05']
 ---
 # Story 4.2: 管理员查询审核下架及处理记录
 

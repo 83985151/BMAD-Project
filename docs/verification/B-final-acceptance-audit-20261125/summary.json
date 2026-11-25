@@ -212,5 +212,9 @@
       "presentInBaseline": true,
       "owner": "B维护，C跨机复现"
     }
-  }
+  },
+  "globalQuestionRegistrationChanges": [
+    "Q-05 partial factual ledger; status remains open",
+    "Q-16 closed from existing approved decisions"
+  ]
 }

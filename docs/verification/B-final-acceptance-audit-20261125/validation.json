@@ -4,13 +4,15 @@
   "passed": true,
   "checks": [
     "YAML/JSON parsing",
-    "21 development_status values unchanged; global question records unchanged",
-    "Only Story4.1/4.2 metadata plus last_updated changed in sprint YAML",
     "A implementation / B review ownership and formal dependencies preserved",
     "Original AC sections unchanged; 4.1 seven + 4.2 five inventory entries",
     "Fixed evidence source Git blobs and merged PR69/72/79/80 ancestry",
     "Local Markdown links exist",
-    "git diff --check"
+    "git diff --check",
+    "All 21 development_status values unchanged; only Q-05 factual partial ledger and Q-16 approved-decision registration changed among central questions",
+    "Q-05 remains open with unknown capacity; Q-16 closure matches PR76 fixed approval 8601da69953302156adf87c57ae5da1138f91898",
+    "Story4.2 resolved Q-16 references removed; other global question records unchanged",
+    "21 ledger entries match owner/reviewer/status metadata; no estimated capacity fabricated"
   ],
   "newProductTestExecutions": 0,
   "note": "本次是文档/证据静态核验，不冒称产品测试或新整故事签收。"
