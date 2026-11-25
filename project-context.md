@@ -12,7 +12,7 @@ scope: 项目实现规则、已合并能力与当前开发状态
 
 本实现规则由用户于2026-10-30批准采用。已确认规则及其后正式批准的动作契约共同限定业务；原文件的旧待定措辞不重开已经批准的条款。故事状态以 `_bmad-output/implementation-artifacts/sprint-status.yaml` 为入口，运行依赖以 `backend/pom.xml`、`frontend/package.json` 和锁文件为准。
 
-2026-11-25核对主线 `339ee352c1b1b912c3e10878a455410f9c3b4bd5`：21条故事18条done；3.4、4.1、4.2仍in-progress。3.4功能AC已在PR85签收，剩余验证分开记录；4.1/4.2按[PR88盘点](https://github.com/83985151/BMAD-Project/pull/88)推进，不由B文档整理自动签收。Q-14固定6人12轮loopback结果已获批准并关闭，正式实验A仍BLOCKED，跨机复现结果仍待接收。
+2026-11-25基于主线 `0c1507a3122ea5c0b665eb322ce3c27d22d1011c` 及B本轮正式登记：21条故事20条done；3.4仍in-progress，功能AC已在PR85签收、剩余验证单列。4.1/4.2已按PR92映射及PR94补证完成B正式签收，见[登记索引](docs/verification/B-story41-42-signoff-20261125/summary.json)。Q-14固定6人12轮loopback结果已接受并关闭；实验A仍BLOCKED，NFR-005原跨机结果排错后通过、README修订仍待C定向复验，不扩大为项目级NFR完成。
 
 本文件后面带日期的早期追加记录保留原时点，不能拿其中“仅基础工程/尚未实现/待确认”覆盖后来正式合并与签收。以下当前约束引用现有实现/批准来源，不新增业务决定或改变AGENTS管理区块。B的真实技术材料另见[收尾交接](docs/handoff/B-technical-closeout-20261125/README.md)。
 

@@ -63,8 +63,8 @@ development_status:
   epic-3-retrospective: optional
 
   epic-4: in-progress
-  4-1-管理员查询全局活动并定位违规活动: in-progress
-  4-2-管理员查询审核下架及处理记录: in-progress
+  4-1-管理员查询全局活动并定位违规活动: done
+  4-2-管理员查询审核下架及处理记录: done
   4-3-管理员按明确规则处置异常报名并留痕: done # PR80已获A正式签收；NOT_RUN边界和Q-05保留
   epic-4-retrospective: optional
 planning_readiness:
@@ -711,28 +711,30 @@ story_metadata:
     - 2-8-管理员填写原因下架已发布活动
     open_questions:
     - 'Q-05'
-    blocking_items:
-    - 'Q-05'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    blocking_items: [] # 原功能准备阻塞已由实现/验收关闭；Q-05在全局独立跟踪
+    readiness: done
     acceptance_audit: docs/verification/B-final-acceptance-audit-20261125/summary.json
-    readiness_note: 2026-11-25静态AC盘点完成；实现已合并，整故事未签收；缺口与原NFR边界分开记录，不重开已冻结规则
+    readiness_note: B已正式接受本故事全部AC；PR92映射与PR94补证分别引用，Q-05及项目级NFR不连带完成
+    signoff_record: docs/verification/B-story41-42-signoff-20261125/summary.json
     evidence:
       commits:
       - 7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72
       - 839fd7f6878661d50d83d3a507eb171adead1156
+      - 0c1507a3122ea5c0b665eb322ce3c27d22d1011c (PR94 merge; AC5/AC7 gap closed)
       tests:
       - docs/story41-admin-global-events-local-results.md
       - .local/verification/story-4-1-mysql.json # 本机忽略目录，不作为已提交证据
+      - docs/verification/A-story41-42-closeout-20261125/README.md
+      - docs/verification/A-story41-ac5-ac7-20261125/README.md
       reviews:
       - https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999495208
       - https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999694343
       - docs/verification/B-final-acceptance-audit-20261125/review-receipts.json
+      - docs/verification/B-story41-42-signoff-20261125/summary.json
       fix_verification:
       - '2026-11-19：MVC 5/5、前端322/322、生产构建、MySQL 3/3及后端完整回归通过；尚未提交或由B评审。'
       - '2026-11-25：上项为原历史记录；PR69现已合并，作者修复报告MVC6/6、下架集成组件9/9及MySQL3/3。本次未重跑，AC5/7真实下架后HTTP/DB同链仍待归档/核对。'
+      - 2026-11-25：B按PR92/PR94集中签收并登记done；本轮新增产品测试0，历史执行边界保留。
   4-2-管理员查询审核下架及处理记录:
     story_id: '4.2'
     title: 管理员查询审核下架及处理记录
@@ -751,29 +753,31 @@ story_metadata:
     - 4-1-管理员查询全局活动并定位违规活动
     open_questions:
     - 'Q-05'
-    blocking_items:
-    - 'Q-05'
-    - R-UPSTREAM
-    - R-CONTRACT
-    - R-SYNC
-    readiness: has-open-questions
+    blocking_items: [] # 原功能准备阻塞已由实现/验收关闭；Q-05在全局独立跟踪
+    readiness: done
     acceptance_audit: docs/verification/B-final-acceptance-audit-20261125/summary.json
-    readiness_note: 2026-11-25静态AC盘点完成；实现已合并，整故事未签收；缺口与原NFR边界分开记录，不重开已冻结规则
+    readiness_note: B已正式接受本故事全部AC；PR92映射与PR94补证分别引用，Q-05及项目级NFR不连带完成
+    signoff_record: docs/verification/B-story41-42-signoff-20261125/summary.json
     evidence:
       commits:
       - 3628231795443b988fcbf17d785246f40189f341
       - c778781e4d4c71a2adccfd2254ef0a05a830f695
+      - 0c1507a3122ea5c0b665eb322ce3c27d22d1011c (PR94 merge; AC5/AC7 gap closed)
       tests:
       - docs/story42-admin-audit-local-results.md
       - docs/verification/C-story43-signoff-20261123/signoff-matrix.md
       - docs/verification/C-story43-remediation/http-delivery/summary.json
+      - docs/verification/A-story41-42-closeout-20261125/README.md
+      - docs/verification/A-story41-ac5-ac7-20261125/README.md
       reviews:
       - https://github.com/83985151/BMAD-Project/pull/72#pullrequestreview-5986972896
       - https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7029224563
       - https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297
       - docs/verification/B-final-acceptance-audit-20261125/review-receipts.json
+      - docs/verification/B-story41-42-signoff-20261125/summary.json
       fix_verification:
       - '2026-11-25：PR72已获B批准；PR79/80真实REGISTRATION/v2增量仅按原范围复用。先完成AC1/4/5跨来源映射再作整故事验收；本次未执行产品测试。'
+      - 2026-11-25：B按PR92/PR94集中签收并登记done；本轮新增产品测试0，历史执行边界保留。
   4-3-管理员按明确规则处置异常报名并留痕:
     story_id: '4.3'
     title: 管理员按明确规则处置异常报名并留痕

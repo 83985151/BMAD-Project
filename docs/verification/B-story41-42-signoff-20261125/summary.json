@@ -1,0 +1,91 @@
+{
+  "registeredOn": "2026-11-25",
+  "baselineMain": "0c1507a3122ea5c0b665eb322ce3c27d22d1011c",
+  "recordKind": "B作为A→B评审人的AC级正式签收及状态登记",
+  "signer": "B",
+  "newProductTestExecutions": 0,
+  "newIndependentProductExecutions": 0,
+  "story41": {
+    "status": "done",
+    "acceptedAC": [
+      "AC1",
+      "AC2",
+      "AC3",
+      "AC4",
+      "AC5",
+      "AC6",
+      "AC7"
+    ],
+    "basis": {
+      "pr92": {
+        "reviewedCommit": "9a104b63560aa4d3f81c981900e05620cb2f13bf",
+        "url": "https://github.com/83985151/BMAD-Project/pull/92",
+        "acceptedAC": [
+          "AC1",
+          "AC2",
+          "AC3",
+          "AC4",
+          "AC6"
+        ]
+      },
+      "pr94": {
+        "reviewedCommit": "be5900ed6b9f4ac85d17bd57920c5b5b22353452",
+        "mergeCommit": "0c1507a3122ea5c0b665eb322ce3c27d22d1011c",
+        "url": "https://github.com/83985151/BMAD-Project/pull/94",
+        "acceptedAC": [
+          "AC5",
+          "AC7"
+        ],
+        "executedBaseline": "800f3eba728c4ad9f82141df9a530bbf4ad3c103",
+        "executedOverlay": "该基线加PR94定向测试与脚本增量，按190个源码/配置文件SHA256绑定；与Git检出仅有CRLF差异",
+        "test": "EventCancellationCloseoutMySqlTest#story41Ac5Ac7ReadOnlyChain",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "executionBy": "A",
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ],
+        "sevenTableSnapshotsEqual": true,
+        "cleanupSummaryConsistent": true
+      }
+    },
+    "signoff": "B接受全部七条AC，原AC5/AC7唯一缺口已关闭；批准PR94后已合并。"
+  },
+  "story42": {
+    "status": "done",
+    "acceptedAC": [
+      "AC1",
+      "AC2",
+      "AC3",
+      "AC4",
+      "AC5"
+    ],
+    "signoff": "B接受PR92跨独立批次写服务/查询读取映射，沿用PR72已批准分页和权限证据、PR79/80真实REGISTRATION/v2增量；不宣称一次同批端到端重跑。",
+    "formalDependency": "4.1在本次同时完成登记，未绕过依赖",
+    "evidenceDocumentCommit": "9a104b63560aa4d3f81c981900e05620cb2f13bf",
+    "existingReviewUrls": [
+      "https://github.com/83985151/BMAD-Project/pull/72#pullrequestreview-5986972896",
+      "https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7029224563",
+      "https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297"
+    ]
+  },
+  "evidence": [
+    "docs/verification/A-story41-42-closeout-20261125/README.md",
+    "docs/verification/A-story41-ac5-ac7-20261125/README.md",
+    "docs/verification/A-story41-ac5-ac7-20261125/STORY41-AC5-AC7.json",
+    "docs/verification/A-story41-ac5-ac7-20261125/summary.json",
+    "docs/verification/A-story41-ac5-ac7-20261125/maven-output.txt"
+  ],
+  "retainedBoundaries": [
+    "历史测试各自绑定原固定提交、执行人及范围，不累计为本轮新测试",
+    "本次未补真人浏览器、压力、弱网或全项目NFR验证",
+    "Q-05工作量与容量继续open，不因故事完成而关闭",
+    "Story3.4与Epic状态不变；实验A继续BLOCKED，PR93尚待C评审",
+    "NFR-005原跨机排错后通过，README修订步骤仍待C定向复验"
+  ],
+  "approvalProvenance": "本文是B本轮正式签收登记；引用已存在评审及PR合并链接，不伪造PR94的GitHub Review ID或新测试执行。"
+}
