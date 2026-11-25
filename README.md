@@ -171,6 +171,12 @@ A已在[PR85](https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview
 
 NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testing/B-nfr005-cross-machine-handoff.md)。另一台真实电脑及使用时段尚未确认，不声明已安排或已复现。本节不覆盖历史报告的原始测试范围。
 
+## 项目剩余验收与交付（2026-11-25盘点）
+
+主线 `339ee352c1b1b912c3e10878a455410f9c3b4bd5` 中PR84/86/87均已合并；21条故事18条done，3.4/4.1/4.2保持in-progress，不代表项目全部NFR已完成。[集中入口](docs/verification/B-final-acceptance-audit-20261125/README.md)分别列出[4.1/4.2逐AC证据与最小交接](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)及[剩余工作/负责人](docs/verification/B-final-acceptance-audit-20261125/remaining-work.md)。本轮新增产品测试0，不把代码批准替代整故事签收。
+
+A负责4.1/4.2原实现和缺证据整理，B按A→B核对并登记；C继续负责原NFR/跨机复现、实验及复盘，不接替A重做两个故事。Q-14固定批次已关闭，实验A仍BLOCKED；Q-05及项目交付材料单列，已有正式签收边界不重新变成测试门槛。
+
 ## 接续工作
 
 A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3、2.2 已分别通过 C 对最终提交的正式批准并随 PR #15、#23 合入 main，状态同步为 done，证据及边界见[交付收尾记录](docs/verification/B-story-1.3-2.2-closeout.md)。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
@@ -442,17 +448,17 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 历史交付入口见[Story3.6最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目双`-gs/-s`，不指向日常数据库、不修改旧迁移。当前以A在PR81的AC1–AC6正式签收为准；[WPS版本说明](docs/verification/C-story31-36-signoff-20261124/WPS-version-note.md)区分四份JSON和第五份文字补充，不补造原始记录。WPS内部XML/外链审计、跨标签下载E2E及弱网仍NOT_RUN，历史PARTIAL文字不覆盖后来的正式签收，也不能把签收扩大为这些未执行项已通过。
 
-### Story 4.1：管理员全局活动查询（本地实施，待提交评审）
+### Story 4.1：管理员全局活动查询（PR69已合并，功能验收待收尾）
 
 管理员登录后可在“全局活动”页跨社团查询全部活动生命周期，并按关键词、社团 ID、生命周期、报名关闭状态组合筛选。列表固定按活动 ID 升序、每页最多 100 条；详情只显示活动与当前社团摘要、正文及公开取消原因。已发布活动可进入既有“活动下架”页，继续复用 Story 2.8 的 Session、CSRF、If-Match、报名失效、事务和审计逻辑。
 
-接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。本轮尚未提交或推送，B 评审及真实下架后的查询联调仍待后续执行；Q-05、Q-16 保持原状态。
+接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。该原报告保留本地交付时点；PR69现已合并，B原修改意见和A修复回复已归档。真实下架后全局列表/详情HTTP与DB同批对照仍待定位或补证，详见[AC5/AC7盘点](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)。Q-05及项目其他问题不自动关闭。
 
-### Story 4.2：管理员操作记录查询（本地实施，待 B 评审）
+### Story 4.2：管理员操作记录查询（PR72已获B批准并合并，整故事待签收）
 
 管理员登录后可在“操作记录”页统一查看审核通过、驳回和活动下架历史，按对象、动作、操作者及带时区时间范围组合筛选，并查看来源专属详情。接口为 `GET /api/admin/audit-records` 与 `GET /api/admin/audit-records/{recordId}`；固定每页 50 条，使用服务端复合游标，不返回 snapshot、凭据、编辑令牌或报名人信息。
 
-真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。该记录对应原EVENT切片；PR79现已接入真实管理员处置的`REGISTRATION`来源及v2游标，不将学生主动报名/取消历史冒充管理员处置，详见下方Story4.3。
+真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。该记录对应原EVENT切片；PR79现已接入真实管理员处置的`REGISTRATION`来源及v2游标，不将学生主动报名/取消历史冒充管理员处置，详见下方Story4.3。 B已在PR72正式批准原实现及补证；当前按[AC1/AC4/AC5映射](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)整理既有写服务/审计及4.3增量，不重跑已通过的并列分页专项，不将4.3局部签收扩大为4.2整故事done。
 
 ### Story 4.3：管理员异常报名处置（done，A已正式签收）
 

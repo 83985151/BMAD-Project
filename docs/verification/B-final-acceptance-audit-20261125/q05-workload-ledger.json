@@ -1,0 +1,243 @@
+{
+  "checkedOn": "2026-11-25",
+  "baseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "question": "Q-05",
+  "status": "open",
+  "scope": "已实现分工事实，不等同正式容量承诺；历史 owner_confirmation 草案不追溯改写。",
+  "stories": [
+    {
+      "storyId": "1.1",
+      "title": "三类用户在可运行工程中完成登录",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/1-1-login.md"
+    },
+    {
+      "storyId": "1.2",
+      "title": "按角色与资源归属限制访问",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/1-2-access-control.md"
+    },
+    {
+      "storyId": "1.3",
+      "title": "管理员维护社团及负责人归属",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/1-3-club-management.md"
+    },
+    {
+      "storyId": "1.4",
+      "title": "管理员维护三类账号状态",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/1-4-account-status.md"
+    },
+    {
+      "storyId": "2.1",
+      "title": "负责人创建活动并提交待审核",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-1-create-event.md"
+    },
+    {
+      "storyId": "2.2",
+      "title": "负责人修改本社团待审核活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-2-edit-pending-event.md"
+    },
+    {
+      "storyId": "2.3",
+      "title": "管理员审核通过或驳回活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-3-review-event.md"
+    },
+    {
+      "storyId": "2.4",
+      "title": "学生浏览和搜索已发布活动",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-4-browse-search-events.md"
+    },
+    {
+      "storyId": "2.5",
+      "title": "学生查看活动详情与权威状态",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-5-event-details.md"
+    },
+    {
+      "storyId": "2.6",
+      "title": "负责人按规则修改已发布活动与容量",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-6-edit-published-capacity.md"
+    },
+    {
+      "storyId": "2.7",
+      "title": "负责人手动关闭本社团活动报名",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-7-close-registration.md"
+    },
+    {
+      "storyId": "2.8",
+      "title": "管理员填写原因下架已发布活动",
+      "owner": "B",
+      "reviewer": "C",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/2-8-take-down-event.md"
+    },
+    {
+      "storyId": "3.1",
+      "title": "学生获得可靠的有效报名或候补结果",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-1-register-and-waitlist.md"
+    },
+    {
+      "storyId": "3.2",
+      "title": "学生查看本人报名和历史状态",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-2-my-registrations.md"
+    },
+    {
+      "storyId": "3.3",
+      "title": "学生取消报名并自动释放或递补名额",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-3-cancel-and-promote.md"
+    },
+    {
+      "storyId": "3.4",
+      "title": "负责人调整容量后保持报名和候补一致",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "in-progress",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-4-capacity-waitlist-integration.md"
+    },
+    {
+      "storyId": "3.5",
+      "title": "负责人查看本社团有效与候补名单",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-5-view-registration-roster.md"
+    },
+    {
+      "storyId": "3.6",
+      "title": "负责人下载本社团完整 Excel 名单",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md"
+    },
+    {
+      "storyId": "4.1",
+      "title": "管理员查询全局活动并定位违规活动",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "in-progress",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md"
+    },
+    {
+      "storyId": "4.2",
+      "title": "管理员查询审核下架及处理记录",
+      "owner": "A",
+      "reviewer": "B",
+      "status": "in-progress",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/4-2-admin-audit-history.md"
+    },
+    {
+      "storyId": "4.3",
+      "title": "管理员按明确规则处置异常报名并留痕",
+      "owner": "C",
+      "reviewer": "A",
+      "status": "done",
+      "estimate": null,
+      "remainingHours": null,
+      "availableHours": null,
+      "source": "_bmad-output/planning-artifacts/club-event-registration/stories/4-3-admin-registration-remediation.md"
+    }
+  ],
+  "capacityConfirmed": false,
+  "historicalHours": null,
+  "note": "故事数不能代替工作量；缺估算、实际耗时和成员可用时段，不据此关闭 Q-05。"
+}

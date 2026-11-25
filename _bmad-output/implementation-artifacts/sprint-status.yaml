@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-11-24'
+last_updated: '2026-11-25'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -700,7 +700,7 @@ story_metadata:
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md
     proposed_sprint: 2
     proposed_owner: A
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: A已实际交付实现，B负责评审和验收登记；Q-05容量/估算治理保持独立
     reviewer: B
     proposed_priority: P1
     priority_confirmed: false
@@ -717,21 +717,29 @@ story_metadata:
     - R-CONTRACT
     - R-SYNC
     readiness: has-open-questions
+    acceptance_audit: docs/verification/B-final-acceptance-audit-20261125/summary.json
+    readiness_note: 2026-11-25静态AC盘点完成；实现已合并，整故事未签收；缺口与原NFR边界分开记录，不重开已冻结规则
     evidence:
-      commits: []
+      commits:
+      - 7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72
+      - 839fd7f6878661d50d83d3a507eb171adead1156
       tests:
       - docs/story41-admin-global-events-local-results.md
       - .local/verification/story-4-1-mysql.json # 本机忽略目录，不作为已提交证据
-      reviews: []
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999495208
+      - https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999694343
+      - docs/verification/B-final-acceptance-audit-20261125/review-receipts.json
       fix_verification:
       - '2026-11-19：MVC 5/5、前端322/322、生产构建、MySQL 3/3及后端完整回归通过；尚未提交或由B评审。'
+      - '2026-11-25：上项为原历史记录；PR69现已合并，作者修复报告MVC6/6、下架集成组件9/9及MySQL3/3。本次未重跑，AC5/7真实下架后HTTP/DB同链仍待归档/核对。'
   4-2-管理员查询审核下架及处理记录:
     story_id: '4.2'
     title: 管理员查询审核下架及处理记录
     story_file: _bmad-output/planning-artifacts/club-event-registration/stories/4-2-admin-audit-history.md
     proposed_sprint: 2
     proposed_owner: A
-    owner_confirmation: 待团队逐项核对；沿用现有故事建议分工
+    owner_confirmation: A已实际交付实现，B负责评审和验收登记；Q-05容量/估算治理保持独立
     reviewer: B
     proposed_priority: P1
     priority_confirmed: false
@@ -743,19 +751,29 @@ story_metadata:
     - 4-1-管理员查询全局活动并定位违规活动
     open_questions:
     - 'Q-05'
-    - 'Q-16'
     blocking_items:
     - 'Q-05'
-    - 'Q-16'
     - R-UPSTREAM
     - R-CONTRACT
     - R-SYNC
     readiness: has-open-questions
+    acceptance_audit: docs/verification/B-final-acceptance-audit-20261125/summary.json
+    readiness_note: 2026-11-25静态AC盘点完成；实现已合并，整故事未签收；缺口与原NFR边界分开记录，不重开已冻结规则
     evidence:
-      commits: []
-      tests: []
-      reviews: []
-      fix_verification: []
+      commits:
+      - 3628231795443b988fcbf17d785246f40189f341
+      - c778781e4d4c71a2adccfd2254ef0a05a830f695
+      tests:
+      - docs/story42-admin-audit-local-results.md
+      - docs/verification/C-story43-signoff-20261123/signoff-matrix.md
+      - docs/verification/C-story43-remediation/http-delivery/summary.json
+      reviews:
+      - https://github.com/83985151/BMAD-Project/pull/72#pullrequestreview-5986972896
+      - https://github.com/83985151/BMAD-Project/pull/72#issuecomment-7029224563
+      - https://github.com/83985151/BMAD-Project/pull/80#pullrequestreview-6023002297
+      - docs/verification/B-final-acceptance-audit-20261125/review-receipts.json
+      fix_verification:
+      - '2026-11-25：PR72已获B批准；PR79/80真实REGISTRATION/v2增量仅按原范围复用。先完成AC1/4/5跨来源映射再作整故事验收；本次未执行产品测试。'
   4-3-管理员按明确规则处置异常报名并留痕:
     story_id: '4.3'
     title: 管理员按明确规则处置异常报名并留痕
@@ -812,7 +830,10 @@ blocking_items:
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  evidence: []
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务；估算及成员可用容量仍缺，保持open，不以done或相同故事数代替容量确认。
+  evidence:
+  - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
+  - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
 - id: Q-06
   title: 剩余活动生命周期
   status: open
@@ -975,21 +996,26 @@ blocking_items:
   evidence: []
 - id: Q-16
   title: 管理员异常报名动作
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
   - C
-  owner_confirmed: false
+  owner_confirmed: true
   affected_stories:
   - '4.2'
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 分别明确 4.1 全局活动查询字段/筛选、4.2 审计查询筛选，以及 4.3 异常类型、允许动作、权限、原因与审计；4.3验收不再保留未决分支。
-  resolution:
-  partial_resolution: '2026-11-18：Story 4.1 的全局活动字段、筛选、匹配、排序、游标分页、详情字段及 Story 2.8 下架复用边界已冻结，见 _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md。Q-16 保持 open；Story 4.2 审计筛选和 Story 4.3 异常报名类型/允许动作仍未解决。'
+  resolution: 2026-11-25按既有批准同步关闭规则缺口：4.1冻结查询、4.2审计筛选契约、PR76固定8601da69953302156adf87c57ae5da1138f91898的S43-D2均已确认；不代表4.1/4.2整故事或全部NFR完成，Q-05与其他生命周期问题独立保留。
+  partial_resolution: '历史登记（已由上述正式结论更新，不再代表当前待决状态）：2026-11-18：Story 4.1 的全局活动字段、筛选、匹配、排序、游标分页、详情字段及 Story 2.8 下架复用边界已冻结，见 _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md。Q-16 保持 open；Story 4.2 审计筛选和 Story 4.3 异常报名类型/允许动作仍未解决。'
   evidence:
   - _bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md
+  - docs/design/admin-audit-query-contract.md
+  - docs/plans/C-story43-remediation-S43-D1.md
+  - docs/verification/B-final-acceptance-audit-20261125/q16-decision-registration.md
+  - https://github.com/83985151/BMAD-Project/pull/76#pullrequestreview-6012414908
+  - https://github.com/83985151/BMAD-Project/pull/76#issuecomment-7079461938
 - id: R-UPSTREAM
   title: 已确认规则同步上游
   status: open

@@ -2,7 +2,7 @@
 story_id: '4.1'
 epic: 4
 title: 管理员查询全局活动并定位违规活动
-status: draft
+status: in-progress
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -17,6 +17,12 @@ architecture: ['ADR-001', 'ADR-002', 'ADR-004', 'ADR-006']
 open_questions: ['Q-05']
 ---
 # Story 4.1: 管理员查询全局活动并定位违规活动
+
+## 当前交付与验收登记（2026-11-25）
+
+PR69实现 `7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72` 已合并；A已修复B指出的生命周期精确匹配、当前下架页签状态保留及预选第二活动证明。真实下架后全局列表/详情HTTP与同批数据库对照（AC5/AC7）仍未定位归档，不能仅凭下架服务或静态导航测试推断通过。A先整理已有材料，确无执行才补最小定向链；B按A→B流程核对并作最终验收，不交C重做本故事。
+
+B已完成[逐AC静态盘点](../../../../docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)，本次新增产品测试0，状态与Sprint对齐为in-progress，未签收整故事或标done。原报告/准备段中的未提交、建议领取和旧待办保留历史语境；Q-05独立处理，不重开已冻结的查询规则。
 
 As a 系统管理员，
 I want 在全局范围查找活动并定位需要处置的内容，

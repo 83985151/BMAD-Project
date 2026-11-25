@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-11-25",
+  "baseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "passed": true,
+  "checks": [
+    "YAML/JSON parsing",
+    "A implementation / B review ownership and formal dependencies preserved",
+    "Original AC sections unchanged; 4.1 seven + 4.2 five inventory entries",
+    "Fixed evidence source Git blobs and merged PR69/72/79/80 ancestry",
+    "Local Markdown links exist",
+    "git diff --check",
+    "All 21 development_status values unchanged; only Q-05 factual partial ledger and Q-16 approved-decision registration changed among central questions",
+    "Q-05 remains open with unknown capacity; Q-16 closure matches PR76 fixed approval 8601da69953302156adf87c57ae5da1138f91898",
+    "Story4.2 resolved Q-16 references removed; other global question records unchanged",
+    "21 ledger entries match owner/reviewer/status metadata; no estimated capacity fabricated",
+    "PR88 schedule correction: old 14:00–17:00 marked historical; C plan 2026-11-25 15:00–18:00 Asia/Shanghai, device pending B confirmation, execution NOT_RUN"
+  ],
+  "newProductTestExecutions": 0,
+  "note": "本次是文档/证据静态核验，不冒称产品测试或新整故事签收；本轮增量仅修订NFR-005排期与状态文字，未确认新时段设备或运行测试。"
+}

@@ -2,7 +2,7 @@
 story_id: '4.2'
 epic: 4
 title: 管理员查询审核下架及处理记录
-status: draft
+status: in-progress
 structure_approved: true
 structure_approved_by: user
 structure_approved_date: 2026-10-28
@@ -14,9 +14,15 @@ priority_confirmed: false
 depends_on: ['1.2', '2.3', '2.8', '4.1']
 requirements: ['FR-009', 'NFR-004', 'NFR-005', 'NFR-006']
 architecture: ['ADR-002', 'ADR-004', 'ADR-006']
-open_questions: ['Q-05', 'Q-16']
+open_questions: ['Q-05']
 ---
 # Story 4.2: 管理员查询审核下架及处理记录
+
+## 当前交付与验收登记（2026-11-25）
+
+PR72实现 `3628231795443b988fcbf17d785246f40189f341` 已获B正式APPROVED并合并；55条同来源同毫秒跨页及to排除边界已集中补证，不要求重跑该专项。PR79/80后续已交付并正式接受真实REGISTRATION来源与v2游标的4.3对应范围；因此下方2026-11-19原契约摘要中的“仅EVENT/REGISTRATION为空”是PR72阶段基线，不是当前产品状态。当前增量按既有[管理员报名处置共享契约](../../../../docs/design/admin-registration-remediation-contract.md)执行，不改写本故事正式依赖4.1。
+
+B已完成[逐AC静态盘点](../../../../docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)。A优先整理既有审核/驳回/下架写服务成功及回滚记录到审计查询的映射（AC1/AC4），并引用PR79/80增量完成AC5映射；B核对后作整故事验收，不由C重做原4.2。状态与Sprint对齐为in-progress，本次新增产品测试0，不把代码批准或4.3局部签收自动当作本故事全部ACCEPT。Q-05及中央问题状态分开治理，已冻结规则不重复确认。
 
 As a 系统管理员，
 I want 查询关键管理操作的历史记录，
