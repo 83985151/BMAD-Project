@@ -20,7 +20,7 @@ B 的原始盘点基线：\`339ee352c1b1b912c3e10878a455410f9c3b4bd5\`
 - 实现提交：\`7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72\`；合并提交：\`839fd7f6878661d50d83d3a507eb171adead1156\`；见 [PR #69](https://github.com/83985151/BMAD-Project/pull/69)。
 - MVC：6/6；隔离 MySQL 8.4.13：3/3；前端完整回归：26 个文件、324/324；前端构建：31 个模块；后端完整回归：498 项发现、224 项执行通过、274 项环境条件跳过、0 失败/错误。
 - B 对固定提交 \`49459dd\` 提出的生命周期尾随空格、重复点击下架页签丢失状态、预选第二活动证明不足，A 已在 PR #69 内修复。修复后有 MVC 6/6、MySQL 3/3、\`cancellation-app.test.js\` 9/9 的定向记录；详情见 [A 修复回复](https://github.com/83985151/BMAD-Project/pull/69#issuecomment-6999694343)。
-- 原实现/测试入口：[Story 4.1 本地验证记录](../story41-admin-global-events-local-results.md)、[AdminGlobalEventMvcTest](https://github.com/83985151/BMAD-Project/blob/0aa94c702ad82009444b496ea342b35b0a88fbb1/backend/src/test/java/cn/edu/club/event/AdminGlobalEventMvcTest.java)、[AdminGlobalEventMySqlTest](https://github.com/83985151/BMAD-Project/blob/0aa94c702ad82009444b496ea342b35b0a88fbb1/backend/src/test/java/cn/edu/club/event/AdminGlobalEventMySqlTest.java)。
+- 原实现/测试入口：[Story 4.1 本地验证记录](../../story41-admin-global-events-local-results.md)、[AdminGlobalEventMvcTest](https://github.com/83985151/BMAD-Project/blob/0aa94c702ad82009444b496ea342b35b0a88fbb1/backend/src/test/java/cn/edu/club/event/AdminGlobalEventMvcTest.java)、[AdminGlobalEventMySqlTest](https://github.com/83985151/BMAD-Project/blob/0aa94c702ad82009444b496ea342b35b0a88fbb1/backend/src/test/java/cn/edu/club/event/AdminGlobalEventMySqlTest.java)。
 
 ### 逐 AC 结论
 
@@ -90,8 +90,8 @@ B：
 ## 四、证据来源索引
 
 - [B 的 2026-11-25 原始 AC 盘点](../B-final-acceptance-audit-20261125/story41-42-matrix.md)
-- [Story 4.1 原始验证记录](../story41-admin-global-events-local-results.md)
-- [Story 4.2 原始验证记录](../story42-admin-audit-local-results.md)
+- [Story 4.1 原始验证记录](../../story41-admin-global-events-local-results.md)
+- [Story 4.2 原始验证记录](../../story42-admin-audit-local-results.md)
 - [Story 2.8 主线真实 HTTP/数据库验收](../B-story28-main-acceptance/README.md)
 - [Story 4.3 对 Story 4.2 的 REGISTRATION/v2 增量矩阵](../C-story43-signoff-20261123/signoff-matrix.md)
 - [Story 4.3 真实 HTTP 22/22 摘要](../C-story43-remediation/http-delivery/summary.json)
