@@ -191,11 +191,21 @@ if (-not $?) { throw 'verify失败，保留日志并处理后再继续' }
 ./scripts/Start-Dev.ps1
 # 环境就绪后检查真实数据库、HTTP及前端代理
 ./scripts/Test-LocalDev.ps1
-# 加测数据库停止时503、重启恢复200、迁移记录保持唯一
-# 会暂时停止并恢复本项目独立数据库；请避开正在操作数据的开发时段
-./scripts/Test-LocalDev.ps1 -ExerciseDatabaseOutage
 # 检查结束停止本次环境，保留日志、数据及凭据
 ./scripts/Stop-Dev.ps1
+```
+
+可选：仅在明确需要验证数据库中断恢复、且没有其他人操作本项目独立实例时，单独执行下面的代码块。它会临时停止并恢复数据库，不属于上面的默认运行态检查，也不是NFR-005复验的默认步骤。默认流程已停止环境，因此此处先重新启动，检查后再停止；结果单独记录。
+
+```powershell
+./scripts/Start-Dev.ps1
+if (-not $?) { throw '启动失败，不执行停库恢复检查' }
+try {
+  # 验证停库时503、重启恢复200及迁移记录保持唯一
+  ./scripts/Test-LocalDev.ps1 -ExerciseDatabaseOutage
+} finally {
+  ./scripts/Stop-Dev.ps1
+}
 ```
 
 如果 `verify.ps1` 内部的 `npm ci` 仍需要代理/原缓存，可在仓库根目录启动一次独立 PowerShell 执行下列命令。配置仅存在于该子进程，结束后不影响父终端或全局设置；先完成上面的停止步骤：
