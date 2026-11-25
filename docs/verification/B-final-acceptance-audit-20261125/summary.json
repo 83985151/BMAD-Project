@@ -181,12 +181,14 @@
       "start": "15:00",
       "end": "18:00",
       "timezone": "Asia/Shanghai",
-      "deviceAvailability": "PENDING_B_CONFIRMATION"
+      "deviceAvailability": "PENDING_B_CONFIRMATION",
+      "status": "HISTORICAL_PLAN_SUPERSEDED_BY_ARCHIVED_EXECUTION"
     },
-    "actualExecutionDateAndOperator": "NOT_RECORDED_IN_EVIDENCE",
-    "executionStatus": "NOT_RUN",
-    "result": "NOT_RUN",
-    "action": "B确认新时段设备可用性后更新状态；C按固定交接执行并反馈实际结果。旧窗口不证明新时段可用，排期不证明执行。"
+    "actualExecutionDateAndOperator": "C; 2026-11-25, timestamps retained in PR90/96 evidence",
+    "executionStatus": "COMPLETED",
+    "result": "PASS_AFTER_TROUBLESHOOTING; README_DIRECTED_RETEST_PASS",
+    "action": "PR96已合并且A批准，B登记固定版本结果；不重新排期或重跑。",
+    "registration": "docs/verification/B-nfr005-recheck-registration.json"
   },
   "storyInventory": {
     "1-1-三类用户在可运行工程中完成登录": "done",

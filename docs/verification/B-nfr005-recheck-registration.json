@@ -1,0 +1,49 @@
+{
+  "registrar": "B",
+  "executor": "C",
+  "formalReviewer": "A",
+  "requirement": "NFR-005",
+  "result": "PASS",
+  "scope": "README revised steps directed recheck on original independent Windows computer; not all project NFR or latest main",
+  "productRevision": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
+  "readmeRevision": "93d5ce1355554fdf41f253680f5c63ea165371b9",
+  "evidenceRevision": "4229ff7f30131c69866b227ee57c88d4181c7586",
+  "mergeRevision": "ced3f94a59742d40ed8ea2f1e257d141226cef7c",
+  "formalReview": "https://github.com/83985151/BMAD-Project/pull/96#pullrequestreview-6060532390",
+  "previousCrossMachineResult": "PR90 PASS_AFTER_TROUBLESHOOTING retained",
+  "reportedByC": {
+    "gitClone": "PASS with local proxy and HTTP/1.1; fixed checkout clean",
+    "npmInstallExit": 0,
+    "verifyExit": 0,
+    "frontendPassed": 403,
+    "frontendBuild": "PASS",
+    "backendPassed": 248,
+    "backendSkipped": 298,
+    "backendFailures": 0,
+    "backendErrors": 0,
+    "runtimeChecksPassed": 8,
+    "finalStoppedPorts": [
+      3307,
+      8080,
+      5173
+    ]
+  },
+  "boundaries": [
+    "Original failures and environment recovery warnings retained.",
+    "298 backend conditional skips are not passes.",
+    "Optional database outage recovery NOT_RUN.",
+    "No new B product tests or independent execution.",
+    "Story statuses, Q-05, experiment A and other NFR unchanged."
+  ],
+  "newTestExecutionsByB": 0,
+  "evidence": [
+    {
+      "path": "docs/verification/C-nfr005-cross-machine-20261125/readme-recheck.md",
+      "sha256": "01480074db25cd583994b464b0189006b6697f83b124df187c38a2ef2391edef"
+    },
+    {
+      "path": "docs/verification/C-nfr005-cross-machine-20261125/readme-recheck-runtime.json",
+      "sha256": "27b8375e5bb850f93dadcc17715584714f016194792ae1403ff3b91374c65a23"
+    }
+  ]
+}
