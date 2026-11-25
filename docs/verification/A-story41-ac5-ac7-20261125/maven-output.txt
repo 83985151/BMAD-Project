@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< cn.edu.club:club-event-api >---------------------
+[INFO] Building club-event-api 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ club-event-api ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 117 source files to C:\Users\lenovo\Desktop\BMAD-Project\.local\event-cancellation-closeout\48149c457302\build\backend\target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ club-event-api ---
+[INFO] skip non existing resourceDirectory C:\Users\lenovo\Desktop\BMAD-Project\.local\event-cancellation-closeout\48149c457302\build\backend\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ club-event-api ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 57 source files to C:\Users\lenovo\Desktop\BMAD-Project\.local\event-cancellation-closeout\48149c457302\build\backend\target\test-classes
+[INFO] /C:/Users/lenovo/Desktop/BMAD-Project/.local/event-cancellation-closeout/48149c457302/build/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /C:/Users/lenovo/Desktop/BMAD-Project/.local/event-cancellation-closeout/48149c457302/build/backend/src/test/java/cn/edu/club/system/SystemControllerTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /C:/Users/lenovo/Desktop/BMAD-Project/.local/event-cancellation-closeout/48149c457302/build/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /C:/Users/lenovo/Desktop/BMAD-Project/.local/event-cancellation-closeout/48149c457302/build/backend/src/test/java/cn/edu/club/event/EventReviewRepositoryTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ club-event-api ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running cn.edu.club.event.EventCancellationCloseoutMySqlTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-25T22:29:01.851+08:00  INFO 190688 --- [club-event-api] [           main] e.c.e.EventCancellationCloseoutMySqlTest : Starting EventCancellationCloseoutMySqlTest using Java 17 with PID 190688 (started by lenovo in C:\Users\lenovo\Desktop\BMAD-Project\.local\event-cancellation-closeout\48149c457302\build\backend)
+2026-11-25T22:29:01.903+08:00  INFO 190688 --- [club-event-api] [           main] e.c.e.EventCancellationCloseoutMySqlTest : No active profile set, falling back to 1 default profile: "default"
+2026-11-25T22:29:48.925+08:00  INFO 190688 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-25T22:29:49.239+08:00  INFO 190688 --- [club-event-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-25T22:29:49.241+08:00  INFO 190688 --- [club-event-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-25T22:29:50.480+08:00  INFO 190688 --- [club-event-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-25T22:29:50.490+08:00  INFO 190688 --- [club-event-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 48123 ms
+2026-11-25T22:29:54.590+08:00  INFO 190688 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-25T22:29:56.899+08:00  INFO 190688 --- [club-event-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@74764622
+2026-11-25T22:29:56.918+08:00  INFO 190688 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-25T22:29:57.502+08:00  INFO 190688 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:49807/c_cancellation_48149c457302?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+2026-11-25T22:29:57.870+08:00  WARN 190688 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-25T22:29:58.364+08:00  INFO 190688 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `c_cancellation_48149c457302`.`flyway_schema_history` does not exist yet
+2026-11-25T22:29:58.391+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.434s)
+2026-11-25T22:29:58.581+08:00  INFO 190688 --- [club-event-api] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `c_cancellation_48149c457302`.`flyway_schema_history` ...
+2026-11-25T22:29:59.193+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `c_cancellation_48149c457302`: << Empty Schema >>
+2026-11-25T22:29:59.257+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "1 - baseline"
+2026-11-25T22:29:59.303+08:00  INFO 190688 --- [club-event-api] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-11-25T22:29:59.594+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "2 - accounts and roles"
+2026-11-25T22:30:00.208+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "3 - event registration access"
+2026-11-25T22:30:00.790+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "4 - registration storage"
+2026-11-25T22:30:01.880+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "5 - club management"
+2026-11-25T22:30:04.498+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "6 - event creation"
+2026-11-25T22:30:06.242+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "7 - event review history"
+2026-11-25T22:30:07.404+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "8 - event cancellation history"
+2026-11-25T22:30:09.026+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "9 - registration promotion audit"
+2026-11-25T22:30:10.076+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "10 - registration cancellation request"
+2026-11-25T22:30:10.972+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `c_cancellation_48149c457302` to version "11 - registration admin remediation"
+2026-11-25T22:30:15.817+08:00  INFO 190688 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `c_cancellation_48149c457302`, now at version v11 (execution time 00:13.538s)
+2026-11-25T22:30:25.254+08:00  INFO 190688 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-25T22:30:33.869+08:00  INFO 190688 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 61027 (http) with context path '/'
+2026-11-25T22:30:34.058+08:00  INFO 190688 --- [club-event-api] [           main] e.c.e.EventCancellationCloseoutMySqlTest : Started EventCancellationCloseoutMySqlTest in 98.415 seconds (process running for 109.06)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-11-25T22:30:42.227+08:00  INFO 190688 --- [club-event-api] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-25T22:30:42.229+08:00  INFO 190688 --- [club-event-api] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-25T22:30:42.236+08:00  INFO 190688 --- [club-event-api] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 7 ms
+2026-11-25T22:30:46.505+08:00  WARN 190688 --- [club-event-api] [1-auto-1-exec-1] o.a.c.util.SessionIdGeneratorBase        : Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [4,069] milliseconds.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 120.4 s -- in cn.edu.club.event.EventCancellationCloseoutMySqlTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  04:44 min
+[INFO] Finished at: 2026-11-25T22:30:51+08:00
+[INFO] ------------------------------------------------------------------------

@@ -102,3 +102,4 @@ context:
 - `npm test -- --run`（`frontend`）-- 前端完整测试通过。
 - `npm run build`（`frontend`）-- 生产构建通过。
 - `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1` -- MySQL 8.4.13 隔离库 3/3 通过并删除随机库。
+- `pwsh -NoProfile -File scripts/Test-EventCancellationCloseout.ps1 -MySqlHome '<MySQL8.4目录>' -Story41EvidenceOnly` -- 2026-11-25 真实 Boot/Session/CSRF + MySQL 8.4.13 定向 1/1 通过；同批证明管理员下架成功、全局列表/详情与已提交数据库一致，并且两次 GET 前后七张相关业务表逐行不变。证据见 `docs/verification/A-story41-ac5-ac7-20261125/`，等待 B 复核，故事状态暂不提前改为 done。

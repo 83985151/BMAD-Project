@@ -516,7 +516,7 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 管理员登录后可在“全局活动”页跨社团查询全部活动生命周期，并按关键词、社团 ID、生命周期、报名关闭状态组合筛选。列表固定按活动 ID 升序、每页最多 100 条；详情只显示活动与当前社团摘要、正文及公开取消原因。已发布活动可进入既有“活动下架”页，继续复用 Story 2.8 的 Session、CSRF、If-Match、报名失效、事务和审计逻辑。
 
-接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。该原报告保留本地交付时点；PR69现已合并，B原修改意见和A修复回复已归档。真实下架后全局列表/详情HTTP与DB同批对照仍待定位或补证，详见[AC5/AC7盘点](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)。Q-05及项目其他问题不自动关闭。
+接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。PR69现已合并，B原修改意见和A修复回复已归档。2026-11-25 已补跑真实管理员下架后全局列表/详情 HTTP 与同批数据库对照，并验证两次 GET 前后七张业务表零写入；定向 1/1 通过，见 [AC5/AC7 最小补证](docs/verification/A-story41-ac5-ac7-20261125/README.md)。当前等待 B 复核后统一登记 Story 4.1/4.2 状态；Q-05及项目其他问题不自动关闭。
 
 ### Story 4.2：管理员操作记录查询（PR72已获B批准并合并，整故事待签收）
 
