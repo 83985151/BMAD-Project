@@ -4,13 +4,14 @@
   "passed": true,
   "checks": [
     "YAML/JSON与两项story状态一致",
-    "仅4.1/4.2开发状态改变；其他故事/Epic状态及元数据不变",
+    "仅4.1/4.2开发状态改变；3.4仅更正NFR-005旧登记，其功能签收/故事状态/Epic及其他故事元数据不变",
     "全部全局问题原文不变，Q-05保持open",
     "原始7+5条AC正文不变，4.2正式依赖已闭合",
     "固定PR92/94提交已在主线，证据链接可读取",
     "README/current项目说明20done、3.4保持in-progress",
     "产品/脚本/迁移/冻结实验输入无改动",
-    "git diff --check"
+    "git diff --check",
+    "NFR-005跨机按PR90实际结果登记排错后通过；修订后结果未归档不推断未执行"
   ],
   "newProductTestExecutions": 0
 }

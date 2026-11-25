@@ -620,10 +620,14 @@ story_metadata:
       boundary: SHRINK仅签收锁内占额下限拒绝，不代表成功缩容；各历史执行保持原提交、执行人和范围，runner权限报错及后续单独清理核验保留。
     remaining_verification:
       nfr005_cross_machine:
-        status: NOT_RUN
+        status: PASS_AFTER_TROUBLESHOOTING
         owner: C
         coordinator: B
-        prerequisites: 另一台真实电脑、操作人及使用时段未落实
+        product_revision: c73d1ce57b3b43a7f4f622a384070ae91d7b29b9
+        evidence: docs/verification/C-nfr005-cross-machine-20261125/README.md
+        evidence_revision: ee1037fbc0a4c841da9924410639a49fd71f396c
+        documentation_retest_result: NOT_ARCHIVED
+        note: PR90已归档C另一台电脑的执行、排错重试及清理；旧NOT_RUN/无电脑登记过时。PR91修订已合并，修订后复验未定位单独归档，不据此断言未执行或要求重跑整套。
         handoff: docs/testing/B-nfr005-cross-machine-handoff.md
       browser_e2e_stress_other_nfr:
         status: NOT_RUN/PARTIAL

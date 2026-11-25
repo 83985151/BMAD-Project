@@ -85,7 +85,13 @@
     "本次未补真人浏览器、压力、弱网或全项目NFR验证",
     "Q-05工作量与容量继续open，不因故事完成而关闭",
     "Story3.4与Epic状态不变；实验A继续BLOCKED，PR93尚待C评审",
-    "NFR-005原跨机排错后通过，README修订步骤仍待C定向复验"
+    "NFR-005原跨机排错后通过，README修订后复验尚未定位独立归档，不据此断言未执行"
   ],
-  "approvalProvenance": "本文是B本轮正式签收登记；引用已存在评审及PR合并链接，不伪造PR94的GitHub Review ID或新测试执行。"
+  "approvalProvenance": "本文是B本轮正式签收登记；引用已存在评审及PR合并链接，不伪造PR94的GitHub Review ID或新测试执行。",
+  "relatedRegistrationCorrection": {
+    "story": "3.4",
+    "functionalAcceptanceAndStoryStateChanged": false,
+    "nfr005": "按PR90改正B旧NOT_RUN/无电脑登记，记录C已完成固定版跨机并排错后通过",
+    "documentationRetest": "结果未归档不等于未执行；不要求C重跑整套"
+  }
 }
