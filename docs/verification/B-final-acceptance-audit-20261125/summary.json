@@ -169,12 +169,24 @@
     }
   ],
   "nfr005Availability": {
-    "source": "user conversation, not repository execution evidence",
-    "anotherMachineReportedAvailable": true,
-    "reportedWindow": "14:00–17:00 Asia/Shanghai",
+    "source": "C latest PR88 review; prior user conversation retained as historical arrangement, not execution evidence",
+    "historicalArrangement": {
+      "reportedWindow": "14:00–17:00 Asia/Shanghai",
+      "anotherMachineReportedAvailable": true,
+      "status": "HISTORICAL_ONLY_NOT_CURRENT_AVAILABILITY"
+    },
+    "currentPlan": {
+      "proposedBy": "C",
+      "date": "2026-11-25",
+      "start": "15:00",
+      "end": "18:00",
+      "timezone": "Asia/Shanghai",
+      "deviceAvailability": "PENDING_B_CONFIRMATION"
+    },
     "actualExecutionDateAndOperator": "NOT_RECORDED_IN_EVIDENCE",
-    "result": "NOT_RECEIVED",
-    "action": "B向C收取实际结果/卡点；只有窗口未用上时再协调时段，不重复询问业务判据"
+    "executionStatus": "NOT_RUN",
+    "result": "NOT_RUN",
+    "action": "B确认新时段设备可用性后更新状态；C按固定交接执行并反馈实际结果。旧窗口不证明新时段可用，排期不证明执行。"
   },
   "storyInventory": {
     "1-1-三类用户在可运行工程中完成登录": "done",

@@ -12,8 +12,9 @@
     "All 21 development_status values unchanged; only Q-05 factual partial ledger and Q-16 approved-decision registration changed among central questions",
     "Q-05 remains open with unknown capacity; Q-16 closure matches PR76 fixed approval 8601da69953302156adf87c57ae5da1138f91898",
     "Story4.2 resolved Q-16 references removed; other global question records unchanged",
-    "21 ledger entries match owner/reviewer/status metadata; no estimated capacity fabricated"
+    "21 ledger entries match owner/reviewer/status metadata; no estimated capacity fabricated",
+    "PR88 schedule correction: old 14:00–17:00 marked historical; C plan 2026-11-25 15:00–18:00 Asia/Shanghai, device pending B confirmation, execution NOT_RUN"
   ],
   "newProductTestExecutions": 0,
-  "note": "本次是文档/证据静态核验，不冒称产品测试或新整故事签收。"
+  "note": "本次是文档/证据静态核验，不冒称产品测试或新整故事签收；本轮增量仅修订NFR-005排期与状态文字，未确认新时段设备或运行测试。"
 }
