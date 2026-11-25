@@ -1,0 +1,20 @@
+test_b_host_scope_rejected (test_formal_preflight.PreflightTest.test_b_host_scope_rejected) ... ok
+test_changed_window_requires_new_evidence (test_formal_preflight.PreflightTest.test_changed_window_requires_new_evidence) ... ok
+test_cli_cannot_replace_desktop (test_formal_preflight.PreflightTest.test_cli_cannot_replace_desktop) ... ok
+test_complete_only_requests_joint_review (test_formal_preflight.PreflightTest.test_complete_only_requests_joint_review) ... ok
+test_duplicate_keys_constants_and_deep_json_block_cli (test_formal_preflight.PreflightTest.test_duplicate_keys_constants_and_deep_json_block_cli) ... ok
+test_empty_template_is_blocked (test_formal_preflight.PreflightTest.test_empty_template_is_blocked) ... ok
+test_malformed_objects_and_missing_checks_block (test_formal_preflight.PreflightTest.test_malformed_objects_and_missing_checks_block) ... ok
+test_missing_config_file_and_observation_metadata_block (test_formal_preflight.PreflightTest.test_missing_config_file_and_observation_metadata_block) ... ok
+test_missing_confirmation_and_cross_day_rejected (test_formal_preflight.PreflightTest.test_missing_confirmation_and_cross_day_rejected) ... ok
+test_other_profile_cannot_be_combined (test_formal_preflight.PreflightTest.test_other_profile_cannot_be_combined) ... ok
+test_path_escape_and_absolute_paths_rejected (test_formal_preflight.PreflightTest.test_path_escape_and_absolute_paths_rejected) ... ok
+test_scope_and_runid_are_bound (test_formal_preflight.PreflightTest.test_scope_and_runid_are_bound) ... ok
+test_tampered_artifact_rejected (test_formal_preflight.PreflightTest.test_tampered_artifact_rejected) ... ok
+test_unequal_model_or_same_session_rejected (test_formal_preflight.PreflightTest.test_unequal_model_or_same_session_rejected) ... ok
+test_unknown_or_not_run_is_not_pass (test_formal_preflight.PreflightTest.test_unknown_or_not_run_is_not_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 3.935s
+
+OK
