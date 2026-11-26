@@ -101,6 +101,10 @@
       "sha256": "de09338849347647e2d1b30d22a74e713db60ec47f1949b881a9a871f499a42c"
     },
     {
+      "path": "update-registration-recovery.json",
+      "sha256": "38e6618a6faabcd95a1f20a4dbf037cbaf639d31ef4556019c9548ca12643121"
+    },
+    {
       "path": "X-final-boundary.json",
       "sha256": "c2d313651b82b0b8b7635228aedebdf08bbf4a6cbd306a60b7d5a5a2ad8e9e24"
     },
@@ -128,5 +132,6 @@
   "jointReview": "PENDING; no fabricated B/C confirmation",
   "currentCandidateToolPolicies": "desktop-enforcement-check.json; post-build-integrity.json config hashes describe prior v6 phase only",
   "officialDesktopUpdate": "official-desktop-update.json",
-  "restartRequired": true
+  "restartRequired": true,
+  "registrationRecovery": "update-registration-recovery.json"
 }

@@ -1,0 +1,26 @@
+{
+  "scope": "UPDATE_REGISTRATION_RECOVERY_NOT_EXPERIMENT_READINESS",
+  "date": "2026-11-26",
+  "userReportedReopened": true,
+  "actualRegisteredAndActiveVersion": "26.1013.4894.0",
+  "newVersionState": "26.1120.6357.0 Staged; not registered for current user",
+  "normalRegisterAttempt": {
+    "command": "Add-AppxPackage -Path <official staged package>/AppxManifest.xml -Register -DisableDevelopmentMode",
+    "hresult": "0x80073D02",
+    "result": "Resource in use; old OpenAI.Codex package must exit",
+    "forceParametersUsed": false
+  },
+  "recoveryHelper": {
+    "path": ".local/experiment-a-b-host-20261126/Complete-DesktopUpdateWhenClosed.ps1",
+    "sha256": "683631e7025fbca66d71063461d502ba6fd2b73070a3020fcb15996d28daa916",
+    "state": "WAITING_FOR_NORMAL_APP_EXIT",
+    "observedAt": "2026-11-26T20:54:01.8727383+08:00",
+    "helperIsUnpackaged": true,
+    "timeoutMinutes": 15,
+    "startsWhen": "No process executable remains under the exact old package install directory",
+    "behavior": "Verify signed staged package identity/version/publisher, register without force, confirm registered version, request normal AppsFolder launch. Any error or timeout is recorded, no process is killed.",
+    "actualNewProcessStillRequiresVerification": true
+  },
+  "experimentExecuted": false,
+  "readiness": "BLOCKED"
+}

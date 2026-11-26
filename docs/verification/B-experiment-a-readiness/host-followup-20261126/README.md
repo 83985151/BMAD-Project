@@ -87,3 +87,13 @@ B 的本机终端运行准备已经完成并归档；当前不是等待 A 再确
 当前进程尚未正常退出重开，注册查询仍显示旧版；不能写成新版桌面已实际运行。新安装包的后端为 0.171.0-alpha.13.2。已提前用它做无模型同策略路径诊断：进程退出 0，但七个 strict realpath 子项仍为 PermissionError。[新版后端探测](new-backend-path-check.json)。因此更新成功也不等于 BMAD 修复或实验可开跑。
 
 下一次必须先正常退出/重开应用并核实活动版本，再检查实际桌面拒读是否改善。若仍失败或 BMAD 兼容问题继续，保留 BLOCKED，集中处理受支持的宿主替代路径；不把安装成功作为放行条件，不要求 C 重跑已通过的数据库准备。安装渠道依据：[官方 Windows 应用部署说明](https://learn.chatgpt.com/docs/enterprise/windows-deployment)。
+
+## 用户重进后的复核及注册恢复
+
+用户报告重新进入后，B 查到实际注册和运行进程仍为 26.1013.4894.0；新版 26.1120.6357.0 在 Windows 中为 Staged。无强制参数的官方注册尝试返回 0x80073D02，明确要求关闭旧包占用。因此此前 winget 的“安装成功/需重启”是安装器返回值，不能描述为新版已激活。
+
+已准备本机隐藏恢复助手，语法解析通过，实际确认助手无包身份并处于 WAITING_FOR_NORMAL_APP_EXIT，最多等待 15 分钟。用户需从系统托盘正常退出应用；助手不杀进程，在旧包进程全部退出后核对新包 identity/version/publisher，再用官方正常注册命令完成更新，验证版本并请求自动打开。错误或超时保留状态，不强制继续。[恢复记录](update-registration-recovery.json)。
+
+本机实际状态入口：`.local/experiment-a-b-host-20261126/registration-recovery-status.json`。窗口重新打开不等于原进程退出；下一次先读取该状态及实际运行版本，不再重复下载或假定已生效。更新完成后仍保留既有隔离与 BMAD 阻塞，须实际验证，不能在恢复助手中启动正式实验。
+
+注册机制依据：[Microsoft Add-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/add-appxpackage?view=windows-11)。
