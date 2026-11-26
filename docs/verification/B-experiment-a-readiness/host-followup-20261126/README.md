@@ -113,3 +113,11 @@ Microsoft 官方目录所列 Ubuntu-24.04 镜像已下载，388975696 字节，S
 **下一步必须先正常重启 Windows，而非仅退出应用。** 重启前状态入口为本机 `.local/experiment-a-b-host-20261126/wsl-reboot-checkpoint.json`，运行时/镜像记录也在该目录。重启后先核实版本和无冲突，再创建唯一命名 BMAD-ExperimentA-Preflight，检查宿主磁盘映射及 interop 控制，验证未修改的 BMAD 与真实候选命令沙箱。当前只是系统准备成功，Linux 兼容性、隔离和正式实验均未验证，继续 BLOCKED。
 
 系统准备按 [Microsoft WSL 命令说明](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)和[功能启用说明](https://learn.microsoft.com/en-us/windows/wsl/install-manual)执行。技术环境可行不自动批准正式宿主变更，A/C 的必要方法决定仍须一次集中处理。
+
+## 重启后 Linux 技术预检突破
+
+专用发行版 BMAD-ExperimentA-Preflight 已建立，WSL3.0.5.0/Ubuntu24.04.5/Python3.12.3。仅传入两组各34份基础文件及22份获准BMAD运行文件，逐字节核对通过，不包含完整main、评估器或凭据。该发行版关闭宿主磁盘自动挂载与Windowsinterop，未改全局WSL配置。
+
+新建无sudo的bmadprobe用户，使用官方Codex0.163.0 Linux包（按npm主包真实平台别名查找、SHA512校验）运行真实Linux命令沙箱：strict realpath通过；operator及对组Y的canary均PermissionError拒读。最初少授予后端自身运行目录读取导致执行失败，仅补公共运行时只读授权后通过，拒读数据规则保留。随后在完全相同普通用户沙箱内，官方uv0.13.3执行未修改的原始BMAD渲染命令退出0。见[进度](linux-preflight-progress.json)、[沙箱canary](linux-sandbox-canary.json)、[同沙箱BMAD](linux-sandbox-bmad.json)。这不是root下成功冒充候选沙箱成功。
+
+尚未运行Linux完整JDK/Maven/MySQL/HTTP夹具与清理、Y对等用户配置、实际模型会话及全部非终端入口核验；WSL的NAT localhost代理警告保留，不冒称网络可用。正式宿主仍冻结为桌面，Linux CLI仅为替代提案，需A/C对真实方法差异集中核对。正式实验仍BLOCKED，无成绩，不需要用户再重启电脑，也不要求C重跑旧Windows失败命令。下一步由B补齐Linux运行/实际会话证据，再集中交接。

@@ -73,6 +73,22 @@
       "sha256": "989c0af2b79f71ffe32247019d1da5323107cf0be86c987e4340368e3be74eff"
     },
     {
+      "path": "linux-preflight-progress.json",
+      "sha256": "e29bc8e98771525ade424728f8c6036e200a46e28b6bf4ef5be4ed87b5c0ae58"
+    },
+    {
+      "path": "linux-runtime-compatibility.json",
+      "sha256": "7db0177b2b217a825e02d7d1ece9778a7827cd5259c8df0a640c16872a204041"
+    },
+    {
+      "path": "linux-sandbox-bmad.json",
+      "sha256": "783e09101579ca268c55d38c5719e8435bcb733e0d3e9264efa483cdee6b521f"
+    },
+    {
+      "path": "linux-sandbox-canary.json",
+      "sha256": "dc89bf2426a6c52b6c3b8bb66e6f9227d92e439669ba84a878c284a8e5b95699"
+    },
+    {
       "path": "native-path-api-diagnostic.json",
       "sha256": "23abf2f70af8b66f0b8257777439f394333a187aa5ab20b26c4c9db4d1d2ec1f"
     },
@@ -145,7 +161,8 @@
   "activeNewDesktopVerified": true,
   "latestActualRetest": "post-restart-actual-retest.json",
   "nextTechnicalProposal": "next-host-preflight-proposal.md",
-  "nextTechnicalState": "WSL2_RUNTIME_AND_VERIFIED_IMAGE_PREPARED_SYSTEM_REBOOT_REQUIRED",
+  "nextTechnicalState": "LINUX_UNPRIVILEGED_SANDBOX_DENIAL_AND_UNCHANGED_BMAD_PASS_MORE_GATES_REMAIN",
   "wslPreparation": "wsl-bootstrap-preparation.json",
-  "systemRestartRequired": true
+  "systemRestartRequired": false,
+  "linuxProgress": "linux-preflight-progress.json"
 }
