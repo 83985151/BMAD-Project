@@ -43,9 +43,8 @@
   "fixedValidatorRevision": "3b64e9e20eba8e619020694ec5b00aff8049366f",
   "operatorDirectory": ".local/experiment-a-b-host-20261126",
   "remaining": [
-    "DESKTOP_ACTUAL_ISOLATION: Verify trusted Y project config, initial context, all nonterminal ingress, effective model/settings and per-session binding. No need to keep searching for a Custom menu absent from this app.",
-    "BMAD_STRICT_REALPATH: Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback.",
-    "Capture actual available common model/reasoning and bind each real effectiveConfig to its newSessionId; B/C inspect original evidence."
+    "DESKTOP_ACTUAL_ISOLATION_FAIL: Check official desktop update and retest actual host enforcement. If no supported control is available, document a concrete host-method change for team decision; do not run current host as valid control.",
+    "BMAD_STRICT_REALPATH: Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback."
   ],
   "safety": {
     "formalExperimentExecuted": false,
@@ -77,7 +76,7 @@
       "sha256": "876769ae007fd0101f2d9bf701e9213e3174a1174ab162d337cc8a74475d3c24"
     }
   ],
-  "desktopProfileDeployment": "NOT_IMPLEMENTED_OR_VERIFIED_FOR_REAL_X_Y_SESSIONS",
+  "desktopProfileDeployment": "ACTUAL_DEFAULT_DESKTOP_CANARY_FAILED_ISOLATION_AFTER_PROJECT_POLICY_ADDITIONS",
   "canStartAfterPrMerge": false,
   "stagedPreparation": {
     "record": "staged-preparation.json",
