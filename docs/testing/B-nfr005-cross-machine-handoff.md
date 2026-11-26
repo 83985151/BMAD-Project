@@ -4,7 +4,7 @@
 
 ## 当前进展（2026-11-25）
 
-上述NOT_RUN及设备待落实为2026-11-24历史交接状态。C已在[PR90](https://github.com/83985151/BMAD-Project/pull/90)归档原固定版本跨机记录，结论为“排错后通过，README待修订复验”；不是仅按原README首次成功。B修订README的Git HTTP/1.1/本机代理、npm原缓存重试、verify前停机及运行态检查前重启顺序。该文档修订本身不等于C复验通过，NFR-005最终结论待受影响步骤复验后登记。
+上述NOT_RUN及设备待落实为2026-11-24历史交接状态。C已在[PR90](https://github.com/83985151/BMAD-Project/pull/90)归档原固定版本跨机记录，结论为“排错后通过，README待修订复验”；不是仅按原README首次成功。B修订README的Git HTTP/1.1/本机代理、npm原缓存重试、verify前停机及运行态检查前重启顺序。该文档修订本身不等于C复验通过，受影响步骤已由C在原跨机电脑复验并经A批准，PR96已合并；定向结论PASS。详见[复验报告](../verification/C-nfr005-cross-machine-20261125/readme-recheck.md)及[B登记](../verification/B-nfr005-recheck-registration.json)。固定产品与说明版本分别保留，不扩展为最新main全项目验证。
 
 C复验只取本次PR的README修订并记录其完整SHA；原产品基线仍为 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9`，不要静默换成当前main重跑后混算原版本结果。可从修订提交读取README作为操作说明，保留原工作树产品及锁文件。记录原失败、重试、警告、执行/跳过数量和清理结果；只复验受影响步骤，不重跑无关全量专项。代理使用该机已授权地址，缓存沿用该机原缓存；不传递他人凭据，不修改全局配置或既有数据。
 

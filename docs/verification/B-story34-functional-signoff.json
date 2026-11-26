@@ -35,9 +35,14 @@
       "productRevision": "c73d1ce57b3b43a7f4f622a384070ae91d7b29b9",
       "evidenceRevision": "ee1037fbc0a4c841da9924410639a49fd71f396c",
       "evidence": "docs/verification/C-nfr005-cross-machine-20261125/README.md",
-      "documentationRetestResult": "NOT_ARCHIVED",
+      "documentationRetestResult": "PASS",
       "handoff": "docs/testing/B-nfr005-cross-machine-handoff.md",
-      "note": "2026-11-25更正B旧登记：跨机已由C执行，排错后通过，非NOT_RUN。PR91修订后复验未定位独立归档；未归档不等于未执行，不要求重跑整套。"
+      "note": "PR90原跨机排错后通过；PR96的README修订后定向复验PASS且A已批准。首次失败、警告、298项条件跳过和可选停库恢复未执行保留，不扩展为当前main或所有NFR通过。",
+      "documentationRevision": "93d5ce1355554fdf41f253680f5c63ea165371b9",
+      "documentationRetestEvidence": "docs/verification/C-nfr005-cross-machine-20261125/readme-recheck.md",
+      "documentationRetestMerge": "ced3f94a59742d40ed8ea2f1e257d141226cef7c",
+      "documentationRetestReview": "https://github.com/83985151/BMAD-Project/pull/96#pullrequestreview-6060532390",
+      "registration": "docs/verification/B-nfr005-recheck-registration.json"
     },
     "otherNfrAndBrowser": "Original NOT_RUN/PARTIAL scopes preserved; no new acceptance requirements introduced."
   },

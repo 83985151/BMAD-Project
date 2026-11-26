@@ -626,8 +626,13 @@ story_metadata:
         product_revision: c73d1ce57b3b43a7f4f622a384070ae91d7b29b9
         evidence: docs/verification/C-nfr005-cross-machine-20261125/README.md
         evidence_revision: ee1037fbc0a4c841da9924410639a49fd71f396c
-        documentation_retest_result: NOT_ARCHIVED
-        note: PR90已归档C另一台电脑的执行、排错重试及清理；旧NOT_RUN/无电脑登记过时。PR91修订已合并，修订后复验未定位单独归档，不据此断言未执行或要求重跑整套。
+        documentation_retest_result: PASS
+        documentation_revision: 93d5ce1355554fdf41f253680f5c63ea165371b9
+        documentation_retest_evidence: docs/verification/C-nfr005-cross-machine-20261125/readme-recheck.md
+        documentation_retest_merge: ced3f94a59742d40ed8ea2f1e257d141226cef7c
+        documentation_retest_review: https://github.com/83985151/BMAD-Project/pull/96#pullrequestreview-6060532390
+        registration: docs/verification/B-nfr005-recheck-registration.json
+        note: PR90原跨机排错后通过；PR96归档同一跨机电脑按PR91说明的定向复验PASS，A已批准。仅覆盖固定产品版本，保留首次失败、警告、298项后端条件跳过；可选停库恢复未执行，不升级其他NFR或故事状态。
         handoff: docs/testing/B-nfr005-cross-machine-handoff.md
       browser_e2e_stress_other_nfr:
         status: NOT_RUN/PARTIAL
