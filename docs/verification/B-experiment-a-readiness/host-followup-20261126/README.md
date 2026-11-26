@@ -79,3 +79,11 @@ B 的本机终端运行准备已经完成并归档；当前不是等待 A 再确
 下一步先通过应用正常入口检查官方更新；用户更新并重新打开项目后，首先复核实际桌面拒读和原 BMAD 渲染器，不先重跑完整数据库冒烟。更新不是成功保证。若当前已是最新且控制仍不生效，B 应集中提交可验证的宿主替代方案/方法差异，继续使用当前桌面不构成有效对照；不让 C 盲目重试，不为开跑放宽到完全访问。既有设备窗口仍是计划，不写成实验执行或最终批准。
 
 策略依据：[Apps 默认禁用、浏览器与 Computer Use 配置](https://learn.chatgpt.com/docs/config-file/config-reference)。配置是否被当前宿主执行，以上述实际测试为准。`post-build-integrity.json` 的配置哈希属于此前 v6 阶段，追加策略后的当前哈希见 desktop-enforcement-check.json；JDK 与冻结产品的完整性结论未被这些技术配置变更替代。
+
+## 官方桌面更新已安装，尚需正常重启
+
+用户已授权代为处理更新。通过 Windows 包管理器查询到 OpenAI.ChatGPT 26.1120.6357.0，发布者 OpenAI，官方包地址为 persistent.oaistatic.com；winget 校验安装包哈希成功。正常更新命令退出 0，输出“已成功安装。重启应用程序以完成升级。”未使用强制关闭、忽略哈希/签名、重置或卸载参数。[更新结果](official-desktop-update.json)。更新前检查点、日志入口及恢复任务已保存于本机操作员目录。
+
+当前进程尚未正常退出重开，注册查询仍显示旧版；不能写成新版桌面已实际运行。新安装包的后端为 0.171.0-alpha.13.2。已提前用它做无模型同策略路径诊断：进程退出 0，但七个 strict realpath 子项仍为 PermissionError。[新版后端探测](new-backend-path-check.json)。因此更新成功也不等于 BMAD 修复或实验可开跑。
+
+下一次必须先正常退出/重开应用并核实活动版本，再检查实际桌面拒读是否改善。若仍失败或 BMAD 兼容问题继续，保留 BLOCKED，集中处理受支持的宿主替代路径；不把安装成功作为放行条件，不要求 C 重跑已通过的数据库准备。安装渠道依据：[官方 Windows 应用部署说明](https://learn.chatgpt.com/docs/enterprise/windows-deployment)。

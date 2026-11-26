@@ -25,7 +25,8 @@
       "required": "Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback.",
       "additionalEvidence": [
         "native-path-api-diagnostic.json",
-        "stable-cli-comparison.json"
+        "stable-cli-comparison.json",
+        "new-backend-path-check.json"
       ]
     }
   ],
@@ -76,6 +77,14 @@
       "sha256": "23abf2f70af8b66f0b8257777439f394333a187aa5ab20b26c4c9db4d1d2ec1f"
     },
     {
+      "path": "new-backend-path-check.json",
+      "sha256": "2ad77621db1959f85c49ae83d602b28d6baf41f9b1a16b2c7b066fa08485cac2"
+    },
+    {
+      "path": "official-desktop-update.json",
+      "sha256": "1a37dd3003a34540bafce1ae1a816892013116b222bb1d51717e1ac372f4e3ab"
+    },
+    {
       "path": "post-build-integrity.json",
       "sha256": "eefdafcd8a140501a519de8272271677cdbc8afc5f2d8e51236cb2b607281307"
     },
@@ -117,5 +126,7 @@
     }
   ],
   "jointReview": "PENDING; no fabricated B/C confirmation",
-  "currentCandidateToolPolicies": "desktop-enforcement-check.json; post-build-integrity.json config hashes describe prior v6 phase only"
+  "currentCandidateToolPolicies": "desktop-enforcement-check.json; post-build-integrity.json config hashes describe prior v6 phase only",
+  "officialDesktopUpdate": "official-desktop-update.json",
+  "restartRequired": true
 }

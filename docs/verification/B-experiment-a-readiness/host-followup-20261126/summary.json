@@ -89,5 +89,12 @@
     "experimentExecuted": false
   },
   "currentResult": "See final-preparation.json; earlier observations retained as historical phase",
-  "currentRecord": "final-preparation.json"
+  "currentRecord": "final-preparation.json",
+  "officialDesktopUpdate": {
+    "target": "26.1120.6357.0",
+    "installerExit": 0,
+    "state": "INSTALL_SUCCEEDED_RESTART_REQUIRED",
+    "actualRestartedDesktopVerified": false,
+    "newBackendCliProbe": "STRICT_REALPATH_STILL_FAILS"
+  }
 }

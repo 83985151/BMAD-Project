@@ -1,0 +1,43 @@
+{
+  "backend": "0.171.0-alpha.13.2",
+  "surface": "CLI_SANDBOX_PROBE_NOT_ACTUAL_RESTARTED_DESKTOP",
+  "records": [
+    {
+      "path": "E:/",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/workspace",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/workspace/backend/pom.xml",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/temp",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "D:/Python",
+      "stat": true,
+      "realpath": "PermissionError"
+    }
+  ],
+  "strictRealpathPassed": false,
+  "experimentExecuted": false
+}

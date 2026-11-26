@@ -1,0 +1,34 @@
+{
+  "command": "winget upgrade --id OpenAI.ChatGPT --exact --source winget --version 26.1120.6357.0 --silent --disable-interactivity",
+  "next": [
+    "Normally quit and reopen desktop; verify active package and backend versions",
+    "Recheck actual desktop peer/operator canary denial and unchanged BMAD render",
+    "Only then collect actual model/reasoning/session binding and B/C joint gate"
+  ],
+  "manifestSha256": "70a09c02a0dab1411fff42a6d9ec8ae8a6ef1c03686c0c8fdcfdbf0fc90dbbdc",
+  "scope": "OFFICIAL_DESKTOP_UPDATE_NOT_EXPERIMENT_READINESS",
+  "source": "winget",
+  "date": "2026-11-26",
+  "forceApplicationShutdownUsed": false,
+  "installerHashVerifiedByWinget": true,
+  "publisher": "OpenAI",
+  "packageId": "OpenAI.ChatGPT",
+  "currentRegisteredVersionBeforeRestart": "26.1013.4894.0",
+  "exitCode": 0,
+  "installerResult": "Installed successfully. Restart the application to complete the upgrade.",
+  "installerUrl": "https://persistent.oaistatic.com/codex-app-prod/releases/26.1120.6357.0/ChatGPT-x64.msix",
+  "installedPackageIdentity": "OpenAI.Codex",
+  "state": "INSTALL_SUCCEEDED_RESTART_REQUIRED",
+  "formalExperimentExecuted": false,
+  "targetVersion": "26.1120.6357.0",
+  "previousVersion": "26.1013.4894.0",
+  "newPackageBundledBackendVersion": "0.171.0-alpha.13.2",
+  "newBackendProbe": {
+    "scope": "new package backend CLI sandbox entry only; not active restarted desktop",
+    "processExit": 0,
+    "individualStrictRealpathChecks": "FAIL_PERMISSION_ERROR_ALL_SEVEN_PATHS",
+    "interpretation": "Diagnostic process exit0 means it recorded results; it does not mean strict realpath passed."
+  },
+  "activeNewDesktopVerified": false,
+  "restartRequired": true
+}
