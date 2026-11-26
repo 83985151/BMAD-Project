@@ -82,3 +82,5 @@ B后续按此表集中解决技术项，并集中提交结果/具体阻塞，不
 [完整阶段记录](staged-preparation.json)保存配置哈希、BMAD来源与原始失败；[Y运行结果](Y-staged-runtime.json)、[X运行结果](X-staged-runtime.json)记录各子检查，不能以启动器退出0掩盖Maven退出1。完整构建、实际隔离Boot/MySQL及最终桌面入口仍未验证。本轮未启动业务服务或数据库，未产生实验成绩。
 
 当前C无需重复这些失败命令。B应先解决该规范化兼容性或提出符合原约束的替代技术路径，再集中与C做真实桌面核验；如必须改变冻结方法，由A/B/C一次决定。
+
+后续单进程新编译诊断：C盘JDK、D盘Maven及E盘工作目录的Java toRealPath均AccessDeniedException，问题不局限于实验目录；原始输出哈希见staged-preparation.json。仍不能据此断言确切OS根因或承诺正式实验日期。

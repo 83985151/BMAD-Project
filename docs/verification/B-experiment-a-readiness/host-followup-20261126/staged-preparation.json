@@ -54,7 +54,8 @@
     "desktop backend debug does not support --strict-config; supported debug retry succeeded",
     "first private direct Maven script mistakenly assigned PowerShell HOME; corrected, original retained",
     "private config rewrite produced CRCRLF; corrected to LF, original retained",
-    "mvn.cmd and corrected Java/plexus launch still fail directory real-path canonicalization under required MXC boundary"
+    "mvn.cmd and corrected Java/plexus launch still fail directory real-path canonicalization under required MXC boundary",
+    "first multi-volume diagnostic tried a prior process temporary class, which was unavailable; original retained and fresh compile in same process used for recorded result"
   ],
   "currentTechnicalBlocker": {
     "stage": "MAVEN_INITIALIZATION_BEFORE_BUILD",
@@ -66,7 +67,14 @@
       "Path.toRealPath(NOFOLLOW_LINKS): AccessDeniedException"
     ],
     "interpretation": "Directory I/O works but canonical-path lookup is denied in this tested profile; exact OS/MXC cause not established. Not a missing dependency or completed build.",
-    "noBroadPermissionWorkaround": true
+    "noBroadPermissionWorkaround": true,
+    "multiVolumeDiagnostic": {
+      "JDK_C": "AccessDeniedException",
+      "Maven_D": "AccessDeniedException",
+      "Workspace_E": "AccessDeniedException",
+      "rawSha256": "c71d3d935ceaa67020d13eee369a5dd130dd96fd2e78b68b32c718bf5fb15f38",
+      "scope": "same process fresh diagnostic compile and execution under draft v2; not proof of exact OS cause"
+    }
   },
   "remaining": [
     "Resolve Maven canonical-path failure without exposing original source/operator/peer material; full build and isolated Boot/MySQL smoke NOT_RUN in these drafts",
