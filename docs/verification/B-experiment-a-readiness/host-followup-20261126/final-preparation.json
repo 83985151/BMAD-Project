@@ -89,6 +89,10 @@
       "sha256": "eefdafcd8a140501a519de8272271677cdbc8afc5f2d8e51236cb2b607281307"
     },
     {
+      "path": "post-restart-actual-retest.json",
+      "sha256": "e18d5f285d952375e80b0e342bdd9548774500629bc252312d4cb48faf8b9a3a"
+    },
+    {
       "path": "python-standard-workspace-path.json",
       "sha256": "69359f17e0fc90fa97819a549ef1db3d5b0c77dbfadb21031f1875ce5c834035"
     },
@@ -132,6 +136,9 @@
   "jointReview": "PENDING; no fabricated B/C confirmation",
   "currentCandidateToolPolicies": "desktop-enforcement-check.json; post-build-integrity.json config hashes describe prior v6 phase only",
   "officialDesktopUpdate": "official-desktop-update.json",
-  "restartRequired": true,
-  "registrationRecovery": "update-registration-recovery.json"
+  "restartRequired": false,
+  "registrationRecovery": "update-registration-recovery.json",
+  "activeNewDesktopVerified": true,
+  "latestActualRetest": "post-restart-actual-retest.json",
+  "nextTechnicalProposal": "next-host-preflight-proposal.md"
 }

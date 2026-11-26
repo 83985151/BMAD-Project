@@ -97,3 +97,9 @@ B 的本机终端运行准备已经完成并归档；当前不是等待 A 再确
 本机实际状态入口：`.local/experiment-a-b-host-20261126/registration-recovery-status.json`。窗口重新打开不等于原进程退出；下一次先读取该状态及实际运行版本，不再重复下载或假定已生效。更新完成后仍保留既有隔离与 BMAD 阻塞，须实际验证，不能在恢复助手中启动正式实验。
 
 注册机制依据：[Microsoft Add-AppxPackage](https://learn.microsoft.com/en-us/powershell/module/appx/add-appxpackage?view=windows-11)。
+
+## 新版实际复测完成
+
+当前注册包和实际进程均已确认为26.1120.6357.0，活动后端0.171.0-alpha.13.2，升级不再是待办。助手状态文件未写入最终成功，不能补造它；版本与进程另行取证。实际桌面两处禁止canary仍读取成功，终端退出1；原始BMAD渲染退出1。见[新版实际复测](post-restart-actual-retest.json)。因此当前配置不得开跑。
+
+下一步集中建议见[替代技术预检提案](next-host-preflight-proposal.md)，不是继续让用户重复更新/退出。尚未启用WSL或改变正式方法。Computer Use技能明确禁止自动操作Codex/ChatGPT自身界面及安全权限设置，未尝试用UI或其他UI接口规避这项限制。
