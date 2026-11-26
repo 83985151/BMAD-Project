@@ -1,0 +1,38 @@
+{
+  "scope": "B_DRAFT_MXC_RUNTIME_CANARY_NOT_EXPERIMENT",
+  "group": "X",
+  "configSha256": "d2290b224f26aa486a2632c1a4a5742dbd1437f82fbccec315aa25b1d66f3754",
+  "checks": {
+    "java": {
+      "exit": 0
+    },
+    "javac": {
+      "exit": 0
+    },
+    "javaRun": {
+      "exit": 0,
+      "expected": true
+    },
+    "maven": {
+      "exit": 1
+    },
+    "mysqlBinary": {
+      "exit": 0
+    },
+    "operatorDenied": true,
+    "operatorErrorType": "System.UnauthorizedAccessException",
+    "loopback": {
+      "port": 22418,
+      "connected": true
+    },
+    "portReleased": true
+  },
+  "originalOutputEncoding": "gb18030",
+  "rawSha256": "6e0912dbe233b6d4a6fcf33979e092c01c7652af969b59eac4a0c5b6c0367064",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "servicesStarted": false,
+  "directMavenExit": 1,
+  "directMavenError": "Error computing real path from <group workspace>",
+  "notClaimed": "No build, real database/Boot or desktop final session validation"
+}

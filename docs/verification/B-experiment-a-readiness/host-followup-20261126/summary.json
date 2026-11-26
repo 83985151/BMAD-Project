@@ -77,5 +77,15 @@
     }
   ],
   "desktopProfileDeployment": "NOT_IMPLEMENTED_OR_VERIFIED_FOR_REAL_X_Y_SESSIONS",
-  "canStartAfterPrMerge": false
+  "canStartAfterPrMerge": false,
+  "stagedPreparation": {
+    "record": "staged-preparation.json",
+    "root": "E:/BMAD-ExperimentA-20261127",
+    "basePackages": "BOTH_34_FILES_VERIFIED",
+    "xUpstream": "5_APPROVED_FILES",
+    "bmAdRender": "PASS_RENDER_ONLY",
+    "runtime": "PARTIAL_MAVEN_REALPATH_BLOCKED",
+    "desktopDeployed": false,
+    "experimentExecuted": false
+  }
 }

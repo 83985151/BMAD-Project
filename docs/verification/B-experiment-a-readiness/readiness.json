@@ -66,6 +66,8 @@
     "availability": "USER_CONFIRMED_C_LOCAL_OPERATION_2026-11-27_14:00_19:00_UTC+08",
     "mxcCanary": "PASS",
     "desktopFinalConfiguration": "NOT_VERIFIED",
-    "experimentExecuted": false
+    "experimentExecuted": false,
+    "stagedPreparation": "host-followup-20261126/staged-preparation.json",
+    "runtimeBlocker": "MAVEN_WORKSPACE_REALPATH_ACCESS_DENIED"
   }
 }
