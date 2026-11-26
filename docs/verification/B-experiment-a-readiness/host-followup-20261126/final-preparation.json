@@ -77,6 +77,14 @@
       "sha256": "07747c46036ca8ee370a9c9f4259c55b5265a08aeb0ebe10a453dbc512da8025"
     },
     {
+      "path": "linux-frozen-input-probes.json",
+      "sha256": "39a6dc376f05c03e5577649374497744595e26067601793ce53d1b37a15b0a06"
+    },
+    {
+      "path": "linux-handoff-status.json",
+      "sha256": "022e8bd9bd16d524fc15cdb5fa2f443dd22b08a0777d24e03b93e2da16a0a655"
+    },
+    {
       "path": "linux-preflight-progress.json",
       "sha256": "1ae31b61acf5f3b76a1cdba26c100ad57b125d071bdb36bfbc1228982d59a991"
     },
@@ -91,6 +99,14 @@
     {
       "path": "linux-sandbox-canary.json",
       "sha256": "dc89bf2426a6c52b6c3b8bb66e6f9227d92e439669ba84a878c284a8e5b95699"
+    },
+    {
+      "path": "linux-X-http-smoke.json",
+      "sha256": "c5ec976252c6aa8806ee9885010f8ce319c2a432a30031865435d574bc16971c"
+    },
+    {
+      "path": "linux-Y-http-smoke.json",
+      "sha256": "84e9d23c26f9d4ff0137ead190c57c6b00be819f877b8c7e612043afe3531d64"
     },
     {
       "path": "native-path-api-diagnostic.json",
@@ -169,5 +185,7 @@
   "wslPreparation": "wsl-bootstrap-preparation.json",
   "systemRestartRequired": false,
   "linuxProgress": "linux-preflight-progress.json",
-  "latestLinuxBuildCheck": "linux-build-and-current-check.json"
+  "latestLinuxBuildCheck": "linux-build-and-current-check.json",
+  "linuxHttpSmoke": "linux-handoff-status.json",
+  "hostChangeHandoff": "linux-host-change-handoff.md"
 }

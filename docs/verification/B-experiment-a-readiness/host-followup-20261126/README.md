@@ -129,3 +129,7 @@ Microsoft 官方目录所列 Ubuntu-24.04 镜像已下载，388975696 字节，S
 本机操作员固定检查命令：从产品仓库根目录执行 `D:/Python/python.exe .local/experiment-a-b-host-20261126/check-linux-preflight.py`。该入口实际复测两组Java、34文件SHA256及operator/对组拒读，并核对已有构建结果；它不是数据库启动器或正式实验入口。见[两组构建与实时检查](linux-build-and-current-check.json)。仅在B本机已有专用发行版下使用，脚本及操作员材料不得给候选模型。
 
 后续工作收敛为：同版本MySQL8.4.13与真实HTTP/夹具/清理；补齐Linux的获准X材料并核对实际会话；最后集中确认宿主方法与B/C核验。Oracle官方最小Linux包入口HEAD已确认200、约80MB，尚未下载或启动，不改用其他MySQL版本，不宣称数据库能力已通过。无需用户再安装新方案或重启，仍不启动正式实验。
+
+## 两组 MySQL/HTTP 已通过，集中宿主核对入口
+
+见[唯一宿主差异交接](linux-host-change-handoff.md)及[当前交付边界](linux-handoff-status.json)。两组真实Linux沙箱MySQL8.4.13/Boot/V1–V9/30+30夹具/三角色/CSRF均通过且完成清理；X获准材料已补齐。现有smoke始终清理，不是正式持续启动入口；正式Linux生命周期、评分联通、CLI核验器适配、C真实登录会话仍未完成，不能把它们省略为只等签字。用户已选择采用WSLCLI，A/C仅集中核对这一处真实方法差异。正式实验仍BLOCKED。

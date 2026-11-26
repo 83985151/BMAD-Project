@@ -1,0 +1,19 @@
+{
+  "scope": "TECHNICAL_HANDOFF_NOT_FORMAL_READY",
+  "date": "2026-11-26",
+  "userChoice": "Use same B machine WSL2+Codex CLI for both groups; submit this one host change for A/C joint check",
+  "technicalChecks": "Both groups builds, filesystem denial, BMAD, MySQL8.4.13, Boot, V1-V9,30+30 fixtures,3 roles and missing/invalidCSRF403 passed",
+  "cleanup": "Both groups owned processes stopped,ports free,owned database removed",
+  "frozenXInputs": "5 upstream docs + slice transferred with original hashes; Y not given them",
+  "noModelInputMarkers": "X BMAD present,Y absent; actual authenticated session still pending",
+  "remaining": [
+    "A/C one-time review of desktop-to-WSL CLI methodology and concrete version differences",
+    "Formal Linux persistent Start/Stop/evaluator lifecycle integration; present smoke always cleans up and is not a live experiment starter",
+    "Existing fixed final-preflight checker is desktop-only; needs reviewed CLI schema adaptation, cannot falsely fill desktop",
+    "C authenticates fresh homes normally; capture exact available model/reasoning,newSessionId,effective config and actual tool/context evidence; no copying B auth",
+    "Joint original-evidence gate and same-day timing confirmation before formal run"
+  ],
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED",
+  "history": "First client smoke failed for missinglibncurses and cleaned up; supplied official dependency then both passed. WSLlocalhostproxywarning retained. New TOML field-position mistake and failed Windows CLI quoting attempt retained; corrected via stdin; no permission weakening."
+}

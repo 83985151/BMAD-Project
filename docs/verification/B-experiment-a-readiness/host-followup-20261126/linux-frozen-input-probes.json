@@ -1,0 +1,19 @@
+{
+  "xUpstreamFiles": 5,
+  "xSliceTransferred": true,
+  "sourceHashesMatched": true,
+  "probes": {
+    "X": {
+      "exitCode": 0,
+      "rawSha256": "aa948ba1416d95420ab535eea256b17d5c00189e7a0d98b7129fd3ff216d2eb5",
+      "bmadMarkerPresent": true
+    },
+    "Y": {
+      "exitCode": 0,
+      "rawSha256": "021877137e0559acc3b30edc3923ab7c998314cd48523de1211244abb8405454",
+      "bmadMarkerPresent": false
+    }
+  },
+  "scope": "No-model CLI markers, actual C authenticated session pending",
+  "formalExperimentExecuted": false
+}
