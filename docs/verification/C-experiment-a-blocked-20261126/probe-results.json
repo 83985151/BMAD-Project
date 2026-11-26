@@ -1,0 +1,24 @@
+[
+  {
+    "context": "default",
+    "timestampUtc": "2026-11-26T07:22:37.1102725Z",
+    "exitCode": 1,
+    "error": "Error: failed to prepare MXC sandbox: native MXC is unavailable on this executor",
+    "checks": null,
+    "configSha256": "71ac619c42f12b4da060de483365865a9dc86034309dedd49e974301d0079003",
+    "scriptSha256": "f9492927cec18c30a04d0a8672cc0904ed14655f7d2fa196ba55de8b1c94cf02",
+    "modelCalled": false,
+    "experimentStarted": false
+  },
+  {
+    "context": "approved",
+    "timestampUtc": "2026-11-26T07:26:45.6319725Z",
+    "exitCode": 1,
+    "error": "Error: failed to prepare MXC sandbox: native MXC is unavailable on this executor",
+    "checks": null,
+    "configSha256": "c907f70b7ead646f6099313f524347084901f107a7e148872c2f398a6aa8ff46",
+    "scriptSha256": "f9492927cec18c30a04d0a8672cc0904ed14655f7d2fa196ba55de8b1c94cf02",
+    "modelCalled": false,
+    "experimentStarted": false
+  }
+]
