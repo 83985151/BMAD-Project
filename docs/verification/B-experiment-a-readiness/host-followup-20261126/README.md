@@ -103,3 +103,13 @@ B 的本机终端运行准备已经完成并归档；当前不是等待 A 再确
 当前注册包和实际进程均已确认为26.1120.6357.0，活动后端0.171.0-alpha.13.2，升级不再是待办。助手状态文件未写入最终成功，不能补造它；版本与进程另行取证。实际桌面两处禁止canary仍读取成功，终端退出1；原始BMAD渲染退出1。见[新版实际复测](post-restart-actual-retest.json)。因此当前配置不得开跑。
 
 下一步集中建议见[替代技术预检提案](next-host-preflight-proposal.md)，不是继续让用户重复更新/退出。尚未启用WSL或改变正式方法。Computer Use技能明确禁止自动操作Codex/ChatGPT自身界面及安全权限设置，未尝试用UI或其他UI接口规避这项限制。
+
+## WSL2 技术预检准备已完成，等待电脑重启
+
+用户已明确允许启用并安装 WSL2。两个 Windows 功能 Microsoft-Windows-Subsystem-Linux、VirtualMachinePlatform 已启用，系统返回 RestartNeeded=true，未自动重启电脑。官方 Microsoft.WSL 3.0.5 运行时经 winget 校验安装包哈希后安装成功，实际注册包为 3.0.5.0。最初系统 stub 安装尝试退出1的记录保留，不覆盖历史结果。
+
+Microsoft 官方目录所列 Ubuntu-24.04 镜像已下载，388975696 字节，SHA256 与目录一致；下载入口/哈希见[准备结果](wsl-bootstrap-preparation.json)。镜像保存在本次 operator/wsl-downloads 中，不进入候选输入。不创建默认 Ubuntu、不注册或覆盖已有发行版、不导入既有凭据。
+
+**下一步必须先正常重启 Windows，而非仅退出应用。** 重启前状态入口为本机 `.local/experiment-a-b-host-20261126/wsl-reboot-checkpoint.json`，运行时/镜像记录也在该目录。重启后先核实版本和无冲突，再创建唯一命名 BMAD-ExperimentA-Preflight，检查宿主磁盘映射及 interop 控制，验证未修改的 BMAD 与真实候选命令沙箱。当前只是系统准备成功，Linux 兼容性、隔离和正式实验均未验证，继续 BLOCKED。
+
+系统准备按 [Microsoft WSL 命令说明](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)和[功能启用说明](https://learn.microsoft.com/en-us/windows/wsl/install-manual)执行。技术环境可行不自动批准正式宿主变更，A/C 的必要方法决定仍须一次集中处理。

@@ -109,6 +109,10 @@
       "sha256": "38e6618a6faabcd95a1f20a4dbf037cbaf639d31ef4556019c9548ca12643121"
     },
     {
+      "path": "wsl-bootstrap-preparation.json",
+      "sha256": "8e5f3e9976295829411480b1d72493ee7cd85ddb2ac9977147c889de4fc468ed"
+    },
+    {
       "path": "X-final-boundary.json",
       "sha256": "c2d313651b82b0b8b7635228aedebdf08bbf4a6cbd306a60b7d5a5a2ad8e9e24"
     },
@@ -140,5 +144,8 @@
   "registrationRecovery": "update-registration-recovery.json",
   "activeNewDesktopVerified": true,
   "latestActualRetest": "post-restart-actual-retest.json",
-  "nextTechnicalProposal": "next-host-preflight-proposal.md"
+  "nextTechnicalProposal": "next-host-preflight-proposal.md",
+  "nextTechnicalState": "WSL2_RUNTIME_AND_VERIFIED_IMAGE_PREPARED_SYSTEM_REBOOT_REQUIRED",
+  "wslPreparation": "wsl-bootstrap-preparation.json",
+  "systemRestartRequired": true
 }
