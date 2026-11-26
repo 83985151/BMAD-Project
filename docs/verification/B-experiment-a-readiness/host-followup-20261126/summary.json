@@ -43,19 +43,20 @@
   "fixedValidatorRevision": "3b64e9e20eba8e619020694ec5b00aff8049366f",
   "operatorDirectory": ".local/experiment-a-b-host-20261126",
   "remaining": [
-    "B/C verify that moving both groups to same B desktop preserves frozen settings; involve A only if actual frozen method needs change",
-    "Actual desktop new-session initial context and all file/search/browser/MCP/App ingress controls",
-    "Exact model/reasoning and effectiveConfig/newSessionId binding for each real session",
-    "X approved BMAD actual runtime/injection, without exposing current product source",
-    "Actual desktop tools/cache/loopback/database runtime parity and cleanup",
-    "B/C inspect originals and jointly authorize; user calendar confirmation is not this authorization"
+    "DESKTOP_ACTUAL_ISOLATION: Verify trusted Y project config, initial context, all nonterminal ingress, effective model/settings and per-session binding. No need to keep searching for a Custom menu absent from this app.",
+    "BMAD_STRICT_REALPATH: Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback.",
+    "Capture actual available common model/reasoning and bind each real effectiveConfig to its newSessionId; B/C inspect original evidence."
   ],
   "safety": {
-    "modelCalled": false,
-    "servicesStarted": false,
-    "credentialsReadOrCopied": false,
-    "aclOrGlobalConfigurationChanged": false,
-    "formalSessionsCreated": false
+    "formalExperimentExecuted": false,
+    "technicalDiagnosticChatCreated": true,
+    "servicesStartedForOwnedSmokeAndCleaned": true,
+    "existingCredentialsReadOrCopied": false,
+    "temporaryDatabaseCredentials": "generated in process for owned isolation smoke; not archived",
+    "globalConfigEdited": false,
+    "manualAclEdited": false,
+    "officialLegacyHelperAttemptedAclApplication": true,
+    "officialReadOnlyResyncExit": 0
   },
   "hashConvention": "SHA256 of exact archived bytes; -text attribute preserves these JSON files",
   "evidence": [
@@ -83,9 +84,11 @@
     "root": "E:/BMAD-ExperimentA-20261127",
     "basePackages": "BOTH_34_FILES_VERIFIED",
     "xUpstream": "5_APPROVED_FILES",
-    "bmAdRender": "PASS_RENDER_ONLY",
-    "runtime": "PARTIAL_MAVEN_REALPATH_BLOCKED",
+    "bmAdRender": "FAIL_INSIDE_MXC_STRICT_REALPATH; earlier render PASS was outside sandbox",
+    "runtime": "PASS_BOTH_GROUPS_MXC_WITH_GROUP_LOCAL_JDK",
     "desktopDeployed": false,
     "experimentExecuted": false
-  }
+  },
+  "currentResult": "See final-preparation.json; earlier observations retained as historical phase",
+  "currentRecord": "final-preparation.json"
 }

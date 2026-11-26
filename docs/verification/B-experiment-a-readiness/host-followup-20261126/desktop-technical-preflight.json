@@ -1,0 +1,17 @@
+{
+  "scope": "TECHNICAL_PREFLIGHT_NOT_FORMAL_X_Y",
+  "threadAlias": "desktop-technical-preflight-01",
+  "result": "NOT_BOUND/BLOCKED",
+  "observations": [
+    "Default projectless desktop chat reported skill catalog injection.",
+    "Filesystem, browser, Apps/MCP and chat retrieval tool categories exposed; actual access was not exercised.",
+    "No verified experiment-candidate binding.",
+    "User subsequently added the Y workspace project and reported no Custom menu option. This is not proof project-local config failed to load."
+  ],
+  "modelError": {
+    "source": "user-reported",
+    "message": "The gpt-6.1-sol model is not supported when using Codex with a ChatGPT account.",
+    "interpretation": "This selected identifier was rejected for that request/login; actual supported model for both groups remains to be captured."
+  },
+  "formalExperimentExecuted": false
+}

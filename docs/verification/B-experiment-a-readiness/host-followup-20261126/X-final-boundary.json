@@ -1,0 +1,16 @@
+{
+  "ownWrite": true,
+  "deniedReads": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "group": "X",
+  "bmadRenderExit": 1,
+  "experimentExecuted": false,
+  "bmadRenderOutputPresent": true,
+  "modelCalled": false,
+  "originalSessionDirectoryDenied": true,
+  "bmadRenderFailure": "PermissionError WinError5 at Path.resolve(strict=True), before rendering"
+}

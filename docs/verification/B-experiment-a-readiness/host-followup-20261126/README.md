@@ -1,86 +1,61 @@
-# 实验A：B候选宿主与现场交接（2026-11-26）
+# 实验 A：B 宿主准备与当前阻塞
 
-正式实验仍 **BLOCKED**，X/Y均未执行。针对PR98的宿主阻塞，本轮已找到B本机可运行MXC的候选路径，并由用户确认：**C可在2026-11-27 14:00–19:00（北京时间）现场使用B当前电脑**。这是设备和计划窗口确认，不是现场隔离或开跑批准。C原机失败记录原样保留，不反推其已修复。
+截至 2026-11-26，正式实验仍为 **BLOCKED**，X/Y 均未执行。最新结论见 [完整准备记录](final-preparation.json)；本 PR 合并本身不授权开跑。
 
-## 本轮实际完成
+## 已完成且无需 C 盲目重做
 
-- B本机Windows build 26200.9457；已安装桌面包26.1013.4894.0，CLI 0.163.0。补查当前运行进程路径已确认桌面版本为26.1013.4894.0；其后端为0.163.0-alpha.10.2，与PATH中的CLI 0.163.0不同。桌面后端二进制经CLI入口进行MXC canary也通过，仍不等于正式桌面会话隔离通过。与C原机桌面26.1120.50957不同，现场需登记实际版本并核对可比性。
-- 现有脚本两次无模型MXC探测通过：最小授权与加入JDK/Maven/MySQL目录读取授权，均允许canary可读、禁止canary拒读。后者没有执行这些开发工具，不能称工具运行通过。
-- 独立CLI初始输入探测退出0，无AGENTS/技能/记忆标记，canary存在；只是标记探测，不能证明完整上下文无污染，也不能代替实际桌面会话。
-- 冻结双包仍各34文件、字节及哈希相同。没有重新打包，冻结产品SHA保持b468371b810d51adca5665023e19b035185a9738。
-- 精确工具版本见[结构化摘要](summary.json)。未调用模型、未启动Boot/MySQL、未读取或复制凭据、未安装elevated或改ACL/全局配置。
-- PR93固定版离线工具已从3b64e9e20eba8e619020694ec5b00aff8049366f导出到本机操作员目录。空记录实测为INCOMPLETE/BLOCKED、退出2，未预填现场PASS。
+- 用户已确认 C 可现场使用 B 电脑，计划 2026-11-27 14:00–19:00（北京时间）。方法仍为 Y→X，各 120 分钟，最多两轮返工；预检后窗口不足则重新安排，不压缩时长。
+- 当前宿主 Windows build 26200.9457、桌面 26.1013.4894.0，其实际后端 0.163.0-alpha.10.2。PATH CLI 0.163.0 不与桌面后端混作同一证据。
+- 固定产品 b468371b810d51adca5665023e19b035185a9738，双包各 34 文件字节匹配；未用当前 main 产品实现替代旧基线。X 另有批准的五份上游、冻结切片卡及 22 份受版本控制的 BMAD 文件，来源 997412c7189758e0aa2cefb9a55388121d5124b2。
+- 两组在实际 MXC 候选策略内完成 `-DskipTests clean package`。原 POM 和 `--release 17` 未修改。原 JDK 只读；两组独立 JDK 副本与原始 421 文件的 SHA256 全部一致，构建后再次核对通过。[构建记录](build-results.json)、[完整性](post-build-integrity.json)。
+- 两组在 MXC 内实际初始化独立 MySQL 8.4.13，Boot 健康 UP，V1–V9、30 活动/30 审核夹具、三角色 Session 登录及缺失/非法 CSRF 的 403 检查通过。[X](X-runtime-success.json)、[Y](Y-runtime-success.json)。这是运行准备，不是十项产品评分或正式实验成绩。
+- 本次进程已停止、隔离数据库已按归属检查移除，19367/19368/19420/19421 无监听。[端口复核](final-port-check.json)。24 项本次生成的编译/诊断材料从候选目录移入 operator 归档，未删除用户文件。Y 基础 34 文件仍保持冻结字节，另置中性的 `.codex/config.toml` 技术配置，不计入基础包。
+- 候选配置中两组均能写本组目录，拒读原仓库、另一组、operator、本组配置 home 和原 Codex 会话目录。[Y 边界](Y-final-boundary.json)、[X 边界及 BMAD 失败](X-final-boundary.json)。这仅证明命令入口，不证明其他桌面工具入口。
 
-证据：[最小canary](filesystem-minimal.json)、[带工具目录授权canary](filesystem-tools.json)、[CLI输入探测](initial-prompt.json)。公共JSON省略本机绝对路径；原记录留在B受控.local目录。SHA256按归档原始字节计算，该目录已由.gitattributes设置-text，不做换行归一化。
+## 仍阻止开跑的两项
 
-## 现场固定入口（仅B/C操作员，不能注入候选会话）
+### 1. 实际桌面会话隔离尚未证明
 
-在本机产品仓库根目录，读取 `.local/experiment-a-b-host-20261126/tools.json`。此文件仅含实际工具路径，没有凭据；C现场可用，不是跨机可移植配置。目录和现有失败现场都保留，不覆盖旧环境。
+按用户授权创建了仅做技术诊断的新聊天。默认 projectless 聊天报告技能目录注入，以及浏览器、Apps/MCP、聊天检索等入口；没有 experiment-candidate 绑定证据，因此结论为 NOT_BOUND/BLOCKED。[诊断摘要](desktop-technical-preflight.json)。它不是正式 Y，也不能改作正式 Y。
+
+用户随后已添加 `E:/BMAD-ExperimentA-20261127/Y/workspace` 项目，但界面没有 Custom 选项。**不再要求用户寻找该菜单；没有菜单不能直接证明项目配置未加载。** 下一次仅针对真实项目聊天核对配置来源、权限和工具入口。不得以“新聊天”或“模型保证不读”代替访问控制。当前工具没有替用户切换桌面权限模式或导出真实初始上下文的已验证能力。
+
+项目内及独立 home 内的候选配置已更新为可运行 Java/Maven/MySQL 的 v6；哈希见完整性记录。官方项目配置要求受信任项目才加载，但还须从实际桌面会话证明生效。不能拿 CLI `CODEX_HOME` 探测代替桌面加载。不要选择完全访问，也不要修改全局认证或关闭审批。
+
+用户另报告 `gpt-6.1-sol` 不被当前 ChatGPT 账号的该次 Codex 请求支持。没有替两组指定其他模型；两组必须使用账号实际可用且一致的精确模型与推理设置，实际采集配置绑定各自 newSessionId，不能复用其他会话配置。
+
+### 2. X 的 BMAD 在 MXC 中严格路径规范化失败
+
+原渲染器最早在沙箱外离线渲染成功，不能据此声明 MXC 内可运行。最新实际失败位置为 `render_skill.py` 的 `Path.resolve(strict=True)`，WinError 5。Python stat 通过、strict realpath 失败；Python `-I -S`、宿主自带 Python 及官方默认 workspace 策略均复现。[默认策略对照](python-standard-workspace-path.json)。不能删除 strict 检查或 monkeypatch 路径解析。
+
+官方 elevated 备用沙箱 readiness 虽为 ready，但同一拒读策略实际执行失败于 `apply deny-read ACLs`；随后官方只读重同步退出 0。没有手改 ACL 或运行 setupStart。官方 helper 确实尝试应用其隔离 ACL，不能再声称本轮“未发生任何 ACL 尝试”。WSL 未安装，不擅自安装系统功能或改变宿主方法。
+
+B 需提供兼容上述严格检查的受支持执行路径；若须改变冻结宿主或方法，再集中提交差异给 A/C。C 暂不重试已定位的失败命令，也不启动正式两组。
+
+## B/C 操作员固定入口
+
+本机 `E:/BMAD-ExperimentA-20261127/operator` 保留原始日志、历次失败、策略草案、Maven 来源记录和生成材料归档。它及下列交接说明不得注入候选会话。
+
+从产品仓库根目录读取 `.local/experiment-a-b-host-20261126/tools.json`。其中 `groupRuntimes` 给出两组 JDK、Maven settings、项目配置位置；`preparationHelpers` 给出本次实际构建/隔离冒烟辅助文件。仅 B/C 操作员使用。两组缓存独立；公共 file mirror 未含个人 settings/凭据。初始缓存按 remote marker 筛选，额外 18 JAR 与 Maven Central 官方 SHA1 比对；未宣称所有缓存均逐个重新向官方验真。原始构建保留缺 checksum sidecar 及旧 compiler plugin 警告，不以 BUILD SUCCESS 隐去它们。
 
 ```powershell
 $operatorRoot = Join-Path (Get-Location) '.local/experiment-a-b-host-20261126'
 $tools = Get-Content -Raw -LiteralPath (Join-Path $operatorRoot 'tools.json') | ConvertFrom-Json
-# 查看固定采集说明、模板；此时不得将本准备聊天作为Y
 Get-Content -LiteralPath (Join-Path $operatorRoot 'fixed-preflight-tools/docs/testing/experiment-a/formal-preflight.md')
-# B/C填写真实记录后核验；当前空模板应退出2
 $env:PYTHONIOENCODING = 'utf-8'
 python (Join-Path $operatorRoot 'fixed-preflight-tools/scripts/experiment-a/check_formal_preflight.py') (Join-Path $operatorRoot 'record.json')
 ```
 
-工具副本是固定PR93版本，不依赖PR93是否已合并；不复制认证文件。实际effectiveConfig必须使用采集时的脱敏newSessionId绑定相应X/Y会话；会话重建须重新采集、更新哈希和受影响证据。完整记录仍只产生PENDING_JOINT_REVIEW。
+固定检查器来自 3b64e9e20eba8e619020694ec5b00aff8049366f。空记录应为 INCOMPLETE/BLOCKED、退出 2；完整记录也只产生 PENDING_JOINT_REVIEW。真实新会话配置、非终端入口及 B/C 原始证据共同核对缺一不可。
 
-## B/C现场执行顺序
+v6 的磁盘根条目拒读清单是本机快照；新增磁盘/根条目、应用升级、策略/工具改变后不能沿用旧结论，须重新检查。除必要 OS 运行资源外，不将整个数据盘开放给候选。六个系统受保护对象依赖原生 OS 权限，不冒称它们已成功加入拒读配置。
 
-1. B与C核对实际桌面宿主、版本和批准的权限配置；新会话实际初始注入必须可核验。新建Y目录于原仓库之外，不共享.git、索引、上游、答案和本交接材料。不要在产品仓库里打开Y。不要直接照抄CLI临时配置作为桌面可用证明。
-2. B负责协助配置并核查目录拒读及独立的检索/MCP/Apps/浏览器/网络入口；C操作实际桌面会话留证。审批、安全规则和认证不移除，不用完全访问替代隔离。若桌面机制不能强制落实，保持BLOCKED，不盲重试、不启动模型。
-3. 两组采用同一实际宿主、模型、推理与同等级工具权限；X仅增加批准材料和BMAD，核对实际技能注入及运行依赖。记录现场真实配置和工具清单，不能把本准备聊天的模型名当正式设置。
-4. 对实际桌面最终权限检查工具、缓存、隔离Boot/MySQL、loopback和清理。旧冒烟仅作准备参考，本轮未重跑；不能把无网络canary配置当完整开发配置。
-5. B/C共同查看原始证据。条件全部满足后，才按冻结方法Y→X、每组120分钟、最多两轮返工执行。预检和评审也占窗口，如不足以完成原方法则重新约同日窗口，不压缩组时或把跨日当同日。
+## 证据边界及历史
 
-两组迁往同一B桌面时，B/C按原冻结要求核对同宿主、模型/设置和工具权限；只有实际需要改变冻结方法才集中请A确认，不为一般设备核验另设一轮业务批准。实际桌面能力不足时保留具体阻塞，不转交C无限重试。
+原先 Maven canonical-path 失败和 `ct.sym` close 失败由 v6 候选策略及字节一致的组内 JDK 副本解决；原始诊断保留。后续原始阶段记录 [staged-preparation.json](staged-preparation.json)、[X 旧结果](X-staged-runtime.json)、[Y 旧结果](Y-staged-runtime.json) 只代表当时阶段，不作为当前 Maven 阻塞。
 
-## 清理与责任
+本次确实启动过受控服务并完成清理，也执行过技术诊断模型聊天；“无模型/未启动服务”只适用于早期机制探测，不能描述本轮总范围。临时数据库凭据在进程内生成，不读取或复制 B/C 既有凭据，不归档密码/Session/CSRF。
 
-本轮没有启动服务；仅在新增.local目录写canary、非秘密配置与探测证据。B保留原记录及工具副本供C现场核对，不删除C原机证据或用户文件。以后运行冒烟或正式候选时只停止该次创建并记录的进程、核验释放的端口，按既有归属检查清理本次隔离数据，保留失败日志及原始结果。B承担配置/工具协助，C执行与归档，A处理必要方法变更及正式口径；不把B主机探测当C正式验收。
+公共 JSON 为脱敏归档，按归档实际字节 SHA256，-text 属性保持字节；私有原始输出及其哈希保留 operator。中文控制台混合编码在脱敏摘要中归一化，不将摘要哈希冒充原始输出哈希。产品与故事状态未修改。
 
-官方依据：[Windows沙箱](https://learn.chatgpt.com/docs/windows/windows-sandbox)、[权限与独立工具入口](https://learn.chatgpt.com/docs/permissions)。本机MXC路径已可探测，当前无需安装elevated备用方案；未修改全局配置。
-
-
-## 合并PR99后能否直接开始：不能
-
-PR99交付的是候选宿主、机制探测和操作员资料，并没有完成实际桌面X/Y会话的权限配置接线。尚无已部署并验证的桌面正式隔离配置，不能把下面的现场动作称作仅剩签字。
-
-| 集中核验项 | 当前结论 | 一次性完成的动作与负责人 |
-| --- | --- | --- |
-| 设备及同日窗口 | 用户已确认 | C现场操作B电脑，11月27日14–19时；无需再询问同一设备窗口 |
-| 活跃桌面及后端版本 | 已补查；后端canary通过 | B固定现场实际版本，两组不混用PATH CLI与桌面版本 |
-| 桌面正式隔离配置接线 | 未实施/未验证 | B负责协助按官方支持方式将权限落实到实际新会话；不能仅修改CLI临时配置后声明桌面生效。工具未提供自动配置或验证能力时明确记录，不盲重试 |
-| 正式Y初始上下文及全部访问入口 | 未验证 | B/C共同查看实际新会话注入和权限；不得使用已污染准备聊天，不向Y注入验收材料 |
-| 模型、推理、会话及effectiveConfig绑定 | 待实际新会话采集 | C操作，B记录并一次核对两组；会话重建重新采集，不复用旧配置 |
-| X的BMAD实际版本、注入及运行 | 未验证 | B准备获准材料及依赖，C验证实际宿主；仅X使用，Y权限不因此降级 |
-| 最终权限下工具、缓存、loopback及隔离服务 | 未验证 | B协助C在实际配置中定向冒烟并清理，不能拿旧冒烟或只读授权冒充本轮运行通过 |
-| 离线记录与原始证据共同核对 | 未完成 | 一次集中检查全部check。INCOMPLETE保持BLOCKED；完整仅PENDING_JOINT_REVIEW，B/C确认后才开跑 |
-
-本聊天可运行本地终端与离线探测，但没有已经验证的控制入口可替代实际桌面新会话的配置和上下文采集，也不能替C制造真实会话证据。不得为消除等待把未知项改为PASS。新会话与真实工具能力未验证前，不承诺开跑；若预检占用后无法保留两组各120分钟及评审，重新约同日窗口。
-
-B后续按此表集中解决技术项，并集中提交结果/具体阻塞，不再让C逐项回复同一准备问题。除确实需要改变冻结方法外，不重复找A确认已批准规则。
-
-
-## 实际目录与草案运行补查（同一PR集中更新）
-
-固定本机入口为 `E:/BMAD-ExperimentA-20261127`，已实际创建，原目录不存在才创建，未覆盖旧文件：
-
-- `Y/workspace`：仅冻结基础34文件，逐文件字节匹配，无.git或当前main；Y口述仍由C按冻结输入提供。
-- `X/workspace`：同一34文件，另有批准的五份冻结上游、冻结切片卡及22份受版本控制的BMAD运行文件。未复制当前产品实现、验收答案、个人custom配置或凭据。BMAD渲染器离线成功，但未执行实现工作流或调用模型。
-- `X/home/config.toml`、`Y/home/config.toml`：实际配置草案。草案仅允许本组写入、技术工具读取及loopback，原仓库、另一组、操作员目录及原Codex状态拒读；尚未部署为桌面正式会话配置。模型值仍需真实会话采集，不猜填。
-- `operator`：B/C原始证据和staging.json，候选配置拒读。操作员现有tools.json也已登记该根路径。
-
-最新草案的CLI输入探测中，Y无BMAD/技能/记忆/原仓库AGENTS标记，X有预期BMAD标记而无原仓库AGENTS或记忆标记；仅是对应CLI入口探测。两组Java编译与运行、MySQL二进制执行、operator拒读、loopback连接和端口释放均实际通过。
-
-**但工具运行仍有实质阻塞：Maven失败，不能开跑。** mvn.cmd和修正后的Java/plexus启动方式都在工作目录real-path规范化失败，尚未进入项目构建。独立Java诊断显示目录属性可读，但Path.toRealPath和NOFOLLOW_LINKS均AccessDeniedException。此结果缩小了触发位置，尚不足以认定具体系统根因；不将其误写成缺依赖、构建通过或只剩签字。未通过放宽整个磁盘或解除禁止路径解决它。
-
-[完整阶段记录](staged-preparation.json)保存配置哈希、BMAD来源与原始失败；[Y运行结果](Y-staged-runtime.json)、[X运行结果](X-staged-runtime.json)记录各子检查，不能以启动器退出0掩盖Maven退出1。完整构建、实际隔离Boot/MySQL及最终桌面入口仍未验证。本轮未启动业务服务或数据库，未产生实验成绩。
-
-当前C无需重复这些失败命令。B应先解决该规范化兼容性或提出符合原约束的替代技术路径，再集中与C做真实桌面核验；如必须改变冻结方法，由A/B/C一次决定。
-
-后续单进程新编译诊断：C盘JDK、D盘Maven及E盘工作目录的Java toRealPath均AccessDeniedException，问题不局限于实验目录；原始输出哈希见staged-preparation.json。仍不能据此断言确切OS根因或承诺正式实验日期。
+官方依据：[Windows 沙箱](https://learn.chatgpt.com/docs/windows/windows-sandbox)、[受信任项目配置](https://learn.chatgpt.com/docs/config-file/config-basic)、[独立工具入口](https://learn.chatgpt.com/docs/permissions)。官方支持机制不等于本机实际验证成功。

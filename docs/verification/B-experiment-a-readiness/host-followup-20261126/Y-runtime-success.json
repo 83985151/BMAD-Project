@@ -1,0 +1,33 @@
+{
+  "kind": "B_no_model_actual_MXC_runtime_preparation",
+  "runId": "isolated-runtime-21807fb812d64d35847c519473afb849",
+  "experimentExecuted": false,
+  "checks": {
+    "datadirOwnership": true,
+    "health": "UP",
+    "migrations": "1,2,3,4,5,6,7,8,9",
+    "fixtureCounts": {
+      "events": 30,
+      "reviews": 30
+    },
+    "csrfNegatives": [
+      403,
+      403
+    ],
+    "roles": [
+      "ADMIN",
+      "STUDENT",
+      "CLUB_MANAGER"
+    ]
+  },
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "portsReleased": true,
+    "ownedDatabaseRemoved": true
+  },
+  "preparationPassed": true,
+  "ports": {
+    "boot": 19368,
+    "mysql": 19367
+  }
+}

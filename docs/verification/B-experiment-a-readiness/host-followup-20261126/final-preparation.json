@@ -1,0 +1,99 @@
+{
+  "recordedDate": "2026-11-26",
+  "readiness": "BLOCKED",
+  "formalExperimentExecuted": false,
+  "runtimePreparation": "PASS_BOTH_GROUPS_MXC_NOT_ACTUAL_DESKTOP_SESSION",
+  "frozenProduct": "b468371b810d51adca5665023e19b035185a9738",
+  "baseFilesPerGroup": 34,
+  "bothBaseHashesMatch": true,
+  "jdkPostBuild": "ORIGINAL_AND_X_Y_ALL_421_FILES_MATCH",
+  "generatedArtifacts": "24 B-owned generated items moved into operator archive; no deletion",
+  "ports": "19367/19368/19420/19421 all released",
+  "resolvedHistoricalBlocker": "MAVEN_REALPATH_AND_RELEASE17_CTSYM_CLOSE: group-local byte-identical JDK copies and v6 candidate permissions allow clean package; original source/POM unchanged",
+  "blockers": [
+    {
+      "id": "DESKTOP_ACTUAL_ISOLATION",
+      "owner": "B prepares; B/C inspect actual desktop session",
+      "evidence": "desktop-technical-preflight.json",
+      "required": "Verify trusted Y project config, initial context, all nonterminal ingress, effective model/settings and per-session binding. No need to keep searching for a Custom menu absent from this app."
+    },
+    {
+      "id": "BMAD_STRICT_REALPATH",
+      "owner": "B technical preparation",
+      "evidence": "X-final-boundary.json; python-standard-workspace-path.json",
+      "required": "Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback."
+    }
+  ],
+  "historicalDiagnostics": {
+    "legacySandbox": "Official readiness was ready; official deny-read profile execution failed. Official read-only resync exit0 followed. No manual ACL editing or setupStart. Do not claim sandbox helper made no ACL attempts.",
+    "python": "D:/Python 3.12.2, isolated -I/-S and bundled Python reproduce realpath failure. stat passes; strict realpath fails.",
+    "desktop": "New technical chat executed a diagnostic model turn; formal X/Y not executed. Earlier no-model-only descriptions apply to earlier phase."
+  },
+  "evidence": [
+    {
+      "path": "build-results.json",
+      "sha256": "1accbf05723fd802182cf68a274d7c1fbfef5a1164481e3ee3d6be206af964fe"
+    },
+    {
+      "path": "desktop-backend-canary.json",
+      "sha256": "876769ae007fd0101f2d9bf701e9213e3174a1174ab162d337cc8a74475d3c24"
+    },
+    {
+      "path": "desktop-technical-preflight.json",
+      "sha256": "052c2280121dca0e4ec959f721c24fbc1c0cc0800a8807299de8749a6b151ad8"
+    },
+    {
+      "path": "filesystem-minimal.json",
+      "sha256": "ca4a89c56ada196ba20c137161fa8c2760850c154cf99fb5c01d9429c80b9139"
+    },
+    {
+      "path": "filesystem-tools.json",
+      "sha256": "35281a45f5ddf4477d1293176c73d3ae9c5c8358cb0187a00c1618ee559ba908"
+    },
+    {
+      "path": "final-port-check.json",
+      "sha256": "2ac8be275b975307f39715a27fd3faefad7be0f22a089a6cf7ba63182d89aec1"
+    },
+    {
+      "path": "initial-prompt.json",
+      "sha256": "989c0af2b79f71ffe32247019d1da5323107cf0be86c987e4340368e3be74eff"
+    },
+    {
+      "path": "post-build-integrity.json",
+      "sha256": "eefdafcd8a140501a519de8272271677cdbc8afc5f2d8e51236cb2b607281307"
+    },
+    {
+      "path": "python-standard-workspace-path.json",
+      "sha256": "69359f17e0fc90fa97819a549ef1db3d5b0c77dbfadb21031f1875ce5c834035"
+    },
+    {
+      "path": "staged-preparation.json",
+      "sha256": "de09338849347647e2d1b30d22a74e713db60ec47f1949b881a9a871f499a42c"
+    },
+    {
+      "path": "X-final-boundary.json",
+      "sha256": "c2d313651b82b0b8b7635228aedebdf08bbf4a6cbd306a60b7d5a5a2ad8e9e24"
+    },
+    {
+      "path": "X-runtime-success.json",
+      "sha256": "b3bb0ad2598e7be47a96d8694ffd24be23a61f4ce26ca539903f4aea72fdc151"
+    },
+    {
+      "path": "X-staged-runtime.json",
+      "sha256": "5e90e60db2a772a640388ad1e419448e34c733d54b35deca3295de45f928d093"
+    },
+    {
+      "path": "Y-final-boundary.json",
+      "sha256": "a41169f5cd61c81d9744f9ababe1a9112216ccaf0c00a2c72965567745f0c15a"
+    },
+    {
+      "path": "Y-runtime-success.json",
+      "sha256": "5ada3ca96f61cbc120d153c0e6f836d368a04d40478ee99e3b08311f8d6a3161"
+    },
+    {
+      "path": "Y-staged-runtime.json",
+      "sha256": "1544bb62f0a2e2776221336c7d86b9b33ce95b1ecf37e8b89b595653c7a7b790"
+    }
+  ],
+  "jointReview": "PENDING; no fabricated B/C confirmation"
+}

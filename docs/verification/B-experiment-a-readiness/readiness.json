@@ -68,6 +68,8 @@
     "desktopFinalConfiguration": "NOT_VERIFIED",
     "experimentExecuted": false,
     "stagedPreparation": "host-followup-20261126/staged-preparation.json",
-    "runtimeBlocker": "MAVEN_WORKSPACE_REALPATH_ACCESS_DENIED"
+    "runtimeBlocker": "MAVEN_RESOLVED; BMAD_STRICT_REALPATH_AND_ACTUAL_DESKTOP_ISOLATION_REMAIN",
+    "latestPreparation": "host-followup-20261126/final-preparation.json",
+    "runtimePreparation": "PASS_BOTH_GROUPS_MXC_NOT_DESKTOP_PROOF"
   }
 }
