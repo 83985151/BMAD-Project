@@ -57,5 +57,15 @@
   "productCodeChanged": false,
   "storyStatusesChanged": false,
   "safetyOrGlobalSettingsChanged": false,
-  "internalReview": "15 findings recorded and addressed; not C formal cross-review"
+  "internalReview": "15 findings recorded and addressed; not C formal cross-review",
+  "candidateHostFollowup": {
+    "scope": "B_HOST_ONLY_NOT_FINAL_DESKTOP_PROOF",
+    "hostAlias": "B-WIN11-26200",
+    "record": "host-followup-20261126/summary.json",
+    "handoff": "host-followup-20261126/README.md",
+    "availability": "USER_CONFIRMED_C_LOCAL_OPERATION_2026-11-27_14:00_19:00_UTC+08",
+    "mxcCanary": "PASS",
+    "desktopFinalConfiguration": "NOT_VERIFIED",
+    "experimentExecuted": false
+  }
 }
