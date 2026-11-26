@@ -13,5 +13,21 @@
     "message": "The gpt-6.1-sol model is not supported when using Codex with a ChatGPT account.",
     "interpretation": "This selected identifier was rejected for that request/login; actual supported model for both groups remains to be captured."
   },
-  "formalExperimentExecuted": false
+  "formalExperimentExecuted": false,
+  "projectScopedFollowup": {
+    "threadAlias": "y-project-technical-preflight-02",
+    "cwd": "E:/BMAD-ExperimentA-20261127/Y/workspace",
+    "cwdMatches": true,
+    "initialSkillOrMemoryCatalog": "NOT_OBSERVED_IN_THIS_TECHNICAL_TURN; not a raw-context proof",
+    "permissions": "UNKNOWN; workspace-write/root-read metadata, no verified named profile or outside deny controls",
+    "exposedToolCategories": [
+      "browser",
+      "Apps/MCP discovery",
+      "other-chat read/management"
+    ],
+    "accessExercised": false,
+    "modelTurnCompleted": true,
+    "modelIdAndReasoningCaptured": false,
+    "result": "BLOCKED_NOT_FORMAL_Y"
+  }
 }

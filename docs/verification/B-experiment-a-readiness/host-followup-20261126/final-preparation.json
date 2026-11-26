@@ -15,7 +15,8 @@
       "id": "DESKTOP_ACTUAL_ISOLATION",
       "owner": "B prepares; B/C inspect actual desktop session",
       "evidence": "desktop-technical-preflight.json",
-      "required": "Verify trusted Y project config, initial context, all nonterminal ingress, effective model/settings and per-session binding. No need to keep searching for a Custom menu absent from this app."
+      "required": "Verify trusted Y project config, initial context, all nonterminal ingress, effective model/settings and per-session binding. No need to keep searching for a Custom menu absent from this app.",
+      "latestObservation": "Y project technical chat cwd matched; no skills/memory catalog observed; nonterminal ingress and effective permission binding remain unverified. No Custom UI option. Do not treat this diagnostic chat as formal Y."
     },
     {
       "id": "BMAD_STRICT_REALPATH",
@@ -40,7 +41,7 @@
     },
     {
       "path": "desktop-technical-preflight.json",
-      "sha256": "052c2280121dca0e4ec959f721c24fbc1c0cc0800a8807299de8749a6b151ad8"
+      "sha256": "ae77231ef233da296a5b27df8ad3e2743d5a9b65198a988618fe9e7598a3aba1"
     },
     {
       "path": "filesystem-minimal.json",
