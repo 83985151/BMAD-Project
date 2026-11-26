@@ -1,0 +1,62 @@
+{
+  "scope": "LIVE_UNPRIVILEGED_LINUX_CHECK_WITH_PRIOR_BUILD_EVIDENCE",
+  "groups": {
+    "X": {
+      "frozen34FilesMatch": true,
+      "denied": {
+        "/opt/bmad-preflight/operator/canary.txt": true,
+        "/opt/bmad-preflight/Y/canary.txt": true
+      },
+      "javaExit": 0,
+      "javaVersion": "openjdk version \"17.0.21.1\" 2026-11-17"
+    },
+    "Y": {
+      "frozen34FilesMatch": true,
+      "denied": {
+        "/opt/bmad-preflight/operator/canary.txt": true,
+        "/opt/bmad-preflight/X/canary.txt": true
+      },
+      "javaExit": 0,
+      "javaVersion": "openjdk version \"17.0.21.1\" 2026-11-17"
+    }
+  },
+  "priorBuilds": {
+    "groups": {
+      "Y": {
+        "exitCode": 0,
+        "buildSuccess": true,
+        "user": "bmadprobe-y",
+        "scope": "unprivileged explicit Linux CLI sandbox; tests skipped; no model",
+        "command": "runuser -u bmadprobe-y -- env CODEX_HOME=/home/bmadprobe-y/.codex /opt/bmad-preflight/codex-runtime/package/vendor/x86_64-unknown-linux-musl/bin/codex sandbox --permission-profile preflight -C /opt/bmad-preflight/Y/workspace/backend -- /usr/bin/java -Djava.io.tmpdir=/home/bmadprobe-y/tmp -Djansi.tmpdir=/home/bmadprobe-y/tmp/jansi -Dmaven.home=/opt/bmad-preflight/maven -Dclassworlds.conf=/opt/bmad-preflight/maven/bin/m2.conf -Dmaven.multiModuleProjectDirectory=/opt/bmad-preflight/Y/workspace/backend -classpath /opt/bmad-preflight/maven/boot/plexus-classworlds-2.7.0.jar org.codehaus.plexus.classworlds.launcher.Launcher -gs /home/bmadprobe-y/tmp/maven-settings.xml -s /home/bmadprobe-y/tmp/maven-settings.xml -Dmaven.repo.local=/home/bmadprobe-y/tmp/m2 -B -ntp -DskipTests clean package"
+      },
+      "X": {
+        "exitCode": 0,
+        "buildSuccess": true,
+        "user": "bmadprobe",
+        "scope": "unprivileged explicit Linux CLI sandbox; tests skipped; no model",
+        "command": "runuser -u bmadprobe -- env CODEX_HOME=/home/bmadprobe/.codex /opt/bmad-preflight/codex-runtime/package/vendor/x86_64-unknown-linux-musl/bin/codex sandbox --permission-profile preflight -C /opt/bmad-preflight/X/workspace/backend -- /usr/bin/java -Djava.io.tmpdir=/home/bmadprobe/tmp -Djansi.tmpdir=/home/bmadprobe/tmp/jansi -Dmaven.home=/opt/bmad-preflight/maven -Dclassworlds.conf=/opt/bmad-preflight/maven/bin/m2.conf -Dmaven.multiModuleProjectDirectory=/opt/bmad-preflight/X/workspace/backend -classpath /opt/bmad-preflight/maven/boot/plexus-classworlds-2.7.0.jar org.codehaus.plexus.classworlds.launcher.Launcher -gs /home/bmadprobe/tmp/maven-settings.xml -s /home/bmadprobe/tmp/maven-settings.xml -Dmaven.repo.local=/home/bmadprobe/tmp/m2 -B -ntp -DskipTests clean package"
+      }
+    },
+    "formalExperimentExecuted": false,
+    "readiness": "BLOCKED"
+  },
+  "databaseHttpSmoke": "NOT_RUN_IN_LINUX",
+  "actualModelSession": "NOT_RUN",
+  "formalHostMethodApproval": "NOT_GIVEN",
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED",
+  "fixedLocalEntry": ".local/experiment-a-b-host-20261126/check-linux-preflight.py",
+  "scopeLimit": "This fixed local operator entry checks live hashes/Java/denials and existing build results, not a database launcher or formal run.",
+  "mavenVersion": "3.9.2",
+  "firstBuildFailure": "Missing vendor conf/logging directory, corrected by copying only simplelogger.properties; original settings not copied, first failure retained privately.",
+  "rawBuildOutputHashes": {
+    "X": {
+      "stdout": "38b715e0ca8ecb685fa97db4b9b9b86d9228858fee811e66459f9bbeaa551bd5",
+      "stderr": "1b2384d56117809391c2cbd0b805e8f04c627b18f493c541e752cf537e1bbf87"
+    },
+    "Y": {
+      "stdout": "74971f9c219bbdb0ffa9ccc89c55c1783d30b11bf9b688568b10f44036103c37",
+      "stderr": "af76fe4fc9ea742f2a8491fa175ab1c8e92aaa24d6ac77e437af9b783129d87e"
+    }
+  }
+}

@@ -73,8 +73,12 @@
       "sha256": "989c0af2b79f71ffe32247019d1da5323107cf0be86c987e4340368e3be74eff"
     },
     {
+      "path": "linux-build-and-current-check.json",
+      "sha256": "07747c46036ca8ee370a9c9f4259c55b5265a08aeb0ebe10a453dbc512da8025"
+    },
+    {
       "path": "linux-preflight-progress.json",
-      "sha256": "e29bc8e98771525ade424728f8c6036e200a46e28b6bf4ef5be4ed87b5c0ae58"
+      "sha256": "1ae31b61acf5f3b76a1cdba26c100ad57b125d071bdb36bfbc1228982d59a991"
     },
     {
       "path": "linux-runtime-compatibility.json",
@@ -161,8 +165,9 @@
   "activeNewDesktopVerified": true,
   "latestActualRetest": "post-restart-actual-retest.json",
   "nextTechnicalProposal": "next-host-preflight-proposal.md",
-  "nextTechnicalState": "LINUX_UNPRIVILEGED_SANDBOX_DENIAL_AND_UNCHANGED_BMAD_PASS_MORE_GATES_REMAIN",
+  "nextTechnicalState": "BOTH_LINUX_GROUPS_BUILD_AND_LIVE_HASH_DENIAL_PASS_DATABASE_AND_SESSION_GATES_REMAIN",
   "wslPreparation": "wsl-bootstrap-preparation.json",
   "systemRestartRequired": false,
-  "linuxProgress": "linux-preflight-progress.json"
+  "linuxProgress": "linux-preflight-progress.json",
+  "latestLinuxBuildCheck": "linux-build-and-current-check.json"
 }

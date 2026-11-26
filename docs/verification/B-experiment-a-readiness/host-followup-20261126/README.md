@@ -121,3 +121,11 @@ Microsoft 官方目录所列 Ubuntu-24.04 镜像已下载，388975696 字节，S
 新建无sudo的bmadprobe用户，使用官方Codex0.163.0 Linux包（按npm主包真实平台别名查找、SHA512校验）运行真实Linux命令沙箱：strict realpath通过；operator及对组Y的canary均PermissionError拒读。最初少授予后端自身运行目录读取导致执行失败，仅补公共运行时只读授权后通过，拒读数据规则保留。随后在完全相同普通用户沙箱内，官方uv0.13.3执行未修改的原始BMAD渲染命令退出0。见[进度](linux-preflight-progress.json)、[沙箱canary](linux-sandbox-canary.json)、[同沙箱BMAD](linux-sandbox-bmad.json)。这不是root下成功冒充候选沙箱成功。
 
 尚未运行Linux完整JDK/Maven/MySQL/HTTP夹具与清理、Y对等用户配置、实际模型会话及全部非终端入口核验；WSL的NAT localhost代理警告保留，不冒称网络可用。正式宿主仍冻结为桌面，Linux CLI仅为替代提案，需A/C对真实方法差异集中核对。正式实验仍BLOCKED，无成绩，不需要用户再重启电脑，也不要求C重跑旧Windows失败命令。下一步由B补齐Linux运行/实际会话证据，再集中交接。
+
+## 收敛后的固定检查入口与构建结果
+
+两组已分别使用 bmadprobe / bmadprobe-y 普通用户，在真实 Linux Codex 命令沙箱中完成冻结项目 `-DskipTests clean package`，退出0且BUILD SUCCESS。每组独立m2，复用只读公共mirror，Maven3.9.2不变，Java为Ubuntu官方17.0.21.1（与Windows17.0.18不同，两Linux组一致）。两项原settings均未复制，-gs/-s指向新建非秘密配置。首次缺Maven vendor logging目录的失败保留，仅补厂商simplelogger.properties后通过。未把跳过的测试记为通过。
+
+本机操作员固定检查命令：从产品仓库根目录执行 `D:/Python/python.exe .local/experiment-a-b-host-20261126/check-linux-preflight.py`。该入口实际复测两组Java、34文件SHA256及operator/对组拒读，并核对已有构建结果；它不是数据库启动器或正式实验入口。见[两组构建与实时检查](linux-build-and-current-check.json)。仅在B本机已有专用发行版下使用，脚本及操作员材料不得给候选模型。
+
+后续工作收敛为：同版本MySQL8.4.13与真实HTTP/夹具/清理；补齐Linux的获准X材料并核对实际会话；最后集中确认宿主方法与B/C核验。Oracle官方最小Linux包入口HEAD已确认200、约80MB，尚未下载或启动，不改用其他MySQL版本，不宣称数据库能力已通过。无需用户再安装新方案或重启，仍不启动正式实验。
