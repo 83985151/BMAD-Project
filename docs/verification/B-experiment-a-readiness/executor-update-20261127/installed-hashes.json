@@ -1,0 +1,9 @@
+{
+  "check_cli_preflight.py": "69203afa24ff4d9eedaf523e91777e2ebc3db5e68419727a8f9f0a01f95850ba",
+  "linux-cli-capabilities.template.json": "6316999b4588bb927010d2dc4d189e424fd3fa71f6467b064a338bcfb3605f60",
+  "linux-cli-check.template.json": "2ccc6104976435579b23fd8cf711ae9ed418a52378b03f13d61aaebcbaba635a",
+  "linux-cli-effective-config.template.json": "e7e13fc89fd7f76e205020901e8ad476c0b7b2e9cd90bff1b212272688e46e03",
+  "linux-cli-formal-preflight.template.json": "dbe56a4fb4d76748e0f5dee5958f8ba0d72d0d58e6429dd24459c4dd071ececf",
+  "linux-cli-profile.template.json": "728ee4c3b5c362bd63fe8125e509831d69cfe833ae06c08effea4b7c3127ed39",
+  "linux-cli-review.template.json": "7676f7f2ca04b8f70310a87396b98973c2fbc33592d21f23fb7bd0340d377706"
+}

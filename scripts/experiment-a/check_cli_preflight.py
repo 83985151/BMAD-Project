@@ -67,10 +67,17 @@ def validate(record, root):
             issues.append(code)
     if not isinstance(record, dict):
         return result(['RECORD_INVALID'])
-    require(type(record.get('schemaVersion')) is int and record['schemaVersion'] == 1, 'SCHEMA')
-    require(record.get('scope') == 'C_FINAL_EXECUTION_HOST', 'SCOPE')
+    require(type(record.get('schemaVersion')) is int and record['schemaVersion'] == 2, 'SCHEMA')
+    require(record.get('scope') == 'FINAL_EXECUTION_HOST', 'SCOPE')
     require(text(record.get('runId')) and text(record.get('operator')), 'IDENTITY')
     require(record.get('experimentExecuted') is False, 'NOT_A_PREFLIGHT')
+    require(record.get('executorRole') == 'B' and record.get('evidenceReviewerRole') == 'C', 'EXECUTION_ROLES')
+    decision = record.get('methodDecision')
+    require(isinstance(decision, dict) and decision.get('status') == 'CONFIRMED'
+            and text(decision.get('source')) and decision['source'].startswith('https://github.com/83985151/BMAD-Project/')
+            and decision.get('surface') == 'codex-cli'
+            and isinstance(decision.get('approvedRevision'), str)
+            and re.fullmatch(r'[0-9a-f]{40}', decision['approvedRevision']) is not None, 'METHOD_DECISION')
     host = record.get('host')
     require(isinstance(host, dict) and host.get('surface') == 'codex-cli' and all(text(host.get(k)) for k in ('machineAlias','version')), 'HOST')
     groups = record.get('groups')
@@ -91,8 +98,10 @@ def validate(record, root):
                 configs[label] = config
                 capabilities = artifact(root, group.get('capabilities'))
                 require(group['effectiveConfig']['sha256'] == group['effectiveConfigSha256']
-                        and config.get('scope') == 'C_FINAL_EXECUTION_HOST'
+                        and config.get('scope') == 'FINAL_EXECUTION_HOST'
                         and config.get('runId') == record.get('runId')
+                        and config.get('operator') == record.get('operator')
+                        and config.get('executorRole') == 'B'
                         and config.get('group') == label
                         and config.get('newSessionId') == group['newSessionId']
                         and config.get('modelId') == group['modelId']
@@ -102,7 +111,7 @@ def validate(record, root):
                         'CONFIG_BINDING:' + label)
                 entries = capabilities.get('capabilities')
                 require(group['capabilities']['sha256'] == group['capabilitiesSha256']
-                        and capabilities.get('scope') == 'C_FINAL_EXECUTION_HOST'
+                        and capabilities.get('scope') == 'FINAL_EXECUTION_HOST'
                         and capabilities.get('runId') == record.get('runId')
                         and isinstance(entries, list) and bool(entries) and all(text(e) for e in entries),
                         'CAPABILITIES_BINDING:' + label)
@@ -121,8 +130,12 @@ def validate(record, root):
         issues.append('WINDOW_INVALID')
     try:
         profiles = artifact(root, record.get('profileSet'))
-        require(profiles.get('scope') == 'C_FINAL_EXECUTION_HOST'
+        require(profiles.get('scope') == 'FINAL_EXECUTION_HOST'
                 and profiles.get('runId') == record.get('runId')
+                and profiles.get('operator') == record.get('operator')
+                and profiles.get('executorRole') == record.get('executorRole')
+                and profiles.get('evidenceReviewerRole') == record.get('evidenceReviewerRole')
+                and profiles.get('methodDecision') == decision
                 and profiles.get('host') == host and profiles.get('groups') == groups
                 and profiles.get('commonWindow') == window, 'PROFILE_BINDING')
     except (ValueError, TypeError, OSError, UnicodeError, RecursionError):
@@ -144,7 +157,7 @@ def validate(record, root):
                 issues.append('EVIDENCE_TIME:' + key)
             profile_ref = record.get('profileSet')
             profile_hash = profile_ref.get('sha256') if isinstance(profile_ref, dict) else None
-            require(evidence.get('scope') == 'C_FINAL_EXECUTION_HOST'
+            require(evidence.get('scope') == 'FINAL_EXECUTION_HOST'
                     and evidence.get('runId') == record.get('runId')
                     and evidence.get('checkId') == key
                     and evidence.get('profileSetSha256') == profile_hash

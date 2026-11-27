@@ -1,10 +1,12 @@
 {
-  "scope": "C_FINAL_EXECUTION_HOST",
+  "scope": "FINAL_EXECUTION_HOST",
   "runId": null,
   "group": null,
   "newSessionId": null,
   "modelId": null,
   "reasoning": null,
   "settings": {},
-  "surface": "codex-cli"
+  "surface": "codex-cli",
+  "operator": null,
+  "executorRole": "B"
 }

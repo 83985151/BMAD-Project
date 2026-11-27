@@ -1,0 +1,9 @@
+test_complete_never_ready_and_hash_session_surface_binding (test_cli_preflight.CliChecks.test_complete_never_ready_and_hash_session_surface_binding) ... ok
+test_correct_hash_outside_and_link_paths_rejected (test_cli_preflight.CliChecks.test_correct_hash_outside_and_link_paths_rejected) ... ok
+test_duplicate_keys_rejected (test_cli_preflight.CliChecks.test_duplicate_keys_rejected) ... ok
+test_missing_evidence_blocked (test_cli_preflight.CliChecks.test_missing_evidence_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.244s
+
+OK

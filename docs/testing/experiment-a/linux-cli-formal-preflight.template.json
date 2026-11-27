@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 1,
-  "scope": "C_FINAL_EXECUTION_HOST",
+  "schemaVersion": 2,
+  "scope": "FINAL_EXECUTION_HOST",
   "runId": null,
   "operator": null,
   "host": {
@@ -93,5 +93,13 @@
       "sha256": null
     }
   },
-  "note": "本模板仅适用于实际codex-cli操作面，不能替代桌面核验；11月27日14–19时仅为待双方确认计划；具体电脑、现场配置与双方最终核验尚未记录，模板不代表开跑批准。每组effectiveConfig使用linux-cli-effective-config.template.json，记录实际采集配置的newSessionId并与本组一致；重建会话后重新采集和绑定。仅填非秘密元数据，不放凭据或令牌。"
+  "note": "B执行正式X/Y并按实际操作者采集新会话、配置与现场证据；C复核证据并纳入复盘。模板不代表已执行或宿主已批准；旧准备记录不得升级冒充现场记录。宿主决定入口见linux-method-decision.md；缺少正式决定或现场核验时保持BLOCKED。",
+  "executorRole": "B",
+  "evidenceReviewerRole": "C",
+  "methodDecision": {
+    "status": "PENDING_TEAM_CONFIRMATION",
+    "surface": "codex-cli",
+    "source": null,
+    "approvedRevision": null
+  }
 }
