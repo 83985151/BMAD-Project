@@ -13,3 +13,8 @@ Windows桌面26.1120.6357.0仍有实际拒读FAIL；替代环境是同一B电脑
 请仅集中确认上述同机、同LinuxCLI环境替代桌面是否接受；如有异议，一次说明具体方法差异和最小替代。接受不代表立即READY：B仍需完成Linux正式Start/Stop/评分生命周期联通和desktop-only核验器的CLI适配；C须现场正常登录自己的新会话并采集模型/推理及绑定配置，B/C核对原始证据。不得复用这个准备聊天、复制B认证文件或把CLI填成desktop通过现有检查器。
 
 当前固定技术入口：产品仓库根目录 `.local/experiment-a-b-host-20261126/check-linux-preflight.py`（仅B本机操作员，复核实时文件/Java/拒读及既有构建）；本次HTTP冒烟入口 `run-linux-http-smoke.py`（始终清理，不能充当正式持续服务入口）。输入、评估器和本交接不注入Y。正式状态继续BLOCKED，X/Y未执行、无成绩。C无需重复Windows失败命令。待本处方法决定后，B在此确定边界内完成剩余工程，不新增业务确认轮次。
+
+
+## 2026-11-27 后续完成记录
+
+上述生命周期与CLI适配待办已完成并通过实际验证。最新统一入口见 [Linux操作员交接](../../../testing/experiment-a/linux-handoff.md)，最终源码/运行与清理证据见 [准备汇总](../linux-lifecycle-20261127/handoff-summary.json)。本页旧状态保留为历史；正式开跑仍待同版方法、C真实会话及B/C联合原件核验，不再重做已完成的工具准备。

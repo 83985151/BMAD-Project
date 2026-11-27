@@ -1,0 +1,31 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-27T11:30:53.226+08:00  INFO 825 --- [club-event-api] [           main] cn.edu.club.ClubEventApplication         : Starting ClubEventApplication v0.1.0-SNAPSHOT using Java 17.0.21.1 with PID 825 (/opt/bmad-preflight/X/workspace/backend/target/club-event-api-0.1.0-SNAPSHOT.jar started by bmadprobe in /opt/bmad-preflight/X/workspace)
+2026-11-27T11:30:53.229+08:00  INFO 825 --- [club-event-api] [           main] cn.edu.club.ClubEventApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-11-27T11:30:54.517+08:00  INFO 825 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 46031 (http)
+2026-11-27T11:30:54.535+08:00  INFO 825 --- [club-event-api] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-27T11:30:54.535+08:00  INFO 825 --- [club-event-api] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-11-27T11:30:54.578+08:00  INFO 825 --- [club-event-api] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-27T11:30:54.580+08:00  INFO 825 --- [club-event-api] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1306 ms
+2026-11-27T11:30:54.890+08:00  INFO 825 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-27T11:30:55.197+08:00  INFO 825 --- [club-event-api] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4a2bf50f
+2026-11-27T11:30:55.199+08:00  INFO 825 --- [club-event-api] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-27T11:30:55.265+08:00  INFO 825 --- [club-event-api] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:39017/experiment_a?serverTimezone=UTC (MySQL 8.4)
+2026-11-27T11:30:55.321+08:00  WARN 825 --- [club-event-api] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: MySQL 8.4 is newer than this version of Flyway and support has not been tested. The latest supported version of MySQL is 8.1.
+2026-11-27T11:30:55.396+08:00  INFO 825 --- [club-event-api] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.056s)
+2026-11-27T11:30:55.417+08:00  INFO 825 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `experiment_a`: 9
+2026-11-27T11:30:55.423+08:00  INFO 825 --- [club-event-api] [           main] o.f.core.internal.command.DbMigrate      : Schema `experiment_a` is up to date. No migration necessary.
+2026-11-27T11:30:55.531+08:00  INFO 825 --- [club-event-api] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name databaseUserDetailsService
+2026-11-27T11:30:56.207+08:00  INFO 825 --- [club-event-api] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 46031 (http) with context path '/'
+2026-11-27T11:30:56.230+08:00  INFO 825 --- [club-event-api] [           main] cn.edu.club.ClubEventApplication         : Started ClubEventApplication in 3.446 seconds (process running for 3.822)
+2026-11-27T11:30:56.496+08:00  INFO 825 --- [club-event-api] [.1-46031-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27T11:30:56.497+08:00  INFO 825 --- [club-event-api] [.1-46031-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-27T11:30:56.498+08:00  INFO 825 --- [club-event-api] [.1-46031-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

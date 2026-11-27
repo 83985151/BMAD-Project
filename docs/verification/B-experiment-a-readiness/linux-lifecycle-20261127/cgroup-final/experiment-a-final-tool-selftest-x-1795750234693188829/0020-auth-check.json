@@ -1,0 +1,8 @@
+{
+  "authenticatedRoles": [
+    "ADMIN",
+    "STUDENT",
+    "CLUB_MANAGER"
+  ],
+  "experimentExecuted": false
+}

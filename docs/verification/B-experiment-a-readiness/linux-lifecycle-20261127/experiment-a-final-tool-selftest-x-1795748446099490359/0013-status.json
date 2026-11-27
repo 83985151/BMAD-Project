@@ -1,0 +1,16 @@
+{
+  "group": "X",
+  "runId": "experiment-a-final-tool-selftest-x-1795748446099490359",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "stopped": false,
+  "ports": {
+    "mysql": 44519,
+    "http": 48005
+  },
+  "processes": {
+    "mysql": true,
+    "boot": true
+  },
+  "health": true
+}
