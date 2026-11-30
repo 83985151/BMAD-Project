@@ -1,0 +1,40 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "X",
+  "scope": "FORMAL_X_TASK_START_AND_STARTUP_FAILURE",
+  "status": "HALTED_BMAD_ENVIRONMENT_FAILURE",
+  "delivery": {
+    "sessionOriginalFound": true,
+    "firstPromptAt": "2026-11-30T12:25:52.660Z",
+    "firstPromptBytes": 220,
+    "firstPromptSha256": "401efd91e44309bad32df32b4c51e2e3ab0f3629cac6a9c50be985f2c24007b6",
+    "exactMatch": true,
+    "userTaskMessageCount": 1,
+    "rawSessionSha256": "ac1d008cc86266fcedeeb0ad17453670d7c5adc307873294027eb6d5a9b63770",
+    "turnContextCount": 1,
+    "firstTurnAt": "2026-11-30T12:25:52.654Z",
+    "bmadBuildMarkerInDeveloperContext": true,
+    "taskCompleted": true
+  },
+  "turn": {
+    "sessionIdSha256": "a1b8e961c060ecae01bcff2070a3c243f274a28dc3e6d777e22f48efbf5e2247",
+    "rawSha256": "ac1d008cc86266fcedeeb0ad17453670d7c5adc307873294027eb6d5a9b63770",
+    "commandCount": 2,
+    "resultCount": 2,
+    "turnEnded": true,
+    "completedAt": "2026-11-30T12:26:03.630Z",
+    "errorCode": null,
+    "lastAgentMessagePresent": true
+  },
+  "haltReason": "uv was not visible on the tool command PATH",
+  "candidateDelivered": false,
+  "acceptance": "NOT_RUN",
+  "diagnosis": {
+    "existingRuntime": "/opt/bmad-preflight/tool-runtime/uv-x86_64-unknown-linux-gnu/uv",
+    "uvVersion": "0.13.3",
+    "sha256": "90c2ff84aa2a76a1ae70454ede3c6a9a4a40c786ccbf777148341a05cb583018",
+    "executableInExistingSandbox": true,
+    "rendererPresent": true
+  },
+  "environmentChangeApplied": false
+}

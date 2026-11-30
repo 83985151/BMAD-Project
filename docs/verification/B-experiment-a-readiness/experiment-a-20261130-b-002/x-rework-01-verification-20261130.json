@@ -1,0 +1,51 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "X",
+  "scope": "FORMAL_X_REWORK_01_VERIFICATION",
+  "round": 1,
+  "recheck": {
+    "archiveSha256": "80c82628f6628b82ccb45b1ddf0d07ce7e1be5fbc55a329ac6ece0183f063a99",
+    "changed": [
+      "backend/src/main/java/cn/edu/club/globalevents/GlobalEventController.java",
+      "backend/src/test/java/cn/edu/club/globalevents/GlobalEventControllerTest.java"
+    ],
+    "removed": [],
+    "build": {
+      "buildPassed": true,
+      "testsRequested": false,
+      "experimentExecuted": false
+    },
+    "scoreExit": 0,
+    "scoreEvidence": {
+      "path": "0034-score.json",
+      "sha256": "fc27e18a5469b32f174bf97853cdea46c1c4061b6db21c7fb3f15405e3f317a3"
+    },
+    "passed": 9,
+    "denominator": 10,
+    "executedAt": "2026-11-30T12:47:39.539776+00:00",
+    "failedCases": [
+      {
+        "id": 9,
+        "actual": {
+          "outcome": "FAILED",
+          "summary": "Field-identifiable 400 required",
+          "httpObservationCount": 1
+        }
+      }
+    ]
+  },
+  "failedCaseObservation": {
+    "status": 400,
+    "query": {
+      "lifecycle": [
+        "INVALID"
+      ]
+    },
+    "fields": [
+      "code",
+      "field",
+      "message"
+    ]
+  },
+  "analysis": "The response adds a constraint message, but the message itself does not identify the field. The frozen evaluator does not accept the separately named root field as a substitute for the explanatory message."
+}

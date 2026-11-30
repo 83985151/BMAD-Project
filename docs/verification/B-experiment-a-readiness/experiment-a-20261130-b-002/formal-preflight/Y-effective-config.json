@@ -1,0 +1,18 @@
+{
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "newSessionId": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+  "modelId": "gpt-6.1-terra",
+  "reasoning": "low",
+  "settings": {
+    "approvalPolicy": "on-request",
+    "permissionProfile": "preflight",
+    "executorTransport": "operator-isolated-stdio",
+    "mcpConfiguredServers": 0
+  },
+  "surface": "codex-cli",
+  "operator": "B",
+  "executorRole": "B",
+  "collectionStatus": "STATUS_PANEL_CAPTURED"
+}

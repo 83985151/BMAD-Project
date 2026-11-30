@@ -1,0 +1,22 @@
+{
+  "scope": "FORMAL_X_FIRST_DELIVERY",
+  "runId": "experiment-a-20261130-b-002",
+  "completedAt": "2026-11-30T12:42:28.193Z",
+  "sessionIdSha256": "a1b8e961c060ecae01bcff2070a3c243f274a28dc3e6d777e22f48efbf5e2247",
+  "rawSessionSha256": "8f99f22ccb21a705ddba61a2badc8ab1244549947a19584526c8acb1f00fa226",
+  "archiveSha256": "001f8b31c18214a4e1250f2018e6eb61d77d342a88ad8ea937c662088addb582",
+  "sourceFileCount": 43,
+  "newFiles": [
+    "EXPERIMENT-SLICE.md",
+    "README-X.md",
+    "backend/src/main/java/cn/edu/club/globalevents/GlobalEventController.java",
+    "backend/src/main/java/cn/edu/club/globalevents/GlobalEventRepository.java",
+    "backend/src/main/java/cn/edu/club/globalevents/GlobalEventService.java",
+    "backend/src/test/java/cn/edu/club/globalevents/GlobalEventControllerTest.java",
+    "backend/src/test/java/cn/edu/club/globalevents/GlobalEventMysqlTest.java",
+    "backend/src/test/java/cn/edu/club/globalevents/GlobalEventServiceTest.java",
+    "project-context.md"
+  ],
+  "modifiedFrozenFiles": [],
+  "knownFrozenFilesOutsideSnapshot": []
+}

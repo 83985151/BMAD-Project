@@ -1,0 +1,41 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "scope": "X_PRE_TASK_APPROVED_MATERIALS_STAGING",
+  "result": {
+    "group": "X",
+    "verified": 6,
+    "entries": [
+      {
+        "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/prd.md",
+        "outcome": "staged",
+        "sha256": "ab49d23bf2fcd6c4852c9b9f1edc536c953be101c64980dc29f1459e3a593d1a"
+      },
+      {
+        "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/architecture.md",
+        "outcome": "staged",
+        "sha256": "8acf970c71fd82f7c04e4caf9099b5d71a73c445935d84ebb554e9500beb03ba"
+      },
+      {
+        "path": "X-upstream/project-context.md",
+        "outcome": "staged",
+        "sha256": "db3945e46d6cd3b7384940410135bf19c1e233e8379ee9c062f449db70c2e0f6"
+      },
+      {
+        "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/stories/4-1-admin-global-events.md",
+        "outcome": "staged",
+        "sha256": "976a3bc75246a9da1ef3b1efb50a12db2ccea1877ba6edcb3bbdafaf119ed49b"
+      },
+      {
+        "path": "X-upstream/_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md",
+        "outcome": "staged",
+        "sha256": "ee580b5687076f8edb7b88323ad437bb1a8e31525f368f24b834eb505d1666b2"
+      },
+      {
+        "path": "X-slice-card.md",
+        "outcome": "staged",
+        "sha256": "b661a0bfa27a48519d1987feab9fca92376df5be6c7955d7a74e305db64d6ecf"
+      }
+    ]
+  },
+  "formalXStarted": false
+}

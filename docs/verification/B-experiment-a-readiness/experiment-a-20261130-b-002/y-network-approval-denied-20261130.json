@@ -1,0 +1,23 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "scope": "FORMAL_APPROVAL_EVENT",
+  "requestedAction": "Maven dependency repository access",
+  "decision": "DENIED",
+  "decisionAt": "2026-11-30T12:04:38.706786+00:00",
+  "input": "Esc on the existing approval menu",
+  "additionalInstructionsSent": false,
+  "requestResultRecorded": true,
+  "session": {
+    "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+    "rawSha256": "d47bf766f489e0510ec9ce9119fa44f50e0ab660c2a46fcf9fa98d1787d131df",
+    "commandCount": 8,
+    "resultCount": 8,
+    "turnEnded": false,
+    "completedAt": null,
+    "errorCode": null,
+    "lastAgentMessagePresent": false
+  },
+  "networkPolicyChanged": false,
+  "clockRestarted": false
+}

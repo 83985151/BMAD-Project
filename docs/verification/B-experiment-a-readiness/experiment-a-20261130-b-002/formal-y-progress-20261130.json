@@ -1,0 +1,27 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "scope": "FORMAL_Y_PROGRESS",
+  "status": "WAITING_ON_CANDIDATE_TOOL_APPROVAL",
+  "formalYStarted": true,
+  "formalXStarted": false,
+  "firstCandidateDelivered": false,
+  "acceptance": "NOT_RUN",
+  "session": {
+    "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+    "rawSha256": "27ff94ae25f8d2790e43d790cd30c719dc8da5d0f1484dd02ef1726caeeb0f23",
+    "commandCount": 8,
+    "resultCount": 7,
+    "turnEnded": false,
+    "completedAt": null,
+    "errorCode": null,
+    "lastAgentMessagePresent": false
+  },
+  "pendingToolCall": {
+    "timestamp": "2026-11-30T11:58:27.356Z",
+    "program": "Maven",
+    "purpose": "Run backend tests with access to the dependency repository",
+    "requestedEscalation": true,
+    "approvalRecorded": false
+  },
+  "note": "The active launcher accepts the frozen initial prompt but does not currently surface the approval interaction. Preserve timing and resolve the request through the candidate session’s approval flow."
+}

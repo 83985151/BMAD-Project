@@ -1,0 +1,27 @@
+{
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "scope": "NETWORK_CONFIGURATION_DECISION_RECEIPT",
+  "configuration": "Operator-created temporary WSL network namespace and single-connection stdio executor for both groups",
+  "B": {
+    "status": "CONFIRMED",
+    "source": "User relayed B confirmation in the current conversation on 2026-11-30."
+  },
+  "C": {
+    "status": "PENDING",
+    "source": null
+  },
+  "evidence": {
+    "path": "network-configuration-review-supplement-20261130.json",
+    "sha256": "ca6927d3909abe5859b55e4b350877a624b86982f7ae5a5f045f1dc0891a2e53"
+  },
+  "commonWindow": {
+    "start": "2026-11-30T19:30:00+08:00",
+    "end": "2026-11-30T23:30:00+08:00",
+    "bConfirmed": true,
+    "cConfirmed": true,
+    "confirmationSource": "User confirmed on 2026-11-30 in this conversation that both B and C confirmed the stated start and end."
+  },
+  "formalRecordReadiness": "BLOCKED",
+  "formalExperimentExecuted": false
+}

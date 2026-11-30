@@ -1,0 +1,15 @@
+{
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": "experiment-a-20261130-b-002",
+  "checkId": "FROZEN_INPUTS",
+  "profileSetSha256": "daf588f1c49ce26d8509df7ed6e3cbd59d04b90472587b3e406dac93b297d94d",
+  "outcome": "PASS",
+  "observations": "本轮重新核验生效配置、入口和运行证据。",
+  "observedAt": "2026-11-30T11:54:05.144343+00:00",
+  "commandOrAction": "Operator inspection of active execution namespaces with standalone preflight sandbox",
+  "result": "Observed or accepted evidence method from prior B/C decision",
+  "rawEvidence": {
+    "index": "../restart-preflight-20261130.json",
+    "sha256": "2af3a16029c927695625100485f10289f9a31d37cd8d66ca95d9c36083a863fe"
+  }
+}

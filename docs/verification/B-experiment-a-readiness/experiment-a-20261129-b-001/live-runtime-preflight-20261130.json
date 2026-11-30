@@ -1,0 +1,172 @@
+{
+  "scope": "LIVE_RUNTIME_PREFLIGHT_NOT_FORMAL_EXPERIMENT",
+  "runId": "experiment-a-20261129-b-001",
+  "groups": [
+    {
+      "group": "Y",
+      "runId": "preflight-b-20261130-y",
+      "start": {
+        "exitCode": 0,
+        "output": {
+          "group": "Y",
+          "runId": "experiment-a-preflight-b-20261130-y",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 34931,
+            "http": 34611
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true,
+          "migrations": "1,2,3,4,5,6,7,8,9",
+          "fixture": {
+            "club_event": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+            },
+            "event_review_history": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+            }
+          }
+        }
+      },
+      "status": {
+        "exitCode": 0,
+        "output": {
+          "group": "Y",
+          "runId": "experiment-a-preflight-b-20261130-y",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 34931,
+            "http": 34611
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true
+        }
+      },
+      "authCheck": {
+        "exitCode": 0,
+        "output": {
+          "authenticatedRoles": [
+            "ADMIN",
+            "STUDENT",
+            "CLUB_MANAGER"
+          ],
+          "experimentExecuted": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "0012-start.json",
+          "sha256": "49d258bba853ca075e0b2050fa06eb839f0d46169b190c9bd52d5b5e57e51cd2"
+        },
+        {
+          "path": "0014-auth-check.json",
+          "sha256": "648474ad492ab02d66b2bb6ecc0124c8d4c1b3fbfa4512bbc1ad61e3de9784bc"
+        },
+        {
+          "path": "0017-supervisor-cleanup.json",
+          "sha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+        }
+      ]
+    },
+    {
+      "group": "X",
+      "runId": "preflight-b-20261130-x",
+      "start": {
+        "exitCode": 0,
+        "output": {
+          "group": "X",
+          "runId": "experiment-a-preflight-b-20261130-x",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 34101,
+            "http": 37491
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true,
+          "migrations": "1,2,3,4,5,6,7,8,9",
+          "fixture": {
+            "club_event": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+            },
+            "event_review_history": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+            }
+          }
+        }
+      },
+      "status": {
+        "exitCode": 0,
+        "output": {
+          "group": "X",
+          "runId": "experiment-a-preflight-b-20261130-x",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 34101,
+            "http": 37491
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true
+        }
+      },
+      "authCheck": {
+        "exitCode": 0,
+        "output": {
+          "authenticatedRoles": [
+            "ADMIN",
+            "STUDENT",
+            "CLUB_MANAGER"
+          ],
+          "experimentExecuted": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "0012-start.json",
+          "sha256": "42598f27aa42ad31eac5ea3c8d102d81cbe15ca25af6264f8ea38b58d5f831c2"
+        },
+        {
+          "path": "0014-auth-check.json",
+          "sha256": "648474ad492ab02d66b2bb6ecc0124c8d4c1b3fbfa4512bbc1ad61e3de9784bc"
+        },
+        {
+          "path": "0017-supervisor-cleanup.json",
+          "sha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "portsReleased": true,
+    "ownedDatabasesRemoved": true
+  },
+  "formalExperimentExecuted": false
+}

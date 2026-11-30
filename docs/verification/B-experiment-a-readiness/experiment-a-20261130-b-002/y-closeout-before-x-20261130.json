@@ -1,0 +1,35 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "closeout": {
+    "yAcceptanceTimestamp": "2026-11-30T12:23:35.664091+00:00",
+    "yCleanup": {
+      "ownedProcessesStopped": true,
+      "portsReleased": true,
+      "ownedDatabaseRemoved": true,
+      "experimentExecuted": false
+    },
+    "yCleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04",
+    "xRuntime": {
+      "group": "X",
+      "runId": "experiment-a-formal-session-b-002-x",
+      "experimentExecuted": false,
+      "readiness": "BLOCKED",
+      "stopped": false,
+      "ports": {
+        "mysql": 49209,
+        "http": 44317
+      },
+      "processes": {
+        "mysql": true,
+        "boot": true
+      },
+      "health": true
+    }
+  },
+  "firstAcceptance": "9/10",
+  "finalAcceptance": "10/10",
+  "completedReworkRounds": 1,
+  "firstDelivery": null,
+  "independentReviewerDecision": "PENDING"
+}
