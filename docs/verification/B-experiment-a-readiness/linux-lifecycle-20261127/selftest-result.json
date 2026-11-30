@@ -1,0 +1,257 @@
+{
+  "experimentExecuted": false,
+  "runs": [
+    {
+      "runId": "experiment-a-final-tool-selftest-y-1795748422423365098",
+      "group": "Y",
+      "actions": [
+        {
+          "action": "start",
+          "exitCode": 0,
+          "result": {
+            "group": "Y",
+            "runId": "experiment-a-final-tool-selftest-y-1795748422423365098",
+            "experimentExecuted": false,
+            "readiness": "BLOCKED",
+            "stopped": false,
+            "ports": {
+              "mysql": 45959,
+              "http": 40783
+            },
+            "processes": {
+              "mysql": true,
+              "boot": true
+            },
+            "health": true,
+            "migrations": "1,2,3,4,5,6,7,8,9",
+            "fixture": {
+              "club_event": {
+                "rows": 30,
+                "allFieldsCompared": true,
+                "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+              },
+              "event_review_history": {
+                "rows": 30,
+                "allFieldsCompared": true,
+                "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+              }
+            }
+          }
+        },
+        {
+          "action": "status",
+          "exitCode": 0,
+          "result": {
+            "group": "Y",
+            "runId": "experiment-a-final-tool-selftest-y-1795748422423365098",
+            "experimentExecuted": false,
+            "readiness": "BLOCKED",
+            "stopped": false,
+            "ports": {
+              "mysql": 45959,
+              "http": 40783
+            },
+            "processes": {
+              "mysql": true,
+              "boot": true
+            },
+            "health": true
+          }
+        },
+        {
+          "action": "auth-check",
+          "exitCode": 0,
+          "result": {
+            "authenticatedRoles": [
+              "ADMIN",
+              "STUDENT",
+              "CLUB_MANAGER"
+            ],
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "test",
+          "exitCode": 0,
+          "result": {
+            "buildPassed": true,
+            "testsRequested": true,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "rebuild",
+          "exitCode": 0,
+          "result": {
+            "buildPassed": true,
+            "testsRequested": false,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "auth-check",
+          "exitCode": 0,
+          "result": {
+            "authenticatedRoles": [
+              "ADMIN",
+              "STUDENT",
+              "CLUB_MANAGER"
+            ],
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "stop",
+          "exitCode": 0,
+          "result": {
+            "ownedProcessesStopped": true,
+            "portsReleased": true,
+            "ownedDatabaseRemoved": true,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "stop",
+          "exitCode": 0,
+          "result": {
+            "ownedProcessesStopped": true,
+            "portsReleased": true,
+            "ownedDatabaseRemoved": true,
+            "experimentExecuted": false
+          }
+        }
+      ],
+      "ordinaryManagementDenied": true,
+      "supervisorExitCode": 0
+    },
+    {
+      "runId": "experiment-a-final-tool-selftest-x-1795748446099490359",
+      "group": "X",
+      "actions": [
+        {
+          "action": "start",
+          "exitCode": 0,
+          "result": {
+            "group": "X",
+            "runId": "experiment-a-final-tool-selftest-x-1795748446099490359",
+            "experimentExecuted": false,
+            "readiness": "BLOCKED",
+            "stopped": false,
+            "ports": {
+              "mysql": 44519,
+              "http": 48005
+            },
+            "processes": {
+              "mysql": true,
+              "boot": true
+            },
+            "health": true,
+            "migrations": "1,2,3,4,5,6,7,8,9",
+            "fixture": {
+              "club_event": {
+                "rows": 30,
+                "allFieldsCompared": true,
+                "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+              },
+              "event_review_history": {
+                "rows": 30,
+                "allFieldsCompared": true,
+                "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+              }
+            }
+          }
+        },
+        {
+          "action": "status",
+          "exitCode": 0,
+          "result": {
+            "group": "X",
+            "runId": "experiment-a-final-tool-selftest-x-1795748446099490359",
+            "experimentExecuted": false,
+            "readiness": "BLOCKED",
+            "stopped": false,
+            "ports": {
+              "mysql": 44519,
+              "http": 48005
+            },
+            "processes": {
+              "mysql": true,
+              "boot": true
+            },
+            "health": true
+          }
+        },
+        {
+          "action": "auth-check",
+          "exitCode": 0,
+          "result": {
+            "authenticatedRoles": [
+              "ADMIN",
+              "STUDENT",
+              "CLUB_MANAGER"
+            ],
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "test",
+          "exitCode": 0,
+          "result": {
+            "buildPassed": true,
+            "testsRequested": true,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "rebuild",
+          "exitCode": 0,
+          "result": {
+            "buildPassed": true,
+            "testsRequested": false,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "auth-check",
+          "exitCode": 0,
+          "result": {
+            "authenticatedRoles": [
+              "ADMIN",
+              "STUDENT",
+              "CLUB_MANAGER"
+            ],
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "stop",
+          "exitCode": 0,
+          "result": {
+            "ownedProcessesStopped": true,
+            "portsReleased": true,
+            "ownedDatabaseRemoved": true,
+            "experimentExecuted": false
+          }
+        },
+        {
+          "action": "stop",
+          "exitCode": 0,
+          "result": {
+            "ownedProcessesStopped": true,
+            "portsReleased": true,
+            "ownedDatabaseRemoved": true,
+            "experimentExecuted": false
+          }
+        }
+      ],
+      "ordinaryManagementDenied": true,
+      "supervisorExitCode": 0
+    }
+  ],
+  "checks": {
+    "failedStartCleanup": "experiment-a-injected-1795748470659100359",
+    "timeoutDescendantStopped": true,
+    "wrongPathAndMarkerRefused": true
+  },
+  "readiness": "BLOCKED"
+}

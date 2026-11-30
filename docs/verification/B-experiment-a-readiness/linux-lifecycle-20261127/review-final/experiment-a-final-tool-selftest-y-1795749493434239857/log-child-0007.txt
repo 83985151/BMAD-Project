@@ -1,0 +1,12 @@
+event_id	bigint	NO	PRI	NULL	auto_increment
+club_id	bigint	NO	MUL	NULL	
+lifecycle	varchar(40)	NO	MUL	NULL	
+registration_closed	tinyint(1)	NO		0	
+deadline	datetime(3)	NO		NULL	
+capacity	int	NO		NULL	
+public_cancellation_reason	varchar(1000)	YES		NULL	
+title	varchar(100)	YES		NULL	
+content	text	YES		NULL	
+location	varchar(200)	YES		NULL	
+starts_at	datetime(3)	YES		NULL	
+created_at	datetime(3)	YES		NULL	

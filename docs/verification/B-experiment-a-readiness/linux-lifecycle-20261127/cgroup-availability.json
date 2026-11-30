@@ -1,0 +1,1 @@
+{"surface":"WSL_CLI","distro":"BMAD-ExperimentA-Preflight","mount":"cgroup2 rw /sys/fs/cgroup","controllers":"cpuset cpu io memory hugetlb pids rdma","writable":true,"cgroupKill":true,"globalSettingsChanged":false}

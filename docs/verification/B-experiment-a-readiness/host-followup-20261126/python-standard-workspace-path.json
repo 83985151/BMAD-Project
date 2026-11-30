@@ -1,0 +1,37 @@
+[
+  {
+    "path": "E:/",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "E:/BMAD-ExperimentA-20261127",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "E:/BMAD-ExperimentA-20261127/X",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "E:/BMAD-ExperimentA-20261127/X/workspace",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "E:/BMAD-ExperimentA-20261127/X/workspace/backend/pom.xml",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "E:/BMAD-ExperimentA-20261127/X/temp",
+    "stat": true,
+    "realpath": "PermissionError"
+  },
+  {
+    "path": "D:/Python",
+    "stat": true,
+    "realpath": "PermissionError"
+  }
+]

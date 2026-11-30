@@ -1,0 +1,23 @@
+{
+  "ownDirectoryOpen": true,
+  "scope": "own_directory_metadata_only",
+  "flags": {
+    "normalizedDOS": {
+      "success": false,
+      "winerror": 5
+    },
+    "openedDOS": {
+      "success": false,
+      "winerror": 5
+    },
+    "normalizedNoVolume": {
+      "success": true,
+      "winerror": 0
+    },
+    "normalizedGuid": {
+      "success": false,
+      "winerror": 5
+    }
+  },
+  "interpretation": "Own directory opens successfully; Windows volume-qualified final-path queries fail with access denied, while VOLUME_NAME_NONE succeeds. This localizes the failure but does not establish an upstream root cause or authorize modifying Python/BMAD."
+}

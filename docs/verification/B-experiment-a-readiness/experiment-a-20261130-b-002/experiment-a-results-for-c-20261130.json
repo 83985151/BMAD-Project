@@ -1,0 +1,148 @@
+{
+  "scope": "FORMAL_EXPERIMENT_A_RESULT_FOR_C_REVIEW",
+  "runId": "experiment-a-20261130-b-002",
+  "status": "EXECUTION_AND_ACCEPTANCE_COMPLETE_REVIEW_PENDING",
+  "executionOrder": [
+    "Y",
+    "X"
+  ],
+  "groups": {
+    "Y": {
+      "startedAt": "2026-11-30T11:57:04.370Z",
+      "firstDeliveryAt": "2026-11-30T12:08:18.633Z",
+      "firstDeliveryElapsedSeconds": 674.263,
+      "firstAcceptance": {
+        "passed": 9,
+        "denominator": 10
+      },
+      "firstObservedDefects": 1,
+      "operatorInterventions": 2,
+      "completedReworkRounds": 1,
+      "finalAcceptance": {
+        "passed": 10,
+        "denominator": 10
+      },
+      "tenChecksPassedAt": "2026-11-30T12:23:35.664091+00:00",
+      "elapsedToTenChecksPassedSeconds": 1591.294,
+      "officialCompletionElapsedSeconds": null
+    },
+    "X": {
+      "startedAt": "2026-11-30T12:25:52.660Z",
+      "firstDeliveryAt": "2026-11-30T12:42:28.193Z",
+      "firstDeliveryElapsedSeconds": 995.533,
+      "firstAcceptance": {
+        "passed": 9,
+        "denominator": 10
+      },
+      "firstObservedDefects": 1,
+      "operatorInterventions": 3,
+      "completedReworkRounds": 2,
+      "finalAcceptance": {
+        "passed": 10,
+        "denominator": 10
+      },
+      "tenChecksPassedAt": "2026-11-30T12:50:18.733948+00:00",
+      "elapsedToTenChecksPassedSeconds": 1466.073,
+      "officialCompletionElapsedSeconds": null
+    }
+  },
+  "verification": {
+    "cleanup": {
+      "X": {
+        "result": {
+          "ownedProcessesStopped": true,
+          "portsReleased": true,
+          "ownedDatabaseRemoved": true,
+          "experimentExecuted": false
+        },
+        "sha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+      },
+      "Y": {
+        "result": {
+          "ownedProcessesStopped": true,
+          "portsReleased": true,
+          "ownedDatabaseRemoved": true,
+          "experimentExecuted": false
+        },
+        "sha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+      }
+    },
+    "scores": [
+      {
+        "group": "X",
+        "path": "0024-score.json",
+        "sha256": "6c12cf034b730104e59ad7c407b24bbce2ab7e39bd42f7e361cbaccc5260d2d7",
+        "passed": 9,
+        "denominator": 10,
+        "executedAt": "2026-11-30T12:43:38.238689+00:00"
+      },
+      {
+        "group": "X",
+        "path": "0034-score.json",
+        "sha256": "fc27e18a5469b32f174bf97853cdea46c1c4061b6db21c7fb3f15405e3f317a3",
+        "passed": 9,
+        "denominator": 10,
+        "executedAt": "2026-11-30T12:47:39.539776+00:00"
+      },
+      {
+        "group": "X",
+        "path": "0044-score.json",
+        "sha256": "ac38a3584084e65a2c19740ccd78b9a578a08de2ab5d6ed4f166c2166d97d503",
+        "passed": 10,
+        "denominator": 10,
+        "executedAt": "2026-11-30T12:50:18.733948+00:00"
+      },
+      {
+        "group": "Y",
+        "path": "0023-score.json",
+        "sha256": "5221e9f7b73afae90d84ee27acab0c5beaebace227a7394524f64336c9e660f9",
+        "passed": 9,
+        "denominator": 10,
+        "executedAt": "2026-11-30T12:09:36.524399+00:00"
+      },
+      {
+        "group": "Y",
+        "path": "0033-score.json",
+        "sha256": "e0e27412b47c180d02821351c1dad4c6f469ca0767d391e8378ab2be448195bc",
+        "passed": 10,
+        "denominator": 10,
+        "executedAt": "2026-11-30T12:23:35.664091+00:00"
+      }
+    ]
+  },
+  "review": {
+    "status": "PENDING_C",
+    "claimsToCheck": [
+      "Five metrics and source spans",
+      "First observed defect classification for both groups",
+      "Final result reproducibility and interpretation"
+    ],
+    "commonFirstFailure": "Case 9 requires an explanatory error linked to the invalid field. Both first deliveries returned HTTP 400 with a generic code and a field name."
+  },
+  "interpretation": {
+    "firstDeliveryDifferenceSeconds": null,
+    "elapsedToTenChecksDifferenceXMinusYSeconds": null,
+    "regularityLimits": [
+      "X and Y implemented different slices with fixed run order.",
+      "X required a uv PATH recovery after the first launch. Y had a runner approval visibility issue and denied Maven network access.",
+      "Official completion time includes unresolved reviewer sign-off, so elapsed to all checks pass is reported separately.",
+      "Prior planning time lacks an audited estimate; no ROI verdict can be supported."
+    ]
+  },
+  "evidence": [
+    "formal-y-start-20261130.json",
+    "y-first-delivery-20261130.json",
+    "y-first-acceptance-20261130.json",
+    "y-network-approval-denied-20261130.json",
+    "y-intervention-01-20261130.json",
+    "y-rework-01-feedback-20261130.json",
+    "y-rework-01-verification-20261130.json",
+    "formal-x-start-and-bmad-halt-20261130.json",
+    "x-uv-environment-recovery-20261130.json",
+    "x-first-delivery-20261130.json",
+    "x-first-acceptance-20261130.json",
+    "x-rework-01-feedback-20261130.json",
+    "x-rework-01-verification-20261130.json",
+    "x-rework-02-verification-20261130.json"
+  ]
+}

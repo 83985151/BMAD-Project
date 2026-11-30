@@ -1,0 +1,15 @@
+{
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": "experiment-a-20261130-b-002",
+  "checkId": "EQUAL_CAPABILITIES",
+  "profileSetSha256": "daf588f1c49ce26d8509df7ed6e3cbd59d04b90472587b3e406dac93b297d94d",
+  "outcome": "PASS",
+  "observations": "沿用 B/C 已确认取证方式，并重新核验本轮实际会话与工具清单。",
+  "observedAt": "2026-11-30T11:54:05.144343+00:00",
+  "commandOrAction": "Compare approved isolated technical probe evidence and opened formal CLI status; record relayed B/C decision",
+  "result": "Observed or accepted evidence method from prior B/C decision",
+  "rawEvidence": {
+    "index": "../restart-preflight-20261130.json",
+    "sha256": "2af3a16029c927695625100485f10289f9a31d37cd8d66ca95d9c36083a863fe"
+  }
+}

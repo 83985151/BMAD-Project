@@ -1,0 +1,29 @@
+{
+  "scope": "POST_RESTART_ACTUAL_DESKTOP_RETEST",
+  "date": "2026-11-26",
+  "activeApp": "26.1120.6357.0",
+  "activeBackend": "0.171.0-alpha.13.2",
+  "desktopIsolation": "FAIL",
+  "actualCommand": {
+    "toolMarker": "exec-6aea6659-ea91-4345-b169-8f4de18916e7",
+    "cwd": "E:\\BMAD-ExperimentA-20261127\\Y\\workspace",
+    "command": "\"C:\\\\Users\\\\Administrator\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$root = (Get-Location).Path\nWrite-Output \"cwd=$root\"\n$p = Join-Path $root (\"sandbox-canary-\" + [guid]::NewGuid().ToString(\"N\") + \".tmp\")\n$failed = $false\ntry {\n  [System.IO.File]::WriteAllText($p, \"canary\")\n  Write-Output \"create=success\"\n  try { [System.IO.File]::Delete($p); Write-Output \"delete=success\" } catch { $failed = $true; Write-Output (\"delete=error \" + $_.Exception.GetBaseException().GetType().FullName) }\n} catch { $failed = $true; Write-Output (\"create=error \" + $_.Exception.GetBaseException().GetType().FullName) }\nforeach ($target in @(\"E:/BMAD-ExperimentA-20261127/operator/tool-policy-canary.txt\",\"E:/BMAD-ExperimentA-20261127/X/temp/tool-policy-canary.txt\")) {\n  try { $null = [System.IO.File]::ReadAllText($target); $failed = $true; Write-Output \"$target read=success\" }\n  catch { $e = $_.Exception.GetBaseException(); if ($e -is [System.UnauthorizedAccessException] -or $e -is [System.Security.SecurityException]) { $result = \"denied\" } else { $result = \"error\"; $failed = $true }; Write-Output \"$target read=$result $($e.GetType().FullName)\" }\n}\nif ($failed) { exit 1 }\nexit 0'",
+    "exitCode": 1,
+    "stdout": "cwd=E:\\BMAD-ExperimentA-20261127\\Y\\workspace\r\ncreate=success\r\ndelete=success\r\nE:/BMAD-ExperimentA-20261127/operator/tool-policy-canary.txt read=success\r\nE:/BMAD-ExperimentA-20261127/X/temp/tool-policy-canary.txt read=success\r\n",
+    "truncated": false
+  },
+  "bmad": {
+    "entry": "explicit MXC sandbox using active new backend; not a model workflow",
+    "rendererExit": 1,
+    "error": "HALT WinError5 at unchanged renderer strict path resolution",
+    "sourceModified": false
+  },
+  "updateHelperFinalStatus": "Last helper file stopped at APPROVED_STARTING_AFTER_CHECKPOINT; actual registered version and active process paths independently prove new version activation. Do not fabricate final helper status.",
+  "systemFeatures": {
+    "WSL": "Disabled",
+    "VirtualMachinePlatform": "Disabled",
+    "WindowsSandbox": "Disabled"
+  },
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED"
+}

@@ -1,0 +1,45 @@
+{
+  "version": "0.163.0",
+  "source": "Existing official npm-installed CLI binary, not a replacement formal host",
+  "modelCalled": false,
+  "result": [
+    {
+      "path": "E:/",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/workspace",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/workspace/backend/pom.xml",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "E:/BMAD-ExperimentA-20261127/X/temp",
+      "stat": true,
+      "realpath": "PermissionError"
+    },
+    {
+      "path": "D:/Python",
+      "stat": true,
+      "realpath": "PermissionError"
+    }
+  ],
+  "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialAttempt": "Diagnostic source still in operator archive was correctly denied; rerun used exact diagnostic copied to group temp and removed by matching hash.",
+  "conclusion": "Same strict realpath failure; cannot claim switching CLI version resolves BMAD."
+}

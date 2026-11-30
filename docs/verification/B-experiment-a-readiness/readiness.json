@@ -58,6 +58,22 @@
   "storyStatusesChanged": false,
   "safetyOrGlobalSettingsChanged": false,
   "internalReview": "15 findings recorded and addressed; not C formal cross-review",
+  "candidateHostFollowup": {
+    "scope": "B_HOST_ONLY_NOT_FINAL_DESKTOP_PROOF",
+    "hostAlias": "B-WIN11-26200",
+    "record": "host-followup-20261126/summary.json",
+    "handoff": "host-followup-20261126/README.md",
+    "availability": "USER_CONFIRMED_C_LOCAL_OPERATION_2026-11-27_14:00_19:00_UTC+08",
+    "mxcCanary": "PASS",
+    "desktopFinalConfiguration": "FAIL_ACTUAL_DEFAULT_TERMINAL_READ_PEER_AND_OPERATOR_CANARIES",
+    "experimentExecuted": false,
+    "stagedPreparation": "host-followup-20261126/staged-preparation.json",
+    "runtimeBlocker": "MAVEN_RESOLVED; BMAD_STRICT_REALPATH_AND_ACTUAL_DESKTOP_ISOLATION_REMAIN",
+    "latestPreparation": "host-followup-20261126/final-preparation.json",
+    "runtimePreparation": "PASS_BOTH_GROUPS_MXC_NOT_DESKTOP_PROOF",
+    "latestDesktopCheck": "host-followup-20261126/desktop-enforcement-check.json"
+  },
+  "scope": "HISTORICAL_DESKTOP_PREFLIGHT_PREPARATION",
   "formalPreflightPreparation": {
     "updatedOn": "2026-11-25",
     "guide": "docs/testing/experiment-a/formal-preflight.md",
@@ -72,5 +88,26 @@
     "actualModelAndReasoning": "NOT_RECORDED",
     "jointPreflightConclusion": "NOT_RUN",
     "note": "窗口计划已提供；COMMON_WINDOW仍待现场可执行性核对，不以原三小时跨机时段代替。本轮不自动更新为READY。"
+  },
+  "formalRunArchive": {
+    "runId": "experiment-a-20261130-b-002",
+    "surface": "LINUX_CODEX_CLI",
+    "result": "experiment-a-20261130-b-002/experiment-a-results-for-c-20261130.json",
+    "externalAcceptanceIndex": "experiment-a-20261130-b-002/external-acceptance-case-index-20261130.json",
+    "experimentExecuted": true,
+    "initialAcceptance": {
+      "X": "9/10",
+      "Y": "9/10"
+    },
+    "finalAcceptance": {
+      "X": "10/10",
+      "Y": "10/10"
+    },
+    "review": {
+      "status": "APPROVED_FOR_ARCHIVE",
+      "source": "https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575",
+      "mergedPullRequest": 100
+    },
+    "formalCompletionElapsedSeconds": null
   }
 }

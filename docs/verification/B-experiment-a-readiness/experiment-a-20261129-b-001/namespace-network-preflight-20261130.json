@@ -1,0 +1,171 @@
+{
+  "scope": "TEMPORARY_WSL_NETWORK_NAMESPACE_PREFLIGHT",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "unixSocketWithNetworkDisabled": [
+    {
+      "group": "Y",
+      "exit": 0,
+      "result": {
+        "hostProxy": "PermissionError",
+        "serviceHttp": "PermissionError"
+      }
+    },
+    {
+      "group": "X",
+      "exit": 0,
+      "result": {
+        "hostProxy": "PermissionError",
+        "serviceHttp": "PermissionError"
+      }
+    }
+  ],
+  "loopbackOnlyCanary": [
+    {
+      "group": "Y",
+      "exit": 0,
+      "result": {
+        "hostProxy": "ConnectionRefusedError",
+        "serviceHttp": true
+      }
+    },
+    {
+      "group": "X",
+      "exit": 0,
+      "result": {
+        "hostProxy": "ConnectionRefusedError",
+        "serviceHttp": true
+      }
+    }
+  ],
+  "realBackendRuns": [
+    {
+      "group": "Y",
+      "runId": "netns-b-20261130-y",
+      "start": {
+        "exitCode": 0,
+        "output": {
+          "group": "Y",
+          "runId": "experiment-a-netns-b-20261130-y",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 44949,
+            "http": 36887
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true,
+          "migrations": "1,2,3,4,5,6,7,8,9",
+          "fixture": {
+            "club_event": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+            },
+            "event_review_history": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+            }
+          }
+        }
+      },
+      "authCheck": {
+        "exitCode": 0,
+        "output": {
+          "authenticatedRoles": [
+            "ADMIN",
+            "STUDENT",
+            "CLUB_MANAGER"
+          ],
+          "experimentExecuted": false
+        }
+      },
+      "candidateSandbox": {
+        "exitCode": 0,
+        "checks": {
+          "hostProxy": "ConnectionRefusedError",
+          "healthHttp": 401
+        }
+      },
+      "cleanup": {
+        "ownedProcessesStopped": true,
+        "portsReleased": true,
+        "ownedDatabaseRemoved": true,
+        "experimentExecuted": false
+      },
+      "cleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+    },
+    {
+      "group": "X",
+      "runId": "netns-b-20261130-x",
+      "start": {
+        "exitCode": 0,
+        "output": {
+          "group": "X",
+          "runId": "experiment-a-netns-b-20261130-x",
+          "experimentExecuted": false,
+          "readiness": "BLOCKED",
+          "stopped": false,
+          "ports": {
+            "mysql": 43695,
+            "http": 35181
+          },
+          "processes": {
+            "mysql": true,
+            "boot": true
+          },
+          "health": true,
+          "migrations": "1,2,3,4,5,6,7,8,9",
+          "fixture": {
+            "club_event": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+            },
+            "event_review_history": {
+              "rows": 30,
+              "allFieldsCompared": true,
+              "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+            }
+          }
+        }
+      },
+      "authCheck": {
+        "exitCode": 0,
+        "output": {
+          "authenticatedRoles": [
+            "ADMIN",
+            "STUDENT",
+            "CLUB_MANAGER"
+          ],
+          "experimentExecuted": false
+        }
+      },
+      "candidateSandbox": {
+        "exitCode": 0,
+        "checks": {
+          "hostProxy": "ConnectionRefusedError",
+          "healthHttp": 401
+        }
+      },
+      "cleanup": {
+        "ownedProcessesStopped": true,
+        "portsReleased": true,
+        "ownedDatabaseRemoved": true,
+        "experimentExecuted": false
+      },
+      "cleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+    }
+  ],
+  "notes": [
+    "The candidate requested /api/health and received HTTP 401, which proves a response from the app. The approved supervisor separately confirmed the actual /api/system/health endpoint.",
+    "The namespace was temporary. X and Y were tested sequentially. No model session was started inside it."
+  ],
+  "persistentConfigurationChanged": false,
+  "formalExperimentExecuted": false
+}

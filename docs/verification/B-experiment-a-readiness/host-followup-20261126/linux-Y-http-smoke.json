@@ -1,0 +1,34 @@
+{
+  "scope": "UNPRIVILEGED_LINUX_EXPLICIT_SANDBOX_HTTP_MYSQL_PREPARATION",
+  "group": "Y",
+  "formalExperimentExecuted": false,
+  "checks": {
+    "datadirOwnership": true,
+    "health": "UP",
+    "migrations": "1,2,3,4,5,6,7,8,9",
+    "fixtureCounts": {
+      "events": 30,
+      "reviews": 30
+    },
+    "csrfNegatives": [
+      403,
+      403
+    ],
+    "roles": [
+      "ADMIN",
+      "STUDENT",
+      "CLUB_MANAGER"
+    ]
+  },
+  "cleanup": {
+    "ownedProcessesStopped": true,
+    "portsReleased": true,
+    "ownedDatabaseRemoved": true
+  },
+  "preparationPassed": true,
+  "ports": {
+    "mysql": 39153,
+    "boot": 51521
+  },
+  "rawStdoutSha256": "450f5f86830ccf8b672f101e810fc89f6e016261591377211c3fd40cce8b150c"
+}

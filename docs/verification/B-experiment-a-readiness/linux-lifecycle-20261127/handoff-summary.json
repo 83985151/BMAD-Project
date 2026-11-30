@@ -1,0 +1,23 @@
+{
+  "scope": "TECHNICAL_PREPARATION_COMPLETE_PENDING_JOINT_CHECK",
+  "date": "2026-11-27",
+  "formalExperimentExecuted": false,
+  "formalReadiness": "BLOCKED",
+  "independentWindowsRegression": {
+    "discovered": 31,
+    "passed": 28,
+    "linuxOnlySkipped": 3,
+    "errors": 0,
+    "failures": 0,
+    "seconds": 39.101
+  },
+  "finalLinuxLifecycleTests": 14,
+  "checkedArchivedLogHashes": 114,
+  "authoritativeRuntimeEvidence": "cgroup-final/",
+  "remaining": [
+    "A/C一次确认共同WSL+CLI宿主差异",
+    "C正常登录两组新模型会话，采集实际session/model/config及初始上下文/拒读证据",
+    "B/C联合核对原始证据、同权限设置及共同执行窗口"
+  ],
+  "entry": "../../../testing/experiment-a/linux-handoff.md"
+}

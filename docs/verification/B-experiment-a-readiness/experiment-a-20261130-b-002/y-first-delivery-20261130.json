@@ -1,0 +1,16 @@
+{
+  "scope": "FORMAL_Y_FIRST_DELIVERY",
+  "runId": "experiment-a-20261130-b-002",
+  "completedAt": "2026-11-30T12:08:18.633Z",
+  "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+  "rawSessionSha256": "9ebb929ae71a19c42c50c353718975d5bf0eb9bcc488d8b8eadfaf635550f9c7",
+  "archiveSha256": "ab19edf905bf733080f52dbc86a688af82924547a1c94b1df570dea3e20a0e40",
+  "sourceFileCount": 37,
+  "newFiles": [
+    "backend/README.md",
+    "backend/src/main/java/cn/edu/club/review/ReviewRecordController.java",
+    "backend/src/test/java/cn/edu/club/review/ReviewRecordControllerTest.java"
+  ],
+  "modifiedFrozenFiles": [],
+  "knownFrozenFilesOutsideSnapshot": []
+}

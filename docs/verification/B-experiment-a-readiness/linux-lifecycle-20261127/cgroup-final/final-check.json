@@ -1,0 +1,16 @@
+{
+  "residualUnits": [],
+  "portsReleased": true,
+  "dataRemoved": true,
+  "sourceSha256": {
+    "test_linux_lifecycle.py": "7dcf460851f2bd50099a6d44fd02a0b2ac99191bdb832e5f9d6c91f882d5cb7f",
+    "test_evaluate.py": "7c305e9997e372cd39f3043df0ff1f9c791d9ea2dca01b6be1df12b13008a641",
+    "evaluate.py": "3a0f9759cfadb8f81f5c1f75d4a10d175abdb0b82e8e2310a01c8a03e6d943eb",
+    "linux_lifecycle.py": "fb8e347de42b2e7bc84fe7352b3d8003fcdf2a751d14efc1bb25fafe7f38d92a",
+    "test_cli_preflight.py": "06e0ae3e651582ac9f826fb0add9d30563b1d09a23ddd09d587bb0b63b956e59",
+    "check_cli_preflight.py": "616cf40c910764a0db87f635398203674682445f9f8f47bb88b9a8396b21f62f"
+  },
+  "mountinfo": [
+    "125 116 0:25 / /sys/fs/cgroup rw,nosuid,nodev,noexec,relatime shared:23 - cgroup2 cgroup2 rw,nsdelegate"
+  ]
+}

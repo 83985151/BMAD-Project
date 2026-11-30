@@ -1,0 +1,29 @@
+{
+  "group": "X",
+  "runId": "experiment-a-final-tool-selftest-x-1795748446099490359",
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "stopped": false,
+  "ports": {
+    "mysql": 44519,
+    "http": 48005
+  },
+  "processes": {
+    "mysql": true,
+    "boot": true
+  },
+  "health": true,
+  "migrations": "1,2,3,4,5,6,7,8,9",
+  "fixture": {
+    "club_event": {
+      "rows": 30,
+      "allFieldsCompared": true,
+      "sha256": "3066684bf1b15aa6b6111f0abf5d5ca485605c76eabeef47db0fe310c762349a"
+    },
+    "event_review_history": {
+      "rows": 30,
+      "allFieldsCompared": true,
+      "sha256": "6ec8b630b2a5fe3c8709c578c9e6a990e9cb8758ebc729065c335aa826e1c015"
+    }
+  }
+}

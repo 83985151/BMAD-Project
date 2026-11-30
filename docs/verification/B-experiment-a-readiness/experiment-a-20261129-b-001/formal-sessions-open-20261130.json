@@ -1,0 +1,111 @@
+{
+  "scope": "FORMAL_SESSIONS_OPEN_BEFORE_TASK_PROMPTS",
+  "runId": "experiment-a-20261129-b-001",
+  "groups": [
+    {
+      "group": "Y",
+      "startedAppPort": 45397,
+      "noMcpServers": true,
+      "agentsFileAbsent": false,
+      "statusIndicators": {
+        "approval": true,
+        "model": true,
+        "reasoning": true,
+        "profile": true,
+        "workspace": true
+      },
+      "sessionIdSha256": "00de16eec61bcb987cba67c7c39517545137e557a86e900b24f2bb3c4d76cdb4",
+      "statusPanelObserved": true,
+      "mcpInventoryObserved": true,
+      "worktreesServerObserved": false,
+      "worktreesFailureObserved": false,
+      "zeroToolsObserved": false,
+      "terminalTranscriptSha256": "40120e78d78f88b0e568a76a414e67afa6bea7896e74b316ea8584198f65b0f1",
+      "businessPromptSent": false,
+      "modelPromptSent": false,
+      "phase": "OPEN_AWAITING_REVIEW",
+      "observedAt": "2026-11-30T10:19:43.053632+00:00"
+    },
+    {
+      "group": "X",
+      "startedAppPort": 53703,
+      "noMcpServers": true,
+      "agentsFileAbsent": false,
+      "statusIndicators": {
+        "approval": true,
+        "model": true,
+        "reasoning": true,
+        "profile": true,
+        "workspace": true
+      },
+      "sessionIdSha256": "8401d1688cfb167a89127184ed4cb05fdd96805eab647d00c2d4688f89648441",
+      "statusPanelObserved": true,
+      "mcpInventoryObserved": true,
+      "worktreesServerObserved": false,
+      "worktreesFailureObserved": false,
+      "zeroToolsObserved": false,
+      "terminalTranscriptSha256": "ec41336d5f62cb317a36df1b1f59234e1a9d2a58dfb7858286bf79229bad2214",
+      "businessPromptSent": false,
+      "modelPromptSent": false,
+      "phase": "OPEN_AWAITING_REVIEW",
+      "observedAt": "2026-11-30T10:20:11.184443+00:00"
+    }
+  ],
+  "operatorRuntimeChecks": {
+    "Y": {
+      "status": {
+        "group": "Y",
+        "runId": "experiment-a-formal-session-b-001-y",
+        "experimentExecuted": false,
+        "readiness": "BLOCKED",
+        "stopped": false,
+        "ports": {
+          "mysql": 45833,
+          "http": 45397
+        },
+        "processes": {
+          "mysql": true,
+          "boot": true
+        },
+        "health": true
+      },
+      "authentication": {
+        "authenticatedRoles": [
+          "ADMIN",
+          "STUDENT",
+          "CLUB_MANAGER"
+        ],
+        "experimentExecuted": false
+      }
+    },
+    "X": {
+      "status": {
+        "group": "X",
+        "runId": "experiment-a-formal-session-b-001-x",
+        "experimentExecuted": false,
+        "readiness": "BLOCKED",
+        "stopped": false,
+        "ports": {
+          "mysql": 37357,
+          "http": 53703
+        },
+        "processes": {
+          "mysql": true,
+          "boot": true
+        },
+        "health": true
+      },
+      "authentication": {
+        "authenticatedRoles": [
+          "ADMIN",
+          "STUDENT",
+          "CLUB_MANAGER"
+        ],
+        "experimentExecuted": false
+      }
+    }
+  },
+  "businessPromptSent": false,
+  "readiness": "BLOCKED",
+  "formalExperimentExecuted": false
+}

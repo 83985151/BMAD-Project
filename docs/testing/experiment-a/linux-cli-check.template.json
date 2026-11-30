@@ -1,0 +1,15 @@
+{
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": null,
+  "checkId": null,
+  "profileSetSha256": null,
+  "outcome": "NOT_RUN",
+  "observations": null,
+  "observedAt": null,
+  "commandOrAction": null,
+  "result": null,
+  "rawEvidence": {
+    "index": null,
+    "sha256": null
+  }
+}

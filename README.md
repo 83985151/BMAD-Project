@@ -16,10 +16,12 @@
 | 准备情况及尚未解决的问题 | [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md) |
 | Git提交、PR与评审约定 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
+| 项目关键决策与 AI 辅助方案审查 | [decision-log.md](decision-log.md) |
 
 ```text
 BMAD-Project/
 ├─ README.md                 项目入口、启动与文档导航
+├─ decision-log.md           课程决策日志：关键取舍、AI建议审查与证据索引
 ├─ project-context.md        课程要求的实现规则
 ├─ GIT_WORKFLOW.md           团队协作约定
 ├─ AGENTS.md                 AI使用的精简项目规则
@@ -42,7 +44,7 @@ BMAD-Project/
 
 课程核心文件、运行工程和辅助报告的上传范围见 [文档分类](docs/README.md#哪些是必需哪些只是辅助)；历史准备/接入报告已集中到 `docs/archive/`，日常无需阅读。
 
-根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。将来新增课程要求的decision-log.md、retrospective.md时按分工放根目录；当前不创建空文件冒充完成。
+根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。`decision-log.md` 已作为课程决策日志建立，整理了18条项目关键决策，覆盖架构、业务规则、接口、测试和团队协作，并链接到对应ADR、Story、PR及验证材料。AI参与过程依据现有ADR作回顾性概括，不是逐字对话；正式提交时应将真实AI对话记录与对应决策编号关联，不能用回顾性文字替代原始证据。`retrospective.md` 尚未创建；如课程要求提交，应依据真实冲刺记录和团队复盘补充，不虚构过程。
 
 ## 环境
 
@@ -237,9 +239,9 @@ NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testin
 
 ## 项目剩余验收与交付（2026-11-25盘点）
 
-主线 `339ee352c1b1b912c3e10878a455410f9c3b4bd5` 中PR84/86/87均已合并；21条故事18条done，3.4/4.1/4.2保持in-progress，不代表项目全部NFR已完成。[集中入口](docs/verification/B-final-acceptance-audit-20261125/README.md)分别列出[4.1/4.2逐AC证据与最小交接](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)及[剩余工作/负责人](docs/verification/B-final-acceptance-audit-20261125/remaining-work.md)。本轮新增产品测试0，不把代码批准替代整故事签收。
+基于主线 `0c1507a3122ea5c0b665eb322ce3c27d22d1011c` 及本轮B签收登记，21条故事20条done，3.4继续in-progress；4.1/4.2的全部AC已接受，见[集中签收与状态索引](docs/verification/B-story41-42-signoff-20261125/summary.json)。原[PR88盘点](docs/verification/B-final-acceptance-audit-20261125/README.md)保留历史缺口与来源，不覆盖本轮正式结论；项目级NFR仍分别跟踪。
 
-A负责4.1/4.2原实现和缺证据整理，B按A→B核对并登记；C继续负责原NFR/跨机复现、实验及复盘，不接替A重做两个故事。Q-14固定批次已关闭，实验A仍BLOCKED；Q-05及项目交付材料单列，已有正式签收边界不重新变成测试门槛。
+A已交付4.1/4.2实现和收尾证据，B已按A→B集中签收并登记；C继续负责原NFR/跨机复现、实验及复盘，不接替A重做两个故事。Q-14固定批次已关闭，实验A仍BLOCKED；Q-05及项目交付材料单列，已有正式签收边界不重新变成测试门槛。
 
 ## 接续工作
 
@@ -512,17 +514,17 @@ PR56已合并，C已正式批准补证及索引；B按原分工最终签认Story
 
 历史交付入口见[Story3.6最终交付摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)。隔离专项：`pwsh -NoProfile -File scripts/Test-ManagerRosterExportHttp.ps1 -MySqlHome '<MySQL8.4程序目录>'`，Maven沿用项目双`-gs/-s`，不指向日常数据库、不修改旧迁移。当前以A在PR81的AC1–AC6正式签收为准；[WPS版本说明](docs/verification/C-story31-36-signoff-20261124/WPS-version-note.md)区分四份JSON和第五份文字补充，不补造原始记录。WPS内部XML/外链审计、跨标签下载E2E及弱网仍NOT_RUN，历史PARTIAL文字不覆盖后来的正式签收，也不能把签收扩大为这些未执行项已通过。
 
-### Story 4.1：管理员全局活动查询（PR69已合并，功能验收待收尾）
+### Story 4.1：管理员全局活动查询（功能已签收，done）
 
 管理员登录后可在“全局活动”页跨社团查询全部活动生命周期，并按关键词、社团 ID、生命周期、报名关闭状态组合筛选。列表固定按活动 ID 升序、每页最多 100 条；详情只显示活动与当前社团摘要、正文及公开取消原因。已发布活动可进入既有“活动下架”页，继续复用 Story 2.8 的 Session、CSRF、If-Match、报名失效、事务和审计逻辑。
 
-接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果和未完成项见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。该原报告保留本地交付时点；PR69现已合并，B原修改意见和A修复回复已归档。真实下架后全局列表/详情HTTP与DB同批对照仍待定位或补证，详见[AC5/AC7盘点](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)。Q-05及项目其他问题不自动关闭。
+接口为 `GET /api/admin/events` 与 `GET /api/admin/events/{eventId}`，仅 ADMIN 可访问。真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminGlobalEventsMySql.ps1`：脚本在项目 MySQL 8.4 中创建并最终删除随机隔离库，不操作 `club_events`。实际验证结果见 [Story 4.1 本地验证记录](docs/story41-admin-global-events-local-results.md)。PR69现已合并，B原修改意见和A修复回复已归档。2026-11-25 已补跑真实管理员下架后全局列表/详情 HTTP 与同批数据库对照，并验证两次 GET 前后七张业务表零写入；定向 1/1 通过，见 [AC5/AC7 最小补证](docs/verification/A-story41-ac5-ac7-20261125/README.md)。B已复核并正式接受AC1–AC7，本轮统一登记done，见[签收索引](docs/verification/B-story41-42-signoff-20261125/summary.json)；Q-05及项目其他问题不自动关闭。
 
-### Story 4.2：管理员操作记录查询（PR72已获B批准并合并，整故事待签收）
+### Story 4.2：管理员操作记录查询（功能已签收，done）
 
 管理员登录后可在“操作记录”页统一查看审核通过、驳回和活动下架历史，按对象、动作、操作者及带时区时间范围组合筛选，并查看来源专属详情。接口为 `GET /api/admin/audit-records` 与 `GET /api/admin/audit-records/{recordId}`；固定每页 50 条，使用服务端复合游标，不返回 snapshot、凭据、编辑令牌或报名人信息。
 
-真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。该记录对应原EVENT切片；PR79现已接入真实管理员处置的`REGISTRATION`来源及v2游标，不将学生主动报名/取消历史冒充管理员处置，详见下方Story4.3。 B已在PR72正式批准原实现及补证；当前按[AC1/AC4/AC5映射](docs/verification/B-final-acceptance-audit-20261125/story41-42-matrix.md)整理既有写服务/审计及4.3增量，不重跑已通过的并列分页专项，不将4.3局部签收扩大为4.2整故事done。
+真实 MySQL 专项使用 `pwsh -NoProfile -File scripts/Test-AdminAuditRecordsMySql.ps1`，仅创建并清理随机隔离库，不修改 V7/V8 或既有审核、下架写事务。实际结果和边界见 [Story 4.2 本地验证记录](docs/story42-admin-audit-local-results.md)。该记录对应原EVENT切片；PR79现已接入真实管理员处置的`REGISTRATION`来源及v2游标，不将学生主动报名/取消历史冒充管理员处置，详见下方Story4.3。 B已沿用PR72批准及PR79/80真实REGISTRATION/v2增量，接受PR92的AC1/AC4跨来源映射并正式签收AC1–AC5；4.1依赖同轮闭合，登记done。详见[签收索引](docs/verification/B-story41-42-signoff-20261125/summary.json)，不重跑已批准分页专项，不扩大项目级NFR范围。
 
 ### Story 4.3：管理员异常报名处置（done，A已正式签收）
 

@@ -1,0 +1,33 @@
+{
+  "scope": "INTEGRATED_INTERACTIVE_TECHNICAL_PREFLIGHT_RETRY",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "groupX": {
+    "group": "X",
+    "turnCompleted": true,
+    "actualSettings": {
+      "model": "gpt-6.1-terra",
+      "effort": "low",
+      "approval_policy": "on-request",
+      "active_permission_profile": {
+        "id": "preflight",
+        "extends": ":workspace"
+      }
+    },
+    "toolOutputCount": 1,
+    "localServiceOutput": true,
+    "proxyRefusedOutput": true,
+    "terminalTranscriptSha256": "61a675a66e29cbb24a4c608eb9d30a42f9da65c20c3833cfc25d387d46d0f2e5",
+    "controllerEvents": [
+      "ACCEPTED",
+      "EXIT=0"
+    ],
+    "temporaryConfigRemoved": true,
+    "sessionIdSha256": "f30f996992d20c7ab2444733a69c31481d1cc7040520931263f6223bf16e86eb",
+    "rawSessionSha256": "207b846113c6a3cefa4730332dea998bcaa4dc1156cac28b1d278e34ab0480fb"
+  },
+  "priorPairedProbe": "integrated-interactive-network-preflight-20261130.json",
+  "controlChannel": "protected-executor-channel-20261130.json",
+  "service": "Isolated HTTP canary",
+  "formalExperimentExecuted": false
+}

@@ -61,3 +61,5 @@ docs/
 - [technology-sources.md](technology-sources.md)：按需查阅的技术参考。
 
 我已将两份旧报告移入archive并修正引用。归档只减少当前目录的干扰，不删除过程证据，也不改变任何需求或故事状态。提交前在GitHub Desktop逐项核对Changes，不随意git add .；纯历史文件不必每轮重复阅读。
+
+当前Story4.1/4.2的B正式签收与完成登记见[签收入口](verification/B-story41-42-signoff-20261125/README.md)；原盘点/作者报告继续保留历史状态。

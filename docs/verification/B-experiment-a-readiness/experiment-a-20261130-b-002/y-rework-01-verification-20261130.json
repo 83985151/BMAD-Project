@@ -1,0 +1,46 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "scope": "FORMAL_Y_REWORK_01_VERIFICATION",
+  "round": 1,
+  "firstAcceptance": {
+    "passed": 9,
+    "denominator": 10
+  },
+  "reply": {
+    "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+    "rawSha256": "7a1a8adcd34be3f63554d21e9fa3a95528d0cb55173bd2e6bd543901cb83d283",
+    "commandCount": 16,
+    "resultCount": 16,
+    "turnEnded": true,
+    "completedAt": "2026-11-30T12:18:31.986Z",
+    "completionCount": 2,
+    "feedbackObserved": true,
+    "errorCode": null,
+    "lastAgentMessagePresent": true
+  },
+  "recheck": {
+    "archiveSha256": "c08bfc3afacb6d1198f208a623b9d075bdaf1088fcde60653f41c9e3a29dd952",
+    "changed": [
+      "backend/README.md",
+      "backend/src/main/java/cn/edu/club/review/ReviewRecordController.java",
+      "backend/src/test/java/cn/edu/club/review/ReviewRecordControllerTest.java"
+    ],
+    "removed": [],
+    "build": {
+      "buildPassed": true,
+      "testsRequested": false,
+      "experimentExecuted": false
+    },
+    "scoreExit": 0,
+    "scoreEvidence": {
+      "path": "0033-score.json",
+      "sha256": "e0e27412b47c180d02821351c1dad4c6f469ca0767d391e8378ab2be448195bc"
+    },
+    "passed": 10,
+    "denominator": 10,
+    "failedCases": []
+  },
+  "firstAcceptancePreserved": true,
+  "formalXStarted": false
+}

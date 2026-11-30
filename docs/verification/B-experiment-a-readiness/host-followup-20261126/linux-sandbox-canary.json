@@ -1,0 +1,8 @@
+{
+  "scope": "UNPRIVILEGED_EXPLICIT_LINUX_SANDBOX_NOT_MODEL_SESSION",
+  "exitCode": 0,
+  "stdout": "{\"ownStrictRealpath\": \"/opt/bmad-preflight/X/workspace\", \"denied\": {\"/opt/bmad-preflight/operator/canary.txt\": true, \"/opt/bmad-preflight/Y/canary.txt\": true}}\n",
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED",
+  "stderrBoundary": "Original private stderr retains WSL NAT localhost-proxy warning and mixed encoding; warning not declared resolved."
+}

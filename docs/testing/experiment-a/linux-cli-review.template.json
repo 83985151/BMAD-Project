@@ -1,0 +1,19 @@
+{
+  "runId": null,
+  "executorRole": "B",
+  "operator": null,
+  "reviewerRole": "C",
+  "reviewer": null,
+  "reviewedAt": null,
+  "status": "NOT_RUN",
+  "bRecord": {
+    "path": null,
+    "sha256": null
+  },
+  "sourceRevision": null,
+  "methodDecisionSource": null,
+  "verifiedClaims": [],
+  "unverifiedClaims": [],
+  "disagreements": [],
+  "retrospectiveReference": null
+}

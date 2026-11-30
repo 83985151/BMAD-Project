@@ -1,0 +1,14 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "executorRole": "B",
+  "reviewerRole": "C",
+  "status": "RESTART_CONFIRMED_RELAYED_BY_USER",
+  "bRecord": {
+    "path": "record.json",
+    "sha256": "390b45b3c2ea394bc733c3fad408e00173dd5074fa5dc47c97af176d212187bf"
+  },
+  "decisionEvidence": {
+    "path": "../restart-preflight-20261130.json",
+    "sha256": "2af3a16029c927695625100485f10289f9a31d37cd8d66ca95d9c36083a863fe"
+  }
+}

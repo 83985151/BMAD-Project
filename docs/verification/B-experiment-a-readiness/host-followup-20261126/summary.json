@@ -1,0 +1,100 @@
+{
+  "recordedDate": "2026-11-26",
+  "sourcePr": 98,
+  "hostAlias": "B-WIN11-26200",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "candidateHost": "B current machine; user confirmed C may operate locally",
+  "window": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "deviceAndCLocalAccessConfirmedBy": "user in this chat",
+    "scope": "equipment availability and planned window, not final joint authorization"
+  },
+  "inventory": {
+    "osBuild": "26200.9457",
+    "registryDisplayVersion": "25H2",
+    "registryProductName": "Windows 10 Pro (legacy label; build and Maven report Windows 11)",
+    "installedDesktopPackage": "OpenAI.Codex 26.1013.4894.0",
+    "activeDesktopVersion": "26.1013.4894.0",
+    "codexCli": "0.163.0",
+    "powershell": "7.6.9",
+    "java": "17.0.18",
+    "maven": "3.9.2",
+    "mysqlBinary": "8.4.13",
+    "node": "24.18.0",
+    "npm": "11.16.0",
+    "activeDesktopVersionSource": "Running ChatGPT process executable package directory; read-only process metadata",
+    "desktopBackendBinaryVersion": "0.163.0-alpha.10.2"
+  },
+  "actualChecks": {
+    "mxcCanaryMinimal": "PASS",
+    "mxcCanaryWithToolReadGrants": "PASS_CANARY_ONLY_NOT_TOOL_EXECUTION",
+    "initialCliPromptMarkers": "PASS_NO_AGENTS_SKILLS_MEMORY_MARKERS; not proof of complete clean context",
+    "packages": "PASS_34_FILES_EACH_IDENTICAL",
+    "packageSha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+    "emptyFormalRecord": "INCOMPLETE/BLOCKED, exit 2",
+    "desktopBackendCanary": "PASS_VIA_CLI_ENTRY_NOT_ACTUAL_DESKTOP_SESSION"
+  },
+  "initialRestrictedInventoryAttempt": {
+    "appxQuery": "Access denied in restricted context; approved read-only retry succeeded",
+    "combinedVersionCommand": "restricted invocation interrupted; exact versions obtained by approved read-only commands; not a sandbox runtime pass"
+  },
+  "fixedValidatorRevision": "3b64e9e20eba8e619020694ec5b00aff8049366f",
+  "operatorDirectory": ".local/experiment-a-b-host-20261126",
+  "remaining": [
+    "DESKTOP_ACTUAL_ISOLATION_FAIL: Check official desktop update and retest actual host enforcement. If no supported control is available, document a concrete host-method change for team decision; do not run current host as valid control.",
+    "BMAD_STRICT_REALPATH: Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback."
+  ],
+  "safety": {
+    "formalExperimentExecuted": false,
+    "technicalDiagnosticChatCreated": true,
+    "servicesStartedForOwnedSmokeAndCleaned": true,
+    "existingCredentialsReadOrCopied": false,
+    "temporaryDatabaseCredentials": "generated in process for owned isolation smoke; not archived",
+    "globalConfigEdited": false,
+    "manualAclEdited": false,
+    "officialLegacyHelperAttemptedAclApplication": true,
+    "officialReadOnlyResyncExit": 0
+  },
+  "hashConvention": "SHA256 of exact archived bytes; -text attribute preserves these JSON files",
+  "evidence": [
+    {
+      "path": "docs/verification/B-experiment-a-readiness/host-followup-20261126/filesystem-minimal.json",
+      "sha256": "ca4a89c56ada196ba20c137161fa8c2760850c154cf99fb5c01d9429c80b9139"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/host-followup-20261126/filesystem-tools.json",
+      "sha256": "35281a45f5ddf4477d1293176c73d3ae9c5c8358cb0187a00c1618ee559ba908"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/host-followup-20261126/initial-prompt.json",
+      "sha256": "989c0af2b79f71ffe32247019d1da5323107cf0be86c987e4340368e3be74eff"
+    },
+    {
+      "path": "docs/verification/B-experiment-a-readiness/host-followup-20261126/desktop-backend-canary.json",
+      "sha256": "876769ae007fd0101f2d9bf701e9213e3174a1174ab162d337cc8a74475d3c24"
+    }
+  ],
+  "desktopProfileDeployment": "ACTUAL_DEFAULT_DESKTOP_CANARY_FAILED_ISOLATION_AFTER_PROJECT_POLICY_ADDITIONS",
+  "canStartAfterPrMerge": false,
+  "stagedPreparation": {
+    "record": "staged-preparation.json",
+    "root": "E:/BMAD-ExperimentA-20261127",
+    "basePackages": "BOTH_34_FILES_VERIFIED",
+    "xUpstream": "5_APPROVED_FILES",
+    "bmAdRender": "FAIL_INSIDE_MXC_STRICT_REALPATH; earlier render PASS was outside sandbox",
+    "runtime": "PASS_BOTH_GROUPS_MXC_WITH_GROUP_LOCAL_JDK",
+    "desktopDeployed": false,
+    "experimentExecuted": false
+  },
+  "currentResult": "See final-preparation.json; earlier observations retained as historical phase",
+  "currentRecord": "final-preparation.json",
+  "officialDesktopUpdate": {
+    "target": "26.1120.6357.0",
+    "installerExit": 0,
+    "state": "INSTALL_SUCCEEDED_RESTART_REQUIRED",
+    "actualRestartedDesktopVerified": false,
+    "newBackendCliProbe": "STRICT_REALPATH_STILL_FAILS"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "FORMAL_EXPERIMENT_TASK_DELIVERY",
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "status": "STARTED",
+  "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+  "observedDelivery": {
+    "sessionOriginalFound": true,
+    "firstPromptAt": "2026-11-30T11:57:04.370Z",
+    "firstPromptBytes": 1460,
+    "firstPromptSha256": "43c3a9620f5917fda37affacfd2a8be43799c1ae17910fa84517c9dfeb53e053",
+    "exactMatch": true,
+    "userTaskMessageCount": 1,
+    "rawSessionSha256": "4b0a41883fa218230fc76b39270e5f78fe6522e86c8a04119186da178915a101",
+    "turnContextCount": 1,
+    "firstTurnAt": "2026-11-30T11:57:04.364Z",
+    "taskCompleted": false
+  },
+  "formalStartAt": "2026-11-30T11:57:04.370Z",
+  "formalStartBeijing": "2026-11-30T19:57:04.370+08:00",
+  "promptIntegrity": "Exact match to frozen prompt text, excluding only the file line terminator",
+  "xTaskSent": false,
+  "firstAcceptanceScored": false
+}

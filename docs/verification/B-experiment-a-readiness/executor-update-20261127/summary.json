@@ -1,0 +1,31 @@
+{
+  "scope": "TECHNICAL_TOOL_REGRESSION_ONLY",
+  "formalExperimentExecuted": false,
+  "executorRole": "B",
+  "evidenceReviewerRole": "C",
+  "methodDecisionStatus": "PENDING_TEAM_CONFIRMATION",
+  "decisionEntry": "https://github.com/83985151/BMAD-Project/pull/99",
+  "reviewSource": "https://github.com/83985151/BMAD-Project/pull/99#pullrequestreview-6083508083",
+  "tests": 4,
+  "testExitCode": 0,
+  "templateExitCode": 2,
+  "completeRecordCeiling": "PENDING_JOINT_REVIEW",
+  "regressionAssertions": [
+    "B正式记录完整最高PENDING_JOINT_REVIEW",
+    "C_FINAL_EXECUTION_HOST/B_HOST_ONLY/TECHNICAL_HANDOFF_NOT_FORMAL_READY拒绝",
+    "旧schemaVersion1拒绝",
+    "executorRole非B及operator跨配置不符拒绝",
+    "methodDecision缺失或待确认拒绝",
+    "原有会话重建旧配置/共享设置/路径与哈希边界保留"
+  ],
+  "sourceHashes": {
+    "scripts/experiment-a/check_cli_preflight.py": "69203afa24ff4d9eedaf523e91777e2ebc3db5e68419727a8f9f0a01f95850ba",
+    "scripts/experiment-a/test_cli_preflight.py": "236a789712556030134f016313c867262760d368001242681617d3a85fa85fb2"
+  },
+  "additionalAssertions": [
+    "目标issue独立断言，重绑profile消除掩盖",
+    "配置/能力/逐项证据/profile旧scope拒绝",
+    "实际operator变化且所有引用合法重绑可以通过",
+    "缺获批完整SHA拒绝"
+  ]
+}

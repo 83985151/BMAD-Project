@@ -1,0 +1,92 @@
+{
+  "kind": "B_STAGED_DRAFT_ONLY_NOT_FORMAL_DESKTOP_SESSIONS",
+  "root": "E:/BMAD-ExperimentA-20261127",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "desktopBackendVersion": "0.163.0-alpha.10.2",
+  "sourceRevision": "997412c7189758e0aa2cefb9a55388121d5124b2",
+  "frozenProductRevision": "b468371b810d51adca5665023e19b035185a9738",
+  "frozenArchiveSha256": "5d9ab2a5d1753efe5d08611cfadea1ee6039f56ff880f423214cdb19cd34ffaa",
+  "groups": {
+    "Y": {
+      "frozenBaseFiles": 34,
+      "baseBytes": "MATCH_FROZEN_MANIFEST",
+      "approvedUpstreamFiles": 0,
+      "configSha256": "ba4c2e622146b31fc3be85c29df6b83c648ea529a86a4100394fd32350e7b6e6",
+      "profileState": "DRAFT_NOT_DESKTOP_DEPLOYED",
+      "initialCliPrompt": {
+        "rawSha256": "3bfcc863c507adcf2337acc27f021b6c90e05912551cb10b6539313de24627f9",
+        "bmadMarker": false,
+        "skillsCatalogMarker": false,
+        "memoryMarker": false,
+        "originalRepositoryAGENTSMarker": false,
+        "promptCanary": true
+      },
+      "runtimeRecord": "Y-staged-runtime.json",
+      "runtimeRecordSha256": "1544bb62f0a2e2776221336c7d86b9b33ce95b1ecf37e8b89b595653c7a7b790"
+    },
+    "X": {
+      "frozenBaseFiles": 34,
+      "baseBytes": "MATCH_FROZEN_MANIFEST",
+      "approvedUpstreamFiles": 5,
+      "configSha256": "d2290b224f26aa486a2632c1a4a5742dbd1437f82fbccec315aa25b1d66f3754",
+      "profileState": "DRAFT_NOT_DESKTOP_DEPLOYED",
+      "initialCliPrompt": {
+        "rawSha256": "9707a0191bc3f5fe4d110cf18ee6f072b8aade3044243ad6f73a9160702b9b6b",
+        "bmadMarker": true,
+        "skillsCatalogMarker": true,
+        "memoryMarker": false,
+        "originalRepositoryAGENTSMarker": false,
+        "promptCanary": true
+      },
+      "runtimeRecord": "X-staged-runtime.json",
+      "runtimeRecordSha256": "5e90e60db2a772a640388ad1e419448e34c733d54b35deca3295de45f928d093"
+    }
+  },
+  "xBmAd": {
+    "trackedRuntimeFiles": 22,
+    "sourceRevision": "997412c7189758e0aa2cefb9a55388121d5124b2",
+    "renderExitCode": 0,
+    "workflowExecuted": false,
+    "renderedWorkflow": "X/workspace/_bmad/render/bmad-build/workspace-9a53bfd3d9dc/12650f54dadab275db83/workflow.md"
+  },
+  "failuresPreserved": [
+    "desktop backend debug does not support --strict-config; supported debug retry succeeded",
+    "first private direct Maven script mistakenly assigned PowerShell HOME; corrected, original retained",
+    "private config rewrite produced CRCRLF; corrected to LF, original retained",
+    "mvn.cmd and corrected Java/plexus launch still fail directory real-path canonicalization under required MXC boundary",
+    "first multi-volume diagnostic tried a prior process temporary class, which was unavailable; original retained and fresh compile in same process used for recorded result"
+  ],
+  "currentTechnicalBlocker": {
+    "stage": "MAVEN_INITIALIZATION_BEFORE_BUILD",
+    "directLauncherBothGroupsExitCode": 1,
+    "message": "Error computing real path from <group workspace>",
+    "javaDiagnostic": [
+      "Files.readAttributes(workspace): directory=true",
+      "Path.toRealPath(): AccessDeniedException",
+      "Path.toRealPath(NOFOLLOW_LINKS): AccessDeniedException"
+    ],
+    "interpretation": "Directory I/O works but canonical-path lookup is denied in this tested profile; exact OS/MXC cause not established. Not a missing dependency or completed build.",
+    "noBroadPermissionWorkaround": true,
+    "multiVolumeDiagnostic": {
+      "JDK_C": "AccessDeniedException",
+      "Maven_D": "AccessDeniedException",
+      "Workspace_E": "AccessDeniedException",
+      "rawSha256": "c71d3d935ceaa67020d13eee369a5dd130dd96fd2e78b68b32c718bf5fb15f38",
+      "scope": "same process fresh diagnostic compile and execution under draft v2; not proof of exact OS cause"
+    }
+  },
+  "remaining": [
+    "Resolve Maven canonical-path failure without exposing original source/operator/peer material; full build and isolated Boot/MySQL smoke NOT_RUN in these drafts",
+    "Activate supported configuration in real desktop fresh sessions and inspect all access surfaces",
+    "Capture real model/reasoning, session ids and effectiveConfig binding; B/C final joint review"
+  ],
+  "notDone": [
+    "formal desktop profiles activated",
+    "formal model sessions created",
+    "candidate implementation started",
+    "business services or database started",
+    "A/B method changes approved"
+  ],
+  "safetyOrGlobalConfigChanged": false
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-25T23:22:39+08:00",
+  "scope": "real MySQL, Flyway, HTTP and frontend development proxy; not business stories or NFR",
+  "mysqlPort": 3307,
+  "databaseOutageExercised": false,
+  "checks": [
+    {
+      "name": "real-mysql-version-and-loopback-binding",
+      "passed": true,
+      "observed": "8.4.13\t3307\t127.0.0.1"
+    },
+    {
+      "name": "flyway-v1-success-record",
+      "passed": true,
+      "observed": "1"
+    },
+    {
+      "name": "database-reachable-with-project-account",
+      "passed": true,
+      "observed": "app_role\r\napp_user\r\nclub\r\nclub_event\r\nclub_organizer\r\nevent_cancellation_history\r\nevent_review_history\r\nflyway_schema_history\r\nregistration_admin_remediation\r\nregistration_cancellation_request\r\nregistration_current\r\nregistration_history\r\nregistration_queue\r\nregistration_request"
+    },
+    {
+      "name": "project-account-cannot-read-system-account-table",
+      "passed": true,
+      "observed": "access denied as expected; diagnostics omitted"
+    },
+    {
+      "name": "backend-database-health",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "frontend-document-served",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "frontend-proxy-to-real-backend-and-mysql",
+      "passed": true,
+      "observed": 200
+    },
+    {
+      "name": "business-endpoint-rejects-unauthenticated-through-proxy",
+      "passed": true,
+      "observed": 401
+    }
+  ]
+}

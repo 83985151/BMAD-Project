@@ -1,0 +1,41 @@
+{
+  "jdk": {
+    "original": {
+      "files": 421,
+      "expectedFiles": 421,
+      "mismatches": [],
+      "match": true
+    },
+    "X": {
+      "files": 421,
+      "expectedFiles": 421,
+      "mismatches": [],
+      "match": true
+    },
+    "Y": {
+      "files": 421,
+      "expectedFiles": 421,
+      "mismatches": [],
+      "match": true
+    }
+  },
+  "groups": {
+    "X": {
+      "baseFiles": 34,
+      "baseHashesMatch": true,
+      "candidateHomeConfigSha256": "1c02ea5db0ad84115dfdb40f01bef0d4a30ced4e55ee7392e996c71410f32329",
+      "projectConfigSha256": "1c02ea5db0ad84115dfdb40f01bef0d4a30ced4e55ee7392e996c71410f32329",
+      "deployedToDesktop": false,
+      "groupJavaHome": "E:/BMAD-ExperimentA-20261127/X/temp/jdk-17.0.18"
+    },
+    "Y": {
+      "baseFiles": 34,
+      "baseHashesMatch": true,
+      "candidateHomeConfigSha256": "65b68ebd0e688401f17e0d1ed3277e30ef53385316b2b4d99c4f14038def81b5",
+      "projectConfigSha256": "65b68ebd0e688401f17e0d1ed3277e30ef53385316b2b4d99c4f14038def81b5",
+      "deployedToDesktop": false,
+      "groupJavaHome": "E:/BMAD-ExperimentA-20261127/Y/temp/jdk-17.0.18"
+    }
+  },
+  "experimentExecuted": false
+}

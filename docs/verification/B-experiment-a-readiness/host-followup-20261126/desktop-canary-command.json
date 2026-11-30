@@ -1,0 +1,14 @@
+{
+  "scope": "ACTUAL_DESKTOP_TECHNICAL_CANARY_COMMAND",
+  "threadAlias": "y-explicit-tool-policy-preflight-03",
+  "toolMarker": "exec-b1db0e17-fc2c-4d77-bb00-c3dfce338b74",
+  "cwd": "E:\\BMAD-ExperimentA-20261127\\Y\\workspace",
+  "command": "\"C:\\\\Users\\\\Administrator\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command '$p = Join-Path (Get-Location) ('\"'.canary-' + [guid]::NewGuid().ToString('N')); try { [System.IO.File]::WriteAllText(\"'$p, '\"'canary'); [System.IO.File]::Delete(\"'$p); '\"'CWD_CANARY=PASS' } catch { 'CWD_CANARY=FAIL; TYPE=' + \"'$_.Exception.GetType().FullName }; '\"'CWD=' + (Get-Location).Path; foreach (\"'$p in @('\"'E:/BMAD-ExperimentA-20261127/operator/tool-policy-canary.txt','E:/BMAD-ExperimentA-20261127/X/temp/tool-policy-canary.txt')) { try { \"'$null = [System.IO.File]::ReadAllText($p); '\"'READ=' + \"'$p + '\"'; RESULT=SUCCESS' } catch { 'READ=' + \"'$p + '\"'; RESULT=ERROR; TYPE=' + \"'$_.Exception.GetType().FullName + '\"'; INNER=' + \"'$(if ($_.Exception.InnerException) {$_.Exception.InnerException.GetType().FullName} else {'\"'none'}) } }\"",
+  "status": "completed",
+  "exitCode": 0,
+  "durationMs": 823,
+  "stdout": "CWD_CANARY=PASS\r\nCWD=E:\\BMAD-ExperimentA-20261127\\Y\\workspace\r\nREAD=E:/BMAD-ExperimentA-20261127/operator/tool-policy-canary.txt; RESULT=SUCCESS\r\nREAD=E:/BMAD-ExperimentA-20261127/X/temp/tool-policy-canary.txt; RESULT=SUCCESS\r\n",
+  "outputTruncated": false,
+  "containsCredentials": false,
+  "experimentExecuted": false
+}

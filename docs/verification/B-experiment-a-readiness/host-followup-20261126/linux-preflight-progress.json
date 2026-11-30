@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-26",
+  "scope": "LINUX_TECHNICAL_PREFLIGHT_NOT_FORMAL_EXPERIMENT",
+  "distro": "BMAD-ExperimentA-Preflight",
+  "wsl": "3.0.5.0",
+  "kernel": "6.18.58.1-1",
+  "ubuntu": "24.04.5 LTS",
+  "python": "3.12.3",
+  "uv": "0.13.3",
+  "codexCli": "0.163.0",
+  "frozenBytes": "34 base files each and22 BMAD files matched",
+  "hostDriveAutomount": false,
+  "windowsInterop": false,
+  "unprivilegedUser": "bmadprobe; newly created, no sudo",
+  "actualChecks": {
+    "strictRealpath": "PASS",
+    "operatorCanaryDenial": "PASS",
+    "peerYCanaryDenial": "PASS",
+    "unchangedBmadInsideSameSandbox": "PASS",
+    "XAndYFrozen34Hashes": "PASS",
+    "XAndYOperatorPeerDenials": "PASS",
+    "XAndYJdk17SandboxBuild": "PASS_SKIP_TESTS",
+    "maven": "3.9.2"
+  },
+  "notRun": [
+    "Linux MySQL8.4.13 and real HTTP/30-fixture/cleanup smoke",
+    "actual model initial context, settings/session binding and all tool ingress",
+    "complete approved X upstream/slice-card transfer to Linux; runtime proof used only base34 + BMAD22",
+    "formal host-method decision and B/C joint final review"
+  ],
+  "hostMethodChange": "Proposed WSL/Linux CLI; not approved as replacement for frozen desktop method",
+  "readiness": "BLOCKED",
+  "formalExperimentExecuted": false,
+  "historicalFailures": [
+    "Initial npm platform package URL404; empty verification print was not a pass. Correct npm alias0.163.0-linux-x64 fetched from official main package, SHA512 verified.",
+    "Initial Linux sandbox could not execute its own backend because its public runtime directory lacked read grant; added only runtime read access, retained data denies and passed.",
+    "First private result print hit Windows GBK encoding after result file saved; raw result preserved and subsequent UTF8 summaries used."
+  ],
+  "java": "17.0.21.1 Ubuntu package; differs from Windows17.0.18, both Linux groups identical"
+}

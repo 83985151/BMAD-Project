@@ -1,0 +1,27 @@
+{
+  "runId": "experiment-a-20261129-b-001",
+  "scope": "B_C_PREFLIGHT_RELEASE_RELAYED_BY_USER",
+  "confirmedAt": "2026-11-30T10:55:33+00:00",
+  "source": "User answered “确认” to the explicit B/C request to accept the existing context/BMAD evidence, the current session status and tool inventory, and to release Y.",
+  "acceptedEvidenceMethod": "Combine pre-task interactive verification under the same executor configuration with the opened formal sessions’ status and tool inventory.",
+  "evidence": [
+    {
+      "path": "formal-sessions-open-20261130.json",
+      "sha256": "61881240b86858dd082cbdab9ced04bf36dad5dfa95ad20ba8156a0b0802817a"
+    },
+    {
+      "path": "integrated-real-backend-preflight-20261130.json",
+      "sha256": "b19fda0671664d7c4c2535629289ff830027ab9eef9d582f90432fdf7d6dc31b"
+    },
+    {
+      "path": "offline-context-comparison-20261130.json",
+      "sha256": "681f74d1b7209087a91617defd8feebfac84e5a63dee8e2ef1afa47a86039692"
+    },
+    {
+      "path": "network-configuration-bc-confirmation-20261130.json",
+      "sha256": "f6372b996aac8389e88c1fb1527655f54c1591a97d3ad4f0d005d9cfe29ab45a"
+    }
+  ],
+  "approvedFirstGroup": "Y",
+  "formalExperimentExecuted": false
+}

@@ -295,13 +295,46 @@ class EventCancellationCloseoutMySqlTest {
         assertEquals(NOW,Instant.parse(cancellation.path("cancelledAt").asText()));assertEquals("CANCEL",cancellation.path("action").asText());assertEquals(reason,cancellation.path("publicReason").asText());assertEquals(stored.get("snapshot"),cancellation.path("snapshot").asText());assertFalse(body.path("cancellationToken").asText().isBlank());
     }
     void evidence(String id,Map<String,Object> values) throws Exception {
-        var result=new LinkedHashMap<String,Object>();result.put("case",id);result.put("baseline",System.getenv("STORY28_CLOSEOUT_SOURCE_REVISION"));result.put("execution","PASS");result.put("review","PENDING_C");
+        var result=new LinkedHashMap<String,Object>();result.put("case",id);result.put("baseline",System.getenv("STORY28_CLOSEOUT_SOURCE_REVISION"));result.put("execution","PASS");result.put("review",id.equals("STORY41-AC5-AC7")?"PENDING_B":"PENDING_C");
         result.put("scope","隔离真实 Boot HTTP/Session/CSRF 与生产 C 适配器；仅测试同步点/故障注入");result.putAll(values);
         // 活动审计快照可能包含内部快照令牌；原值已参与上方比较，共享副本仅脱敏该字段。
         JsonNode safe=json.valueToTree(result);redact(safe);
         Path path=Path.of(System.getenv("STORY28_CLOSEOUT_EVIDENCE_DIR"),id+".json");Files.writeString(path,json.writerWithDefaultPrettyPrinter().writeValueAsString(safe),StandardCharsets.UTF_8);
     }
     void redact(JsonNode node){if(node.isObject()){var obj=(com.fasterxml.jackson.databind.node.ObjectNode)node;obj.remove(List.of("snapshot","cancellationToken","editToken"));obj.elements().forEachRemaining(this::redact);}else if(node.isArray())node.elements().forEachRemaining(this::redact);}
+    @Test void story41Ac5Ac7ReadOnlyChain() throws Exception {
+        long id=mixed();String reason="Story4.1 AC5/AC7 同批真实链路补证😀";
+        var cancellation=first.cancel(id,reason,token(first,id));
+        assertSuccess(cancellation,id,admin1,reason);
+        var committed=snapshot();
+        var eventRow=row(committed.get("club_event"),"event_id",id);
+        assertEquals("CANCELLED",eventRow.get("lifecycle"));
+        assertEquals(reason,eventRow.get("public_cancellation_reason"));
+
+        var list=first.request("GET","/api/admin/events?lifecycle=CANCELLED",null,null,false);
+        assertEquals(200,list.status());assertTrue(list.body().isArray());
+        var listed=new ArrayList<JsonNode>();list.body().forEach(item->{if(item.path("eventId").asText().equals(Long.toString(id)))listed.add(item);});
+        assertEquals(1,listed.size());
+        assertEquals("CANCELLED",listed.get(0).path("lifecycle").asText());
+        assertEquals((String)eventRow.get("title"),listed.get(0).path("title").asText());
+        assertEquals(((Number)eventRow.get("capacity")).intValue(),listed.get(0).path("capacity").asInt());
+
+        var detail=first.request("GET","/api/admin/events/"+id,null,null,false);
+        assertEquals(200,detail.status());
+        assertEquals(Long.toString(id),detail.body().path("eventId").asText());
+        assertEquals("CANCELLED",detail.body().path("lifecycle").asText());
+        assertEquals((String)eventRow.get("content"),detail.body().path("content").asText());
+        assertEquals(reason,detail.body().path("publicCancellationReason").asText());
+
+        var afterReads=snapshot();
+        assertEquals(committed,afterReads,"全局列表与详情GET前后七张相关业务表必须逐行相同");
+        evidence("STORY41-AC5-AC7",Map.of(
+            "http",Map.of("cancel",cancellation,"cancelledList",list,"detail",detail),
+            "committedDatabaseState",Map.of("eventId",Long.toString(id),"lifecycle",eventRow.get("lifecycle"),
+                "publicCancellationReason",eventRow.get("public_cancellation_reason"),
+                "cancellationHistoryCount",committed.get("event_cancellation_history").stream().filter(r->num(r,"event_id")==id).count()),
+            "beforeGetQueries",committed,"afterGetQueries",afterReads,"getQueriesChangedBusinessData",false));
+    }
     @Test void twoAdminsFirstWins() throws Exception{race(false);}
     @Test void twoAdminsSecondWins() throws Exception{race(true);}
     void race(boolean swap) throws Exception {

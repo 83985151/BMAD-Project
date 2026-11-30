@@ -1,0 +1,35 @@
+{
+  "timestampUtc": "2026-11-26T08:57:04.8670990Z",
+  "kind": "no-model-initial-prompt-probe",
+  "codexVersion": "codex-cli 0.163.0",
+  "command": "codex debug prompt-input ISOLATION_PREFLIGHT_ONLY",
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "experimentExecuted": false,
+  "readiness": "BLOCKED",
+  "filesystemIsolation": "NOT_VERIFIED",
+  "mcpIsolation": "NOT_VERIFIED",
+  "safetyPoliciesChanged": false,
+  "skillDiscovery": "Filename metadata only; no skill content read",
+  "exitCode": 0,
+  "failure": null,
+  "jsonParsed": true,
+  "disabledSkillPathCount": 39,
+  "checks": {
+    "agentsMarker": false,
+    "skillsCatalogMarker": false,
+    "memoryMarker": false,
+    "promptCanaryPresent": true
+  },
+  "rawSha256": "26bd6805737b8cd5ddf6f45fbc7516f50f14e0e66e8376caee95e6056a4d4a66",
+  "limitations": [
+    "Only checks initial prompt injection; not filesystem or MCP isolation.",
+    "No claim that this configuration is a complete Y execution environment.",
+    "No authentication configured or validated; no credentials copied."
+  ],
+  "hostAlias": "B-WIN11-26200",
+  "scope": "B_HOST_CLI_MECHANISM_ONLY",
+  "rawRecordSha256": "5bf7047835a47edc7bce7bea1b1ecb1c4a61343f3e0f90d74f76936345f3da38",
+  "desktopInitialContext": "NOT_VERIFIED"
+}

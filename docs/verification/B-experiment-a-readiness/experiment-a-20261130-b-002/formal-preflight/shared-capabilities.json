@@ -1,0 +1,9 @@
+{
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": "experiment-a-20261130-b-002",
+  "capabilities": [
+    "Codex CLI interactive terminal",
+    "MCP listing: no configured servers"
+  ],
+  "collectionStatus": "STATUS_MCP_AND_ACCEPTED_EVIDENCE"
+}

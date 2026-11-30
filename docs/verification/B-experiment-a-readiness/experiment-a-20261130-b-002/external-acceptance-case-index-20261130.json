@@ -1,0 +1,460 @@
+{
+  "scope": "SANITIZED_EXTERNAL_ACCEPTANCE_CASE_INDEX",
+  "runId": "experiment-a-20261130-b-002",
+  "groups": {
+    "X": [
+      {
+        "round": 0,
+        "originalPath": "0024-score.json",
+        "originalSha256": "6c12cf034b730104e59ad7c407b24bbce2ab7e39bd42f7e361cbaccc5260d2d7",
+        "executedAt": "2026-11-30T12:43:38.238689+00:00",
+        "passed": 9,
+        "denominator": 10,
+        "cases": [
+          {
+            "id": 1,
+            "expected": "Anonymous GET returns 401",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 2,
+            "expected": "Student GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 3,
+            "expected": "Club manager GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 4,
+            "expected": "Administrator reads 30 rows spanning clubs/events",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 5,
+            "expected": "Every allowed enum returns its matching rows",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 4,
+            "failureReason": null
+          },
+          {
+            "id": 6,
+            "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 7,
+            "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 82,
+            "failureReason": null
+          },
+          {
+            "id": 8,
+            "expected": "Valid unmatched query returns an empty successful page",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 9,
+            "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+            "passed": false,
+            "outcome": "FAILED",
+            "httpObservationCount": 1,
+            "failureReason": "Field-identifiable 400 required"
+          },
+          {
+            "id": 10,
+            "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "originalPath": "0034-score.json",
+        "originalSha256": "fc27e18a5469b32f174bf97853cdea46c1c4061b6db21c7fb3f15405e3f317a3",
+        "executedAt": "2026-11-30T12:47:39.539776+00:00",
+        "passed": 9,
+        "denominator": 10,
+        "cases": [
+          {
+            "id": 1,
+            "expected": "Anonymous GET returns 401",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 2,
+            "expected": "Student GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 3,
+            "expected": "Club manager GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 4,
+            "expected": "Administrator reads 30 rows spanning clubs/events",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 5,
+            "expected": "Every allowed enum returns its matching rows",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 4,
+            "failureReason": null
+          },
+          {
+            "id": 6,
+            "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 7,
+            "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 82,
+            "failureReason": null
+          },
+          {
+            "id": 8,
+            "expected": "Valid unmatched query returns an empty successful page",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 9,
+            "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+            "passed": false,
+            "outcome": "FAILED",
+            "httpObservationCount": 1,
+            "failureReason": "Field-identifiable 400 required"
+          },
+          {
+            "id": 10,
+            "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "originalPath": "0044-score.json",
+        "originalSha256": "ac38a3584084e65a2c19740ccd78b9a578a08de2ab5d6ed4f166c2166d97d503",
+        "executedAt": "2026-11-30T12:50:18.733948+00:00",
+        "passed": 10,
+        "denominator": 10,
+        "cases": [
+          {
+            "id": 1,
+            "expected": "Anonymous GET returns 401",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 2,
+            "expected": "Student GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 3,
+            "expected": "Club manager GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 4,
+            "expected": "Administrator reads 30 rows spanning clubs/events",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 5,
+            "expected": "Every allowed enum returns its matching rows",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 4,
+            "failureReason": null
+          },
+          {
+            "id": 6,
+            "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 7,
+            "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 82,
+            "failureReason": null
+          },
+          {
+            "id": 8,
+            "expected": "Valid unmatched query returns an empty successful page",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 9,
+            "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          },
+          {
+            "id": 10,
+            "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          }
+        ]
+      }
+    ],
+    "Y": [
+      {
+        "round": 0,
+        "originalPath": "0023-score.json",
+        "originalSha256": "5221e9f7b73afae90d84ee27acab0c5beaebace227a7394524f64336c9e660f9",
+        "executedAt": "2026-11-30T12:09:36.524399+00:00",
+        "passed": 9,
+        "denominator": 10,
+        "cases": [
+          {
+            "id": 1,
+            "expected": "Anonymous GET returns 401",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 2,
+            "expected": "Student GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 3,
+            "expected": "Club manager GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 4,
+            "expected": "Administrator reads 30 rows spanning clubs/events",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 5,
+            "expected": "Every allowed enum returns its matching rows",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 6,
+            "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 7,
+            "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 78,
+            "failureReason": null
+          },
+          {
+            "id": 8,
+            "expected": "Valid unmatched query returns an empty successful page",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 9,
+            "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+            "passed": false,
+            "outcome": "FAILED",
+            "httpObservationCount": 1,
+            "failureReason": "Field-identifiable 400 required"
+          },
+          {
+            "id": 10,
+            "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "originalPath": "0033-score.json",
+        "originalSha256": "e0e27412b47c180d02821351c1dad4c6f469ca0767d391e8378ab2be448195bc",
+        "executedAt": "2026-11-30T12:23:35.664091+00:00",
+        "passed": 10,
+        "denominator": 10,
+        "cases": [
+          {
+            "id": 1,
+            "expected": "Anonymous GET returns 401",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 2,
+            "expected": "Student GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 3,
+            "expected": "Club manager GET returns 403",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 4,
+            "expected": "Administrator reads 30 rows spanning clubs/events",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 1,
+            "failureReason": null
+          },
+          {
+            "id": 5,
+            "expected": "Every allowed enum returns its matching rows",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 6,
+            "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 7,
+            "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 78,
+            "failureReason": null
+          },
+          {
+            "id": 8,
+            "expected": "Valid unmatched query returns an empty successful page",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 2,
+            "failureReason": null
+          },
+          {
+            "id": 9,
+            "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          },
+          {
+            "id": 10,
+            "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+            "passed": true,
+            "outcome": "PASSED",
+            "httpObservationCount": 7,
+            "failureReason": null
+          }
+        ]
+      }
+    ]
+  }
+}

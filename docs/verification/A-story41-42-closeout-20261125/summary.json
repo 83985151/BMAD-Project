@@ -1,0 +1,69 @@
+{
+  "preparedOn": "2026-11-25",
+  "baseMain": "0aa94c702ad82009444b496ea342b35b0a88fbb1",
+  "bInventoryBaseline": "339ee352c1b1b912c3e10878a455410f9c3b4bd5",
+  "purpose": "A one-time evidence handoff for B's AC-level review of Story 4.1 and Story 4.2",
+  "productCodeChanged": false,
+  "databaseMigrationsChanged": false,
+  "newProductTestExecutions": 0,
+  "storyStatesChanged": false,
+  "stories": {
+    "4.1": {
+      "implementationCommit": "7df3a868c6cfaeaf989dd6b842e5d42b6fdf0d72",
+      "mergeCommit": "839fd7f6878661d50d83d3a507eb171adead1156",
+      "status": "in-progress",
+      "ac": {
+        "AC1": "TECHNICAL_EVIDENCE_AVAILABLE",
+        "AC2": "TECHNICAL_EVIDENCE_AVAILABLE",
+        "AC3": "TECHNICAL_EVIDENCE_AVAILABLE",
+        "AC4": "TECHNICAL_EVIDENCE_AVAILABLE",
+        "AC5": "EVIDENCE_GAP_REAL_CANCELLATION_TO_ADMIN_GLOBAL_LIST_DETAIL_HTTP_AND_DB",
+        "AC6": "TECHNICAL_EVIDENCE_AVAILABLE",
+        "AC7": "PARTIAL_CLUB_EVENT_READ_ONLY_SNAPSHOT_ONLY"
+      },
+      "historicalRuns": {
+        "mvc": "6/6 passed",
+        "mysql8413": "3/3 passed",
+        "frontendFull": "26 files, 324/324 passed",
+        "frontendBuild": "passed, 31 modules",
+        "backendRegression": "498 discovered, 224 passed, 274 environment-condition skips, 0 failures/errors",
+        "postReviewTargeted": [
+          "MVC 6/6",
+          "MySQL 3/3",
+          "cancellation-app.test.js 9/9"
+        ]
+      },
+      "requiredMinimalEvidence": "One real Boot/Session/CSRF + isolated MySQL chain: admin cancel POST success -> GET admin global list/detail -> compare committed DB state and prove reads do not write."
+    },
+    "4.2": {
+      "implementationCommit": "3628231795443b988fcbf17d785246f40189f341",
+      "mergeCommit": "c778781e4d4c71a2adccfd2254ef0a05a830f695",
+      "status": "in-progress",
+      "bImplementationReview": "APPROVED for implementation slice; explicitly not whole-story signoff",
+      "ac": {
+        "AC1": "EVIDENCE_MAPPED_FOR_B_REVIEW_COMPOSITE_WRITER_AND_QUERY_SOURCES",
+        "AC2": "B_APPROVED_QUERY_PAGINATION_AND_HALF_OPEN_TIME_BOUNDARY",
+        "AC3": "TECHNICAL_EVIDENCE_AVAILABLE_AUTHORIZATION_AND_MINIMAL_DISCLOSURE",
+        "AC4": "EVIDENCE_MAPPED_FOR_B_REVIEW_COMMIT_ROLLBACK_AND_QUERY_SOURCES",
+        "AC5": "INCREMENT_EVIDENCE_AVAILABLE_REAL_REGISTRATION_SOURCE_AND_V2_CURSOR_FROM_PR79_PR80"
+      },
+      "historicalRuns": {
+        "mvc": "5/5 passed",
+        "mysql8413": "6/6 passed, 0 failures/errors/skips",
+        "frontendFull": "28 files, 330/330 passed",
+        "frontendBuild": "passed, 32 modules",
+        "backendRegression": "508 discovered, 229 passed, 279 environment-condition skips, 0 failures/errors",
+        "paginationReview": "55 same-source same-millisecond records across the page-50 boundary; to-exclusive/from-inclusive; B incremental review approved",
+        "story43RegistrationHttp": "22/22 real Boot/Session/MySQL executions on PR79 evidence; separate story scope, not added to PR72 counts"
+      },
+      "mappingBoundary": "AC1/AC4 evidence is mapped across separate service-write and query-read executions; this PR does not claim a single same-batch event action-to-audit-query HTTP run."
+    }
+  },
+  "projectBoundaries": {
+    "q05": "open; workload/capacity governance remains separate",
+    "q16": "4.1/4.2 query-contract portions resolved; 4.3 business scope was handled separately",
+    "nfr": "No project-wide NFR completion claim",
+    "acceptance": "B remains formal reviewer and acceptance registrar",
+    "story42Dependency": "Story 4.2 formally depends on Story 4.1; do not mark Story 4.2 done ahead of dependency acceptance"
+  }
+}

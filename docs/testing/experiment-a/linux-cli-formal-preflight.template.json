@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": null,
+  "operator": null,
+  "host": {
+    "machineAlias": null,
+    "surface": "codex-cli",
+    "version": null
+  },
+  "experimentExecuted": false,
+  "profileSet": {
+    "path": null,
+    "sha256": null
+  },
+  "groups": {
+    "X": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "Y": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    }
+  },
+  "commonWindow": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "bConfirmed": false,
+    "cConfirmed": false
+  },
+  "checks": {
+    "FROZEN_INPUTS": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_INITIAL_CONTEXT": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_FILESYSTEM_DENIAL": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_OTHER_TOOLS": {
+      "path": null,
+      "sha256": null
+    },
+    "X_INITIAL_CONTEXT_AND_BMAD": {
+      "path": null,
+      "sha256": null
+    },
+    "X_RUNTIME": {
+      "path": null,
+      "sha256": null
+    },
+    "Y_RUNTIME": {
+      "path": null,
+      "sha256": null
+    },
+    "EQUAL_CAPABILITIES": {
+      "path": null,
+      "sha256": null
+    },
+    "MODEL_SETTINGS": {
+      "path": null,
+      "sha256": null
+    },
+    "COMMON_WINDOW": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "note": "B执行正式X/Y并按实际操作者采集新会话、配置与现场证据；C复核证据并纳入复盘。模板不代表已执行或宿主已批准；旧准备记录不得升级冒充现场记录。宿主决定入口见linux-method-decision.md；缺少正式决定或现场核验时保持BLOCKED。",
+  "executorRole": "B",
+  "evidenceReviewerRole": "C",
+  "methodDecision": {
+    "status": "PENDING_TEAM_CONFIRMATION",
+    "surface": "codex-cli",
+    "source": null,
+    "approvedRevision": null
+  }
+}

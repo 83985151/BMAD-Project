@@ -1,0 +1,22 @@
+{
+  "scope": "WSL_ROOT_OPERATOR_COMPATIBILITY_NOT_CANDIDATE_SANDBOX",
+  "distro": "BMAD-ExperimentA-Preflight",
+  "baseFilesPerGroup": 34,
+  "bmadFiles": 22,
+  "frozenInputHashChecks": true,
+  "uvVersion": "0.13.3",
+  "uvAssetHashVerified": true,
+  "strictRealpath": "PASS",
+  "unchangedBmadRender": "PASS",
+  "windowsDriveUsersPathsAbsent": true,
+  "automountEnabled": false,
+  "windowsInteropEnabled": false,
+  "candidateSandbox": "NOT_RUN",
+  "actualModelSession": "NOT_RUN",
+  "servicesSmoke": "NOT_RUN",
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED",
+  "stdoutSha256": "83c9003386f07ee5e2a44bda8d3967e86c7156c04a37cff9e80653a45e580be1",
+  "output": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\n[automount]\nenabled=false\nmountFsTab=false\n[interop]\nenabled=false\nappendWindowsPath=false\nSTRICT_REALPATH=/opt/bmad-preflight/X/workspace\nuv 0.13.3 (x86_64-unknown-linux-gnu)\nread and follow /opt/bmad-preflight/X/workspace/_bmad/render/bmad-build/workspace-311a2066a236/f0ba8935f8913f6c6a24/workflow.md\n",
+  "stderrBoundary": "Original private stderr retains WSL NAT localhost-proxy warning and mixed encoding; warning not declared resolved."
+}
