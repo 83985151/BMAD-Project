@@ -1,0 +1,17 @@
+......................E
+======================================================================
+ERROR: test_root_marker_and_data_path (test_linux_lifecycle.Boundaries.test_root_marker_and_data_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Users\Administrator\Documents\GitHub\BMAD-Project\scripts\experiment-a\test_linux_lifecycle.py", line 60, in test_root_marker_and_data_path
+    tool.owned_root(root)
+  File "E:\Users\Administrator\Documents\GitHub\BMAD-Project\scripts\experiment-a\linux_lifecycle.py", line 39, in owned_root
+    require(not data.is_symlink() and data.resolve() == root / 'data')
+  File "E:\Users\Administrator\Documents\GitHub\BMAD-Project\scripts\experiment-a\linux_lifecycle.py", line 30, in require
+    raise ValueError(message)
+ValueError: Ownership or request rejected
+
+----------------------------------------------------------------------
+Ran 23 tests in 43.245s
+
+FAILED (errors=1)

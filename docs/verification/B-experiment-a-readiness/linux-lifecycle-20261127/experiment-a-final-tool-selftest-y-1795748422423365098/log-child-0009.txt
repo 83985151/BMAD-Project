@@ -1,0 +1,7 @@
+review_id	bigint	NO	PRI	NULL	auto_increment
+event_id	bigint	NO	MUL	NULL	
+actor_user_id	bigint	NO	MUL	NULL	
+reviewed_at	datetime(3)	NO		NULL	
+action	varchar(16)	NO		NULL	
+opinion	text	NO		NULL	
+snapshot	longtext	NO		NULL	

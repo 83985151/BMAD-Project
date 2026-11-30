@@ -1,0 +1,9 @@
+{
+  "scope": "UNPRIVILEGED_LINUX_EXPLICIT_SANDBOX_ORIGINAL_BMAD",
+  "exitCode": 0,
+  "stdout": "read and follow /opt/bmad-preflight/X/workspace/_bmad/render/bmad-build/workspace-311a2066a236/f0ba8935f8913f6c6a24/workflow.md\n",
+  "modelCalled": false,
+  "formalExperimentExecuted": false,
+  "readiness": "BLOCKED",
+  "stderrBoundary": "Original private stderr retains WSL NAT localhost-proxy warning and mixed encoding; warning not declared resolved."
+}

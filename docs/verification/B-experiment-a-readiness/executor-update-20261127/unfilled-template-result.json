@@ -1,0 +1,26 @@
+{
+  "kind": "现场记录完整性检查，不是隔离安全证明或开跑批准",
+  "recordCompleteness": "INCOMPLETE",
+  "readiness": "BLOCKED",
+  "experimentExecuted": false,
+  "issues": [
+    "IDENTITY",
+    "METHOD_DECISION",
+    "HOST",
+    "GROUP_SETTINGS",
+    "WINDOW_CONFIRMATION",
+    "PROFILE_ARTIFACT",
+    "CHECK_ARTIFACT:FROZEN_INPUTS",
+    "CHECK_ARTIFACT:Y_INITIAL_CONTEXT",
+    "CHECK_ARTIFACT:Y_FILESYSTEM_DENIAL",
+    "CHECK_ARTIFACT:Y_OTHER_TOOLS",
+    "CHECK_ARTIFACT:X_INITIAL_CONTEXT_AND_BMAD",
+    "CHECK_ARTIFACT:X_RUNTIME",
+    "CHECK_ARTIFACT:Y_RUNTIME",
+    "CHECK_ARTIFACT:EQUAL_CAPABILITIES",
+    "CHECK_ARTIFACT:MODEL_SETTINGS",
+    "CHECK_ARTIFACT:COMMON_WINDOW"
+  ],
+  "rawOriginalsVerification": "MANUAL_UNVERIFIED: rawEvidence仅核验索引元数据格式，原始文件及其哈希由B/C人工核验",
+  "next": "B/C核对真实现场及原始证据；本工具不修改readiness.json、不启动实验。"
+}

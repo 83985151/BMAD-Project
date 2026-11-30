@@ -1,0 +1,8 @@
+2026-11-27T03:18:16.806460Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-11-27T03:18:17.099665Z 0 [System] [MY-010116] [Server] /opt/bmad-preflight/mysql-runtime/bin/mysqld (mysqld 8.4.13) starting as process 61
+2026-11-27T03:18:17.099667Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+2026-11-27T03:18:17.107662Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-27T03:18:17.352075Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-11-27T03:18:17.583265Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-11-27T03:18:17.583303Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-11-27T03:18:17.600717Z 0 [System] [MY-010931] [Server] /opt/bmad-preflight/mysql-runtime/bin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/lib/experiment-a-runs/experiment-a-final-tool-selftest-y-1795749493434239857/tmp/mysql.sock'  port: 46511  MySQL Community Server - GPL.

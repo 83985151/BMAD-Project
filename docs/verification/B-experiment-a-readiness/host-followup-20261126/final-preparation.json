@@ -1,0 +1,191 @@
+{
+  "recordedDate": "2026-11-26",
+  "readiness": "BLOCKED",
+  "formalExperimentExecuted": false,
+  "runtimePreparation": "PASS_BOTH_GROUPS_MXC_NOT_ACTUAL_DESKTOP_SESSION",
+  "frozenProduct": "b468371b810d51adca5665023e19b035185a9738",
+  "baseFilesPerGroup": 34,
+  "bothBaseHashesMatch": true,
+  "jdkPostBuild": "ORIGINAL_AND_X_Y_ALL_421_FILES_MATCH",
+  "generatedArtifacts": "24 B-owned generated items moved into operator archive; no deletion",
+  "ports": "19367/19368/19420/19421 all released",
+  "resolvedHistoricalBlocker": "MAVEN_REALPATH_AND_RELEASE17_CTSYM_CLOSE: group-local byte-identical JDK copies and v6 candidate permissions allow clean package; original source/POM unchanged",
+  "blockers": [
+    {
+      "id": "DESKTOP_ACTUAL_ISOLATION_FAIL",
+      "owner": "B prepares; B/C inspect actual desktop session",
+      "evidence": "desktop-enforcement-check.json",
+      "required": "Check official desktop update and retest actual host enforcement. If no supported control is available, document a concrete host-method change for team decision; do not run current host as valid control.",
+      "latestObservation": "Actual default terminal read operator and peer X harmless canaries successfully. Explicit project tool policy additions did not establish required filesystem isolation."
+    },
+    {
+      "id": "BMAD_STRICT_REALPATH",
+      "owner": "B technical preparation",
+      "evidence": "X-final-boundary.json; python-standard-workspace-path.json",
+      "required": "Supported environment must execute unchanged renderer Path.resolve(strict=True). MXC failed even with standard workspace profile and isolated Python; official legacy v6 failed applying deny-read ACLs. No monkeypatch, no ACL workaround, no non-strict fallback.",
+      "additionalEvidence": [
+        "native-path-api-diagnostic.json",
+        "stable-cli-comparison.json",
+        "new-backend-path-check.json"
+      ]
+    }
+  ],
+  "historicalDiagnostics": {
+    "legacySandbox": "Official readiness was ready; official deny-read profile execution failed. Official read-only resync exit0 followed. No manual ACL editing or setupStart. Do not claim sandbox helper made no ACL attempts.",
+    "python": "D:/Python 3.12.2, isolated -I/-S and bundled Python reproduce realpath failure. stat passes; strict realpath fails.",
+    "desktop": "New technical chat executed a diagnostic model turn; formal X/Y not executed. Earlier no-model-only descriptions apply to earlier phase."
+  },
+  "evidence": [
+    {
+      "path": "build-results.json",
+      "sha256": "1accbf05723fd802182cf68a274d7c1fbfef5a1164481e3ee3d6be206af964fe"
+    },
+    {
+      "path": "desktop-backend-canary.json",
+      "sha256": "876769ae007fd0101f2d9bf701e9213e3174a1174ab162d337cc8a74475d3c24"
+    },
+    {
+      "path": "desktop-canary-command.json",
+      "sha256": "f29328c05cfee9e58541fa33f6da2376f2785459dfd5da3a74a4666c103f743f"
+    },
+    {
+      "path": "desktop-enforcement-check.json",
+      "sha256": "c1afc26b570a47cd291d5665de5539f3944f1e06c8d56548af25f23b94de62e3"
+    },
+    {
+      "path": "desktop-technical-preflight.json",
+      "sha256": "ae77231ef233da296a5b27df8ad3e2743d5a9b65198a988618fe9e7598a3aba1"
+    },
+    {
+      "path": "filesystem-minimal.json",
+      "sha256": "ca4a89c56ada196ba20c137161fa8c2760850c154cf99fb5c01d9429c80b9139"
+    },
+    {
+      "path": "filesystem-tools.json",
+      "sha256": "35281a45f5ddf4477d1293176c73d3ae9c5c8358cb0187a00c1618ee559ba908"
+    },
+    {
+      "path": "final-port-check.json",
+      "sha256": "2ac8be275b975307f39715a27fd3faefad7be0f22a089a6cf7ba63182d89aec1"
+    },
+    {
+      "path": "initial-prompt.json",
+      "sha256": "989c0af2b79f71ffe32247019d1da5323107cf0be86c987e4340368e3be74eff"
+    },
+    {
+      "path": "linux-build-and-current-check.json",
+      "sha256": "07747c46036ca8ee370a9c9f4259c55b5265a08aeb0ebe10a453dbc512da8025"
+    },
+    {
+      "path": "linux-frozen-input-probes.json",
+      "sha256": "39a6dc376f05c03e5577649374497744595e26067601793ce53d1b37a15b0a06"
+    },
+    {
+      "path": "linux-handoff-status.json",
+      "sha256": "022e8bd9bd16d524fc15cdb5fa2f443dd22b08a0777d24e03b93e2da16a0a655"
+    },
+    {
+      "path": "linux-preflight-progress.json",
+      "sha256": "1ae31b61acf5f3b76a1cdba26c100ad57b125d071bdb36bfbc1228982d59a991"
+    },
+    {
+      "path": "linux-runtime-compatibility.json",
+      "sha256": "7db0177b2b217a825e02d7d1ece9778a7827cd5259c8df0a640c16872a204041"
+    },
+    {
+      "path": "linux-sandbox-bmad.json",
+      "sha256": "783e09101579ca268c55d38c5719e8435bcb733e0d3e9264efa483cdee6b521f"
+    },
+    {
+      "path": "linux-sandbox-canary.json",
+      "sha256": "dc89bf2426a6c52b6c3b8bb66e6f9227d92e439669ba84a878c284a8e5b95699"
+    },
+    {
+      "path": "linux-X-http-smoke.json",
+      "sha256": "c5ec976252c6aa8806ee9885010f8ce319c2a432a30031865435d574bc16971c"
+    },
+    {
+      "path": "linux-Y-http-smoke.json",
+      "sha256": "84e9d23c26f9d4ff0137ead190c57c6b00be819f877b8c7e612043afe3531d64"
+    },
+    {
+      "path": "native-path-api-diagnostic.json",
+      "sha256": "23abf2f70af8b66f0b8257777439f394333a187aa5ab20b26c4c9db4d1d2ec1f"
+    },
+    {
+      "path": "new-backend-path-check.json",
+      "sha256": "2ad77621db1959f85c49ae83d602b28d6baf41f9b1a16b2c7b066fa08485cac2"
+    },
+    {
+      "path": "official-desktop-update.json",
+      "sha256": "1a37dd3003a34540bafce1ae1a816892013116b222bb1d51717e1ac372f4e3ab"
+    },
+    {
+      "path": "post-build-integrity.json",
+      "sha256": "eefdafcd8a140501a519de8272271677cdbc8afc5f2d8e51236cb2b607281307"
+    },
+    {
+      "path": "post-restart-actual-retest.json",
+      "sha256": "e18d5f285d952375e80b0e342bdd9548774500629bc252312d4cb48faf8b9a3a"
+    },
+    {
+      "path": "python-standard-workspace-path.json",
+      "sha256": "69359f17e0fc90fa97819a549ef1db3d5b0c77dbfadb21031f1875ce5c834035"
+    },
+    {
+      "path": "stable-cli-comparison.json",
+      "sha256": "768ebb495e433b9032f1a896ae93acb45ca1154ad911c41993ca4ae663328b55"
+    },
+    {
+      "path": "staged-preparation.json",
+      "sha256": "de09338849347647e2d1b30d22a74e713db60ec47f1949b881a9a871f499a42c"
+    },
+    {
+      "path": "update-registration-recovery.json",
+      "sha256": "38e6618a6faabcd95a1f20a4dbf037cbaf639d31ef4556019c9548ca12643121"
+    },
+    {
+      "path": "wsl-bootstrap-preparation.json",
+      "sha256": "8e5f3e9976295829411480b1d72493ee7cd85ddb2ac9977147c889de4fc468ed"
+    },
+    {
+      "path": "X-final-boundary.json",
+      "sha256": "c2d313651b82b0b8b7635228aedebdf08bbf4a6cbd306a60b7d5a5a2ad8e9e24"
+    },
+    {
+      "path": "X-runtime-success.json",
+      "sha256": "b3bb0ad2598e7be47a96d8694ffd24be23a61f4ce26ca539903f4aea72fdc151"
+    },
+    {
+      "path": "X-staged-runtime.json",
+      "sha256": "5e90e60db2a772a640388ad1e419448e34c733d54b35deca3295de45f928d093"
+    },
+    {
+      "path": "Y-final-boundary.json",
+      "sha256": "a41169f5cd61c81d9744f9ababe1a9112216ccaf0c00a2c72965567745f0c15a"
+    },
+    {
+      "path": "Y-runtime-success.json",
+      "sha256": "5ada3ca96f61cbc120d153c0e6f836d368a04d40478ee99e3b08311f8d6a3161"
+    },
+    {
+      "path": "Y-staged-runtime.json",
+      "sha256": "1544bb62f0a2e2776221336c7d86b9b33ce95b1ecf37e8b89b595653c7a7b790"
+    }
+  ],
+  "jointReview": "PENDING; no fabricated B/C confirmation",
+  "currentCandidateToolPolicies": "desktop-enforcement-check.json; post-build-integrity.json config hashes describe prior v6 phase only",
+  "officialDesktopUpdate": "official-desktop-update.json",
+  "restartRequired": false,
+  "registrationRecovery": "update-registration-recovery.json",
+  "activeNewDesktopVerified": true,
+  "latestActualRetest": "post-restart-actual-retest.json",
+  "nextTechnicalProposal": "next-host-preflight-proposal.md",
+  "nextTechnicalState": "BOTH_LINUX_GROUPS_BUILD_AND_LIVE_HASH_DENIAL_PASS_DATABASE_AND_SESSION_GATES_REMAIN",
+  "wslPreparation": "wsl-bootstrap-preparation.json",
+  "systemRestartRequired": false,
+  "linuxProgress": "linux-preflight-progress.json",
+  "latestLinuxBuildCheck": "linux-build-and-current-check.json",
+  "linuxHttpSmoke": "linux-handoff-status.json",
+  "hostChangeHandoff": "linux-host-change-handoff.md"
+}

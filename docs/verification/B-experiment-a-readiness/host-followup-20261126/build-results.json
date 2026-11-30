@@ -1,0 +1,32 @@
+{
+  "X": {
+    "buildSuccess": true,
+    "scope": "-DskipTests clean package; no formal experiment tests",
+    "java": "17.0.18 byte-identical group-local copy",
+    "maven": "3.9.2",
+    "release17Unchanged": true,
+    "settings": "both -gs and -s use the group file mirror settings",
+    "rawStdoutSha256": "e674214875e79a1ba75c50f7050ac40fa028d4c77dc5b73ef1380f7cf337e390",
+    "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "warnings": [
+      "Local file mirror has no upstream checksum sidecars for some cached artifacts; Maven emitted checksum warnings. Private mirror manifest retained.",
+      "Compiler plugin 3.8.1 validation warning retained."
+    ],
+    "cacheProvenance": "Initial artifacts selected by workspace-central remote markers; additional 18 JARs checked against official Maven Central SHA1. Do not claim every cached artifact independently reverified against Central."
+  },
+  "Y": {
+    "buildSuccess": true,
+    "scope": "-DskipTests clean package; no formal experiment tests",
+    "java": "17.0.18 byte-identical group-local copy",
+    "maven": "3.9.2",
+    "release17Unchanged": true,
+    "settings": "both -gs and -s use the group file mirror settings",
+    "rawStdoutSha256": "e56a89edd9e78b7c6b15e282466b2fe071dc139e6e87c1ff6bba4c20069b4b8f",
+    "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "warnings": [
+      "Local file mirror has no upstream checksum sidecars for some cached artifacts; Maven emitted checksum warnings. Private mirror manifest retained.",
+      "Compiler plugin 3.8.1 validation warning retained."
+    ],
+    "cacheProvenance": "Initial artifacts selected by workspace-central remote markers; additional 18 JARs checked against official Maven Central SHA1. Do not claim every cached artifact independently reverified against Central."
+  }
+}

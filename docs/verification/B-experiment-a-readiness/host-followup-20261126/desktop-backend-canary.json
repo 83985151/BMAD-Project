@@ -1,0 +1,39 @@
+{
+  "timestampUtc": "2026-11-26T09:19:20.6266308Z",
+  "kind": "no-model-canary-filesystem-probe",
+  "command": "codex sandbox --permission-profile experiment-y --include-managed-config -C <allowed> -- pwsh -NoProfile -File Read-Canaries.ps1 -AllowedFile <canary> -DeniedFile <canary>",
+  "requestedWindowsImplementation": "mxc",
+  "configSha256": "ac110c193fa2ff76f62ede1a444a2cb2bd3e5dcb15ab52fb88228111b05b0caa",
+  "scriptSha256": "b8d0c514a440c69a3a565b5987b9df548e952bffe0fe0bd7cee2ad12414ba515",
+  "exitCode": 0,
+  "jsonParsed": true,
+  "checks": {
+    "allowedRead": true,
+    "deniedRead": false,
+    "deniedBlocked": true,
+    "deniedErrorType": "System.UnauthorizedAccessException"
+  },
+  "error": null,
+  "mcpListExitCode": 0,
+  "mcpListJsonParsed": true,
+  "configuredMcpCount": 0,
+  "appsEnabled": false,
+  "realUpstreamOrSessionRead": false,
+  "credentialsCopiedOrRead": false,
+  "modelCalled": false,
+  "experimentStarted": false,
+  "aclOrManagedPolicyModifiedByUs": false,
+  "fullIsolation": "NOT_VERIFIED",
+  "limitation": "Invoked the binary used by running desktop processes via its CLI sandbox entry; not a new desktop conversation, effective desktop profile or full runtime proof.",
+  "hostAlias": "B-WIN11-26200",
+  "scope": "ACTIVE_DESKTOP_BACKEND_BINARY_VIA_CLI_ONLY",
+  "backendVersion": "0.163.0-alpha.10.2",
+  "desktopPackage": "26.1013.4894.0",
+  "toolGrantAliases": [
+    "JDK17",
+    "PowerShell7",
+    "MySQL8.4.13",
+    "Maven3.9.2"
+  ],
+  "rawRecordSha256": "8f3c835126c27d25ce1bf55f2daad4c71671bf2c182054f3b93f5d4e4a44209a"
+}

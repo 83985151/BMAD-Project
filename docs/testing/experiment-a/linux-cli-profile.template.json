@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": null,
+  "operator": null,
+  "host": {
+    "machineAlias": null,
+    "surface": "codex-cli",
+    "version": null
+  },
+  "experimentExecuted": false,
+  "groups": {
+    "X": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "Y": {
+      "newSessionId": null,
+      "modelId": null,
+      "reasoning": null,
+      "capabilitiesSha256": null,
+      "effectiveConfigSha256": null,
+      "effectiveConfig": {
+        "path": null,
+        "sha256": null
+      },
+      "capabilities": {
+        "path": null,
+        "sha256": null
+      }
+    }
+  },
+  "commonWindow": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "bConfirmed": false,
+    "cConfirmed": false
+  },
+  "executorRole": "B",
+  "evidenceReviewerRole": "C",
+  "methodDecision": {
+    "status": "PENDING_TEAM_CONFIRMATION",
+    "surface": "codex-cli",
+    "source": null,
+    "approvedRevision": null
+  }
+}

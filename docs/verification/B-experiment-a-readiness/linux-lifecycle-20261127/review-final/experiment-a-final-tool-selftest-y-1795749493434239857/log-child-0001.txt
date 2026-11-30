@@ -1,0 +1,7 @@
+2026-11-27T03:18:13.704270Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-11-27T03:18:13.710181Z 0 [System] [MY-013169] [Server] /opt/bmad-preflight/mysql-runtime/bin/mysqld (mysqld 8.4.13) initializing of server in progress as process 15
+2026-11-27T03:18:13.710186Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'
+2026-11-27T03:18:13.719607Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-11-27T03:18:13.972264Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+[REDACTED_SENSITIVE_LINE]
+2026-11-27T03:18:16.709292Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.

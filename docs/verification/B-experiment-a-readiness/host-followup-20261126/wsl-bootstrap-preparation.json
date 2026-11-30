@@ -1,0 +1,52 @@
+{
+  "scope": "APPROVED_WSL2_TECHNICAL_PREFLIGHT_PREPARATION_ONLY",
+  "date": "2026-11-26",
+  "userApprovedSystemFeatureAndRuntimeInstallation": true,
+  "formalHostMethodChangeApproved": false,
+  "features": [
+    {
+      "state": "Enabled",
+      "name": "Microsoft-Windows-Subsystem-Linux"
+    },
+    {
+      "state": "Enabled",
+      "name": "VirtualMachinePlatform"
+    }
+  ],
+  "restartNeeded": true,
+  "automaticRebootIssued": false,
+  "runtime": {
+    "package": "MicrosoftCorporationII.WindowsSubsystemForLinux",
+    "version": "3.0.5.0",
+    "wingetId": "Microsoft.WSL",
+    "source": "Microsoft official WSL release through winget",
+    "installerHashVerifiedByWinget": true,
+    "installerExitCode": 0
+  },
+  "image": {
+    "name": "Ubuntu-24.04",
+    "localPath": "E:\\BMAD-ExperimentA-20261127\\operator\\wsl-downloads\\ubuntu-24.04-preflight.wsl",
+    "sha256": "bb415d824822c4b878125729af451a5d18fb13d1cf5cbed9a7393ad64ac6039e",
+    "catalog": "https://raw.githubusercontent.com/microsoft/WSL/master/distributions/DistributionInfo.json",
+    "hashVerified": true,
+    "bytes": 388975696,
+    "url": "https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-wsl-amd64.wsl",
+    "registered": false
+  },
+  "distroCreated": false,
+  "plannedDistro": "BMAD-ExperimentA-Preflight",
+  "state": "PREPARED_REBOOT_REQUIRED",
+  "initialWslInstallAttempt": {
+    "command": "wsl --install --no-distribution --web-download",
+    "exitCode": 1,
+    "result": "Windows stub reported WSL not installed after feature change; official winget runtime install subsequently succeeded; first attempt retained privately"
+  },
+  "safety": {
+    "noExistingDistroOverwritten": true,
+    "existingCredentialsImported": false,
+    "candidateModelStarted": false,
+    "formalExperimentExecuted": false,
+    "globalMavenOrCodexConfigEdited": false
+  },
+  "resume": "After actual Windows reboot, verify runtime and no existing name/path collision; create only the new dedicated distro. Disable distro automount/interop before candidate access and verify original BMAD plus real sandbox. Windows successes do not count as Linux validation."
+}

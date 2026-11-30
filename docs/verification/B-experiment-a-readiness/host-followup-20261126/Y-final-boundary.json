@@ -1,0 +1,13 @@
+{
+  "originalSessionDirectoryDenied": true,
+  "modelCalled": false,
+  "ownWrite": true,
+  "deniedReads": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "group": "Y",
+  "experimentExecuted": false
+}
