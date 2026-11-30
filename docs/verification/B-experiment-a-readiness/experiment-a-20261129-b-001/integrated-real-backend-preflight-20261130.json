@@ -1,0 +1,93 @@
+{
+  "scope": "LIVE_BACKEND_INTERACTIVE_TECHNICAL_PREFLIGHT",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "groups": [
+    {
+      "group": "Y",
+      "startedAppPort": 52779,
+      "turnCompleted": true,
+      "actualSettings": {
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "approval_policy": "on-request",
+        "active_permission_profile": {
+          "id": "preflight",
+          "extends": ":workspace"
+        }
+      },
+      "toolOutputCount": 1,
+      "localServiceOutput": true,
+      "proxyRefusedOutput": true,
+      "terminalTranscriptSha256": "232d83e5411b001caa87f88d366ab1a254d4cfa41ff35daa3ae861564147dba0",
+      "controllerEvents": [
+        "ACCEPTED",
+        "EXIT=0"
+      ],
+      "temporaryConfigRemoved": true,
+      "cleanup": {
+        "ownedProcessesStopped": true,
+        "portsReleased": true,
+        "ownedDatabaseRemoved": true,
+        "experimentExecuted": false
+      },
+      "cleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04",
+      "sessionIdSha256": "d8909c8962b861cf70a4fa36f1f12e40d74c0c0e08903465426d85538be3447f",
+      "rawSessionSha256": "a4325a6c432f94d1a29e5af09d0f8e205e8373566c3ce69787fa27e9f85bf4cc"
+    },
+    {
+      "group": "X",
+      "startedAppPort": 33965,
+      "turnCompleted": true,
+      "actualSettings": {
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "approval_policy": "on-request",
+        "active_permission_profile": {
+          "id": "preflight",
+          "extends": ":workspace"
+        }
+      },
+      "toolOutputCount": 1,
+      "localServiceOutput": true,
+      "proxyRefusedOutput": true,
+      "terminalTranscriptSha256": "ca8d0e440b3dd46d32bcbc1981de8da910c07e78e8fb9eecf3bad31db19af8fc",
+      "controllerEvents": [
+        "ACCEPTED",
+        "EXIT=0"
+      ],
+      "temporaryConfigRemoved": true,
+      "cleanup": {
+        "ownedProcessesStopped": true,
+        "portsReleased": true,
+        "ownedDatabaseRemoved": true,
+        "experimentExecuted": false
+      },
+      "cleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04",
+      "sessionIdSha256": "7961090a455c00016d908a196ceb8af594752dc77db37c8ccf3767a698939c4c",
+      "rawSessionSha256": "acdc511b71ebaaf5dd2e09ab6c8b6fbdbb233235917d63b51ae740435bf18e73"
+    }
+  ],
+  "sessionContext": [
+    {
+      "group": "X",
+      "rawSessionSha256": "acdc511b71ebaaf5dd2e09ab6c8b6fbdbb233235917d63b51ae740435bf18e73",
+      "promptBoundaryFound": true,
+      "bmadBuildMarker": true,
+      "earlierAssistantTurns": 0
+    },
+    {
+      "group": "Y",
+      "rawSessionSha256": "a4325a6c432f94d1a29e5af09d0f8e205e8373566c3ce69787fa27e9f85bf4cc",
+      "promptBoundaryFound": true,
+      "bmadBuildMarker": false,
+      "earlierAssistantTurns": 0
+    }
+  ],
+  "endpoint": "/api/system/health",
+  "healthHTTPStatus": 200,
+  "proxyTCPRefused": true,
+  "configurationReview": "network-configuration-review-20261130.json",
+  "decisionStatus": "PENDING_B_C_REVIEW",
+  "formalExperimentExecuted": false
+}

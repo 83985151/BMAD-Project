@@ -1,0 +1,11 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "scope": "FORMAL_REWORK_FEEDBACK",
+  "round": 1,
+  "observedAt": "2026-11-30T12:11:31.927651+00:00",
+  "sha256": "650ed2e894a22ada913ab3f62c42dd6271a167f1342ecc078cc5574109efe7f2",
+  "confirmedInRawSession": true,
+  "feedback": "首轮外部验收通过 9/10。请仅修复第 9 项：非法参数（action、afterId、size）应返回 HTTP 400，并提供与出错字段关联、可辨识的错误说明。目前 action=INVALID 返回 400，但响应只有通用错误代码和字段名。请补充相关自动化测试，保持当前权限和网络隔离，使用已有本地 Maven 缓存复测。修复后交付。",
+  "clockRestarted": false
+}

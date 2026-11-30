@@ -1,0 +1,38 @@
+{
+  "scope": "PROPOSED_EXECUTION_CONFIGURATION_REVIEW",
+  "runId": "experiment-a-20261129-b-001",
+  "decisionStatus": "PENDING_B_C_REVIEW",
+  "technicalFinding": "X/Y 均在独立交互式技术会话中完成模型调用、相同审批设置、本组 HTTP canary 可达和宿主代理拒连。",
+  "decisionRequested": "确认是否采用操作员创建的临时 WSL 网络命名空间与单连接标准流执行器作为两组共同现场配置。",
+  "limitations": [
+    "HTTP canary 与真实 Spring Boot/MySQL 生命周期分别验证。",
+    "技术会话与后续正式任务会话不同。正式会话需重新绑定实际能力、初始上下文和原始证据。"
+  ],
+  "evidence": [
+    {
+      "path": "integrated-interactive-network-preflight-20261130.json",
+      "sha256": "f9a01b107555ad8ceae77adf67136c0540cd7f89db7612ba4e78a542aa8425ca"
+    },
+    {
+      "path": "integrated-x-retry-20261130.json",
+      "sha256": "e57edbcd4198b4523143ff3af1583b6b95971ab0965dc082ec92ac5b76581046"
+    },
+    {
+      "path": "protected-executor-channel-20261130.json",
+      "sha256": "fcabadf1840af7cf66ce0f9b40cb14b73b21306b76b005e4583b341893ce4d35"
+    },
+    {
+      "path": "namespace-network-preflight-20261130.json",
+      "sha256": "5e70e6b65297b8775fe9e23e4f1ed93cef8e976abc8eec34ac03b508c8a5ad1c"
+    },
+    {
+      "path": "network-isolation-options-20261130.json",
+      "sha256": "23447704f3eb1af2cd4814850c0b1ae8622f783253b8fcf98a24d554438e5eb2"
+    },
+    {
+      "path": "live-runtime-preflight-20261130.json",
+      "sha256": "e3f73035161813d02f915b99b68f1ba1812e8f98ec1d6f06ea522504cb16c15a"
+    }
+  ],
+  "formalExperimentExecuted": false
+}

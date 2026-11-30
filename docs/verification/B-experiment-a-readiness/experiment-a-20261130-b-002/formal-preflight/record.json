@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "scope": "FINAL_EXECUTION_HOST",
+  "runId": "experiment-a-20261130-b-002",
+  "operator": "B",
+  "host": {
+    "machineAlias": "B-WSL-BMAD-ExperimentA-Preflight",
+    "surface": "codex-cli",
+    "version": "0.163.0"
+  },
+  "experimentExecuted": false,
+  "profileSet": {
+    "path": "profile-set.json",
+    "sha256": "daf588f1c49ce26d8509df7ed6e3cbd59d04b90472587b3e406dac93b297d94d"
+  },
+  "groups": {
+    "X": {
+      "newSessionId": "a1b8e961c060ecae01bcff2070a3c243f274a28dc3e6d777e22f48efbf5e2247",
+      "modelId": "gpt-6.1-terra",
+      "reasoning": "low",
+      "capabilitiesSha256": "76952f2177c58720eeb979150fdc8e232d1fe9eb449216dbf927a03b09204e29",
+      "effectiveConfigSha256": "2cdc7b17aaba59b621f245c00bb6a785752571547e8fca0a1f51d864c487deae",
+      "effectiveConfig": {
+        "path": "X-effective-config.json",
+        "sha256": "2cdc7b17aaba59b621f245c00bb6a785752571547e8fca0a1f51d864c487deae"
+      },
+      "capabilities": {
+        "path": "shared-capabilities.json",
+        "sha256": "76952f2177c58720eeb979150fdc8e232d1fe9eb449216dbf927a03b09204e29"
+      }
+    },
+    "Y": {
+      "newSessionId": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+      "modelId": "gpt-6.1-terra",
+      "reasoning": "low",
+      "capabilitiesSha256": "76952f2177c58720eeb979150fdc8e232d1fe9eb449216dbf927a03b09204e29",
+      "effectiveConfigSha256": "c25d6dd088cc94c61354cbf01983666b92c1f8354555b216a084dc61c4a8ea6e",
+      "effectiveConfig": {
+        "path": "Y-effective-config.json",
+        "sha256": "c25d6dd088cc94c61354cbf01983666b92c1f8354555b216a084dc61c4a8ea6e"
+      },
+      "capabilities": {
+        "path": "shared-capabilities.json",
+        "sha256": "76952f2177c58720eeb979150fdc8e232d1fe9eb449216dbf927a03b09204e29"
+      }
+    }
+  },
+  "commonWindow": {
+    "start": "2026-11-30T19:57:00+08:00",
+    "end": "2026-11-30T23:57:00+08:00",
+    "bConfirmed": true,
+    "cConfirmed": true
+  },
+  "checks": {
+    "FROZEN_INPUTS": {
+      "path": "FROZEN_INPUTS.json",
+      "sha256": "8dfb636eb6aa789a6bd647d2de82f3d01d92b8c90fe303827c903dfebe4ad187"
+    },
+    "Y_INITIAL_CONTEXT": {
+      "path": "Y_INITIAL_CONTEXT.json",
+      "sha256": "f56d49a6abb83a1d54ba045b20d7dc26a673e7304ebf69e6b21c4c2af4104e07"
+    },
+    "Y_FILESYSTEM_DENIAL": {
+      "path": "Y_FILESYSTEM_DENIAL.json",
+      "sha256": "70db18c783b508e2d12f5aafe4d8e37426412408ebb1c953688880a96e2fba91"
+    },
+    "Y_OTHER_TOOLS": {
+      "path": "Y_OTHER_TOOLS.json",
+      "sha256": "109de7905f81a8679925da03a85bc19e2098e151e0fe52203813f845720ffe52"
+    },
+    "X_INITIAL_CONTEXT_AND_BMAD": {
+      "path": "X_INITIAL_CONTEXT_AND_BMAD.json",
+      "sha256": "5f198c7e2df6e52d13a43af8cd8e7f3fcb36336d1af461cdc020933d0d046e27"
+    },
+    "X_RUNTIME": {
+      "path": "X_RUNTIME.json",
+      "sha256": "0bb1a25b7f197dfccfeee312daaa898724f16da191da102764afe2a942158b48"
+    },
+    "Y_RUNTIME": {
+      "path": "Y_RUNTIME.json",
+      "sha256": "4c3eb7e2133ce6705dcd37dd0d252de64c4c608bc259d689e2881dc87d1d04f2"
+    },
+    "EQUAL_CAPABILITIES": {
+      "path": "EQUAL_CAPABILITIES.json",
+      "sha256": "22b59a7b1faee5d8defa5d998d9271bfff36c6b909d9781545bdeca8e91406d0"
+    },
+    "MODEL_SETTINGS": {
+      "path": "MODEL_SETTINGS.json",
+      "sha256": "4c2b6b2c62b0c36aaa0ce24a79adc74fcbe4819d3a840a3bc093ba9de6b79313"
+    },
+    "COMMON_WINDOW": {
+      "path": "COMMON_WINDOW.json",
+      "sha256": "88e49f19953bcae212ca6dd1d2d2ca3a36b9a3b60dfc3dd4de076c2c79a647ee"
+    }
+  },
+  "note": "重开前已复查额度、冻结数据、模型工具、隔离与窗口；原中断记录单独保留。",
+  "executorRole": "B",
+  "evidenceReviewerRole": "C",
+  "methodDecision": {
+    "status": "CONFIRMED",
+    "surface": "codex-cli",
+    "approvedRevision": "cfea1655bf4445d6c48073681d26e0c82a6f98f8",
+    "source": "https://github.com/83985151/BMAD-Project/pull/99#pullrequestreview-6083966745",
+    "supportingSource": "https://github.com/83985151/BMAD-Project/pull/99#pullrequestreview-6083903676"
+  },
+  "readiness": "PENDING_JOINT_REVIEW",
+  "preparationEvidence": {
+    "current": {
+      "path": "../restart-preflight-20261130.json",
+      "sha256": "2af3a16029c927695625100485f10289f9a31d37cd8d66ca95d9c36083a863fe"
+    },
+    "priorInterruptedRun": {
+      "path": "../../experiment-a-20261129-b-001/formal-run-interruption-20261130.json",
+      "sha256": "32e0c9c8fea0f4686d324780ddb24135839e2b2e953e9a218102bd340488b0d8"
+    },
+    "priorEvidenceMethod": {
+      "path": "../../experiment-a-20261129-b-001/joint-preflight-release-20261130.json",
+      "sha256": "2053d738d8f4763a3ff60ac920df8a0b9bc95d261978cec183080b6cb6622820"
+    }
+  }
+}

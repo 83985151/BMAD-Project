@@ -1,0 +1,24 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "X",
+  "scope": "FORMAL_ENVIRONMENT_RECOVERY",
+  "previousFailure": "formal-x-start-and-bmad-halt-20261130.json",
+  "change": {
+    "scope": "Dedicated WSL distribution",
+    "link": "/usr/local/bin/uv",
+    "target": "/opt/bmad-preflight/tool-runtime/uv-x86_64-unknown-linux-gnu/uv",
+    "existingBinarySha256": "90c2ff84aa2a76a1ae70454ede3c6a9a4a40c786ccbf777148341a05cb583018",
+    "version": "0.13.3",
+    "pythonVersion": "3.12.3",
+    "bothGroupsVerified": true
+  },
+  "resume": {
+    "sentAt": "2026-11-30T12:35:53.898868+00:00",
+    "sha256": "fc03f7bf91a29b7b8c7d01c4e784f723422cdf07bc4dd0e5abbfc8ff36947a07",
+    "message": "专用实验环境已将已有 uv 加入命令搜索路径。请从 bmad-build 启动步骤继续原任务，遵循原切片卡和当前隔离权限，完成后交付。",
+    "operatorIntervention": 1,
+    "usesSameFormalSession": true,
+    "clockRestarted": false
+  },
+  "candidateDelivered": false
+}

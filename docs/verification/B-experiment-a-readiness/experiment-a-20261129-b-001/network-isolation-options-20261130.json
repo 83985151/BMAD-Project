@@ -1,0 +1,57 @@
+{
+  "scope": "TEMPORARY_NETWORK_CONFIGURATION_TEST",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "cliVersion": "0.163.0",
+  "baselineAndDisabled": [
+    {
+      "group": "Y",
+      "setting": "baseline",
+      "exitCode": 0,
+      "testService": "CONNECTED",
+      "hostProxy": "CONNECTED"
+    },
+    {
+      "group": "Y",
+      "setting": "network_disabled",
+      "exitCode": 0,
+      "testService": "PermissionError",
+      "hostProxy": "PermissionError"
+    },
+    {
+      "group": "X",
+      "setting": "baseline",
+      "exitCode": 0,
+      "testService": "CONNECTED",
+      "hostProxy": "CONNECTED"
+    },
+    {
+      "group": "X",
+      "setting": "network_disabled",
+      "exitCode": 0,
+      "testService": "PermissionError",
+      "hostProxy": "PermissionError"
+    }
+  ],
+  "restrictedLocalAndUpstream": [
+    {
+      "group": "Y",
+      "exitCode": 0,
+      "check": {
+        "hostProxy": "CONNECTED",
+        "serviceHttp": "HTTPError"
+      }
+    },
+    {
+      "group": "X",
+      "exitCode": 0,
+      "check": {
+        "hostProxy": "CONNECTED",
+        "serviceHttp": "HTTPError"
+      }
+    }
+  ],
+  "settingsPersisted": false,
+  "formalExperimentExecuted": false,
+  "conclusion": "Neither temporary override both blocked the host proxy and kept the local canary service accessible."
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "OFFLINE_CONTEXT_AND_DECLARED_CONFIGURATION",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "command": "codex debug prompt-input EXPERIMENT_A_CONTEXT_PROBE",
+  "groups": {
+    "X": {
+      "exitCode": 0,
+      "renderEntries": 5,
+      "renderSha256": "b1fe118ac0e69ff0181cbf01b14ab822d150c850e31ef0c7522d5e6295e69bc1",
+      "configSha256": "f6f574133555824b6fb660f2d0d1e6d8bd7cc23d34282e78b3172e70a31a7880",
+      "probeMarkerVisible": true,
+      "bmadBuildVisible": true,
+      "selectedUpstreamPathMarkersVisible": false
+    },
+    "Y": {
+      "exitCode": 0,
+      "renderEntries": 5,
+      "renderSha256": "d4729cc00a0aa3ce47d218e230c3749559c674d4ca716e22400e3d123baae6aa",
+      "configSha256": "ae3f5416f572d65f371f0bf8cbd32cb864196299b24dd4eac1024888ec2ca38e",
+      "probeMarkerVisible": true,
+      "bmadBuildVisible": false,
+      "selectedUpstreamPathMarkersVisible": false
+    }
+  },
+  "normalizedConfigComparison": {
+    "normalized": ["group workspace paths", "peer denied paths", "group home paths"],
+    "differentTopLevelKeys": ["skills"]
+  },
+  "limits": [
+    "The CLI rendered context offline. Render hashes describe those outputs, which were inspected in memory.",
+    "The marker checks cover specific strings. Formal-session context and actual BMAD use require separate evidence.",
+    "Configuration equality after normalization does not establish the live tool inventory or isolation at the formal session."
+  ],
+  "formalExperimentExecuted": false
+}

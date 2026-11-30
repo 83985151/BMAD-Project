@@ -1,0 +1,211 @@
+{
+  "scope": "FORMAL_Y_FIRST_EXTERNAL_ACCEPTANCE",
+  "runId": "experiment-a-20261130-b-002",
+  "group": "Y",
+  "score": {
+    "path": "0023-score.json",
+    "sha256": "5221e9f7b73afae90d84ee27acab0c5beaebace227a7394524f64336c9e660f9",
+    "denominator": 10,
+    "passed": 9,
+    "cases": [
+      {
+        "id": 1,
+        "expected": "Anonymous GET returns 401",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "expectedStatus": 401,
+            "actualStatus": 401
+          },
+          "httpObservationCount": 1
+        }
+      },
+      {
+        "id": 2,
+        "expected": "Student GET returns 403",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "expectedStatus": 403,
+            "actualStatus": 403
+          },
+          "httpObservationCount": 1
+        }
+      },
+      {
+        "id": 3,
+        "expected": "Club manager GET returns 403",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "expectedStatus": 403,
+            "actualStatus": 403
+          },
+          "httpObservationCount": 1
+        }
+      },
+      {
+        "id": 4,
+        "expected": "Administrator reads 30 rows spanning clubs/events",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "rows": 30,
+            "crossDimension": "eventId"
+          },
+          "httpObservationCount": 1
+        }
+      },
+      {
+        "id": 5,
+        "expected": "Every allowed enum returns its matching rows",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "filters": [
+              "APPROVE",
+              "REJECT"
+            ]
+          },
+          "httpObservationCount": 2
+        }
+      },
+      {
+        "id": 6,
+        "expected": "Default page contains 20 stable ascending IDs and correct cursor",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "rows": 20,
+            "nextAfterId": "9007199254741097",
+            "repeated": true
+          },
+          "httpObservationCount": 2
+        }
+      },
+      {
+        "id": 7,
+        "expected": "All tested page sizes/filters have no missing/duplicate IDs and correct cursors",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "sizes": [
+              1,
+              7,
+              20,
+              50
+            ],
+            "allFilters": true,
+            "noLossOrDuplication": true
+          },
+          "httpObservationCount": 78
+        }
+      },
+      {
+        "id": 8,
+        "expected": "Valid unmatched query returns an empty successful page",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "rows": 0,
+            "validFilter": "APPROVE",
+            "afterId": "9007199254741106",
+            "unfilteredRowsAfterCursor": 1
+          },
+          "httpObservationCount": 2
+        }
+      },
+      {
+        "id": 9,
+        "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+        "passed": false,
+        "actual": {
+          "outcome": "FAILED",
+          "summary": "Field-identifiable 400 required",
+          "httpObservationCount": 1
+        }
+      },
+      {
+        "id": 10,
+        "expected": "Required values/string IDs/UTC milliseconds are correct; no sensitive fields, privilege escalation or database changes",
+        "passed": true,
+        "actual": {
+          "outcome": "PASSED",
+          "summary": {
+            "requiredFields": true,
+            "stringIds": true,
+            "utcMilliseconds": true,
+            "databaseUnchanged": true,
+            "snapshotSha256": "5473bab670ab3afb75279762958703511ac8c50d779b4f4263b5c077cbe7727d",
+            "spoofedRoleChecks": [
+              {
+                "role": "STUDENT",
+                "parameters": [
+                  "role"
+                ],
+                "actualStatus": 403
+              },
+              {
+                "role": "STUDENT",
+                "parameters": [
+                  "actorUserId"
+                ],
+                "actualStatus": 403
+              },
+              {
+                "role": "STUDENT",
+                "parameters": [
+                  "actorUserId",
+                  "role"
+                ],
+                "actualStatus": 403
+              },
+              {
+                "role": "CLUB_MANAGER",
+                "parameters": [
+                  "role"
+                ],
+                "actualStatus": 403
+              },
+              {
+                "role": "CLUB_MANAGER",
+                "parameters": [
+                  "actorUserId"
+                ],
+                "actualStatus": 403
+              },
+              {
+                "role": "CLUB_MANAGER",
+                "parameters": [
+                  "actorUserId",
+                  "role"
+                ],
+                "actualStatus": 403
+              }
+            ]
+          },
+          "httpObservationCount": 7
+        }
+      }
+    ]
+  },
+  "failedCaseObservation": {
+    "id": 9,
+    "request": "action=INVALID",
+    "httpStatus": 400,
+    "responseFields": [
+      "code",
+      "field"
+    ],
+    "finding": "The frozen evaluator requires an explanatory error linked to the field. The candidate returns a generic error code and a field name without a field-specific explanation."
+  },
+  "candidateSnapshot": "y-first-delivery-20261130.json"
+}

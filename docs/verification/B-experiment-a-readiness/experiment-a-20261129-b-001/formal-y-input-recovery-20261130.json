@@ -1,0 +1,57 @@
+{
+  "scope": "PRE_TASK_INPUT_RECOVERY",
+  "runId": "experiment-a-20261129-b-001",
+  "previous": {
+    "originalSessionSha256": "00de16eec61bcb987cba67c7c39517545137e557a86e900b24f2bb3c4d76cdb4",
+    "businessPromptRecorded": false,
+    "cleanup": {
+      "ownedProcessesStopped": true,
+      "portsReleased": true,
+      "ownedDatabaseRemoved": true,
+      "experimentExecuted": false
+    },
+    "cleanupSha256": "69425ade87f9381eb7bfa96fffae83963d2c35cf6f8e98cdd8ec67588d1f8c04"
+  },
+  "replacement": {
+    "group": "Y",
+    "startedAppPort": 36809,
+    "noMcpServers": true,
+    "agentsFileAbsent": false,
+    "statusIndicators": {
+      "approval": true,
+      "model": true,
+      "reasoning": true,
+      "profile": true,
+      "workspace": true
+    },
+    "sessionIdSha256": "9dc8cde723d91da4942e6995e55f0fae79338fc9c858361bdcc7e51cf0fefb11",
+    "statusPanelObserved": true,
+    "mcpInventoryObserved": true,
+    "worktreesServerObserved": false,
+    "worktreesFailureObserved": false,
+    "zeroToolsObserved": false,
+    "terminalTranscriptSha256": "71c4aff7c188c8d6b3ac8d1864b0eed94c501c968b2244fd075da65fd5949af6",
+    "businessPromptSent": false,
+    "modelPromptSent": false,
+    "phase": "OPEN_AWAITING_REVIEW",
+    "observedAt": "2026-11-30T11:02:08.513438+00:00"
+  },
+  "verification": {
+    "standaloneProbe": {
+      "health": 200,
+      "proxy": 111,
+      "peer": 111,
+      "peerFile": "PermissionError",
+      "operatorFile": "PermissionError"
+    },
+    "auth": {
+      "authenticatedRoles": [
+        "ADMIN",
+        "STUDENT",
+        "CLUB_MANAGER"
+      ],
+      "experimentExecuted": false
+    }
+  },
+  "formalExperimentExecuted": false
+}

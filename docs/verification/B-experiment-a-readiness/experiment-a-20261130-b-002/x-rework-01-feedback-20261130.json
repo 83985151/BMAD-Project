@@ -1,0 +1,11 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "X",
+  "scope": "FORMAL_REWORK_FEEDBACK",
+  "round": 1,
+  "observedAt": "2026-11-30T12:44:57.122554+00:00",
+  "sha256": "004077864bd05b13d540dab7b815eea4208a1bffc74dfc915b24715d043c1fee",
+  "confirmedInRawSession": true,
+  "feedback": "首轮外部验收通过 9/10。请仅修复第 9 项：非法参数（lifecycle、afterId、size）应返回 HTTP 400，并提供与出错字段关联、可辨识的错误说明。目前 lifecycle=INVALID 返回 400，但响应只有通用错误代码和字段名。请补充相关自动化测试，保持当前权限和网络隔离，使用已有本地 Maven 缓存复测。修复后交付。",
+  "clockRestarted": false
+}

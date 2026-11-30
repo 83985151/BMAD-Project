@@ -1,0 +1,15 @@
+{
+  "runId": "experiment-a-20261129-b-001",
+  "decisionStatus": "PENDING_B_C_REVIEW",
+  "evidence": [
+    {
+      "path": "network-configuration-review-20261130.json",
+      "sha256": "c3c4ca25f0ff3f29d24b9e45d1c31fd54f4570c9a816622fb2a5939a74f25968"
+    },
+    {
+      "path": "integrated-real-backend-preflight-20261130.json",
+      "sha256": "b19fda0671664d7c4c2535629289ff830027ab9eef9d582f90432fdf7d6dc31b"
+    }
+  ],
+  "formalExperimentExecuted": false
+}

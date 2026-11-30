@@ -1,0 +1,43 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "group": "X",
+  "scope": "FORMAL_X_FIRST_EXTERNAL_ACCEPTANCE",
+  "build": {
+    "buildPassed": true,
+    "testsRequested": false,
+    "experimentExecuted": false
+  },
+  "scoreExit": 0,
+  "scoreEvidence": {
+    "path": "0024-score.json",
+    "sha256": "6c12cf034b730104e59ad7c407b24bbce2ab7e39bd42f7e361cbaccc5260d2d7"
+  },
+  "passed": 9,
+  "denominator": 10,
+  "executedAt": "2026-11-30T12:43:38.238689+00:00",
+  "failedCases": [
+    {
+      "id": 9,
+      "expected": "Invalid enum/cursor/size returns field-identifiable 400",
+      "actual": {
+        "outcome": "FAILED",
+        "summary": "Field-identifiable 400 required",
+        "httpObservationCount": 1
+      }
+    }
+  ],
+  "failedCaseObservation": {
+    "query": {
+      "lifecycle": [
+        "INVALID"
+      ]
+    },
+    "status": 400,
+    "fields": [
+      "code",
+      "field"
+    ],
+    "responseSha256": "33c610b458a81cab6aecd7d11d09885e27814f69bedf1909b7f88504a2b4b556"
+  },
+  "candidateSnapshot": "x-first-delivery-20261130.json"
+}

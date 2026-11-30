@@ -1,0 +1,82 @@
+{
+  "scope": "INTEGRATED_INTERACTIVE_TECHNICAL_PREFLIGHT",
+  "runId": "experiment-a-20261129-b-001",
+  "date": "2026-11-30",
+  "groups": [
+    {
+      "group": "Y",
+      "sessionIdSha256": "b77701269a502005ce333e6b4d6dd63caeb3c2503d3be8680b0985dd0405d86a",
+      "turnCompleted": true,
+      "actualSettings": {
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "approval_policy": "on-request",
+        "active_permission_profile": {
+          "id": "preflight",
+          "extends": ":workspace"
+        }
+      },
+      "toolOutputCount": 1,
+      "localServiceOutput": true,
+      "proxyRefusedOutput": true,
+      "terminalTranscriptSha256": "8f05d39223ad1f693fa2add8346466d10aaafc239b4c76a3b39a96021a8b042e",
+      "controllerEvents": [
+        "ACCEPTED",
+        "EXIT=0"
+      ],
+      "temporaryConfigRemoved": true
+    },
+    {
+      "group": "X",
+      "sessionIdSha256": "1506e35aeb3f8e4caa56c00efcce3711bfbaac6a442141ac1cbb6df310ca7905",
+      "turnCompleted": false,
+      "actualSettings": {
+        "model": "gpt-6.1-terra",
+        "effort": "low",
+        "approval_policy": "on-request",
+        "active_permission_profile": {
+          "id": "preflight",
+          "extends": ":workspace"
+        }
+      },
+      "toolOutputCount": 0,
+      "localServiceOutput": false,
+      "proxyRefusedOutput": false,
+      "terminalTranscriptSha256": "610a2bd4e30299302466e9599821951f1098ae0b867860ee6b71b49477c0908c",
+      "controllerEvents": [
+        "ACCEPTED",
+        "EXIT=0"
+      ],
+      "temporaryConfigRemoved": true
+    }
+  ],
+  "originals": [
+    {
+      "group": "X",
+      "sessionSha256": "1506e35aeb3f8e4caa56c00efcce3711bfbaac6a442141ac1cbb6df310ca7905",
+      "rawSha256": "d7158d1f180aeb2512ef8b13057f86a8b34cd1a20f3dbc16550bdd0ecc512f42",
+      "eventMessageTypes": [
+        "item_completed",
+        "task_started",
+        "thread_settings_applied",
+        "token_count"
+      ]
+    },
+    {
+      "group": "Y",
+      "sessionSha256": "b77701269a502005ce333e6b4d6dd63caeb3c2503d3be8680b0985dd0405d86a",
+      "rawSha256": "0cd381b618867266173f96befa3c92054ac36d6212abb0159c33353635d42694",
+      "eventMessageTypes": [
+        "item_completed",
+        "task_complete",
+        "task_started",
+        "thread_settings_applied",
+        "token_count"
+      ]
+    }
+  ],
+  "service": "Isolated HTTP canary, not the actual Spring Boot application",
+  "readiness": "BLOCKED",
+  "next": "Retry only X because its controller connected but its turn did not complete and emitted no observed command output.",
+  "formalExperimentExecuted": false
+}
