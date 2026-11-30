@@ -1,6 +1,6 @@
 # 实验A技术交接（B准备包，禁止整体交给Y）
 
-本目录是B/C的操作资料，不是干净实验会话。`experimentExecuted=false`，准备就绪不能等同正式开展。冻结日期2026-11-16已过，不补填执行日期；新的共同窗口未确认、正式Y隔离证明或精确模型实际值缺失时一律BLOCKED。保留Y先X、同一C/宿主/模型与设置/工具权限、每组120分钟、最多两轮返工及原方案停止规则；不得以准备脚本改变规则。
+本目录是 B/C 的实验操作资料和历史准备记录。以下各阶段的 `BLOCKED` 与 `experimentExecuted=false` 适用于相应准备记录。2026-11-30 的正式 Linux/CLI 运行和复核口径见下方归档。
 
 ## 分发边界
 
@@ -73,8 +73,16 @@ X上游五文件逐字节来自冻结SHA，不用当前工作树替代。X-upstr
 
 两组共同首轮处理：候选构建或测试未过、超时、准备或评分器阻断时，本次candidate-evaluation.json仍保存原十项，每项status=NOT_RUN、passed=false、scoreable=false和安全的不可计分原因；总计denominator=10、passed=0、executed=0、notRun=10，不把未执行计为通过或已执行失败，不生成“验收通过”的结论。耗时及返工仍按原冻结规则记录，不能用更换runId抹去首轮失败。实际Surefire计数、构建日志和阻断阶段另存，finally清理照常执行。evaluator输出先存candidate-evaluation-attempt.json，成功且结构有效后才成为正式本轮评分文件；异常尝试材料保留。正式评分执行后的子项失败仍按原十项计分，不追加分母。
 
-新增定向入口：`pwsh -NoProfile -File scripts/experiment-a/Test-BlockedEvaluationRecording.ps1`。该测试使用状态模拟和两个真实包校验失败入口，不启动候选、MySQL或Boot；合成HTTP与记录测试只验证工具，绝非实验X/Y结果。完整修正及新运行输出见[PR86增量记录](../../verification/B-experiment-a-readiness/pr86-review-fixes/README.md)。原真实冒烟和历史失败证据不改写，正式实验继续BLOCKED。
+新增定向入口：`pwsh -NoProfile -File scripts/experiment-a/Test-BlockedEvaluationRecording.ps1`。该测试使用状态模拟和两个真实包校验失败入口，不启动候选、MySQL或Boot；合成HTTP与记录测试只验证工具，绝非实验X/Y结果。完整修正及新运行输出见[PR86增量记录](../../verification/B-experiment-a-readiness/pr86-review-fixes/README.md)。原真实冒烟和历史失败证据不改写，该阶段的正式实验仍为 BLOCKED。
+
+## 正式桌面现场核验增量（2026-11-25）
+
+用户已提供Codex桌面宿主及2026-11-27 14:00–19:00（北京时间）计划。参见[正式现场交接与固定离线核验入口](formal-preflight.md)、[记录模板](formal-preflight.template.json)。这补齐采集与检查入口，不冒充C现场证据或READY；原冻结包、方法与评分器不变。
 
 ## 2026-11-26候选宿主后续
 
 用户已确认C可现场使用B本机及11月27日14–19时窗口。B本机MXC无模型canary通过，正式桌面仍待B/C联合核验；详见[现场交接与固定入口](../../verification/B-experiment-a-readiness/host-followup-20261126/README.md)。不代表实验开跑批准或成绩。
+
+## 2026-11-30 正式实验归档
+
+正式 Linux/CLI 运行按 Y→X 执行，两组首轮均为 9/10，返工后均为 10/10。C 已核对实验记录及逐项评分索引，同意合并归档。正式完成耗时仍待登记，原始评分文件入口和各轮候选版本绑定可后续补齐。见[正式运行记录](../../verification/B-experiment-a-readiness/experiment-a-20261130-b-002/experiment-a-results-for-c-20261130.json)和[C 在 PR #100 的复核](https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575)。

@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-25",
+  "baseline": "0aa94c702ad82009444b496ea342b35b0a88fbb1",
+  "kind": "B正式现场核验准备工具；非C现场证据",
+  "startupRecovery": {
+    "temporaryDirectory": "项目.local内独立目录，仅本次进程TEMP/TMP",
+    "normalExecutionContext": "经正式审批启动渲染器成功",
+    "aclOrGlobalSettingsChanged": false
+  },
+  "plannedHost": "codex-desktop",
+  "plannedWindow": {
+    "start": "2026-11-27T14:00:00+08:00",
+    "end": "2026-11-27T19:00:00+08:00",
+    "source": "用户明确提供，非执行记录"
+  },
+  "directedToolTests": {
+    "tests": 16,
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "log": "tests.log"
+  },
+  "existingEvaluatorRegression": {
+    "tests": 13,
+    "passed": 13,
+    "context": "受审批正常执行上下文，本机合成HTTP服务，无Boot/MySQL",
+    "initialRestrictedSandboxAttempt": {
+      "tests": 13,
+      "failures": 7,
+      "errors": 3,
+      "observed": "认证探测不可用，返回Administrator authentication unavailable；相同源码在正常上下文通过",
+      "rawOutputLocation": "本次工具调用记录，未导出完整文本日志，不补造日志"
+    }
+  },
+  "independentReview": {
+    "findings": 5,
+    "patched": 5,
+    "followup": "五项均解决；子代理复核不替代C正式评审"
+  },
+  "files": [
+    {
+      "path": "scripts/experiment-a/check_formal_preflight.py",
+      "sha256": "5512faf3bf7c3a8ed9d313bdac97dc7e1b371797f83fd8f129ca19260a77dba2"
+    },
+    {
+      "path": "scripts/experiment-a/test_formal_preflight.py",
+      "sha256": "cadbe24190d7d3e7001ff52f2f7d023966221f1d3c2257393147d53d8ddc79d8"
+    },
+    {
+      "path": "docs/testing/experiment-a/formal-preflight.md",
+      "sha256": "6610cf75149f457a13ef57452b5bf8f398030e7458617451eb80ce1d713eaee3"
+    },
+    {
+      "path": "docs/testing/experiment-a/formal-preflight.template.json",
+      "sha256": "1e902055a81e1532f20ed2d26977c3d20fa81ca2a48e63976ef84096e246d219"
+    },
+    {
+      "path": "docs/testing/experiment-a/effective-config.template.json",
+      "sha256": "9dccdb681d0ffe722cca70a7e96b836d986991c3560d2aad6fa58d8678b03bd2"
+    }
+  ],
+  "readiness": "BLOCKED",
+  "formalCPreflight": "NOT_RUN",
+  "experimentExecuted": false,
+  "newProductTestExecutions": 0,
+  "frozenInputsChanged": false,
+  "pr93SessionBindingFix": {
+    "reviewedBase": "a62140f28b52bd8d9cecba1722793740632b61e1",
+    "field": "effectiveConfig.newSessionId",
+    "binding": "must equal this group newSessionId; actual collection checked by B/C",
+    "regression": "X/Y recreated session within same run, other hashes and bindings valid: INCOMPLETE/BLOCKED",
+    "previousDirectedTests": 15,
+    "formalExperimentExecuted": false,
+    "humanReviewBoundary": "PENDING_JOINT_REVIEW unchanged"
+  }
+}

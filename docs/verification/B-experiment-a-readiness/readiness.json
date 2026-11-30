@@ -72,5 +72,42 @@
     "latestPreparation": "host-followup-20261126/final-preparation.json",
     "runtimePreparation": "PASS_BOTH_GROUPS_MXC_NOT_DESKTOP_PROOF",
     "latestDesktopCheck": "host-followup-20261126/desktop-enforcement-check.json"
+  },
+  "scope": "HISTORICAL_DESKTOP_PREFLIGHT_PREPARATION",
+  "formalPreflightPreparation": {
+    "updatedOn": "2026-11-25",
+    "guide": "docs/testing/experiment-a/formal-preflight.md",
+    "validator": "scripts/experiment-a/check_formal_preflight.py",
+    "plannedHost": "Codex桌面应用",
+    "plannedWindow": {
+      "start": "2026-11-27T14:00:00+08:00",
+      "end": "2026-11-27T19:00:00+08:00",
+      "source": "用户会话明确提供的计划，非执行记录"
+    },
+    "finalHostEvidence": "NOT_RECEIVED",
+    "actualModelAndReasoning": "NOT_RECORDED",
+    "jointPreflightConclusion": "NOT_RUN",
+    "note": "窗口计划已提供；COMMON_WINDOW仍待现场可执行性核对，不以原三小时跨机时段代替。本轮不自动更新为READY。"
+  },
+  "formalRunArchive": {
+    "runId": "experiment-a-20261130-b-002",
+    "surface": "LINUX_CODEX_CLI",
+    "result": "experiment-a-20261130-b-002/experiment-a-results-for-c-20261130.json",
+    "externalAcceptanceIndex": "experiment-a-20261130-b-002/external-acceptance-case-index-20261130.json",
+    "experimentExecuted": true,
+    "initialAcceptance": {
+      "X": "9/10",
+      "Y": "9/10"
+    },
+    "finalAcceptance": {
+      "X": "10/10",
+      "Y": "10/10"
+    },
+    "review": {
+      "status": "APPROVED_FOR_ARCHIVE",
+      "source": "https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575",
+      "mergedPullRequest": 100
+    },
+    "formalCompletionElapsedSeconds": null
   }
 }
