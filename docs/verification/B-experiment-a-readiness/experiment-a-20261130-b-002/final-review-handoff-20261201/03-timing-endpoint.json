@@ -1,0 +1,35 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "groups": {
+    "Y": {
+      "officialCompletedAt": null,
+      "officialCompletionElapsedSeconds": null,
+      "officialStatus": "未登记",
+      "startAt": "2026-11-30T11:57:04.370Z",
+      "startAtBeijing": "2026-11-30T19:57:04.370000+08:00",
+      "firstDeliveryAt": "2026-11-30T12:08:18.633Z",
+      "firstDeliveryAtBeijing": "2026-11-30T20:08:18.633000+08:00",
+      "firstDeliveryElapsedSeconds": 674.263,
+      "allTenPassedAt": "2026-11-30T12:23:35.664091+00:00",
+      "allTenPassedAtBeijing": "2026-11-30T20:23:35.664091+08:00",
+      "elapsedToAllTenPassedSeconds": 1591.294
+    },
+    "X": {
+      "officialCompletedAt": null,
+      "officialCompletionElapsedSeconds": null,
+      "officialStatus": "未登记",
+      "startAt": "2026-11-30T12:25:52.660Z",
+      "startAtBeijing": "2026-11-30T20:25:52.660000+08:00",
+      "firstDeliveryAt": "2026-11-30T12:42:28.193Z",
+      "firstDeliveryAtBeijing": "2026-11-30T20:42:28.193000+08:00",
+      "firstDeliveryElapsedSeconds": 995.533,
+      "allTenPassedAt": "2026-11-30T12:50:18.733948+00:00",
+      "allTenPassedAtBeijing": "2026-11-30T20:50:18.733948+08:00",
+      "elapsedToAllTenPassedSeconds": 1466.073
+    }
+  },
+  "endPointRule": "正式完成要求共同验收全过且同标准评审无有效未解决缺陷。未找到把该终点按组登记的可追溯记录。",
+  "observedEndpoint": "十项通过时间取最后一轮评分原件的 executedAt。此时间与各组开始时刻之差仅为验收到达耗时。",
+  "reviewSource": "https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575",
+  "reviewBoundary": "C 同意归档，明确保留正式完成耗时待登记。PR 批准或合并时间没有替代正式计时终点。"
+}
