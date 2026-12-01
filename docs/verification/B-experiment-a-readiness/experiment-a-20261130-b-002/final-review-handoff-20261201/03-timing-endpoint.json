@@ -29,7 +29,7 @@
     }
   },
   "endPointRule": "正式完成要求共同验收全过且同标准评审无有效未解决缺陷。未找到把该终点按组登记的可追溯记录。",
-  "observedEndpoint": "十项通过时间取最后一轮评分原件的 executedAt。此时间与首次投递之差仅为验收到达耗时。",
+  "observedEndpoint": "十项通过时间取最后一轮评分原件的 executedAt。此时间与各组开始时刻之差仅为验收到达耗时。",
   "reviewSource": "https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575",
   "reviewBoundary": "C 同意归档，明确保留正式完成耗时待登记。PR 批准或合并时间没有替代正式计时终点。"
 }
