@@ -29,13 +29,13 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-11-25'
+last_updated: '2026-12-01'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/planning-artifacts/club-event-registration/stories
 development_status:
-  epic-1: in-progress
+  epic-1: done # 4/4 Story 完成，2026-12-01 A、C 确认
   1-1-三类用户在可运行工程中完成登录: done
   1-2-按角色与资源归属限制访问: done
   1-3-管理员维护社团及负责人归属: done
@@ -53,7 +53,7 @@ development_status:
   2-8-管理员填写原因下架已发布活动: done
   epic-2-retrospective: optional
 
-  epic-3: in-progress
+  epic-3: done # 6/6 Story 完成，2026-12-01 A、C 确认
   3-1-学生获得可靠的有效报名或候补结果: done # A已在PR81正式分项签收；限定边界保留
   3-2-学生查看本人报名和历史状态: done # A已在PR81正式分项签收；限定边界保留
   3-3-学生取消报名并自动释放或递补名额: done # A已在PR81正式分项签收；限定边界保留
@@ -62,7 +62,7 @@ development_status:
   3-6-负责人下载本社团完整-excel-名单: done # A已在PR81正式分项签收；限定边界保留
   epic-3-retrospective: optional
 
-  epic-4: in-progress
+  epic-4: done # 3/3 Story 完成，2026-12-01 A、C 确认
   4-1-管理员查询全局活动并定位违规活动: done
   4-2-管理员查询审核下架及处理记录: done
   4-3-管理员按明确规则处置异常报名并留痕: done # PR80已获A正式签收；NOT_RUN边界和Q-05保留
@@ -844,10 +844,10 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 后续工时核算与容量复盘时补齐实际工时及团队可用容量记录
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务；估算及成员可用容量仍缺，保持open，不以done或相同故事数代替容量确认。
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由B转录。
   evidence:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
