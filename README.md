@@ -4,10 +4,11 @@
 
 ## 交付状态（2026-12-01）
 
-- **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。Epic 1、3、4 的关闭状态待团队确认。
+- **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。按冲刺文件定义，Epic 1、3、4 已满足各自全部 Story 完成的条件（4/4、6/6、3/3），汇总状态仍为 `in-progress`，待团队确认后同步。
 - **运行验证**。C 已在固定版本上完成独立 Windows 跨机复现。NFR-005 的 README 修订步骤定向复验已登记 `PASS`，版本和验证范围见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。原有 `NOT_RUN`、`PARTIAL` 和条件跳过按各自证据保留。
 - **实验 A**。X/Y 两组均完成执行，首次验收均为 9/10，最终均为 10/10。X/Y 分别有 2/1 轮返工和 3/2 次人工干预。两组正式完成耗时均为「未登记」。评分原件、候选绑定、干预和观察计时的核对材料见[实验汇总 #100](https://github.com/83985151/BMAD-Project/pull/100)及[定稿核对包 #103](https://github.com/83985151/BMAD-Project/pull/103)。
-- **剩余交付**。C 负责复盘定稿，A 负责锁定最终交付版本和录制演示，B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。Q-05 工时与容量独立跟踪，见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
+- **交付材料**。[项目复盘](retrospective.md)和[决策记录](decision-log.md)均已入库。A 负责确认最终交付提交、录制演示并登记成片链接，B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。
+- **Q-05 工时与容量**。现有台账记录了故事归属和评审关系，实际工时、成员可用容量及对本次交付的影响待团队确认。在有可追溯记录前保持开放，见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
 
 ## 从这里找文件
 
@@ -24,11 +25,13 @@
 | Git提交、PR与评审约定 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
 | 项目关键决策与 AI 辅助方案审查 | [decision-log.md](decision-log.md) |
+| 项目复盘、实验 A 结论及改进事项 | [retrospective.md](retrospective.md) |
 
 ```text
 BMAD-Project/
 ├─ README.md                 项目入口、启动与文档导航
 ├─ decision-log.md           课程决策日志：关键取舍、AI建议审查与证据索引
+├─ retrospective.md         项目复盘、实验 A 结论及改进事项
 ├─ project-context.md        课程要求的实现规则
 ├─ GIT_WORKFLOW.md           团队协作约定
 ├─ AGENTS.md                 AI使用的精简项目规则
@@ -51,7 +54,7 @@ BMAD-Project/
 
 课程核心文件、运行工程和辅助报告的上传范围见 [文档分类](docs/README.md#哪些是必需哪些只是辅助)；历史准备/接入报告已集中到 `docs/archive/`，日常无需阅读。
 
-根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。`decision-log.md` 已作为课程决策日志建立，整理了18条项目关键决策，覆盖架构、业务规则、接口、测试和团队协作，并链接到对应ADR、Story、PR及验证材料。AI参与过程依据现有ADR作回顾性概括，不是逐字对话；正式提交时应将真实AI对话记录与对应决策编号关联，不能用回顾性文字替代原始证据。`retrospective.md` 尚未创建；如课程要求提交，应依据真实冲刺记录和团队复盘补充，不虚构过程。
+根目录中的课程入口文件与BMAD生成目录各保留一份，不再复制第二套史诗、故事或冲刺状态到根目录。`decision-log.md` 已作为课程决策日志建立，整理了18条项目关键决策，覆盖架构、业务规则、接口、测试和团队协作，并链接到对应ADR、Story、PR及验证材料。AI参与过程依据现有ADR作回顾性概括，不是逐字对话；正式提交时应将真实AI对话记录与对应决策编号关联，不能用回顾性文字替代原始证据。复盘依据实际执行和验收记录，见 [retrospective.md](retrospective.md)。
 
 ## 环境
 
