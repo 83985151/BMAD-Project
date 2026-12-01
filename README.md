@@ -4,11 +4,11 @@
 
 ## 交付状态（2026-12-01）
 
-- **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。按冲刺文件定义，Epic 1、3、4 已满足各自全部 Story 完成的条件（4/4、6/6、3/3），A 已同意同步为 `done`（2026-12-01，由 B 转录）。当前汇总状态仍为 `in-progress`，待 C 确认后同步。
+- **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。按冲刺文件定义，Epic 1、3、4 已满足各自全部 Story 完成的条件（4/4、6/6、3/3），A、C 已确认同步为 `done`（2026-12-01，由 B 转录）。各项验收范围及 `NOT_RUN`、`PARTIAL` 验证记录继续保留。
 - **运行验证**。C 已在固定版本上完成独立 Windows 跨机复现。NFR-005 的 README 修订步骤定向复验已登记 `PASS`，版本和验证范围见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。原有 `NOT_RUN`、`PARTIAL` 和条件跳过按各自证据保留。
 - **实验 A**。X/Y 两组均完成执行，首次验收均为 9/10，最终均为 10/10。X/Y 分别有 2/1 轮返工和 3/2 次人工干预。两组正式完成耗时均为「未登记」。评分原件、候选绑定、干预和观察计时的核对材料见[实验汇总 #100](https://github.com/83985151/BMAD-Project/pull/100)及[定稿核对包 #103](https://github.com/83985151/BMAD-Project/pull/103)。
 - **交付材料**。[项目复盘](retrospective.md)和[决策记录](decision-log.md)均已入库。A 负责确认最终交付提交、录制演示并登记成片链接，B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。
-- **Q-05 工时与容量**。现有台账记录了故事归属和评审关系，实际工时和成员可用容量仍缺可追溯记录。A 已确认 Q-05 保持开放、后续补充证据，并同意其不作为本次交付和结项的阻塞条件（2026-12-01，由 B 转录）。C 的交付处置意见待确认，见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
+- **Q-05 工时与容量**。现有台账记录了故事归属和评审关系，实际工时和成员可用容量仍缺可追溯记录。A、C 已确认 Q-05 保持 `open`，待补充证据后用于工时核算与容量复盘。本次交付和结项可以继续（2026-12-01，由 B 转录），见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
 
 ## 从这里找文件
 
