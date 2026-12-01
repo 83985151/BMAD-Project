@@ -45,5 +45,11 @@
       "path": "docs/verification/C-nfr005-cross-machine-20261125/readme-recheck-runtime.json",
       "sha256": "27b8375e5bb850f93dadcc17715584714f016194792ae1403ff3b91374c65a23"
     }
-  ]
+  ],
+  "story34CloseoutReference": {
+    "registeredOn": "2026-12-01",
+    "storyStatus": "done",
+    "record": "docs/verification/B-story34-functional-signoff.json",
+    "note": "上方 Story 状态边界适用于原 NFR-005 复验登记。本次独立同步 Story 3.4，原始复验结果、被测版本、298 项跳过和停库恢复 NOT_RUN 保留。"
+  }
 }

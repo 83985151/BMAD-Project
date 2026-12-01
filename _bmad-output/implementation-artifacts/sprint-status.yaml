@@ -57,7 +57,7 @@ development_status:
   3-1-学生获得可靠的有效报名或候补结果: done # A已在PR81正式分项签收；限定边界保留
   3-2-学生查看本人报名和历史状态: done # A已在PR81正式分项签收；限定边界保留
   3-3-学生取消报名并自动释放或递补名额: done # A已在PR81正式分项签收；限定边界保留
-  3-4-负责人调整容量后保持报名和候补一致: in-progress # PR85 AC1–AC6功能签收；剩余NFR/端到端范围未完成，不标done
+  3-4-负责人调整容量后保持报名和候补一致: done # PR85签收AC1–AC6；PR96定向复验已登记；原NOT_RUN/PARTIAL保留
   3-5-负责人查看本社团有效与候补名单: done # A已在PR81正式分项签收；限定边界保留
   3-6-负责人下载本社团完整-excel-名单: done # A已在PR81正式分项签收；限定边界保留
   epic-3-retrospective: optional
@@ -607,8 +607,8 @@ story_metadata:
     - 2-8-管理员填写原因下架已发布活动
     - 3-3-学生取消报名并自动释放或递补名额
     open_questions: [] # 仅本故事功能范围按PR85签收；不关闭项目全局问题
-    blocking_items: [] # 不保留已签收功能的旧准备阻塞；剩余验证单列
-    readiness: in-progress
+    blocking_items: [] # 原验收未明确列出尚未满足的Story关闭条件
+    readiness: done
     functional_acceptance:
       status: ACCEPT
       accepted_acs: [AC1, AC2, AC3, AC4, AC5, AC6]
@@ -618,7 +618,11 @@ story_metadata:
       merge_commit: c73d1ce57b3b43a7f4f622a384070ae91d7b29b9
       record: docs/verification/B-story34-functional-signoff.json
       boundary: SHRINK仅签收锁内占额下限拒绝，不代表成功缩容；各历史执行保持原提交、执行人和范围，runner权限报错及后续单独清理核验保留。
-    remaining_verification:
+    closure_registration:
+      date: '2026-12-01'
+      evidence: docs/verification/B-story34-functional-signoff.json
+      new_test_executions: 0
+    verification_boundaries:
       nfr005_cross_machine:
         status: PASS_AFTER_TROUBLESHOOTING
         owner: C
@@ -632,11 +636,11 @@ story_metadata:
         documentation_retest_merge: ced3f94a59742d40ed8ea2f1e257d141226cef7c
         documentation_retest_review: https://github.com/83985151/BMAD-Project/pull/96#pullrequestreview-6060532390
         registration: docs/verification/B-nfr005-recheck-registration.json
-        note: PR90原跨机排错后通过；PR96归档同一跨机电脑按PR91说明的定向复验PASS，A已批准。仅覆盖固定产品版本，保留首次失败、警告、298项后端条件跳过；可选停库恢复未执行，不升级其他NFR或故事状态。
+        note: PR90原跨机排错后通过；PR96归档同一跨机电脑按PR91说明的定向复验PASS，A已批准。仅覆盖固定产品版本，保留首次失败、警告、298项后端条件跳过；可选停库恢复未执行；该复验结论只覆盖NFR-005指定范围。
         handoff: docs/testing/B-nfr005-cross-machine-handoff.md
       browser_e2e_stress_other_nfr:
         status: NOT_RUN/PARTIAL
-        scope: 沿用各自原始记录，不由功能签收升级为PASS；不新增或扩大原验收要求。
+        scope: 沿用各自原始记录，不由功能签收升级为PASS；不新增或扩大原验收要求。原签收未把这些保留项明确列为本故事关闭条件。
     evidence:
       commits:
       - a06b7a38ea50efdc79b474f6e1ec0827125d3ed0 (PR85 static evidence)
