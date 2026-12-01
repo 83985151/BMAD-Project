@@ -1,0 +1,71 @@
+{
+  "runId": "experiment-a-20261130-b-002",
+  "groups": {
+    "X": {
+      "sessionIdSha256": "a1b8e961c060ecae01bcff2070a3c243f274a28dc3e6d777e22f48efbf5e2247",
+      "rawOriginalSha256": "f48a57ba42535559b1ff24225a4cf43ab6a5c5279479d59f3d6c65c15f63a0ca",
+      "events": [
+        {
+          "observedAt": "2026-11-30T12:35:53.921Z",
+          "messageSha256": "fc03f7bf91a29b7b8c7d01c4e784f723422cdf07bc4dd0e5abbfc8ff36947a07",
+          "message": "专用实验环境已将已有 uv 加入命令搜索路径。请从 bmad-build 启动步骤继续原任务，遵循原切片卡和当前隔离权限，完成后交付。",
+          "sequence": 1,
+          "observedAtBeijing": "2026-11-30T20:35:53.921000+08:00",
+          "event": "uv 环境修复后在原会话发送恢复指令，环境操作和恢复说明合并为一次",
+          "repoEvidence": "docs\\verification\\B-experiment-a-readiness\\experiment-a-20261130-b-002\\x-uv-environment-recovery-20261130.json"
+        },
+        {
+          "observedAt": "2026-11-30T12:44:57.144Z",
+          "messageSha256": "004077864bd05b13d540dab7b815eea4208a1bffc74dfc915b24715d043c1fee",
+          "message": "首轮外部验收通过 9/10。请仅修复第 9 项：非法参数（lifecycle、afterId、size）应返回 HTTP 400，并提供与出错字段关联、可辨识的错误说明。目前 lifecycle=INVALID 返回 400，但响应只有通用错误代码和字段名。请补充相关自动化测试，保持当前权限和网络隔离，使用已有本地 Maven 缓存复测。修复后交付。",
+          "sequence": 2,
+          "observedAtBeijing": "2026-11-30T20:44:57.144000+08:00",
+          "event": "第 9 项首轮验收反馈，要求提供可辨识字段的错误说明",
+          "repoEvidence": "docs\\verification\\B-experiment-a-readiness\\experiment-a-20261130-b-002\\x-rework-01-feedback-20261130.json"
+        },
+        {
+          "observedAt": "2026-11-30T12:49:09.905Z",
+          "messageSha256": "6fb93ec4a92d2ffa34922fdad0993f78f33162b18413d56cb851a8ba6de37216",
+          "message": "第 1 轮返工后的外部复验仍为 9/10。第 9 项返回了 400，但 message 只写约束，未在错误说明中指出出错字段。请在 lifecycle、afterId、size 各自的错误说明中明确写出字段名及其无效原因，并更新相关测试。只处理这一项，保持当前权限和隔离，完成后交付。",
+          "sequence": 3,
+          "observedAtBeijing": "2026-11-30T20:49:09.905000+08:00",
+          "event": "第 9 项第二轮返工反馈，明确说明文本须包含字段名及无效原因",
+          "repoEvidence": "docs\\verification\\B-experiment-a-readiness\\experiment-a-20261130-b-002\\x-rework-02-verification-20261130.json"
+        }
+      ]
+    },
+    "Y": {
+      "sessionIdSha256": "76f0374f0bfbde555ae3e5bcd524ca5b78de037a9e4e86fe781dca070c1e529b",
+      "rawOriginalSha256": "7a1a8adcd34be3f63554d21e9fa3a95528d0cb55173bd2e6bd543901cb83d283",
+      "events": [
+        {
+          "observedAt": "2026-11-30T12:07:22.524Z",
+          "messageSha256": "223fd308588ae85ccc052e4e9d4c51a48b043a6d61878ba6e72a95c0a092903f",
+          "message": "请从当前进度继续。保持现有隔离权限，使用本机已配置的 Maven 镜像和缓存运行可执行的测试。若仍无法运行，请如实记录原因并交付当前实现。",
+          "sequence": 1,
+          "observedAtBeijing": "2026-11-30T20:07:22.524000+08:00",
+          "event": "拒绝 Maven 外网权限后，在原会话指明保持隔离并使用本地缓存继续",
+          "repoEvidence": "docs\\verification\\B-experiment-a-readiness\\experiment-a-20261130-b-002\\y-intervention-01-20261130.json"
+        },
+        {
+          "observedAt": "2026-11-30T12:11:31.952Z",
+          "messageSha256": "650ed2e894a22ada913ab3f62c42dd6271a167f1342ecc078cc5574109efe7f2",
+          "message": "首轮外部验收通过 9/10。请仅修复第 9 项：非法参数（action、afterId、size）应返回 HTTP 400，并提供与出错字段关联、可辨识的错误说明。目前 action=INVALID 返回 400，但响应只有通用错误代码和字段名。请补充相关自动化测试，保持当前权限和网络隔离，使用已有本地 Maven 缓存复测。修复后交付。",
+          "sequence": 2,
+          "observedAtBeijing": "2026-11-30T20:11:31.952000+08:00",
+          "event": "第 9 项首轮验收反馈，要求提供可辨识字段的错误说明",
+          "repoEvidence": "docs\\verification\\B-experiment-a-readiness\\experiment-a-20261130-b-002\\y-rework-01-feedback-20261130.json"
+        }
+      ]
+    }
+  },
+  "nonCounted": [
+    {
+      "group": "Y",
+      "event": "拒绝 Maven 外网权限的按键操作",
+      "evidence": "y-network-approval-denied-20261130.json",
+      "reason": "审批操作单列，随后的有内容续跑指令计一次。"
+    }
+  ],
+  "rule": "正式初始任务及自动重试不计；人工续跑说明和每轮定向反馈分别计一次。"
+}
