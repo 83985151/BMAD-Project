@@ -1,6 +1,13 @@
-# 社团活动报名与名额管理系统 · 基础工程
+# 社团活动报名与名额管理系统
 
-当前已合并 Story 1.1 登录功能、Story 1.2 身份与权限基础设施、Story 1.4 管理员账号状态管理，以及 Story 2.1 负责人创建活动。Story 1.4 已通过 [PR #18](https://github.com/83985151/BMAD-Project/pull/18) 于 2026-11-10 合并（B 已 APPROVED）；Story 2.1 已通过 [PR #20](https://github.com/83985151/BMAD-Project/pull/20) 于 2026-11-10 合并（C 已 APPROVED，merge commit `e87aa68d974adb3c25a679ce277376adcf45eaa0`），当前状态为 done。工程同时保留 MySQL/Flyway 基线、21 个故事和项目规则。
+系统支持学生浏览活动、报名、候补和取消，支持社团负责人管理活动、名额和报名名单，也支持管理员审核活动、处置异常报名并查询审计记录。项目使用 Vue、Spring Boot、MySQL 和 Flyway。按[本机一键启动](#本机一键启动项目独立数据库)运行，按[本机开发账号](#本机开发账号)准备演示账号。
+
+## 交付状态（2026-12-01）
+
+- **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。Epic 1、3、4 的关闭状态待团队确认。
+- **运行验证**。C 已在固定版本上完成独立 Windows 跨机复现。NFR-005 的 README 修订步骤定向复验已登记 `PASS`，版本和验证范围见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。原有 `NOT_RUN`、`PARTIAL` 和条件跳过按各自证据保留。
+- **实验 A**。X/Y 两组均完成执行，首次验收均为 9/10，最终均为 10/10。X/Y 分别有 2/1 轮返工和 3/2 次人工干预。两组正式完成耗时均为「未登记」。评分原件、候选绑定、干预和观察计时的核对材料见[实验汇总 #100](https://github.com/83985151/BMAD-Project/pull/100)及[定稿核对包 #103](https://github.com/83985151/BMAD-Project/pull/103)。
+- **剩余交付**。C 负责复盘定稿，A 负责锁定最终交付版本和录制演示，B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。Q-05 工时与容量独立跟踪，见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
 
 ## 从这里找文件
 
@@ -125,7 +132,7 @@ mvn.cmd -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settin
 
 Flyway 启动时执行迁移。V1 保持原连接基线不变；V2 新建 app_role、app_user 并插入三个角色，不插默认用户或密码。已有开发库在运行本分支应用/初始化工具时才升级，不能把隔离测试执行结果当作每台电脑都已迁移。活动、社团和报名结构仍按后续故事增加，已执行的迁移不得回写。
 
-## 为 A 准备登录开发账号
+## 本机开发账号
 
 先按上方说明准备并启动项目独立 MySQL，再在项目根目录执行：
 
@@ -231,25 +238,21 @@ Story 1.1 已在本机完成 84 个后端测试（含 9 个真实 MySQL 隔离�
 
 本机全局阿里云镜像超时，Maven命令同时指定 `-gs` 与 `-s` 为项目 `tools/maven-central-settings.xml`。不更改全局设置；个人带凭据的配置不得提交。启动脚本可传 `-MavenRepository` 指定本机缓存目录。
 
-## Story 3.4 功能签收与跨机复现交接（2026-11-24）
+## Story 3.4 功能签收与跨机复现
 
-A已在[PR85](https://github.com/83985151/BMAD-Project/pull/85#pullrequestreview-6039475839)正式签收AC1–AC6；PR85已合并，完整SHA为 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9`。AC3沿用PR82，SHRINK仅为锁内占额下限拒绝。B登记[功能验收与剩余验证](docs/verification/B-story34-functional-signoff.json)，未新增测试或独立复核；Story保持in-progress，浏览器、压力及其他NFR沿用原NOT_RUN/PARTIAL边界。
+A 已在 [#85](https://github.com/83985151/BMAD-Project/pull/85) 签收 AC1–AC6。Story 3.4 已随 [#102](https://github.com/83985151/BMAD-Project/pull/102) 在签收范围内关闭，AC3 沿用 #82，SHRINK 限于锁内占额下限拒绝。原有浏览器、压力等 `NOT_RUN`、`PARTIAL` 范围见[功能验收记录](docs/verification/B-story34-functional-signoff.json)。
 
-NFR-005由C独立执行，B提供[固定版本及README跨机交接](docs/testing/B-nfr005-cross-machine-handoff.md)。C在[PR90](https://github.com/83985151/BMAD-Project/pull/90)提交固定版本 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9` 的跨机结果：排错后启动、三类登录、verify重试及8项运行态检查通过，停止与端口释放已记录；原始失败、后端298项条件跳过及环境恢复警告保留。B本轮补充下载排错与测试前停机说明，修订步骤仍待C定向复验，不自动关闭NFR-005或修改故事状态。本节不覆盖历史报告的原始测试范围。
+C 在 [#90](https://github.com/83985151/BMAD-Project/pull/90) 对固定版本 `c73d1ce57b3b43a7f4f622a384070ae91d7b29b9` 独立跨机复现，排错后完成启动、三类账号登录、验证脚本和 8 项运行态检查。随后 README 修订步骤的定向复验随 [#96](https://github.com/83985151/BMAD-Project/pull/96) 登记为 `PASS`。两次记录保留原始失败、环境恢复警告、后端 298 项条件跳过和可选数据库中断恢复 `NOT_RUN`。版本范围与证据清单见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。
 
-## 项目剩余验收与交付（2026-11-25盘点）
+## AI 使用说明
 
-基于主线 `0c1507a3122ea5c0b665eb322ce3c27d22d1011c` 及本轮B签收登记，21条故事20条done，3.4继续in-progress；4.1/4.2的全部AC已接受，见[集中签收与状态索引](docs/verification/B-story41-42-signoff-20261125/summary.json)。原[PR88盘点](docs/verification/B-final-acceptance-audit-20261125/README.md)保留历史缺口与来源，不覆盖本轮正式结论；项目级NFR仍分别跟踪。
+- **B** 使用 Codex 协助规划材料整理、工程实现、运行检查和文档维护。日常协作的具体模型版本待核实。
+- **实验 A** 的 X/Y 会话使用 Codex，固定模型均为 `gpt-6.1-terra`，用于生成各组候选实现。模型和其余配置见[实验配置记录](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/formal-preflight/profile-set.json)。
+- **A、C** 各自日常使用的工具、模型和用途待本人补录。项目已有的 AI 辅助方案比较和团队取舍见[决策记录](decision-log.md)。
 
-A已交付4.1/4.2实现和收尾证据，B已按A→B集中签收并登记；C继续负责原NFR/跨机复现、实验及复盘，不接替A重做两个故事。Q-14固定批次已关闭，实验A仍BLOCKED；Q-05及项目交付材料单列，已有正式签收边界不重新变成测试门槛。
+## 历史开发与验证记录
 
-## 接续工作
-
-A 已完成 Story 1.1、Story 1.2 和 Story 1.4；其中 Story 1.4 已通过 B 评审并随 PR #18 合并到 main。Story 1.3、2.2 已分别通过 C 对最终提交的正式批准并随 PR #15、#23 合入 main，状态同步为 done，证据及边界见[交付收尾记录](docs/verification/B-story-1.3-2.2-closeout.md)。Story 2.1 由 B 实现、C 正式 APPROVED，并已随 PR #20 合并到 main，状态为 done。三类开发账号仍须由各成员本机初始化，仓库不提供默认密码。Excel 库、剩余业务口径及 NFR 测试条件按规划文件继续落实；未完成评审和验收的故事不得标记为 done。
-
-规划位于 `_bmad-output/planning-artifacts/club-event-registration/`；实现约定见 `project-context.md`；代理规则见 `AGENTS.md`；协作约定见 `GIT_WORKFLOW.md`。保留仓库既有BMAD安装及三份需求原文。按任务分支与交叉评审流程提交，明确选择文件，不使用 `git add .`。
-
-AI使用：本轮由Codex协助规划、工程及运行检查；三位成员的实际工具、模型和用途由各人如实补充。
+以下各节保留执行当时的版本、证据和边界。当前验收和交付进度见[交付状态](#交付状态2026-12-01)及冲刺状态。
 
 ## 冲刺计划与状态维护
 
