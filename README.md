@@ -248,7 +248,8 @@ C 在 [#90](https://github.com/83985151/BMAD-Project/pull/90) 对固定版本 `c
 
 - **B** 使用 Codex 协助规划材料整理、工程实现、运行检查和文档维护。日常协作的具体模型版本待核实。
 - **实验 A** 的 X/Y 会话使用 Codex，固定模型均为 `gpt-6.1-terra`，用于生成各组候选实现。模型和其余配置见[实验配置记录](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/formal-preflight/profile-set.json)。
-- **A、C** 各自日常使用的工具、模型和用途待本人补录。项目已有的 AI 辅助方案比较和团队取舍见[决策记录](decision-log.md)。
+- **C** 使用 Codex 桌面代理协助证据追溯、定向测试脚本与结果分析、验收材料整理和 PR 复核。历史精确模型版本和推理设置待核实。见 [C 的确认记录](https://github.com/83985151/BMAD-Project/pull/104#pullrequestreview-6125131818)。
+- **A** 日常使用的工具、模型和用途待本人补录。项目已有的 AI 辅助方案比较和团队取舍见[决策记录](decision-log.md)。
 
 ## 历史开发与验证记录
 
