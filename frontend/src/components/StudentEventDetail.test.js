@@ -8,7 +8,8 @@ const detail={eventId:'11',title:'棋类交流',content:'完整活动内容',clu
 test('shows authoritative fields and Shanghai time without local qualification logic',async()=>{
  const previous=process.env.TZ;process.env.TZ='America/New_York'
  try{const request=vi.fn().mockResolvedValue(detail);const wrapper=mount(StudentEventDetail,{props:{eventId:'11',request}});await flushPromises()
-  expect(request).toHaveBeenCalledWith('/api/student/events/11');expect(wrapper.text()).toContain('完整活动内容');expect(wrapper.text()).toContain('棋社');expect(wrapper.text()).toContain('教室');expect(wrapper.text()).toContain('2030-01-03 08:00:00');expect(wrapper.text()).toContain('2030-01-02 08:00:00');expect(wrapper.text()).toContain('2030-01-01 08:00:00');expect(wrapper.text()).toContain('Asia/Shanghai')
+  expect(request).toHaveBeenCalledWith('/api/student/events/11');expect(wrapper.text()).toContain('完整活动内容');expect(wrapper.text()).toContain('棋社');expect(wrapper.text()).toContain('教室');expect(wrapper.text()).toContain('2030/01/03 08:00');expect(wrapper.text()).toContain('2030/01/02 08:00');expect(wrapper.text()).not.toContain('08:00:00');expect(wrapper.text()).not.toContain('Asia/Shanghai');expect(wrapper.text()).not.toContain('状态计算时间')
+  const facts=wrapper.findAll('.student-event-detail__facts > div');expect(facts).toHaveLength(9);expect(facts[1].get('dt').text()).toBe('地点');expect(facts[1].get('dd').text()).toBe('教室')
   expect(wrapper.text()).toContain('活动容量5');expect(wrapper.text()).toContain('有效报名人数2');expect(wrapper.text()).toContain('剩余名额3');expect(wrapper.text()).toContain('名额已满')
  }finally{process.env.TZ=previous}
 })

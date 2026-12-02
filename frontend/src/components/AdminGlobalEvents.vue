@@ -1,23 +1,26 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import { formatBeijingMinute } from '../time-display.js'
 const props = defineProps({ request: { type: Function, required: true } })
 const emit = defineEmits(['cancel-event'])
-const keyword = ref(''); const clubId = ref(''); const lifecycle = ref(''); const registrationClosed = ref('')
+const keyword = ref(''); const clubId = ref(''); const lifecycle = ref('')
 const rows = ref([]); const detail = ref(null); const loading = ref(false); const error = ref(''); const afterId = ref('0'); const hasNext = ref(false)
 const fieldErrors = ref({})
-const timeFormatter = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
-let submitted = { keyword: '', clubId: '', lifecycle: '', registrationClosed: '' }
-const draft = () => ({ keyword: keyword.value.trim(), clubId: clubId.value, lifecycle: lifecycle.value, registrationClosed: registrationClosed.value })
+let submitted = { keyword: '', clubId: '', lifecycle: '' }
+const draft = () => ({ keyword: keyword.value.trim(), clubId: clubId.value, lifecycle: lifecycle.value })
 function query(filters, cursor) {
   const params = new URLSearchParams({ afterId: cursor })
   if (filters.keyword) params.set('keyword', filters.keyword)
   if (filters.clubId) params.set('clubId', filters.clubId)
   if (filters.lifecycle) params.set('lifecycle', filters.lifecycle)
-  if (filters.registrationClosed) params.set('registrationClosed', filters.registrationClosed)
   return params.toString()
 }
 const show = value => value == null || value === '' ? '未提供' : value
-const showTime = value => value ? timeFormatter.format(new Date(value)) : '未提供'
+const showTime = value => value ? formatBeijingMinute(value) : '未提供'
+const registrationClosedNow = event => event.lifecycle !== 'PUBLISHED' || event.registrationClosed || event.deadlineReached !== false
+const registrationState = event => registrationClosedNow(event) ? '已关闭' : '未关闭'
+const lifecycleLabels = { PENDING_REVIEW: '待审核', REJECTED: '已驳回', PUBLISHED: '已发布', CANCELLED: '已下架' }
+const lifecycleName = value => lifecycleLabels[value] || value
 async function load(next = false) {
   if (loading.value) return
   const filters = next ? submitted : draft()
@@ -44,29 +47,33 @@ onMounted(() => load(false))
 </script>
 
 <template>
-  <section aria-label="管理员全局活动">
+  <section class="admin-events" aria-label="管理员全局活动">
     <h2>全局活动查询</h2>
-    <form @submit.prevent="load(false)">
-      <label>关键词<input v-model="keyword" :aria-invalid="fieldErrors.keyword ? 'true' : undefined" /><span v-if="fieldErrors.keyword" role="alert">{{ fieldErrors.keyword }}</span></label>
-      <label>社团 ID<input v-model="clubId" inputmode="numeric" :aria-invalid="fieldErrors.clubId ? 'true' : undefined" /><span v-if="fieldErrors.clubId" role="alert">{{ fieldErrors.clubId }}</span></label>
-      <label>生命周期<select v-model="lifecycle"><option value="">全部</option><option>PENDING_REVIEW</option><option>REJECTED</option><option>PUBLISHED</option><option>CANCELLED</option></select></label>
-      <label>报名状态<select v-model="registrationClosed"><option value="">全部</option><option value="false">开放</option><option value="true">已手动关闭</option></select></label>
+    <form class="admin-events__filters" @submit.prevent="load(false)">
+      <label>活动或社团<input v-model="keyword" placeholder="搜索活动或社团名称" :aria-invalid="fieldErrors.keyword ? 'true' : undefined" /><span v-if="fieldErrors.keyword" role="alert">{{ fieldErrors.keyword }}</span></label>
+      <label>社团 ID<input v-model="clubId" inputmode="numeric" placeholder="全部社团" :aria-invalid="fieldErrors.clubId ? 'true' : undefined" /><span v-if="fieldErrors.clubId" role="alert">{{ fieldErrors.clubId }}</span></label>
+      <label>活动状态<select v-model="lifecycle"><option value="">全部状态</option><option value="PENDING_REVIEW">待审核</option><option value="REJECTED">已驳回</option><option value="PUBLISHED">已发布</option><option value="CANCELLED">已下架</option></select></label>
       <button type="submit" :disabled="loading">{{ loading ? '读取中…' : '查询' }}</button>
     </form>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-if="!loading && !error && !rows.length">没有符合条件的活动。</p>
-    <table v-if="rows.length"><thead><tr><th>ID</th><th>活动</th><th>社团</th><th>开始时间</th><th>报名截止</th><th>状态</th><th>报名</th><th>操作</th></tr></thead><tbody>
-      <tr v-for="event in rows" :key="event.eventId"><td>{{ event.eventId }}</td><td>{{ show(event.title) }}</td><td>{{ event.clubName }}（{{ event.clubStatus }}）</td><td>{{ showTime(event.startsAt) }}</td><td>{{ showTime(event.deadline) }}</td><td>{{ event.lifecycle }}</td><td>{{ event.registrationClosed ? '已关闭' : '未关闭' }}</td><td><button type="button" :disabled="loading" @click="read(event.eventId)">查看</button><button type="button" v-if="event.lifecycle === 'PUBLISHED'" @click="emit('cancel-event', event.eventId)">进入下架</button></td></tr>
+    <div class="admin-events__table-wrap" v-if="rows.length"><table><thead><tr><th>ID</th><th>活动</th><th>社团</th><th>开始时间</th><th>报名截止</th><th>活动状态</th><th>报名状态</th><th>操作</th></tr></thead><tbody>
+      <tr v-for="event in rows" :key="event.eventId"><td>{{ event.eventId }}</td><td class="admin-events__title">{{ show(event.title) }}</td><td>{{ event.clubName }}</td><td>{{ showTime(event.startsAt) }}</td><td>{{ showTime(event.deadline) }}</td><td>{{ lifecycleName(event.lifecycle) }}</td><td><span class="admin-events__badge" :class="registrationClosedNow(event) ? 'admin-events__badge--closed' : 'admin-events__badge--open'">{{ registrationState(event) }}</span></td><td><div class="admin-events__actions"><button type="button" :disabled="loading" @click="read(event.eventId)">查看</button><button type="button" v-if="event.lifecycle === 'PUBLISHED'" @click="emit('cancel-event', event.eventId)">进入下架</button></div></td></tr>
     </tbody></table>
+    </div>
     <button type="button" v-if="hasNext" :disabled="loading" @click="next">下一页</button>
-    <article v-if="detail" aria-label="管理活动详情">
-      <h3>{{ show(detail.title) }}</h3>
-      <p>活动 {{ detail.eventId }}；社团 {{ detail.clubId }} · {{ detail.clubName }}（{{ detail.clubStatus }}）</p>
-      <p>状态 {{ detail.lifecycle }}；报名{{ detail.registrationClosed ? '已关闭' : '未关闭' }}；容量 {{ detail.capacity }}</p>
-      <p>开始 {{ showTime(detail.startsAt) }}；截止 {{ showTime(detail.deadline) }}；创建 {{ showTime(detail.createdAt) }}；地点 {{ show(detail.location) }}</p>
-      <p style="white-space: pre-wrap">{{ show(detail.content) }}</p>
-      <p v-if="detail.publicCancellationReason" style="white-space: pre-wrap">公开取消原因：{{ detail.publicCancellationReason }}</p>
-      <button type="button" v-if="detail.lifecycle === 'PUBLISHED'" @click="emit('cancel-event', detail.eventId)">进入下架</button>
+    <article v-if="detail" class="admin-events__detail" aria-label="管理活动详情">
+      <header class="admin-events__detail-head"><div><p class="admin-events__eyebrow">活动详情 · #{{ detail.eventId }}</p><h3>{{ show(detail.title) }}</h3></div><span class="admin-events__badge" :class="registrationClosedNow(detail) ? 'admin-events__badge--closed' : 'admin-events__badge--open'">报名{{ registrationState(detail) }}</span></header>
+      <dl class="admin-events__facts">
+        <div><dt>所属社团</dt><dd>{{ detail.clubName }}</dd></div>
+        <div><dt>活动状态</dt><dd>{{ lifecycleName(detail.lifecycle) }}</dd></div>
+        <div><dt>活动时间</dt><dd>{{ showTime(detail.startsAt) }}</dd></div>
+        <div><dt>报名截止</dt><dd>{{ showTime(detail.deadline) }}</dd></div>
+        <div><dt>活动地点</dt><dd>{{ show(detail.location) }}</dd></div>
+        <div><dt>活动容量</dt><dd>{{ detail.capacity }} 人</dd></div>
+      </dl>
+      <div class="admin-events__content"><h4>活动内容</h4><p>{{ show(detail.content) }}</p></div>
+      <div v-if="detail.publicCancellationReason" class="admin-events__content"><h4>下架原因</h4><p>{{ detail.publicCancellationReason }}</p></div>
     </article>
   </section>
 </template>

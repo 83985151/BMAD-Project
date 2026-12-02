@@ -1,4 +1,5 @@
 <script setup>
+import { formatBeijingMinute } from '../time-display.js'
 import { onMounted, ref } from 'vue'
 import StudentEventDetail from './StudentEventDetail.vue'
 const props=defineProps({userId:{type:String,default:''},request:{type:Function,required:true}})
@@ -6,9 +7,8 @@ const items=ref([]),keyword=ref(''),committedKeyword=ref(''),page=ref(0),size=re
 const busy=ref(false),error=ref(''),loaded=ref(false),evaluatedAt=ref('')
 const lastRequest=ref({page:0,keyword:''})
 const selectedEventId=ref(null)
-const statusLabels={OPEN:'可报名',FULL:'名额已满',MANUALLY_CLOSED:'报名已关闭',DEADLINE_REACHED:'报名已截止'}
-const shanghaiFormatter=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
-function formatShanghai(value){const parts=Object.fromEntries(shanghaiFormatter.formatToParts(new Date(value)).map(part=>[part.type,part.value]));return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`}
+const statusLabels={OPEN:'可报名',FULL:'名额已满',NOT_STARTED:'报名未开始',MANUALLY_CLOSED:'报名已关闭',DEADLINE_REACHED:'报名已截止'}
+const formatShanghai = formatBeijingMinute
 async function load(request={page:0,keyword:committedKeyword.value}){
  if(busy.value)return
  const snapshot={page:request.page,keyword:request.keyword};lastRequest.value=snapshot
@@ -42,14 +42,16 @@ defineExpose({load})
   <button v-if="error" type="button" @click="retry">重试</button>
   <p v-else-if="busy" role="status">活动加载中…</p>
   <p v-else-if="loaded && !items.length" role="status">没有找到符合条件的活动。</p>
-  <p v-if="loaded && items.length">共 {{totalElements}} 个活动，本页状态计算时间：{{evaluatedAt}}</p>
-  <article v-for="event in items" :key="event.eventId">
-   <h3>{{event.title}}</h3>
-   <p>{{event.clubName}} · {{event.location}}</p>
-   <p>开始：{{formatShanghai(event.startsAt)}}；报名截止：{{formatShanghai(event.deadline)}}（Asia/Shanghai）</p>
-   <strong>{{statusLabels[event.registrationStatus]||event.registrationStatus}}</strong>
-   <button type="button" @click="openDetail(event.eventId)">查看详情</button>
-  </article>
+  <div v-if="loaded && items.length" class="student-events__summary"><span>共 {{totalElements}} 个活动</span><small>状态计算时间：{{formatShanghai(evaluatedAt)}}</small></div>
+  <div v-if="items.length" class="student-events__table-wrap"><table aria-label="可浏览活动列表">
+   <thead><tr><th scope="col">活动</th><th scope="col">社团</th><th scope="col">地点</th><th scope="col">活动开始</th><th scope="col">报名截止</th><th scope="col">报名状态</th><th scope="col">操作</th></tr></thead>
+   <tbody><tr v-for="event in items" :key="event.eventId">
+    <td><strong>{{event.title}}</strong><small v-if="event.registrationStartsAt">报名开始 {{formatShanghai(event.registrationStartsAt)}}</small><small v-else>发布后即开放</small></td>
+    <td>{{event.clubName}}</td><td>{{event.location}}</td><td>{{formatShanghai(event.startsAt)}}</td><td>{{formatShanghai(event.deadline)}}</td>
+    <td><span class="student-events__status" :class="`student-events__status--${(event.registrationStatus || '').toLowerCase()}`">{{statusLabels[event.registrationStatus]||event.registrationStatus}}</span></td>
+    <td><button type="button" @click="openDetail(event.eventId)">查看详情</button></td>
+   </tr></tbody>
+  </table></div>
   <nav v-if="loaded && totalPages>1" aria-label="活动分页">
    <button type="button" :disabled="busy||page===0" @click="move(page-1)">上一页</button>
    <span>第 {{page+1}} / {{totalPages}} 页</span>

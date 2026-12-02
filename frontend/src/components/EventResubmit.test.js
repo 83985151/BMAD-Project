@@ -12,7 +12,7 @@ async function begin(w){await button(w,'修改驳回活动并重新提交').trig
 afterEach(()=>{sessionStorage.clear();vi.useRealTimers();document.body.innerHTML=''})
 test('reads current snapshot, roundtrips Beijing milliseconds and sends only six fields and If-Match',async()=>{
  const request=vi.fn(async(url,o)=>o?.method?{...event,title:'修改',editToken:'"next"'}:event);const w=create(request);await begin(w)
- expect(w.get('[name="deadline"]').element.value).toBe('2030-01-02T08:12:13.456');expect(w.get('[name="startsAt"]').element.value).toBe('2030-01-03T14:23:45.789')
+ expect(w.get('[name="deadline"]').element.value).toBe('2030-01-02T08:12');expect(w.get('[name="startsAt"]').element.value).toBe('2030-01-03T14:23')
  await w.get('[name="title"]').setValue(' 修改 ');await w.get('form').trigger('submit');await flushPromises()
  const [url,o]=request.mock.calls.find(([,o])=>o?.method);expect(url).toBe('/api/manager/events/'+event.eventId+'/resubmit');expect(o.method).toBe('POST');expect(o.headers['If-Match']).toBe(event.editToken)
  const body=JSON.parse(o.body);expect(Object.keys(body).sort()).toEqual(['capacity','content','deadline','location','startsAt','title']);expect(body.deadline).toBe(event.deadline);expect(body.startsAt).toBe(event.startsAt);expect(body.title).toBe('修改');expect(w.text()).toContain('活动已重新提交');expect(w.emitted('saved')[0][0].title).toBe('修改')
@@ -101,7 +101,7 @@ test('keyboard focus moves into editing and returns to its entry on cancel',asyn
 test('accepted UTC year 9999 still roundtrips when Beijing crosses year 10000',async()=>{
  const boundary={...event,deadline:'9999-12-31T18:00:00.123Z',startsAt:'9999-12-31T19:00:00.456Z'}
  const request=vi.fn().mockResolvedValue(boundary);const w=create(request);await begin(w)
- expect(w.get('[name="deadline"]').element.value).toBe('10000-01-01T02:00:00.123');expect(w.get('[name="startsAt"]').element.value).toBe('10000-01-01T03:00:00.456')
+ expect(w.get('[name="deadline"]').element.value).toBe('10000-01-01T02:00');expect(w.get('[name="startsAt"]').element.value).toBe('10000-01-01T03:00')
  await w.get('form').trigger('submit');await flushPromises();const body=JSON.parse(request.mock.calls.find(([,o])=>o?.method)[1].body)
  expect(body.deadline).toBe(boundary.deadline);expect(body.startsAt).toBe(boundary.startsAt);w.unmount()
 })

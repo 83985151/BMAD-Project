@@ -2,12 +2,40 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { mount, flushPromises } from '@vue/test-utils'
 import EventReview from './EventReview.vue'
-const event={eventId:'9007199254740993',clubId:'9',title:'申请',content:'<script>纯文本</script>',location:'地点',capacity:2,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',lifecycle:'PENDING_REVIEW'}
-const detail={event,history:[],reviewToken:'"review-snapshot"'}
+const event={eventId:'9007199254740993',clubId:'9',clubName:'棋社',title:'申请',content:'<script>纯文本</script>',location:'地点',capacity:2,deadline:'2030-01-02T00:00:00Z',startsAt:'2030-01-03T00:00:00Z',lifecycle:'PENDING_REVIEW'}
+const detail={event,clubName:'棋社',history:[],reviewToken:'"review-snapshot"'}
 const button=(w,label)=>w.findAll('button').find(b=>b.text()===label)
 const create=request=>mount(EventReview,{props:{userId:'7',request}})
 async function open(w){await flushPromises();await w.get('li button').trigger('click');await flushPromises()}
 afterEach(()=>{vi.restoreAllMocks();sessionStorage.clear();vi.useRealTimers()})
+
+test('starts with an application list and opens one review form at a time',async()=>{
+ const request=vi.fn(async url=>url.includes('?')?[event]:detail)
+ const w=create(request);await flushPromises()
+ expect(w.find('[aria-label="审核详情"]').exists()).toBe(false)
+ expect(w.get('.event-review__list').findAll('li')).toHaveLength(1)
+ expect(w.get('.event-review__list').text()).toContain('棋社')
+ expect(w.get('.event-review__list li > span').text()).toBe('棋社')
+ await w.get('li button').trigger('click');await flushPromises()
+ expect(w.find('.event-review__list').exists()).toBe(false)
+ expect(w.get('[aria-label="审核详情"] textarea').exists()).toBe(true)
+ expect(w.get('.event-review__facts').text()).toContain('棋社')
+ await button(w,'返回审核列表').trigger('click')
+ expect(w.get('.event-review__list').findAll('li')).toHaveLength(1)
+ expect(request.mock.calls.filter(([url])=>url.includes('?'))).toHaveLength(1)
+ w.unmount()
+})
+test('fills club name from the admin club list when the review API has not supplied it',async()=>{
+ const oldEvent={...event,clubName:undefined}
+ const request=vi.fn(async url=>url==='/api/admin/clubs'?[{clubId:'9',name:'棋社'}]:url.includes('?')?[oldEvent]:{...detail,clubName:undefined,event:oldEvent})
+ const w=create(request);await flushPromises()
+ expect(request).toHaveBeenCalledWith('/api/admin/clubs',expect.any(Object))
+ expect(w.get('.event-review__list li > span').text()).toBe('棋社')
+ await w.get('li button').trigger('click');await flushPromises()
+ expect(w.get('.event-review__facts').text()).toContain('棋社')
+ expect(w.text()).not.toContain('社团信息未提供')
+ w.unmount()
+})
 test('queue detail confirmation and trusted snapshot request, opinions render as text',async()=>{
  const request=vi.fn(async(url,o)=>o?.method?{...detail,event:{...event,lifecycle:'PUBLISHED'}}:url.includes('?')?[event]:detail)
  const w=create(request);await open(w);expect(w.find('script').exists()).toBe(false)
@@ -47,8 +75,8 @@ test('reviewing a row preserves fetched continuation cursor',async()=>{
 test('switch clears prior opinion and old actionable detail before failed fetch; same verification keeps input',async()=>{
  const second={...event,eventId:'2'};let fail=false
  const request=vi.fn(async url=>{if(url.includes('?'))return [event,second];if(fail)throw new Error('读取失败');return detail})
- const w=create(request);await open(w);await w.get('textarea').setValue('旧意见');fail=true;await w.findAll('li button')[1].trigger('click');await flushPromises()
- expect(w.find('[aria-label="审核详情"]').exists()).toBe(false);expect(w.text()).toContain('读取失败');fail=false;await w.findAll('li button')[0].trigger('click');await flushPromises();expect(w.get('textarea').element.value).toBe('');w.unmount()
+ const w=create(request);await open(w);await w.get('textarea').setValue('旧意见');await button(w,'返回审核列表').trigger('click');fail=true;await w.findAll('li button')[1].trigger('click');await flushPromises()
+ expect(w.find('[aria-label="审核详情"]').exists()).toBe(false);expect(w.text()).toContain('读取失败');await button(w,'返回审核列表').trigger('click');fail=false;await w.findAll('li button')[0].trigger('click');await flushPromises();expect(w.get('textarea').element.value).toBe('');w.unmount()
 })
 test('unavailable or malformed storage permits read-only selection and requires storage-backed acknowledgement',async()=>{
  const get=vi.spyOn(Storage.prototype,'getItem').mockImplementation(()=>{throw new Error('storage')})
@@ -70,5 +98,5 @@ test('server opinion feedback links field, focuses it and clears on input',async
 })
 test.each(['UTC','America/Los_Angeles'])('detail and audit display Beijing milliseconds independently of device %s',async tz=>{
  const old=process.env.TZ;process.env.TZ=tz
- try{const request=vi.fn(async url=>url.includes('?')?[event]:{...detail,event:{...event,deadline:'2030-01-02T00:00:00.123Z'},history:[{reviewId:'1',reviewedAt:'2030-01-01T00:00:00.456Z',action:'REJECT',opinion:'x'}]});const w=create(request);await open(w);expect(w.text()).toContain('2030/01/02 08:00:00.123');expect(w.text()).toContain('2030/01/01 08:00:00.456');expect(w.text()).toContain('北京时间');w.unmount()}finally{if(old===undefined)delete process.env.TZ;else process.env.TZ=old}
+ try{const request=vi.fn(async url=>url.includes('?')?[event]:{...detail,event:{...event,deadline:'2030-01-02T00:00:00.123Z'},history:[{reviewId:'1',reviewedAt:'2030-01-01T00:00:00.456Z',action:'REJECT',opinion:'x'}]});const w=create(request);await open(w);expect(w.text()).toContain('2030/01/02 08:00');expect(w.text()).toContain('2030/01/01 08:00');expect(w.text()).not.toContain('08:00:00');expect(w.text()).not.toContain('（北京时间）');w.unmount()}finally{if(old===undefined)delete process.env.TZ;else process.env.TZ=old}
 })

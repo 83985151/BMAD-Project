@@ -24,13 +24,27 @@ public class EventReviewService {
                               AccessAuthorizer access, BusinessTime time, ObjectMapper mapper) {
         this.events=events; this.reviews=reviews; this.clubs=clubs; this.access=access; this.time=time; this.mapper=mapper;
     }
-    public record Detail(ManagerEventController.EventView event, List<EventReviewRepository.Review> history, String reviewToken) {}
+    public record QueueItem(String eventId, String clubId, String clubName, String title, String content, String location,
+                            java.time.Instant startsAt, java.time.Instant deadline, int capacity, java.time.Instant createdAt,
+                            String lifecycle, boolean registrationClosed, String publicCancellationReason, String editToken,
+                            java.time.Instant registrationStartsAt) {
+        static QueueItem from(EventCreationRepository.Event event, String clubName) {
+            var view = ManagerEventController.EventView.from(event);
+            return new QueueItem(view.eventId(), view.clubId(), clubName, view.title(), view.content(), view.location(),
+                view.startsAt(), view.deadline(), view.capacity(), view.createdAt(), view.lifecycle(), view.registrationClosed(),
+                view.publicCancellationReason(), view.editToken(), view.registrationStartsAt());
+        }
+    }
+    public record Detail(ManagerEventController.EventView event, List<EventReviewRepository.Review> history, String reviewToken, String clubName) {}
     public record Outcome(String action, String opinion, java.time.Instant reviewedAt) {}
     public record ManagerResult(ManagerEventController.EventView event, Outcome latestOutcome, String reviewToken) {}
-    public List<ManagerEventController.EventView> queue(long afterId) {
+    public List<QueueItem> queue(long afterId) {
         access.requireRole(UserRole.ADMIN);
         if (afterId < 0) throw EventCreationInput.invalid("afterId", "分页游标须为非负整数");
-        return events.pendingQueue(afterId).stream().map(ManagerEventController.EventView::from).toList();
+        var names = clubNames();
+        return events.pendingQueue(afterId).stream()
+            .map(event -> QueueItem.from(event, names.get(event.clubId())))
+            .toList();
     }
     public Detail read(long id) {
         access.requireRole(UserRole.ADMIN);
@@ -46,8 +60,14 @@ public class EventReviewService {
     }
     Detail detail(EventCreationRepository.Event event) {
         var history=reviews.history(event.eventId());
-        return new Detail(ManagerEventController.EventView.from(event), history, token(encode(snapshot(event,history))));
+        return new Detail(ManagerEventController.EventView.from(event), history, token(encode(snapshot(event,history))), clubNames().get(event.clubId()));
     }
+    private Map<Long, String> clubNames() {
+        var names = new HashMap<Long, String>();
+        for (var club : clubs.list()) names.put(club.clubId(), club.name());
+        return names;
+    }
+    String clubName(long clubId) { return clubNames().get(clubId); }
     String latestToken(EventCreationRepository.Event event) {
         return token(encode(snapshot(event,reviews.latest(event.eventId()).orElse(null))));
     }

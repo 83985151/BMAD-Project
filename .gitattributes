@@ -2,3 +2,4 @@
 scripts/experiment-a/** -text
 docs/testing/experiment-a/** -text
 docs/verification/B-experiment-a-readiness/** -text
+docs/demo/*.mp4 filter=lfs diff=lfs merge=lfs -text

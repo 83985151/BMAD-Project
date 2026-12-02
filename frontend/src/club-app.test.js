@@ -23,14 +23,29 @@ function setup(failure) {
  vi.stubGlobal('fetch',fetch)
  return {fetch,wrapper:mount(App)}
 }
+async function openCreate(wrapper) { await wrapper.findAll('button').find(button=>button.text().includes('新建社团')).trigger('click') }
 test('real child creates with the session token and shows refreshed persisted row',async()=>{
  const {wrapper,fetch}=setup(); await flushPromises()
+ await openCreate(wrapper)
  await wrapper.get('input').setValue('新社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
  expect(fetch.mock.calls.some(([url,options])=>url==='/api/admin/clubs'&&options?.headers['X-CSRF-TOKEN']==='first-token')).toBe(true)
  expect(wrapper.get('table').text()).toContain('新社团')
 })
+test('account and club management appear on separate admin views',async()=>{
+ const {wrapper}=setup(); await flushPromises()
+ const menu=wrapper.get('nav[aria-label="管理员功能"]')
+ expect(wrapper.find('#club-title').exists()).toBe(true)
+ expect(wrapper.find('#accounts-title').exists()).toBe(false)
+ await menu.findAll('button').find(button=>button.text()==='账号管理').trigger('click'); await flushPromises()
+ expect(wrapper.find('#accounts-title').exists()).toBe(true)
+ expect(wrapper.find('#club-title').exists()).toBe(false)
+ await menu.findAll('button').find(button=>button.text()==='社团管理').trigger('click'); await flushPromises()
+ expect(wrapper.find('#club-title').exists()).toBe(true)
+ expect(wrapper.find('#accounts-title').exists()).toBe(false)
+})
 test.each([401,403])('expired %s stays visible after child unmount and relogins with fresh token',async status=>{
  const {wrapper,fetch}=setup(status); await flushPromises()
+ await openCreate(wrapper)
  await wrapper.get('input').setValue('新社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
  expect(wrapper.find('table').exists()).toBe(false); expect(wrapper.get('[role="alert"]').text()).toMatch(/登录/)
  await wrapper.get('input[autocomplete="username"]').setValue('admin'); await wrapper.get('input[type="password"]').setValue('password'); await wrapper.get('form').trigger('submit'); await flushPromises()
@@ -45,8 +60,8 @@ test('authenticated 403 refreshes token without replaying the write',async()=>{
   if(options.method) { writes++; if(writes===1){current='fresh';return response(403)} expect(options.headers['X-CSRF-TOKEN']).toBe('fresh'); return response(201,{}) }
   return response(200,[])
  }))
- const wrapper=mount(App); await flushPromises(); await wrapper.get('input').setValue('社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
- expect(writes).toBe(1); expect(wrapper.find('table').exists()).toBe(true)
+ const wrapper=mount(App); await flushPromises(); await openCreate(wrapper); await wrapper.get('input').setValue('社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(writes).toBe(1); expect(wrapper.find('form').exists()).toBe(true); expect(wrapper.find('table').exists()).toBe(false)
  await wrapper.get('form').trigger('submit'); await flushPromises(); expect(writes).toBe(2)
 })
 
@@ -56,6 +71,6 @@ test('non-authentication errors without a server message use club feedback',asyn
   if(url==='/api/auth/me') return response(200,{username:'admin',role:'ADMIN',userId:'7'})
   return options.method ? response(500) : response(200,[])
  }))
- const wrapper=mount(App); await flushPromises(); await wrapper.get('input').setValue('社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
- expect(wrapper.get('[role="alert"]').text()).toBe('社团操作失败，请稍后重试。'); expect(wrapper.find('table').exists()).toBe(true)
+ const wrapper=mount(App); await flushPromises(); await openCreate(wrapper); await wrapper.get('input').setValue('社团'); await wrapper.get('form').trigger('submit'); await flushPromises()
+ expect(wrapper.get('[role="alert"]').text()).toBe('社团操作失败，请稍后重试。'); expect(wrapper.find('form').exists()).toBe(true)
 })

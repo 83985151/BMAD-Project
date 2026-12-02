@@ -48,7 +48,7 @@ public class JdbcEventRegistrationAccess implements EventRegistrationAccess {
         });
         List<LockedEvent> events = jdbc.query("""
                 SELECT event_id, club_id, lifecycle, registration_closed,
-                       deadline, capacity, public_cancellation_reason
+                       deadline, capacity, public_cancellation_reason, registration_starts_at
                 FROM club_event WHERE event_id = ? FOR UPDATE
                 """, (rs, row) -> new LockedEvent(
                     rs.getLong("event_id"), rs.getLong("club_id"),
@@ -56,7 +56,9 @@ public class JdbcEventRegistrationAccess implements EventRegistrationAccess {
                     rs.getBoolean("registration_closed"),
                     rs.getObject("deadline", LocalDateTime.class).toInstant(ZoneOffset.UTC)
                         .truncatedTo(ChronoUnit.MILLIS),
-                    rs.getInt("capacity"), rs.getString("public_cancellation_reason")), eventId);
+                    rs.getInt("capacity"), rs.getString("public_cancellation_reason"),
+                    rs.getObject("registration_starts_at", LocalDateTime.class) == null ? null :
+                        rs.getObject("registration_starts_at", LocalDateTime.class).toInstant(ZoneOffset.UTC)), eventId);
         if (events.isEmpty()) {
             throw new EventNotFoundException(eventId);
         }

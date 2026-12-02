@@ -28,6 +28,18 @@ class RegistrationDecisionPolicyTest {
     private static final Instant REGISTERED = BEFORE.minusSeconds(60);
     private final RegistrationDecisionPolicy policy = new RegistrationDecisionPolicy();
 
+    @Test
+    void registrationOpensAtConfiguredMillisecondAndLegacyEventsRemainOpen() {
+        var opening = BEFORE;
+        var activity = new Activity(false, false, DEADLINE, 3, 0, opening);
+        assertDecision(facts(activity, opening.minusMillis(1), "early", Preconditions.absent(),
+                null, null, null), REJECTED, Set.of(RegistrationDecision.Reason.REGISTRATION_NOT_STARTED));
+        assertDecision(facts(activity, opening, "on-time", Preconditions.absent(),
+                null, null, null), CREATE_EFFECTIVE, Set.of());
+        assertDecision(facts(new Activity(false, false, DEADLINE, 3, 0), opening.minusMillis(1), "legacy",
+                Preconditions.absent(), null, null, null), CREATE_EFFECTIVE, Set.of());
+    }
+
     static Stream<Arguments> availablePlaces() {
         return Stream.of(Arguments.of(2, CREATE_EFFECTIVE), Arguments.of(3, CREATE_WAITLISTED));
     }

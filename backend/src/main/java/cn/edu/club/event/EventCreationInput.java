@@ -9,8 +9,11 @@ import java.util.Set;
 import cn.edu.club.time.BusinessTime;
 
 public record EventCreationInput(String title, String content, String location, int capacity,
-                                 Instant deadline, Instant startsAt) {
-    private static final Set<String> FIELDS = Set.of("title", "content", "location", "capacity", "deadline", "startsAt");
+                                 Instant deadline, Instant startsAt, Instant registrationStartsAt) {
+    private static final Set<String> FIELDS = Set.of("title", "content", "location", "capacity", "deadline", "startsAt", "registrationStartsAt");
+    public EventCreationInput(String title, String content, String location, int capacity, Instant deadline, Instant startsAt) {
+        this(title, content, location, capacity, deadline, startsAt, null);
+    }
 
     public static EventCreationInput parse(JsonNode body) {
         if (body == null || !body.isObject()) throw invalid("request", "请求须为活动信息对象");
@@ -23,7 +26,8 @@ public record EventCreationInput(String title, String content, String location, 
         JsonNode capacity = body.get("capacity");
         if (capacity == null || !capacity.isIntegralNumber() || !capacity.canConvertToInt() || capacity.intValue() <= 0)
             throw invalid("capacity", "容量须为正整数，最大2147483647");
-        return new EventCreationInput(title, content, location, capacity.intValue(), time(body, "deadline"), time(body, "startsAt"));
+        return new EventCreationInput(title, content, location, capacity.intValue(), time(body, "deadline"), time(body, "startsAt"),
+            body.has("registrationStartsAt") ? time(body, "registrationStartsAt") : null);
     }
 
     private static String text(JsonNode body, String field, int maximum, boolean trim) {

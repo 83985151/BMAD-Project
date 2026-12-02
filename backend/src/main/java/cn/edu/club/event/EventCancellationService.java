@@ -26,7 +26,7 @@ public class EventCancellationService {
         this.events=events;this.cancellations=cancellations;this.reviews=reviews;this.registrations=registrations;
         this.access=access;this.time=time;this.mapper=mapper;
     }
-    public record Detail(ManagerEventController.EventView event, EventCancellationRepository.Cancellation cancellation, String cancellationToken) {}
+    public record Detail(ManagerEventController.EventView event, EventCancellationRepository.Cancellation cancellation, String cancellationToken, String clubName) {}
     private record Snapshot(ManagerEventController.EventView event,String reviewToken,EventCancellationRepository.Cancellation cancellation) {}
     public List<ManagerEventController.EventView> published(long afterId) {
         access.requireRole(UserRole.ADMIN);
@@ -40,7 +40,7 @@ public class EventCancellationService {
     private Detail detail(EventCreationRepository.Event event) {
         var cancellation=cancellations.latest(event.eventId()).orElse(null);
         String token=digest(encode(new Snapshot(ManagerEventController.EventView.from(event),reviews.latestToken(event),cancellation)));
-        return new Detail(ManagerEventController.EventView.from(event),cancellation,token);
+        return new Detail(ManagerEventController.EventView.from(event),cancellation,token,reviews.clubName(event.clubId()));
     }
     public Detail cancel(long id,JsonNode body,String ifMatch) {
         var actor=access.requireRole(UserRole.ADMIN);

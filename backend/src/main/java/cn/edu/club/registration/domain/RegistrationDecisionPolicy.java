@@ -9,6 +9,7 @@ import java.util.Set;
 import static cn.edu.club.registration.domain.RegistrationDecision.Kind.*;
 import static cn.edu.club.registration.domain.RegistrationDecision.Reason.DEADLINE_REACHED;
 import static cn.edu.club.registration.domain.RegistrationDecision.Reason.REGISTRATION_CLOSED;
+import static cn.edu.club.registration.domain.RegistrationDecision.Reason.REGISTRATION_NOT_STARTED;
 import static cn.edu.club.registration.domain.RegistrationDecision.Reason.REQUEST_EXPIRED;
 import static cn.edu.club.registration.domain.RegistrationDecision.Reason.REQUEST_MISMATCH;
 import static cn.edu.club.registration.domain.RegistrationFacts.ExpectedState.ABSENT;
@@ -96,6 +97,10 @@ public final class RegistrationDecisionPolicy {
         var reasons = EnumSet.noneOf(RegistrationDecision.Reason.class);
         if (facts.activity().closed()) {
             reasons.add(REGISTRATION_CLOSED);
+        }
+        if (facts.activity().registrationStartsAt() != null && facts.now().truncatedTo(ChronoUnit.MILLIS)
+                .isBefore(facts.activity().registrationStartsAt().truncatedTo(ChronoUnit.MILLIS))) {
+            reasons.add(REGISTRATION_NOT_STARTED);
         }
         if (!facts.now().truncatedTo(ChronoUnit.MILLIS)
                 .isBefore(facts.activity().deadline().truncatedTo(ChronoUnit.MILLIS))) {

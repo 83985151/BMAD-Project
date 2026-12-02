@@ -75,6 +75,7 @@ describe('App session feedback', () => {
       .mockResolvedValueOnce(response(401)))
     const wrapper = mount(App, { global: { stubs: { EventCancellation: true } } })
     await flushPromises()
+    await wrapper.get('nav[aria-label="管理员功能"]').findAll('button').find(button => button.text() === '账号管理').trigger('click')
     await wrapper.vm.loadAccounts()
     await flushPromises()
     expect(wrapper.text()).toContain('student')

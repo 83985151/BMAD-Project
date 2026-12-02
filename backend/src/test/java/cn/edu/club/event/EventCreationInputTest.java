@@ -29,6 +29,10 @@ class EventCreationInputTest {
     }
     @Test void timestampsRequireOffsetNormalizeMillisAndFitMysql() throws Exception {
         assertEquals(Instant.parse("2030-01-02T00:00:00.123Z"),EventCreationInput.parse(valid().put("deadline","2030-01-02T08:00:00.123999999+08:00")).deadline());
+        assertEquals(Instant.parse("2030-01-01T00:00:00.456Z"),EventCreationInput.parse(valid().put("registrationStartsAt","2030-01-01T08:00:00.456999999+08:00")).registrationStartsAt());
+        assertNull(EventCreationInput.parse(valid()).registrationStartsAt());
+        for (String value : new String[]{"not-a-date","2030-01-01T08:00:00","0999-01-01T00:00:00Z"})
+            assertThrows(EventInputFailure.class,()->EventCreationInput.parse(valid().put("registrationStartsAt",value)));
         for (String value : new String[]{"2030-01-01T00:00:00","invalid","2030-02-30T00:00:00Z","0999-01-01T00:00:00Z","+10000-01-01T00:00:00Z","+999999999-12-31T23:59:59-18:00"}) {
             var body=valid().put("deadline",value); assertThrows(EventInputFailure.class,()->EventCreationInput.parse(body));
         }

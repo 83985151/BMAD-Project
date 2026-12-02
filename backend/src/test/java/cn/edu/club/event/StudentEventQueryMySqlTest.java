@@ -43,6 +43,16 @@ class StudentEventQueryMySqlTest {
  @Test void realAggregationCountsOnlyOccupiedStatesAndComputesRemaining(){
   var detail=service.read(visibleEvent);assertEquals(2,detail.occupiedCount());assertEquals(1,detail.remainingCapacity());assertEquals("OPEN",detail.registrationStatus());
  }
+ @Test void persistedOpeningTimeControlsListAndDetail(){
+  try {
+   jdbc.update("UPDATE club_event SET registration_starts_at=? WHERE event_id=?",LocalDateTime.parse("2030-01-01T00:00:01"),visibleEvent);
+   assertEquals("NOT_STARTED",service.read(visibleEvent).registrationStatus());
+   assertEquals("2030-01-01T00:00:01.000Z",service.read(visibleEvent).registrationStartsAt());
+   assertEquals("NOT_STARTED",service.find(null,null,null).items().stream().filter(item->item.eventId().equals(Long.toString(visibleEvent))).findFirst().orElseThrow().registrationStatus());
+   jdbc.update("UPDATE club_event SET registration_starts_at=? WHERE event_id=?",LocalDateTime.parse("2030-01-01T00:00:00"),visibleEvent);
+   assertEquals("OPEN",service.read(visibleEvent).registrationStatus());
+  } finally { jdbc.update("UPDATE club_event SET registration_starts_at=NULL WHERE event_id=?",visibleEvent); }
+ }
  @Test void emptyAndDisabledClubPublishedDetailsRemainVisible(){
   var detail=service.read(disabledClubEvent);assertEquals(0,detail.occupiedCount());assertEquals(2,detail.remainingCapacity());assertEquals("停用社团详情",detail.title());
  }

@@ -18,17 +18,25 @@ public class EventCreationRepository {
     public EventCreationRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
     public record Event(long eventId, long clubId, String title, String content, String location,
                         Instant startsAt, Instant deadline, int capacity, Instant createdAt,
-                        String lifecycle, boolean registrationClosed, String publicCancellationReason) {}
-    private static final String SELECT = "SELECT event_id,club_id,title,content,location,starts_at,deadline,capacity,created_at,lifecycle,registration_closed,public_cancellation_reason FROM club_event";
+                        String lifecycle, boolean registrationClosed, String publicCancellationReason, Instant registrationStartsAt) {
+        public Event(long eventId, long clubId, String title, String content, String location, Instant startsAt,
+                     Instant deadline, int capacity, Instant createdAt, String lifecycle, boolean registrationClosed,
+                     String publicCancellationReason) {
+            this(eventId, clubId, title, content, location, startsAt, deadline, capacity, createdAt, lifecycle,
+                 registrationClosed, publicCancellationReason, null);
+        }
+    }
+    private static final String SELECT = "SELECT event_id,club_id,title,content,location,starts_at,deadline,capacity,created_at,lifecycle,registration_closed,public_cancellation_reason,registration_starts_at FROM club_event";
     public long insert(long clubId, EventCreationInput input, Instant now) {
         var key = new GeneratedKeyHolder();
         jdbc.update(connection -> {
-            var statement = connection.prepareStatement("INSERT INTO club_event(club_id,title,content,location,starts_at,deadline,capacity,created_at,lifecycle,registration_closed,public_cancellation_reason) VALUES (?,?,?,?,?,?,?,?,'PENDING_REVIEW',FALSE,NULL)", Statement.RETURN_GENERATED_KEYS);
+            var statement = connection.prepareStatement("INSERT INTO club_event(club_id,title,content,location,starts_at,deadline,capacity,created_at,registration_starts_at,lifecycle,registration_closed,public_cancellation_reason) VALUES (?,?,?,?,?,?,?,?,?,'PENDING_REVIEW',FALSE,NULL)", Statement.RETURN_GENERATED_KEYS);
             statement.setLong(1, clubId); statement.setString(2, input.title());
             statement.setString(3, input.content()); statement.setString(4, input.location());
             statement.setObject(5, LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC));
             statement.setObject(6, LocalDateTime.ofInstant(input.deadline(), ZoneOffset.UTC));
             statement.setInt(7, input.capacity()); statement.setObject(8, LocalDateTime.ofInstant(now, ZoneOffset.UTC));
+            statement.setObject(9, input.registrationStartsAt() == null ? null : LocalDateTime.ofInstant(input.registrationStartsAt(), ZoneOffset.UTC));
             return statement;
         }, key);
         return key.getKey().longValue();
@@ -80,10 +88,11 @@ public class EventCreationRepository {
         if(changed!=1) throw new IllegalStateException("Locked event closure changed unexpectedly");
     }
     public void update(long eventId, EventCreationInput input) {
-        int changed = jdbc.update("UPDATE club_event SET title=?,content=?,location=?,capacity=?,deadline=?,starts_at=? WHERE event_id=?",
+        int changed = jdbc.update("UPDATE club_event SET title=?,content=?,location=?,capacity=?,deadline=?,starts_at=?,registration_starts_at=COALESCE(?,registration_starts_at) WHERE event_id=?",
             input.title(), input.content(), input.location(), input.capacity(),
             LocalDateTime.ofInstant(input.deadline(), ZoneOffset.UTC),
-            LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC), eventId);
+            LocalDateTime.ofInstant(input.startsAt(), ZoneOffset.UTC),
+            input.registrationStartsAt() == null ? null : LocalDateTime.ofInstant(input.registrationStartsAt(), ZoneOffset.UTC), eventId);
         if (changed != 1) throw new IllegalStateException("Locked event disappeared");
     }
     /** Capacity collaboration must use the event datasource's actual owning transaction. */
@@ -111,7 +120,7 @@ public class EventCreationRepository {
     private Event map(ResultSet rs, int row) throws SQLException {
         return new Event(rs.getLong("event_id"), rs.getLong("club_id"), rs.getString("title"), rs.getString("content"),
             rs.getString("location"), instant(rs,"starts_at"), instant(rs,"deadline"), rs.getInt("capacity"),
-            instant(rs,"created_at"), rs.getString("lifecycle"), rs.getBoolean("registration_closed"), rs.getString("public_cancellation_reason"));
+            instant(rs,"created_at"), rs.getString("lifecycle"), rs.getBoolean("registration_closed"), rs.getString("public_cancellation_reason"), instant(rs,"registration_starts_at"));
     }
     private static Instant instant(ResultSet rs, String name) throws SQLException {
         LocalDateTime value = rs.getObject(name, LocalDateTime.class);
