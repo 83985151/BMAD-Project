@@ -8,14 +8,15 @@ const page=(items=[event],number=0,pages=2)=>({items,page:number,size:20,totalEl
 test('loads, searches and pages using the student contract',async()=>{
  const request=vi.fn().mockResolvedValueOnce(page()).mockResolvedValueOnce(page([],0,0))
  const wrapper=mount(StudentEventBrowser,{props:{request}});await flushPromises()
- expect(wrapper.text()).toContain('棋类交流');expect(wrapper.text()).toContain('可报名');expect(wrapper.text()).toContain('2030-01-03 08:00:00');expect(wrapper.text()).toContain('Asia/Shanghai')
+ expect(wrapper.get('table[aria-label="可浏览活动列表"] tbody tr').text()).toContain('棋类交流')
+ expect(wrapper.text()).toContain('棋类交流');expect(wrapper.text()).toContain('可报名');expect(wrapper.text()).toContain('2030/01/03 08:00');expect(wrapper.text()).not.toContain('Asia/Shanghai')
  await wrapper.get('input').setValue(' 棋社 ');await wrapper.get('form').trigger('submit');await flushPromises()
  expect(request).toHaveBeenCalledWith('/api/student/events?page=0&size=20&keyword=%E6%A3%8B%E7%A4%BE');expect(wrapper.text()).toContain('没有找到')
  request.mockResolvedValueOnce(page()).mockResolvedValueOnce(page([event],1,2));await wrapper.get('input').setValue('');await wrapper.get('form').trigger('submit');await flushPromises();await wrapper.get('input').setValue('未提交草稿');await wrapper.findAll('button').find(b=>b.text()==='下一页').trigger('click');await flushPromises();expect(request).toHaveBeenCalledWith('/api/student/events?page=1&size=20');expect(wrapper.text()).toContain('第 2 / 2 页')
 })
 test('renders Shanghai time independently from the device timezone',async()=>{
  const previous=process.env.TZ;process.env.TZ='America/New_York'
- try{const wrapper=mount(StudentEventBrowser,{props:{request:vi.fn().mockResolvedValue(page([event],0,1))}});await flushPromises();expect(wrapper.text()).toContain('2030-01-03 08:00:00');expect(wrapper.text()).toContain('2030-01-02 08:00:00')}
+ try{const wrapper=mount(StudentEventBrowser,{props:{request:vi.fn().mockResolvedValue(page([event],0,1))}});await flushPromises();expect(wrapper.text()).toContain('2030/01/03 08:00');expect(wrapper.text()).toContain('2030/01/02 08:00');expect(wrapper.text()).not.toContain('08:00:00')}
  finally{process.env.TZ=previous}
 })
 test('opens detail and returns to the same submitted search page',async()=>{

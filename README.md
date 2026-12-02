@@ -2,6 +2,12 @@
 
 系统支持学生浏览活动、报名、候补和取消，支持社团负责人管理活动、名额和报名名单，也支持管理员审核活动、处置异常报名并查询审计记录。项目使用 Vue、Spring Boot、MySQL 和 Flyway。按[本机一键启动](#本机一键启动项目独立数据库)运行，按[本机开发账号](#本机开发账号)准备演示账号。
 
+## 演示录屏与本次界面更新
+
+- [观看系统操作录屏](docs/demo/club-system-2026-12-02.mp4)（2026-12-02，原始 MP4，使用 Git LFS 保存；克隆后运行 `git lfs pull` 获取视频）。录屏展示的是录制时的本机数据与页面，不替代自动化测试结果。
+- 学生“浏览活动”“我的报名”、社团负责人“我的活动”及管理员活动审核改为列表入口，按“查看”等按钮进入详情或操作页面；报名状态、活动名称与社团名称直接显示，时间统一为 `YYYY/MM/DD HH:mm`。
+- 活动创建新增报名开始时间，报名在开始前不可提交，到达截止时间后关闭；管理员可从全局活动列表进入下架表单，公开原因和取消影响在提交前展示。
+
 ## 交付状态（2026-12-01）
 
 - **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。Epic 1、3、4 的关闭状态待团队确认。
@@ -305,7 +311,7 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 未分配返回隐藏资源404，停用社团拒绝创建409但保留读取。管理员仍使用原有社团管理入口。
 新活动固定为 `PENDING_REVIEW`、未关闭、无公开取消原因；创建不等于发布。
 
-创建请求只接受 `title`、`content`、`location`、`capacity`、`deadline`、`startsAt`。
+原版创建请求只接受 `title`、`content`、`location`、`capacity`、`deadline`、`startsAt`。
 标题/地点去首尾Unicode空白后为1–100/1–200字符，内容为非空白纯文本1–5000字符；
 长度按Unicode码点计数。容量为1–2147483647的JSON整数，不接受数字字符串或小数。
 时间须带时区偏移的ISO-8601，保存UTC毫秒；取得负责人/归属/社团锁后读取服务器时间，
@@ -318,6 +324,8 @@ V5先拒绝存在旧活动的数据库，防止旧club_id被新社团误领；�
 
 V6仅追加当前故事字段，已有最小活动行的未知字段保留NULL，不补造历史或自动发布。
 V1–V5保持不变；PR #15 已先行合并，Story 2.1 随 PR #20 合并到 main。PR #20 未升级长期日常开发数据库，成员本机需按实际迁移状态确认是否已应用 V6。
+
+当前版本通过 V12 为活动增加可空的 `registration_starts_at`，不改动已有活动；旧记录的 NULL 表示沿用发布后即可报名。创建页面新增必填的报名开始时间（北京时间），提交字段为 `registrationStartsAt`（带时区偏移的 ISO-8601）。服务器要求 `registrationStartsAt < deadline < startsAt`，在开始时间前拒绝新增报名，到达开始时间后按原有名额、关闭及截止规则处理。待审核编辑和驳回重提也可修改该字段；旧客户端省略字段时维持旧活动的报名开始设置。学生列表和详情展示报名开始时间与“报名未开始”状态，时间判定以服务器为准。
 
 隔离验证（PowerShell；MySQLHome指向已有MySQL 8.4二进制目录）：
 
@@ -378,7 +386,7 @@ PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的
 
 负责人登录后在活动结果中选择待审核活动，点击“编辑待审核活动”。保存时仍需社团启用且活动尚为待审核；过期活动须先将截止/开始改为合法未来时间。网络结果未知或内容已被他人更新时先核实最新活动，不自动重复保存。
 
-接口PUT `/api/manager/events/{eventId}`：六字段请求体沿用创建；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
+接口PUT `/api/manager/events/{eventId}`：请求体沿用创建字段（原版六字段，当前可含 `registrationStartsAt`）；If-Match原样带回详情的editToken，缺失或过期返回409。JSON ID使用字符串，CSRF开启。Story 2.2 当时未新增数据库迁移，历史归属和创建时间不变；不提供已发布编辑或驳回重提。
 
 验证复用 `scripts/Test-EventCreation.ps1`（含编辑专项）和 `scripts/Test-EventCreationHttp.ps1 -MySqlHome <MySQLHome> -PendingEdit`。范围、结果与复现见[待审核活动编辑验证](docs/verification/pending-event-edit-checks.md)。PR23最终79a12ec已获C正式批准并合并，Story2.2为done；C最终复核未重跑真实HTTP，完整NFR仍未据此视为通过。
 
@@ -388,12 +396,12 @@ PR #20 已于 2026-11-10 合并到 main，Story 2.1 当前状态为 done。C 的
 管理员登录后进入“活动审核”，队列按活动 ID 升序每页最多100项，查看详情后填写意见并确认通过/驳回。
 通过意见可以省略或为空文本；驳回意见去 Unicode 首尾空白后必填，最多1000个 Unicode 字符。
 通过要求启用社团及锁后 now < deadline < startsAt；不符合发布条件仍可驳回。
-负责人选择本社团活动查看最近意见；驳回后可修改原六字段重新提交，保留原 ID、创建时间与审核历史，再次进入待审核。
+负责人选择本社团活动查看最近意见；驳回后可修改活动字段重新提交，保留原 ID、创建时间与审核历史，再次进入待审核。
 
 审核 API：GET `/api/admin/event-reviews?afterId=0`、GET `/api/admin/event-reviews/{eventId}`，
 POST `/api/admin/event-reviews/{eventId}/approve` 或 `/reject`，请求仅包含 `opinion`。
 负责人 GET `/api/manager/events/{eventId}/review-result` 读取授权结果和 reviewToken，
-POST `/api/manager/events/{eventId}/resubmit` 仅接受原六字段。
+POST `/api/manager/events/{eventId}/resubmit` 接受活动字段（原版六字段，当前可含 `registrationStartsAt`）。
 上述写操作均保持 Session/CSRF 并以 If-Match 原样带回最新 reviewToken；缺失/过期返回409。
 原 PUT 继续仅允许待审核编辑。超时/网络中断提示结果未知，先核实最新内容与历史，不自动重放请求。
 

@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 public class AdminEventReviewController {
     private final EventReviewService reviews;
     public AdminEventReviewController(EventReviewService reviews) { this.reviews=reviews; }
-    @GetMapping public List<ManagerEventController.EventView> queue(@RequestParam(value="afterId",defaultValue="0") String afterId) {
+    @GetMapping public List<EventReviewService.QueueItem> queue(@RequestParam(value="afterId",defaultValue="0") String afterId) {
         long cursor;
         try { if(!afterId.matches("0|[1-9][0-9]*")) throw new NumberFormatException(); cursor=Long.parseLong(afterId); }
         catch(NumberFormatException e) { throw EventCreationInput.invalid("afterId","分页游标须为非负整数"); }

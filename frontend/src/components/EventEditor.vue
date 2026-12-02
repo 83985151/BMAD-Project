@@ -1,8 +1,9 @@
 <script setup>
-import { reactive, ref, watch, onBeforeUnmount, nextTick } from 'vue'
-const props = defineProps({ event: { type: Object, required: true }, userId: { type: String, required: true }, request: { type: Function, required: true } })
+import { formatBeijingMinute } from '../time-display.js'
+import { reactive, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
+const props = defineProps({ event: { type: Object, required: true }, userId: { type: String, required: true }, request: { type: Function, required: true }, autoOpen: { type: Boolean, default: false } })
 const emit = defineEmits(['saved', 'verified'])
-const fields = [['title', '标题', 'text'], ['content', '内容（纯文本）', 'textarea'], ['location', '地点', 'text'], ['capacity', '容量', 'number'], ['deadline', '报名截止时间（北京时间）', 'datetime-local'], ['startsAt', '活动开始时间（北京时间）', 'datetime-local']]
+const fields = [['title', '标题', 'text'], ['content', '内容（纯文本）', 'textarea'], ['location', '地点', 'text'], ['capacity', '容量', 'number'], ['registrationStartsAt', '报名开始时间', 'datetime-local'], ['deadline', '报名截止时间', 'datetime-local'], ['startsAt', '活动开始时间', 'datetime-local']]
 const form = reactive({}); const errors = ref({}); const element = ref(null); const section = ref(null)
 const editing = ref(false); const busy = ref(false); const checking = ref(false); const unknown = ref(false)
 const message = ref(''); const verified = ref(null); const snapshot = ref(null); const needsVerification = ref(false)
@@ -13,9 +14,10 @@ const local = value => {
   if (!value) return ''
   const date = new Date(new Date(value).getTime() + 8 * 3600000)
   const part = (number, size = 2) => String(number).padStart(size, '0')
-  return `${part(date.getUTCFullYear(), 4)}-${part(date.getUTCMonth() + 1)}-${part(date.getUTCDate())}T${part(date.getUTCHours())}:${part(date.getUTCMinutes())}:${part(date.getUTCSeconds())}.${part(date.getUTCMilliseconds(), 3)}`
+  return `${part(date.getUTCFullYear(), 4)}-${part(date.getUTCMonth() + 1)}-${part(date.getUTCDate())}T${part(date.getUTCHours())}:${part(date.getUTCMinutes())}`
 }
 const instant = value => new Date(`${value.replace(/^(\d{5,})-/, (_, year) => `+${year.padStart(6, '0')}-`)}+08:00`)
+const selectedInstant = name => snapshot.value?.[name] && form[name] === local(snapshot.value[name]) ? new Date(snapshot.value[name]) : instant(form[name])
 const marker = () => `pending-event-edit:${props.userId}:${props.event.eventId}`
 function reset() {
   ++generation; controller?.abort(); reader?.abort(); controller = null; reader = null; busy.value = false; checking.value = false
@@ -24,13 +26,14 @@ function reset() {
   if (unknown.value) message.value = unknownMessage
 }
 watch([() => props.userId, () => props.event.eventId, () => props.event.clubId], reset, { immediate: true })
+onMounted(() => { if (props.autoOpen && !unknown.value) read(true) })
 function useSnapshot(event) {
   if (event.lifecycle !== 'PENDING_REVIEW') {
     snapshot.value = null; editing.value = false; verified.value = event
     message.value = '当前状态不允许编辑，请核实最新活动。'; return false
   }
   snapshot.value = event
-  for (const [name] of fields) form[name] = name === 'deadline' || name === 'startsAt' ? local(event[name]) : event[name] ?? ''
+  for (const [name] of fields) form[name] = ['registrationStartsAt', 'deadline', 'startsAt'].includes(name) ? local(event[name]) : event[name] ?? ''
   ++revision; errors.value = {}; editing.value = true; verified.value = null; needsVerification.value = false; focusAt('[name="title"]'); return true
 }
 async function focusAt(selector) { await nextTick(); if (active) section.value?.querySelector(selector)?.focus() }
@@ -75,7 +78,9 @@ function validate() {
   }
   if (!/^[1-9][0-9]*$/.test(String(form.capacity)) || Number(form.capacity) > 2147483647) result.capacity = '容量须为正整数，最大2147483647。'
   for (const name of ['deadline', 'startsAt']) if (!form[name] || !Number.isFinite(instant(form[name]).getTime())) result[name] = '请填写有效的北京时间。'
-  if (!result.deadline && !result.startsAt && instant(form.deadline) >= instant(form.startsAt)) result.startsAt = '开始时间须晚于报名截止时间。'
+  if (form.registrationStartsAt && !Number.isFinite(instant(form.registrationStartsAt).getTime())) result.registrationStartsAt = '请填写有效的北京时间。'
+  if (form.registrationStartsAt && !result.registrationStartsAt && !result.deadline && selectedInstant('registrationStartsAt') >= selectedInstant('deadline')) result.registrationStartsAt = '报名开始时间须早于报名截止时间。'
+  if (!result.deadline && !result.startsAt && selectedInstant('deadline') >= selectedInstant('startsAt')) result.startsAt = '开始时间须晚于报名截止时间。'
   errors.value = result
   if (Object.keys(result).length) { focusError(); return false }
   return true
@@ -91,7 +96,7 @@ async function save() {
     const result = await Promise.race([
       props.request(`/api/manager/events/${eventId}`, { method: 'PUT', headers: { 'If-Match': snapshot.value.editToken }, signal: abort.signal,
         body: JSON.stringify({ title: trim(form.title), content: form.content, location: trim(form.location), capacity: Number(form.capacity),
-          deadline: instant(form.deadline).toISOString(), startsAt: instant(form.startsAt).toISOString() }) }),
+          ...(form.registrationStartsAt ? { registrationStartsAt: selectedInstant('registrationStartsAt').toISOString() } : {}), deadline: selectedInstant('deadline').toISOString(), startsAt: selectedInstant('startsAt').toISOString() }) }),
       new Promise((_, reject) => abort.signal.addEventListener('abort', () => reject(new DOMException('保存等待超时或已离开页面', 'AbortError')), { once: true }))
     ])
     let warning = ''
@@ -125,19 +130,21 @@ onBeforeUnmount(() => { active = false; ++generation; controller?.abort(); reade
       <fieldset :disabled="busy || unknown || checking">
         <label v-for="[name, label, type] in fields" :key="name">{{ label }}
           <textarea v-if="type === 'textarea'" v-model="form[name]" :name="name" :aria-invalid="errors[name] ? 'true' : undefined" :aria-describedby="errors[name] ? `edit-${name}-error` : undefined" />
-          <input v-else v-model="form[name]" :type="type" :name="name" :step="type === 'datetime-local' ? '0.001' : '1'" :aria-invalid="errors[name] ? 'true' : undefined" :aria-describedby="errors[name] ? `edit-${name}-error` : undefined" />
+          <input v-else v-model="form[name]" :type="type" :name="name" :step="type === 'datetime-local' ? '60' : '1'" :aria-invalid="errors[name] ? 'true' : undefined" :aria-describedby="errors[name] ? `edit-${name}-error` : undefined" />
           <span v-if="errors[name]" :id="`edit-${name}-error`" role="alert">{{ errors[name] }}</span>
         </label>
         <p v-if="errors.request" role="alert">{{ errors.request }}</p>
-        <button type="submit" :disabled="needsVerification">{{ busy ? '保存中…' : '保存修改' }}</button>
       </fieldset>
-      <button type="button" :disabled="busy" @click="cancel">取消编辑</button>
+      <div class="event-editor__actions">
+        <button type="submit" :disabled="busy || unknown || checking || needsVerification">{{ busy ? '保存中…' : '保存修改' }}</button>
+        <button type="button" :disabled="busy" @click="cancel">取消编辑</button>
+      </div>
     </form>
-    <button v-if="editing || unknown" type="button" :disabled="busy || checking" @click="read(false)">核实最新活动</button>
+    <button v-if="unknown || needsVerification" type="button" :disabled="busy || checking" @click="read(false)">{{ unknown ? '核对保存结果' : '读取最新活动' }}</button>
     <article v-if="verified" aria-label="核实结果" tabindex="-1">
       <p>服务器活动 {{ verified.eventId }}；状态 {{ verified.lifecycle }}；标题 {{ verified.title }}</p>
       <p style="white-space: pre-wrap">{{ verified.content }}</p>
-      <p>地点 {{ verified.location }}；容量 {{ verified.capacity }}；北京时间截止 {{ local(verified.deadline) }}；开始 {{ local(verified.startsAt) }}</p>
+      <p>地点 {{ verified.location }}；容量 {{ verified.capacity }}；报名开始 {{ verified.registrationStartsAt ? formatBeijingMinute(verified.registrationStartsAt) : '发布后即开放' }}；报名截止 {{ formatBeijingMinute(verified.deadline) }}；活动开始 {{ formatBeijingMinute(verified.startsAt) }}</p>
       <button v-if="verified.lifecycle === 'PENDING_REVIEW'" type="button" @click="acceptVerified">使用核实内容重新编辑</button>
       <template v-else><p>当前状态不允许编辑，请核实后结束编辑。</p><button type="button" @click="finishVerified">已核实，结束编辑</button></template>
     </article>

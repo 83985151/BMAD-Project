@@ -61,11 +61,13 @@ public class RegistrationHttpService {
     private static List<String> publicConflicts(RegistrationDecision decision) {
         // 公开业务码显式映射，不序列化内部decision或依赖Set迭代顺序。
         return List.of(RegistrationDecision.Reason.REQUEST_MISMATCH, RegistrationDecision.Reason.REQUEST_EXPIRED,
-            RegistrationDecision.Reason.REGISTRATION_CLOSED, RegistrationDecision.Reason.DEADLINE_REACHED,
+            RegistrationDecision.Reason.REGISTRATION_CLOSED, RegistrationDecision.Reason.REGISTRATION_NOT_STARTED,
+            RegistrationDecision.Reason.DEADLINE_REACHED,
             RegistrationDecision.Reason.EVENT_CANCELLED).stream().filter(decision.reasons()::contains).map(reason -> switch (reason) {
                 case REQUEST_MISMATCH -> "REQUEST_MISMATCH";
                 case REQUEST_EXPIRED -> "REQUEST_EXPIRED";
                 case REGISTRATION_CLOSED -> "REGISTRATION_CLOSED";
+                case REGISTRATION_NOT_STARTED -> "REGISTRATION_NOT_STARTED";
                 case DEADLINE_REACHED -> "DEADLINE_REACHED";
                 case EVENT_CANCELLED -> "EVENT_CANCELLED";
             }).toList();

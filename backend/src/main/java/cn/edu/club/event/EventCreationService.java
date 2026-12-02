@@ -29,6 +29,8 @@ public class EventCreationService {
         access.requireSameClub(membership.clubId(), id -> id == user.userId() ? membership.clubId() : null);
         var now = time.now();
         if (!now.isBefore(input.deadline())) throw EventCreationInput.invalid("deadline", "报名截止时间须晚于服务器当前时间");
+        if (input.registrationStartsAt() != null && !input.registrationStartsAt().isBefore(input.deadline()))
+            throw EventCreationInput.invalid("registrationStartsAt", "报名开始时间须早于报名截止时间");
         if (!input.deadline().isBefore(input.startsAt())) throw EventCreationInput.invalid("startsAt", "活动开始时间须晚于报名截止时间");
         long eventId = events.insert(membership.clubId(), input, now);
         return events.find(eventId, membership.clubId()).orElseThrow(ResourceNotFoundException::new);

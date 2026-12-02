@@ -88,9 +88,14 @@ class EventCreationMySqlTest {
     }
     ObjectNode valid(){try{return (ObjectNode)new ObjectMapper().readTree(EventCreationMvcTest.BODY);}catch(Exception e){throw new AssertionError(e);}}
     @Test void persistenceRefreshAndLegacyMigration(){
-        var input=valid().put("deadline","2030-01-02T08:12:13.456987654+08:00").put("startsAt","2030-01-03T01:23:45.789123456-05:00");
+        var input=valid().put("registrationStartsAt","2030-01-01T09:00:00.456987654+08:00")
+            .put("deadline","2030-01-02T08:12:13.456987654+08:00").put("startsAt","2030-01-03T01:23:45.789123456-05:00");
         var created=asManager(()->events.create(input));var read=asManager(()->events.read(created.eventId()));
         assertEquals(Instant.parse("2030-01-02T00:12:13.456Z"),created.deadline());
+        assertEquals(Instant.parse("2030-01-01T01:00:00.456Z"),created.registrationStartsAt());
+        assertEquals(LocalDateTime.parse("2030-01-01T01:00:00.456"),jdbc.queryForObject("SELECT registration_starts_at FROM club_event WHERE event_id=?",LocalDateTime.class,created.eventId()));
+        assertEquals(created.registrationStartsAt(),tx.execute(status -> new JdbcEventRegistrationAccess(jdbc)
+            .lockForRegistration(created.eventId()).registrationStartsAt()));
         assertEquals(Instant.parse("2030-01-03T06:23:45.789Z"),created.startsAt());
         assertEquals(LocalDateTime.parse("2030-01-02T00:12:13.456"),jdbc.queryForObject("SELECT deadline FROM club_event WHERE event_id=?",LocalDateTime.class,created.eventId()));
         assertEquals(LocalDateTime.parse("2030-01-03T06:23:45.789"),jdbc.queryForObject("SELECT starts_at FROM club_event WHERE event_id=?",LocalDateTime.class,created.eventId()));

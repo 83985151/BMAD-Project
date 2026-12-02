@@ -38,6 +38,8 @@ public class PendingEventEditService {
         if (!editToken(current).equals(ifMatch)) throw new PendingEventConflict("活动已变更或缺少有效快照，请核实最新内容后重新编辑。");
         var now = time.now();
         if (!now.isBefore(input.deadline())) throw EventCreationInput.invalid("deadline", "报名截止时间须晚于服务器当前时间");
+        if (input.registrationStartsAt() != null && !input.registrationStartsAt().isBefore(input.deadline()))
+            throw EventCreationInput.invalid("registrationStartsAt", "报名开始时间须早于报名截止时间");
         if (!input.deadline().isBefore(input.startsAt())) throw EventCreationInput.invalid("startsAt", "活动开始时间须晚于报名截止时间");
         events.update(eventId, input);
         return events.find(eventId, current.clubId()).orElseThrow(ResourceNotFoundException::new);
@@ -47,8 +49,8 @@ public class PendingEventEditService {
         try {
             var bytes = new ByteArrayOutputStream();
             var out = new DataOutputStream(bytes);
-            Object[] fields = {"event-edit-v1", event.eventId(), event.clubId(), event.title(), event.content(), event.location(),
-                event.capacity(), event.deadline(), event.startsAt(), event.createdAt(), event.lifecycle(),
+            Object[] fields = {"event-edit-v2", event.eventId(), event.clubId(), event.title(), event.content(), event.location(),
+                event.capacity(), event.deadline(), event.startsAt(), event.registrationStartsAt(), event.createdAt(), event.lifecycle(),
                 event.registrationClosed(), event.publicCancellationReason()};
             for (Object field : fields) {
                 if (field == null) { out.writeInt(-1); continue; }

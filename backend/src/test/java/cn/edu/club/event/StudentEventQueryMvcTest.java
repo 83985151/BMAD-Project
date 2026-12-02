@@ -35,6 +35,17 @@ class StudentEventQueryMvcTest {
  @Test void computesStatusPriority()throws Exception{var now=Instant.parse("2030-01-02T00:00:00Z");when(time.now()).thenReturn(now);
   when(repository.find(any(),anyInt(),anyLong())).thenReturn(List.of(new StudentEventQueryRepository.Row(11,"活动","社团",now,"地点",now,true,1,1)));
   mvc.perform(get("/api/student/events").with(user(actor(UserRole.STUDENT)))).andExpect(jsonPath("$.items[0].registrationStatus").value("DEADLINE_REACHED"));verify(time,times(1)).now();}
+ @Test void showsOpeningTimeAndNotStartedStatus()throws Exception{
+  var opening=Instant.parse("2030-01-01T00:00:01Z");
+  var deadline=Instant.parse("2030-01-02T00:00:00Z");
+  when(repository.find(any(),anyInt(),anyLong())).thenReturn(List.of(new StudentEventQueryRepository.Row(11,"活动","社团",deadline.plusSeconds(1),"地点",deadline,false,2,0,opening)));
+  mvc.perform(get("/api/student/events").with(user(actor(UserRole.STUDENT)))).andExpect(status().isOk())
+   .andExpect(jsonPath("$.items[0].registrationStatus").value("NOT_STARTED"))
+   .andExpect(jsonPath("$.items[0].registrationStartsAt").value("2030-01-01T00:00:01.000Z"));
+  when(repository.findDetail(11)).thenReturn(java.util.Optional.of(new StudentEventQueryRepository.DetailRow(11,"活动","内容","社团",deadline.plusSeconds(1),"地点",deadline,false,2,0,opening)));
+  mvc.perform(get("/api/student/events/11").with(user(actor(UserRole.STUDENT)))).andExpect(status().isOk())
+   .andExpect(jsonPath("$.registrationStatus").value("NOT_STARTED"));
+ }
  @Test void escapesLiteralSearchWildcards()throws Exception{mvc.perform(get("/api/student/events").param("keyword"," 50%_! ").with(user(actor(UserRole.STUDENT)))).andExpect(status().isOk());
   verify(repository).count("%50!%!_!!%");verify(repository).find("%50!%!_!!%",20,0);}
  @Test void computesClosedFullAndOpen()throws Exception{var deadline=Instant.parse("2030-01-02T00:00:00Z");

@@ -28,10 +28,11 @@ test('manager roster identity rejection clears manager context and retains busin
  vi.stubGlobal('fetch',vi.fn(async url=>{if(url==='/api/auth/csrf')return response({token:'test'});if(url==='/api/auth/me')return response({userId:'10',username:'old-manager',role:'CLUB_MANAGER'});return response([])}))
  const w=mount(App);await flushPromises()
  const creation=w.findComponent({name:'EventCreation'});expect(creation.exists()).toBe(true)
- creation.vm.$.setupState.events=[{eventId:'1',clubId:'1',title:'旧私有活动'}]
+ creation.vm.$.setupState.events=[{eventId:'1',clubId:'1',title:'旧私有活动',lifecycle:'PUBLISHED'}]
  creation.vm.$.setupState.selected={eventId:'1',clubId:'1',title:'旧私有活动',lifecycle:'PUBLISHED'}
+ creation.vm.$.setupState.view='detail'
+ creation.vm.$.setupState.detailAction='roster'
  await w.vm.$nextTick()
- await creation.findAll('button').find(b=>b.text()==='查看报名名单').trigger('click')
  creation.findComponent({name:'ManagerRoster'}).vm.$emit('identity-changed')
  await flushPromises()
  expect(creation.emitted('identity-changed')).toHaveLength(1)

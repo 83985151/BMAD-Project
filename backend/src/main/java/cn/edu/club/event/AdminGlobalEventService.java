@@ -3,6 +3,7 @@ package cn.edu.club.event;
 import cn.edu.club.security.AccessAuthorizer;
 import cn.edu.club.security.ResourceNotFoundException;
 import cn.edu.club.security.UserRole;
+import cn.edu.club.time.BusinessTime;
 import java.time.Instant;
 import java.time.format.DateTimeFormatterBuilder;
 import java.util.LinkedHashMap;
@@ -14,17 +15,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class AdminGlobalEventService {
     private final AdminGlobalEventRepository repository;
     private final AccessAuthorizer access;
+    private final BusinessTime time;
 
-    public AdminGlobalEventService(AdminGlobalEventRepository repository, AccessAuthorizer access) {
-        this.repository = repository; this.access = access;
+    public AdminGlobalEventService(AdminGlobalEventRepository repository, AccessAuthorizer access, BusinessTime time) {
+        this.repository = repository; this.access = access; this.time = time;
     }
 
     public record Summary(String eventId, String clubId, String clubName, String clubStatus, String title,
                           String startsAt, String deadline, String location, int capacity, String createdAt,
-                          String lifecycle, boolean registrationClosed) {}
+                          String lifecycle, boolean registrationClosed, Boolean deadlineReached) {}
     public record Detail(String eventId, String clubId, String clubName, String clubStatus, String title,
                          String startsAt, String deadline, String location, int capacity, String createdAt,
-                         String lifecycle, boolean registrationClosed, String content, String publicCancellationReason) {}
+                         String lifecycle, boolean registrationClosed, Boolean deadlineReached,
+                         String content, String publicCancellationReason) {}
 
     @Transactional(readOnly = true)
     public List<Summary> find(String keyword, String clubIdText, String lifecycle, String closedText, String afterIdText) {
@@ -41,7 +44,8 @@ public class AdminGlobalEventService {
             errors.put("lifecycle", "生命周期代码不能包含首尾空白");
         if (!errors.isEmpty()) throw new AdminGlobalEventQueryFailure(errors);
         String pattern = normalized == null || normalized.isEmpty() ? null : "%" + escape(normalized) + "%";
-        return repository.find(pattern, clubId, lifecycle, closed, afterId).stream().map(AdminGlobalEventService::summary).toList();
+        Instant evaluatedAt = time.now();
+        return repository.find(pattern, clubId, lifecycle, closed, afterId).stream().map(row -> summary(row, evaluatedAt)).toList();
     }
 
     @Transactional(readOnly = true)
@@ -53,15 +57,19 @@ public class AdminGlobalEventService {
             eventId = Long.parseLong(eventIdText);
         } catch (NumberFormatException failure) { throw new ResourceNotFoundException(); }
         var row = repository.findDetail(eventId).orElseThrow(ResourceNotFoundException::new);
+        Instant evaluatedAt = time.now();
         return new Detail(Long.toString(row.eventId()), Long.toString(row.clubId()), row.clubName(), row.clubStatus(),
             row.title(), format(row.startsAt()), format(row.deadline()), row.location(), row.capacity(), format(row.createdAt()),
-            row.lifecycle(), row.registrationClosed(), row.content(), row.publicCancellationReason());
+            row.lifecycle(), row.registrationClosed(), deadlineReached(row.deadline(), evaluatedAt), row.content(), row.publicCancellationReason());
     }
 
-    private static Summary summary(AdminGlobalEventRepository.Row row) {
+    private static Summary summary(AdminGlobalEventRepository.Row row, Instant evaluatedAt) {
         return new Summary(Long.toString(row.eventId()), Long.toString(row.clubId()), row.clubName(), row.clubStatus(),
             row.title(), format(row.startsAt()), format(row.deadline()), row.location(), row.capacity(), format(row.createdAt()),
-            row.lifecycle(), row.registrationClosed());
+            row.lifecycle(), row.registrationClosed(), deadlineReached(row.deadline(), evaluatedAt));
+    }
+    private static Boolean deadlineReached(Instant deadline, Instant now) {
+        return deadline == null ? null : !now.isBefore(deadline);
     }
     private static Long positiveId(String text, String field, LinkedHashMap<String, String> errors) {
         if (text == null) return null;

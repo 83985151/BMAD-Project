@@ -16,11 +16,13 @@ public class ManagerEventController {
     public ManagerEventController(EventCreationService events, PendingEventEditService editor, EventReviewService reviewer, RejectedEventResubmitService resubmitter) { this.events = events; this.editor = editor; this.reviewer=reviewer; this.resubmitter=resubmitter; }
     public record EventView(String eventId, String clubId, String title, String content, String location,
                             Instant startsAt, Instant deadline, int capacity, Instant createdAt,
-                            String lifecycle, boolean registrationClosed, String publicCancellationReason, String editToken) {
+                            String lifecycle, boolean registrationClosed, String publicCancellationReason, String editToken,
+                            Instant registrationStartsAt) {
         static EventView from(EventCreationRepository.Event event) {
             return new EventView(Long.toString(event.eventId()), Long.toString(event.clubId()), event.title(), event.content(),
                 event.location(), event.startsAt(), event.deadline(), event.capacity(), event.createdAt(),
-                event.lifecycle(), event.registrationClosed(), event.publicCancellationReason(), PendingEventEditService.editToken(event));
+                event.lifecycle(), event.registrationClosed(), event.publicCancellationReason(), PendingEventEditService.editToken(event),
+                event.registrationStartsAt());
         }
     }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)

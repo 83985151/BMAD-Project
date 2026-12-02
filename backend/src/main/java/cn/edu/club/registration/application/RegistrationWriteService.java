@@ -42,7 +42,7 @@ public class RegistrationWriteService {
         var current=repository.current(command.trustedUserId(),command.eventId());
         var matched=repository.request(command.trustedUserId(),command.eventId(),command.request().requestId());
         var origin=current.map(c -> repository.creation(c.id(),c.round()));
-        var activity=new Activity(cancelled,event.registrationClosed(),event.deadline(),event.capacity(),repository.occupied(command.eventId()));
+        var activity=new Activity(cancelled,event.registrationClosed(),event.deadline(),event.capacity(),repository.occupied(command.eventId()),event.registrationStartsAt());
         var decision=policy.decide(new RegistrationFacts(activity,now,command.request(),current,matched,origin));
         boolean create=decision.kind()==RegistrationDecision.Kind.CREATE_EFFECTIVE || decision.kind()==RegistrationDecision.Kind.CREATE_WAITLISTED;
         if(!create)return new Result(Outcome.DECISION_ONLY,Optional.of(decision),decision.currentResult());

@@ -53,7 +53,10 @@ public record RegistrationFacts(
     }
 
     /** 仅包含本次范围内的活动事实；其他生命周期/停用资格由调用层先处理。 */
-    public record Activity(boolean cancelled, boolean closed, Instant deadline, int capacity, int occupied) {
+    public record Activity(boolean cancelled, boolean closed, Instant deadline, int capacity, int occupied, Instant registrationStartsAt) {
+        public Activity(boolean cancelled, boolean closed, Instant deadline, int capacity, int occupied) {
+            this(cancelled, closed, deadline, capacity, occupied, null);
+        }
         public Activity {
             Objects.requireNonNull(deadline, "deadline");
             if (capacity <= 0 || occupied < 0 || occupied > capacity) {

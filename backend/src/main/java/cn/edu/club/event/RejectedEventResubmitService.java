@@ -28,6 +28,8 @@ public class RejectedEventResubmitService {
             throw new PendingEventConflict("重提快照已失效，请核实最新活动和处理意见。");
         var now=time.now();
         if(!now.isBefore(input.deadline())) throw EventCreationInput.invalid("deadline","报名截止时间须晚于服务器当前时间");
+        if(input.registrationStartsAt()!=null && !input.registrationStartsAt().isBefore(input.deadline()))
+            throw EventCreationInput.invalid("registrationStartsAt","报名开始时间须早于报名截止时间");
         if(!input.deadline().isBefore(input.startsAt())) throw EventCreationInput.invalid("startsAt","活动开始时间须晚于报名截止时间");
         events.update(id,input);reviews.transition(id,"PENDING_REVIEW");
         return events.find(id,event.clubId()).orElseThrow(ResourceNotFoundException::new);

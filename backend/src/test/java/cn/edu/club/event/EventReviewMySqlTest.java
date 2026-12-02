@@ -158,7 +158,7 @@ class EventReviewMySqlTest {
     }
     @Test void queueStablePaginationAndNonPendingExcluded(){
         for(int i=0;i<102;i++)asManager(()->events.create(valid()));
-        var first=asAdmin(()->reviewer.queue(0));assertEquals(100,first.size());
+        var first=asAdmin(()->reviewer.queue(0));assertEquals(100,first.size());assertEquals("Club",first.get(0).clubName());
         long last=Long.parseLong(first.get(99).eventId());var second=asAdmin(()->reviewer.queue(last));assertEquals(2,second.size());
         long id=Long.parseLong(first.get(0).eventId());asAdmin(()->reviewer.review(id,false,opinion("fix"),detail(id).reviewToken()));
         assertEquals(100,asAdmin(()->reviewer.queue(0)).size());
@@ -279,8 +279,8 @@ class EventReviewMySqlTest {
         for(int i=0;i<101;i++) ids.add(asManager(()->events.create(valid())).eventId());
         var first=asAdmin(()->reviewer.queue(0));
         assertEquals(100,first.size());
-        assertEquals(ids.subList(0,100).stream().map(String::valueOf).toList(),first.stream().map(ManagerEventController.EventView::eventId).toList());
-        assertEquals(List.of(Long.toString(ids.get(100))),asAdmin(()->reviewer.queue(ids.get(99))).stream().map(ManagerEventController.EventView::eventId).toList());
+        assertEquals(ids.subList(0,100).stream().map(String::valueOf).toList(),first.stream().map(EventReviewService.QueueItem::eventId).toList());
+        assertEquals(List.of(Long.toString(ids.get(100))),asAdmin(()->reviewer.queue(ids.get(99))).stream().map(EventReviewService.QueueItem::eventId).toList());
         assertEquals(2,jdbc.queryForObject("SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='club_event' AND index_name='ix_club_event_lifecycle_id'",Integer.class));
         var pool=Executors.newSingleThreadExecutor();
         try {

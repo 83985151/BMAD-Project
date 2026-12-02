@@ -27,13 +27,18 @@ public class AdminAuditRecordRepository {
             SELECT q.source_type,q.source_rank,q.source_record_id,q.event_id,e.title,e.club_id,c.name club_name,
                    q.action,q.actor_user_id,u.username actor_username,q.occurred_at,q.reason,q.object_id
             FROM (
-              SELECT 'REVIEW' source_type,0 source_rank,h.review_id source_record_id,h.event_id,h.action,
-                     h.actor_user_id,h.reviewed_at occurred_at,h.opinion reason,h.event_id object_id FROM event_review_history h
+              SELECT 'REVIEW' source_type,0 source_rank,h.review_id source_record_id,h.event_id,
+                     CONVERT(h.action USING utf8mb4) COLLATE utf8mb4_0900_ai_ci action,
+                     h.actor_user_id,h.reviewed_at occurred_at,
+                     CONVERT(h.opinion USING utf8mb4) COLLATE utf8mb4_0900_ai_ci reason,h.event_id object_id FROM event_review_history h
               UNION ALL
-              SELECT 'CANCELLATION',1,h.cancellation_id,h.event_id,h.action,h.actor_user_id,
-                     h.cancelled_at,h.public_reason,h.event_id FROM event_cancellation_history h
+              SELECT 'CANCELLATION',1,h.cancellation_id,h.event_id,
+                     CONVERT(h.action USING utf8mb4) COLLATE utf8mb4_0900_ai_ci,h.actor_user_id,
+                     h.cancelled_at,CONVERT(h.public_reason USING utf8mb4) COLLATE utf8mb4_0900_ai_ci,h.event_id FROM event_cancellation_history h
               UNION ALL
-              SELECT 'REGISTRATION',2,h.remediation_id,h.event_id,'ADMIN_CANCEL',h.actor_user_id,h.completed_at,h.reason_normalized,h.registration_id FROM registration_admin_remediation h
+              SELECT 'REGISTRATION',2,h.remediation_id,h.event_id,
+                     CONVERT('ADMIN_CANCEL' USING utf8mb4) COLLATE utf8mb4_0900_ai_ci,
+                     h.actor_user_id,h.completed_at,CONVERT(h.reason_normalized USING utf8mb4) COLLATE utf8mb4_0900_ai_ci,h.registration_id FROM registration_admin_remediation h
             ) q JOIN club_event e ON e.event_id=q.event_id JOIN club c ON c.club_id=e.club_id
                 JOIN app_user u ON u.user_id=q.actor_user_id WHERE 1=1
             """);

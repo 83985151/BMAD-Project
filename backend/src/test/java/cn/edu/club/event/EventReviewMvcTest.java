@@ -29,7 +29,7 @@ class EventReviewMvcTest {
  @MockitoBean EventCreationService creator; @MockitoBean PendingEventEditService editor;
  AuthenticatedUser actor(UserRole role){return new AuthenticatedUser(7,"actor","",role,AccountStatus.ACTIVE);}
  EventCreationRepository.Event event(String state){return new EventCreationRepository.Event(11,9,"X","text","L",Instant.parse("2030-01-03T00:00:00Z"),Instant.parse("2030-01-02T00:00:00Z"),3,Instant.parse("2030-01-01T00:00:00Z"),state,false,null);}
- @BeforeEach void setup(){var event=event("PENDING_REVIEW");when(events.lock(11)).thenReturn(Optional.of(event));when(events.find(11,9)).thenReturn(Optional.of(event));when(reviews.history(11)).thenReturn(List.of());when(time.now()).thenReturn(event.createdAt());when(clubs.lockMembership(7,false)).thenReturn(new ClubRepository.Membership(7,9,"ACTIVE"));}
+ @BeforeEach void setup(){var event=event("PENDING_REVIEW");when(events.lock(11)).thenReturn(Optional.of(event));when(events.find(11,9)).thenReturn(Optional.of(event));when(reviews.history(11)).thenReturn(List.of());when(time.now()).thenReturn(event.createdAt());when(clubs.list()).thenReturn(List.of(new ClubRepository.Club(9,"棋社","","ACTIVE")));when(clubs.lockMembership(7,false)).thenReturn(new ClubRepository.Membership(7,9,"ACTIVE"));}
  String token()throws Exception{return mapper.readTree(mvc.perform(get("/api/admin/event-reviews/11").with(user(actor(UserRole.ADMIN)))).andReturn().getResponse().getContentAsString()).get("reviewToken").textValue();}
  @Test void approveUsesTrustedActorSnapshotAndLockOrder()throws Exception{
   String snapshot=token();clearInvocations(events,clubs,time,reviews);
@@ -71,7 +71,8 @@ class EventReviewMvcTest {
   mvc.perform(post("/api/manager/events/11/resubmit").with(user(actor(UserRole.ADMIN))).with(csrf()).header("If-Match",snapshot).contentType("application/json").content(EventCreationMvcTest.BODY)).andExpect(status().isForbidden());
  }
  @Test void queueCursorValidationAndMissingResources()throws Exception{
-  when(events.pendingQueue(0)).thenReturn(List.of(event("PENDING_REVIEW")));mvc.perform(get("/api/admin/event-reviews").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$[0].eventId").value("11"));
+  when(events.pendingQueue(0)).thenReturn(List.of(event("PENDING_REVIEW")));mvc.perform(get("/api/admin/event-reviews").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$[0].eventId").value("11")).andExpect(jsonPath("$[0].clubName").value("棋社"));
+  mvc.perform(get("/api/admin/event-reviews/11").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$.clubName").value("棋社"));
   verify(events,never()).lock(anyLong());
   for(String cursor:List.of("-1","abc","9223372036854775808"))mvc.perform(get("/api/admin/event-reviews").param("afterId",cursor).with(user(actor(UserRole.ADMIN)))).andExpect(status().isBadRequest());
   mvc.perform(get("/api/admin/event-reviews/12").with(user(actor(UserRole.ADMIN)))).andExpect(status().isNotFound());
