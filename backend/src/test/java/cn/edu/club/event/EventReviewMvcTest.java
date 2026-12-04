@@ -72,8 +72,8 @@ class EventReviewMvcTest {
  }
  @Test void queueCursorValidationAndMissingResources()throws Exception{
   when(events.pendingQueue(0)).thenReturn(List.of(event("PENDING_REVIEW")));mvc.perform(get("/api/admin/event-reviews").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$[0].eventId").value("11")).andExpect(jsonPath("$[0].clubName").value("棋社"));
-  mvc.perform(get("/api/admin/event-reviews/11").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$.clubName").value("棋社"));
   verify(events,never()).lock(anyLong());
+  mvc.perform(get("/api/admin/event-reviews/11").with(user(actor(UserRole.ADMIN)))).andExpect(status().isOk()).andExpect(jsonPath("$.clubName").value("棋社"));
   for(String cursor:List.of("-1","abc","9223372036854775808"))mvc.perform(get("/api/admin/event-reviews").param("afterId",cursor).with(user(actor(UserRole.ADMIN)))).andExpect(status().isBadRequest());
   mvc.perform(get("/api/admin/event-reviews/12").with(user(actor(UserRole.ADMIN)))).andExpect(status().isNotFound());
  }

@@ -81,9 +81,9 @@ class RegistrationHttpMySqlTest {
         user(201, "ADMIN"); user(202, "CLUB_MANAGER");
         jdbc.update("INSERT INTO club(club_id,name) VALUES (7,'HTTP隔离社团')");
         jdbc.update("INSERT INTO club_event(event_id,club_id,lifecycle,deadline,capacity) VALUES (1,7,'PUBLISHED','2030-01-02',1)");
-        assertEquals(9, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success=true AND version IS NOT NULL", Integer.class));
-        assertEquals("9", jdbc.queryForObject("SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history", String.class));
-        assertEquals(List.of("1","2","3","4","5","6","7","8","9"), jdbc.queryForList("SELECT version FROM flyway_schema_history WHERE success=true AND version IS NOT NULL ORDER BY installed_rank",String.class));
+        assertEquals(12, jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success=true AND version IS NOT NULL", Integer.class));
+        assertEquals("12", jdbc.queryForObject("SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history", String.class));
+        assertEquals(List.of("1","2","3","4","5","6","7","8","9","10","11","12"), jdbc.queryForList("SELECT version FROM flyway_schema_history WHERE success=true AND version IS NOT NULL ORDER BY installed_rank",String.class));
         assertEquals(1,context.getBeansOfType(cn.edu.club.event.RegistrationCapacitySupport.class).size());
         assertEquals(1,context.getBeansOfType(cn.edu.club.event.EventCancellationRegistrationPort.class).size());
     }
@@ -142,6 +142,17 @@ class RegistrationHttpMySqlTest {
         for (String table : List.of("registration_current", "registration_history", "registration_request"))
             assertEquals(registrations, jdbc.queryForObject("SELECT COUNT(*) FROM " + table, Integer.class));
         assertEquals(queue, jdbc.queryForObject("SELECT COALESCE(MAX(last_seq),0) FROM registration_queue", Long.class));
+    }
+
+    @Test void registrationOpensAtTheConfiguredServerMillisecond() throws Exception {
+        var client = student(101);
+        jdbc.update("UPDATE club_event SET registration_starts_at='2030-01-01 00:00:00.124' WHERE event_id=1");
+        expect(client.post(first("before-opening")), 409, "REGISTRATION_NOT_STARTED");
+        count(0, 0);
+
+        jdbc.update("UPDATE club_event SET registration_starts_at='2030-01-01 00:00:00.123' WHERE event_id=1");
+        expect(client.post(first("at-opening")), 201, "REGISTRATION_CREATED");
+        count(1, 0);
     }
 
     @Test void realLoginEffectiveAndOwnQueryHavePublicContract() throws Exception {

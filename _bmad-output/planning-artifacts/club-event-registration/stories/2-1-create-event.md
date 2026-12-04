@@ -130,3 +130,8 @@ C 对最终提交 `3ecc88a4faab7419b1b00b0e6ac05eed79bea9f8` 提交了 `APPROVED
 PR #20 的实施证据还记录了真实 Session/CSRF HTTP、隔离 MySQL、后端及前端验证范围，详见 `docs/verification/event-creation-checks.md`。最终评审未重跑 HTTP、前端或完整后端回归，因此不将本故事完成等同于项目级 NFR 全部验收。PR20 未升级长期日常开发数据库；本地是否已应用 V6 需按各成员自己的数据库状态确认。
 
 本节最终记录 supersede 本文件前文在 PR #20 最终评审前写下的“待 C 评审”“保持 review”等阶段性描述；那些段落仅保留历史过程。
+
+
+## 最终交付补记 · 新建活动的报名窗口
+
+关联 PRD FR-003。按 [#109](https://github.com/83985151/BMAD-Project/pull/109) 的交付实现，新建页面要求输入报名开始时间，后端校验开始 < 截止 < 活动开始。V12 的可空字段兼容既有活动，旧记录为空时沿用发布后开放规则。
