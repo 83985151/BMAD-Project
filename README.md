@@ -11,9 +11,9 @@
 ## 交付状态（2026-12-01）
 
 - **功能验收**。21 个 Story 已在[冲刺状态](_bmad-output/implementation-artifacts/sprint-status.yaml)登记为 `done`。已验收功能的需求对应关系见[功能追踪交接](docs/handoff/C-fr-traceability-20261130.md)。按冲刺文件定义，Epic 1、3、4 已满足各自全部 Story 完成的条件（4/4、6/6、3/3），A、C 已确认同步为 `done`（2026-12-01，由 B 转录）。各项验收范围及 `NOT_RUN`、`PARTIAL` 验证记录继续保留。
-- **运行验证**。C 已在固定版本上完成独立 Windows 跨机复现。NFR-005 的 README 修订步骤定向复验已登记 `PASS`，版本和验证范围见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。原有 `NOT_RUN`、`PARTIAL` 和条件跳过按各自证据保留。
+- **运行验证**。C 已在固定版本上完成独立 Windows 跨机复现。NFR-005 的 README 修订步骤定向复验已登记 `PASS`，版本和验证范围见[复验登记](docs/verification/B-nfr005-recheck-registration.json)。原有 `NOT_RUN`、`PARTIAL` 和条件跳过按各自证据保留。#109 合并后的前后端回归、V12 迁移和报名时间边界见[交付版回归记录](docs/verification/B-final-v12-regression-20261204.md)。
 - **实验 A**。X/Y 两组均完成执行，首次验收均为 9/10，最终均为 10/10。X/Y 分别有 2/1 轮返工和 3/2 次人工干预。两组正式完成耗时均为「未登记」。评分原件、候选绑定、干预和观察计时的核对材料见[实验汇总 #100](https://github.com/83985151/BMAD-Project/pull/100)及[定稿核对包 #103](https://github.com/83985151/BMAD-Project/pull/103)。
-- **交付材料**。[项目复盘](retrospective.md)和[决策记录](decision-log.md)均已入库。A 负责确认最终交付提交、录制演示并登记成片链接，B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。
+- **交付材料**。[项目复盘](retrospective.md)和[决策记录](decision-log.md)均已入库。A 已录制演示，入口见上方「演示录屏与本次界面更新」。B 已提供[演示交接](docs/handoff/B-technical-closeout-20261125/demo-handoff.md)。
 - **Q-05 工时与容量**。现有台账记录了故事归属和评审关系，实际工时和成员可用容量仍缺可追溯记录。A、C 已确认 Q-05 保持 `open`，待补充证据后用于工时核算与容量复盘。本次交付和结项可以继续（2026-12-01，由 B 转录），见[工作量台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)。
 
 ## 从这里找文件
@@ -30,6 +30,7 @@
 | 准备情况及尚未解决的问题 | [implementation-readiness.md](_bmad-output/planning-artifacts/club-event-registration/implementation-readiness.md) |
 | Git提交、PR与评审约定 | [GIT_WORKFLOW.md](GIT_WORKFLOW.md) |
 | 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
+| 团队分工 | [分工说明](_bmad-output/planning-artifacts/club-event-registration/分工.md) |
 | 项目关键决策与 AI 辅助方案审查 | [decision-log.md](decision-log.md) |
 | 项目复盘、实验 A 结论及改进事项 | [retrospective.md](retrospective.md) |
 

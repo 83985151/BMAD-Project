@@ -101,7 +101,7 @@ try {
   [xml]$xml = Get-Content -LiteralPath $report -Raw
   $suite = $xml.testsuite
   if($suite.name -ne 'cn.edu.club.registration.RegistrationHttpMySqlTest' -or
-     [int]$suite.tests -ne 42 -or [int]$suite.skipped -ne 0 -or
+     [int]$suite.tests -ne 43 -or [int]$suite.skipped -ne 0 -or
      [int]$suite.errors -ne 0 -or [int]$suite.failures -ne 0) { throw '测试未完整通过，不生成成功摘要。' }
   $hashes = @(Get-ChildItem (Join-Path $repoRoot 'backend/src/main/resources/db/migration') -Filter 'V*.sql' |
     Sort-Object Name | ForEach-Object { [pscustomobject]@{file=$_.Name; sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash} })
