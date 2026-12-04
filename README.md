@@ -32,6 +32,7 @@
 | 测试证据、历史报告与上传范围 | [docs/README.md](docs/README.md) |
 | 团队分工 | [分工说明](_bmad-output/planning-artifacts/club-event-registration/分工.md) |
 | 项目关键决策与 AI 辅助方案审查 | [decision-log.md](decision-log.md) |
+| AI 使用声明、关键会话与决策证据 | [AI 使用说明](#ai-使用说明)、[过程证据](docs/ai/decision-session-evidence.md) |
 | 项目复盘、实验 A 结论及改进事项 | [retrospective.md](retrospective.md) |
 
 ```text
@@ -256,12 +257,23 @@ C 在 [#90](https://github.com/83985151/BMAD-Project/pull/90) 对固定版本 `c
 
 ## AI 使用说明
 
-- **B** 使用 Codex 协助规划材料整理、工程实现、运行检查和文档维护。日常协作的具体模型版本待核实。
-- **实验 A** 的 X/Y 会话使用 Codex，固定模型均为 `gpt-6.1-terra`，用于生成各组候选实现。模型和其余配置见[实验配置记录](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/formal-preflight/profile-set.json)。
-- **C** 使用 Codex 桌面代理协助证据追溯、定向测试脚本与结果分析、验收材料整理和 PR 复核。历史精确模型版本和推理设置待核实。见 [C 的确认记录](https://github.com/83985151/BMAD-Project/pull/104#pullrequestreview-6125131818)。
-- **A** 使用 Codex 协助开发、代码审查和项目文档整理，具体包括分析仓库结构与模块实现、评估代码变更及其影响、检查 PR 差异并整理审查意见、核对用户故事与验收标准及需求追溯和测试证据、编写与完善 README、决策记录、技术说明、验收材料和复盘，以及分析开发与测试问题并整理改进措施。模型版本、推理模式及参数设置待核实。
+本项目使用 OpenAI Codex 辅助需求分析、工程开发、代码审查、测试与文档维护。AI 是辅助工具，A、B、C 对各自负责的业务决策、代码质量、测试结果及正式验收承担责任。
 
-A 确认，测试结果、验收结论和项目决策以实际执行记录、原始证据及项目责任人的正式评审为依据。AI 生成的分析供参考，真实测试与独立验收以对应证据为准。项目的 AI 辅助方案比较和团队取舍见[决策记录](decision-log.md)。
+| 成员/场景 | 工具及主要用途 | 模型与推理设置 |
+| --- | --- | --- |
+| A | Codex：需求与架构、开发、PR 差异审查、Story/AC 与测试证据追溯、README、技术文档和复盘 | 日常历史模型版本、推理模式及参数待核实 |
+| B | Codex：规划、工程实现、数据库及运行检查、文档维护；实验 A 正式操作 | 日常历史模型版本待核实 |
+| C | Codex 桌面代理：证据追溯、定向测试脚本与结果分析、验收材料及 PR 复核 | 日常历史模型版本及推理设置待核实；[本人确认](https://github.com/83985151/BMAD-Project/pull/104#pullrequestreview-6125131818) |
+| 实验 A（X/Y） | Codex CLI 0.163.0：候选实现及定向返工 | 两组均为 `gpt-6.1-terra`，推理设置 `low`；[正式预检原件](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/formal-preflight/record.json) |
+| 2026-12-04 结项文档整理 | ChatGPT：读取仓库、汇编声明及证据、辅助提交文档 | GPT-6.2；不代表历史 Codex 会话版本 |
+
+### AI 使用过程及证据
+
+- [A、B、C 关键会话与决策过程](docs/ai/decision-session-evidence.md)：按成员整理需求裁剪、AI 候选纠偏、环境约束及独立验收等案例；区分可核实的 AI 会话原文、PR 评审原件和回顾性摘要。
+- [项目决策记录](decision-log.md)：18 条关键决策、ADR 方案比较与团队取舍。D-01 至 D-07 的原始 AI 会话尚未定位，回顾性摘要不代替原件。
+- [实验 A 正式记录 #100](https://github.com/83985151/BMAD-Project/pull/100) 与 [定稿复核 #103](https://github.com/83985151/BMAD-Project/pull/103)：保留实际干预、反馈、评分原件索引与候选版本绑定；完整会话按归档说明保存在 B 的隔离环境。X/Y 首轮均 9/10，最终均 10/10，返工 2/1 轮，人工干预 3/2 次；正式完成耗时均未登记。
+
+团队依据需求、真实运行证据及正式评审决定采纳、修改或否决 AI 建议。未执行的验证、未知的历史模型配置和缺失的会话原件如实登记，不用 AI 生成文字替代原始过程证据。
 
 ## 历史开发与验证记录
 
