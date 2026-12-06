@@ -114,6 +114,10 @@
 
 **原件**：[C 初审](https://github.com/83985151/BMAD-Project/pull/100#pullrequestreview-6112876575)、[C 定稿复核](https://github.com/83985151/BMAD-Project/pull/103#pullrequestreview-6124945458)、[C 工具使用确认](https://github.com/83985151/BMAD-Project/pull/104#pullrequestreview-6125131818)。C 私有 Codex 历史原始聊天尚未定位，上述记录为真实工程评审而不是 AI 会话原文。
 
+### C-03 PR #108：改用直接读取差异取证
+
+AI 在拉取失败后建议 C 逐屏提供差异截图。C 要求重试，随后会话记录显示 AI 直接读取了中间提交 `9103364`，并核对 README、冲刺状态及 Q-05 台账。该案例记录人工修改 AI 提出的评审取证方式，单独列作会话过程证据。见[原始消息摘录](pr108-review-evidence-excerpts.md)。
+
 ## 6. 三人协作闭环与证据索引
 
 | 环节 | 人的责任 | 核验依据 |
