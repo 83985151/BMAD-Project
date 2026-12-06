@@ -630,7 +630,7 @@ ADR-001 至 ADR-007 均保留了 AI 架构助手参与问题澄清、备选方�
 
 ### 关键 AI 会话证据登记
 
-D-01 至 D-07 对应 ADR-001 至 ADR-007 的方案比较。每条决策的原始方案、团队取舍与事后证据见本日志第三节和[架构记录](_bmad-output/planning-artifacts/club-event-registration/architecture.md)。七条 ADR 方案比较的原始会话仍待核实。已恢复的 [D-06/D-09 下架规则修订](docs/ai/early-planning-excerpts.md) 记录了 B 实质修改 AI 建议的过程，与早期 ADR 方案比较属于不同决策环节。更多会话摘录和评审出处见 [A、B、C 过程证据](docs/ai/decision-session-evidence.md)，其中的「五次人工修订」索引列出会话、评审和修改结果。实验 A 的输入与评分材料见 [#100](https://github.com/83985151/BMAD-Project/pull/100) 与 [#103](https://github.com/83985151/BMAD-Project/pull/103)，可核对该实验的输入和验收。
+D-01 至 D-07 对应 ADR-001 至 ADR-007 的方案比较。每条决策的原始方案、团队取舍与事后证据见本日志第三节和[架构记录](_bmad-output/planning-artifacts/club-event-registration/architecture.md)。七条 ADR 方案比较的原始会话仍待核实。已恢复的 [D-06/D-09 下架规则修订](docs/ai/early-planning-excerpts.md) 记录了 B 实质修改 AI 建议的过程，与早期 ADR 方案比较属于不同决策环节。更多会话摘录和评审出处见 [A、B、C 过程证据](docs/ai/decision-session-evidence.md)，其中的「人工修订的材料索引与计数范围」列出会话、评审和修改结果。实验 A 的输入与评分材料见 [#100](https://github.com/83985151/BMAD-Project/pull/100) 与 [#103](https://github.com/83985151/BMAD-Project/pull/103)，可核对该实验的输入和验收。
 
 ### 4.2 团队如何避免盲目接受 AI 输出
 
