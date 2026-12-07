@@ -9,6 +9,22 @@
 
 ---
 
+## 重点案例速查
+
+索引整理于 2026-12-07。每条按触发、AI 输出或评审前材料、人工判断、修改结果、事后验证列出证据。涉及同一验收要求的两组实验返工合为一项。两条候选案例保留其证据范围。
+
+| 案例与触发 | AI 输出或评审前材料 | 人工判断与依据 | 修改结果 | 事后验证 |
+| --- | --- | --- | --- | --- |
+| **D-06 / D-09 · 下架规则**。2026-10-29，Epic 和 Story 的业务规则确认。 | AI 建议活动下架后仍允许学生在截止前取消。[原始会话](docs/ai/early-planning-excerpts.md) | B 指出下架已等同活动取消，学生无需再逐人操作。关联 FR-004、BR-06。 | 既有有效报名及候补统一失效，保留历史和公开原因。[规则](_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [规划修订](https://github.com/83985151/BMAD-Project/commit/c7533ff) | [Story 2.8 主线验收](docs/verification/B-story28-main-acceptance/README.md)记录取消后的报名状态和正式核对范围。 |
+| **FR-003 · 报名开始时间必填范围**。2026-12-04，C 评审 #110。 | AI 辅助草稿将必填写为新建活动的通用要求。[评审前提交](https://github.com/83985151/BMAD-Project/commit/be57954dd723befdc17d4fab4afe990ea5b3f5ca) | C 对照 Story 2.1 和后端兼容行为，要求区分页面和 API。[原始评审](https://github.com/83985151/BMAD-Project/pull/110#pullrequestreview-6185043502) | 修订 FR-003，页面必填，API 可省略，提供时校验开始早于截止、截止早于活动开始。[修订差异](https://github.com/83985151/BMAD-Project/commit/3a8f7ca) | [C 复核批准](https://github.com/83985151/BMAD-Project/pull/110#pullrequestreview-6186559235) · [省略字段的既有测试](backend/src/test/java/cn/edu/club/event/EventCreationInputTest.java#L33)。本次文案修订未重跑测试。 |
+| **D-17 · 实验 A 的参数错误说明**。2026-11-30，两组首轮外部验收。 | 两组 AI 候选对示例非法参数均返回 HTTP 400，但只有通用错误码和字段名。[逐项验收索引](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/external-acceptance-case-index-20261130.json) | B 按统一第 9 项判据退回，要求错误说明与具体字段关联。人工反馈见 [B-02 和 B-04](docs/ai/decision-session-evidence.md)。 | 将返工范围限定为非法参数错误说明和相关自动化验证。 | X、Y 首轮均 9/10，分别经两轮和一轮返工达到 10/10。[X 复验](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/x-rework-02-verification-20261130.json) · [Y 复验](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/y-rework-01-verification-20261130.json) |
+| **候选 · NFR-002 性能验收裁剪**。#28 评审 Story 2.4/2.5 性能方案。 | [C 提交的草案说明](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6791047698)及后续评审能核对原方案范围。草案的 AI 来源仍待核验。 | A 根据 NFR-002 和工期简化范围，B 要求遵守正文长度约束并区分空、非空详情。[A 的决定](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6792705516) | C 删除多轮、并发和深分页矩阵，改为约 1000 条数据、三个接口各串行 100 次、分别计算 P95。[C 的修订](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6795611032) | [空报名基线](docs/verification/C-query-performance/report.md)及[非空详情补证](docs/verification/B-query-stories-closeout/story25-nonempty/README.md)分别保留运行条件。 |
+| **候选 · D-07 完整授权名单导出**。FR-008、Story 3.6 的架构取舍。 | ADR-007 记录 AI 辅助比较前端导出已加载数据、后端生成完整 Excel 等方案，来源为回顾性整理。 | 团队依据 FR-008 和 ADR-007 选择服务端授权查询，避免分页截断及由客户端决定权限范围。 | 后端查询完整授权名单并生成 Excel。[Story 3.6](_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md) | [真实 HTTP/MySQL 下载验证摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)记录 8 项通过。正式签收见 [#81](https://github.com/83985151/BMAD-Project/pull/81)。 |
+
+C 的 [#108 会话](docs/ai/pr108-review-evidence-excerpts.md)记录评审取证方式的调整，保留为关键会话证据。关于不同来源能支持的结论，见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
+
+---
+
 ## 一、文档目的与记录原则
 
 本日志记录团队在项目推进中作出的重要取舍，重点不是证明团队“使用过 AI”，而是说明团队如何把 AI 作为辅助分析工具，同时保留独立判断、业务决策和质量责任。AI 可以帮助我们扩展备选方案、解释技术概念、检查遗漏和整理文档，但不能替代团队对真实需求、项目约束、代码行为和测试证据的判断。
@@ -275,7 +291,7 @@ ADR-006 固定审核和下架并存的管理机制。Story 2.8 将下架实现�
 
 团队拒绝了“把页面数据导出来就算完成”的简化方案。导出应当被视为受权限保护的数据接口，而不是前端展示层的附属功能。
 
-**证据：** [ADR-007](./_bmad-output/planning-artifacts/club-event-registration/architecture.md#adr-007-excel名单导出由后端生成)、[Story 4.3](./_bmad-output/planning-artifacts/club-event-registration/stories/4-3-admin-registration-remediation.md)。
+**证据：** [ADR-007](./_bmad-output/planning-artifacts/club-event-registration/architecture.md#adr-007-excel名单导出由后端生成)、[Story 3.6](./_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md)、[导出验证](docs/verification/C-story36-export/story36-final-delivery-summary.md)。
 
 ---
 
