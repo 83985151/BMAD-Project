@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-12-01'
+last_updated: '2026-12-09'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -874,7 +874,10 @@ blocking_items:
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确草稿/驳回/结束、过去时间、自然截止后的容量操作；已确认截止比较和下架规则不重问。
   resolution:
-  evidence: []
+  partial_resolution: 截止边界、V12 报名开始时间与部分容量资格已有证据。草稿、驳回、结束、过去时间和自然截止后的容量规则仍待集中核对，保持 open。
+  evidence:
+  - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md
+  - docs/verification/B-final-v12-regression-20261204.md
 - id: Q-07
   title: 性能测量环境与方法
   status: closed
@@ -913,7 +916,7 @@ blocking_items:
   - "docs/design/student-event-query-contract.md"
 - id: Q-10
   title: Excel生成库
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - B
@@ -922,11 +925,14 @@ blocking_items:
   - '3.6'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 在3.6前选定兼容当前后端的库，补真实xlsx生成、读取与下载测试。基础技术栈已确认，不重选。
-  resolution:
-  evidence: []
+  resolution: 已选 Apache POI poi-ooxml 6.0.0。Story 3.6 真实 HTTP/MySQL 下载及解析专项 8 项通过，见 #81 签收；保留原 WPS 和浏览器验证边界。
+  evidence:
+  - backend/pom.xml
+  - docs/verification/C-story36-export-http/summary.json
+  - docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md
 - id: Q-11
   title: 社团停用影响
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
@@ -938,8 +944,11 @@ blocking_items:
   - '3.1'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确停用后的负责人操作、活动可见性和既有报名处置，更新权限与业务验收。
-  resolution:
-  evidence: []
+  resolution: A 已在 #11 确认社团软停用。保留历史和既有读权限，限制新建、新报名及重报，保留规则允许的取消和递补。按社团管理契约及验收登记。
+  evidence:
+  - docs/design/club-management-contract.md
+  - docs/verification/club-management-http-checks.json
+  - docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md
 - id: Q-12
   title: 账号停用影响
   status: closed
@@ -958,7 +967,7 @@ blocking_items:
   - _bmad-output/planning-artifacts/club-event-registration/stories/1-4-account-status.md
 - id: Q-13
   title: 候补稳定顺序和显示
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - A
@@ -973,8 +982,12 @@ blocking_items:
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确服务端稳定排序键、同时间决胜、显示序号及取消再报名的尾部顺序，并给可执行示例。
-  resolution:
-  evidence: []
+  resolution: 服务端在同一活动锁内单调分配持久 wait_seq，按序号 FIFO；展示序号按当前候补动态计算，取消后重报排队尾。按 Story 3.1–3.3 验收登记。
+  evidence:
+  - docs/design/admin-registration-remediation-contract.md
+  - docs/design/registration-contract.md
+  - docs/story31-registration-local-results.md
+  - docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md
 - id: Q-14
   title: 三分钟用户流程验收
   status: closed
@@ -998,7 +1011,7 @@ blocking_items:
   - 'docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md'
 - id: Q-15
   title: 名单与导出口径
-  status: open
+  status: closed
   proposed_owner: C
   collaborators:
   - A
@@ -1009,8 +1022,10 @@ blocking_items:
   - '3.6'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 明确字段、状态、顺序、完整数据与读取一致性；包括活动取消历史和空名单。
-  resolution:
-  evidence: []
+  resolution: Story 3.5/3.6 已签收名单字段、状态、排序及完整授权导出。真实 HTTP/MySQL 专项覆盖多页、空名单、活动取消历史和并发快照。原验证边界保留。
+  evidence:
+  - docs/verification/C-story36-export/story36-final-delivery-summary.md
+  - docs/verification/C-story31-36-signoff-20261124/signoff-matrix.md
 - id: Q-16
   title: 管理员异常报名动作
   status: closed
