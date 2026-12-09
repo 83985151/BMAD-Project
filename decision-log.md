@@ -19,9 +19,10 @@
 | **AI-R02 · D-12：性能验收方案裁剪**（2026-11-11，A） | ChatGPT 曾提供仍包含多项测量范围确认及后续安排的评审回复；A 认为其复杂度仍然过高。原 PR 草案还包含多轮、复杂分页等测试条件。 | A 在对话中明确要求进一步简化；B 同时指出正文合法性及空报名证据边界。保留 NFR-002，不为课程项目额外设置无必要的压力测试门槛。 | 约 1000 条活动；列表、搜索、详情各串行 100 次，分别 P95 ≤ 2 秒；保留失败记录，后补非空详情。[A 最终决定](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6792705516)；[C 修订](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6795611032)；[性能报告](docs/verification/C-query-performance/report.md)；[非空详情补证](docs/verification/B-query-stories-closeout/story25-nonempty/README.md)。 | **历史对话摘要 + PR 原件**：[会话补记](docs/ai/decision-session-evidence.md#8-2026-12-09-补记pr-28-的人工否决)。此前 C 草案本身的 AI 来源仍未核实；本项否决的是可追溯的 AI 辅助评审回复。 |
 | **AI-R03 · D-17：实验 A 非法参数错误说明**（2026-11-30，B） | X、Y 的 AI 候选实现对非法参数返回 HTTP 400，但仅给通用错误码和字段名，未满足第 9 项完整验收判据。 | B 根据共同外部验收标准退回：错误说明须与具体非法字段关联；不得放宽对照组判据或借返工扩展范围。 | 定向修复错误说明和自动化测试。两组首轮均 9/10；X 两轮、Y 一轮返工后均 10/10。[X 复验](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/x-rework-02-verification-20261130.json)；[Y 复验](docs/verification/B-experiment-a-readiness/experiment-a-20261130-b-002/y-rework-01-verification-20261130.json)。 | **原始会话反馈 + 评分**：[B-02/B-04](docs/ai/decision-session-evidence.md)。两组共同缺陷只计一次。 |
 | **AI-R04 · FR-003：报名开始时间的页面/API 边界**（2026-12-04，C） | Codex 辅助 PRD 草稿将报名开始时间必填描述为新建活动的通用要求。[评审前版本](https://github.com/83985151/BMAD-Project/commit/be57954dd723befdc17d4fab4afe990ea5b3f5ca)。 | C 对照 Story 2.1 与已有 API 兼容行为，指出不能把页面交互要求扩展为后端强制必填。[原始评审](https://github.com/83985151/BMAD-Project/pull/110#pullrequestreview-6185043502)。 | 页面必填，创建 API 可省略；提供时校验开始早于截止、截止早于活动开始。[修订](https://github.com/83985151/BMAD-Project/commit/3a8f7ca)；[复核批准](https://github.com/83985151/BMAD-Project/pull/110#pullrequestreview-6186559235)；[既有兼容测试](backend/src/test/java/cn/edu/club/event/EventCreationInputTest.java#L33)。本次文案修订没有重跑测试。 | **AI 辅助来源登记 + 前后版本与正式评审**；不冒充原始 Codex 对话。 |
-| **AI-R05 · D-07：完整授权名单导出**（架构阶段，团队） | ADR-007 的 AI 辅助方案比较包含前端导出已加载表格、CSV 后手动转换等候选。 | 团队选择不采用前端表格导出：当前分页不是完整名单，客户端也不能作为授权边界；CSV 转换额外增加用户操作。 | 每次导出由后端鉴权并查询完整授权数据、统一生成 Excel。[ADR-007](_bmad-output/planning-artifacts/club-event-registration/architecture.md#adr-007excel-名单导出由后端生成)；[Story 3.6](_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md)；[8 项真实 HTTP/MySQL 验证摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)；[正式签收 #81](https://github.com/83985151/BMAD-Project/pull/81)。 | **回顾性架构记录 + 实施/验收证据**。原始 AI 对话尚未恢复，不能声称 AI 曾明确推荐被否决方案；为第五个独立取舍的文档级候选。 |
+| **AI-R05 · D-07：完整授权名单导出**（架构阶段，团队） | ADR-007 的 AI 辅助方案比较包含前端导出已加载表格、CSV 后手动转换等候选。 | 团队选择不采用前端表格导出：当前分页不是完整名单，客户端也不能作为授权边界；CSV 转换额外增加用户操作。 | 每次导出由后端鉴权并查询完整授权数据、统一生成 Excel。[ADR-007](_bmad-output/planning-artifacts/club-event-registration/architecture.md#adr-007excel-名单导出由后端生成)；[Story 3.6](_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md)；[8 项真实 HTTP/MySQL 验证摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)；[正式签收 #81](https://github.com/83985151/BMAD-Project/pull/81)。 | **回顾性架构记录 + 实施/验收证据**。原始 AI 对话尚未恢复，不能声称 AI 曾明确推荐被否决方案；保留为文档级候选。 |
+| **AI-R06 · #98：实验 A 的必交范围**（2026-11-26，C） | AI 将「课程允许时以阻塞说明交付」列为有条件的选项。 | C 根据课程要求确认实验本身必须完成，预检失败影响开跑条件。 | [修订提交](https://github.com/83985151/BMAD-Project/commit/59e00042cadff34310cb267cb312d161b4f5837a)删除替代交付选项，保留当时 BLOCKED。A、B 随后核对放行条件，[#100](https://github.com/83985151/BMAD-Project/pull/100) 归档实际结果。 | **原始会话 + 修订与后续执行**。[#98 逐字摘录](docs/ai/pr98-experiment-scope-excerpts.md)。本项与 AI-R03 的候选结果验收属于不同决定。 |
 
-**计数结论：** 以上列出五个互不重复的实质决策问题。其中 AI-R01～R04 有可追溯的 AI 输出/来源及人工修订材料，AI-R05 有真实架构取舍、实施与验收记录，但 AI 原始输出来源仍需补证。因此，严格要求证实 AI 输出被否决或修改时，当前为 **4 项可支持、1 项文档级候选**，不将五行表格直接等同于五条已核验原始 AI 修订。18 条 D 编号决策保持不变。
+**计数结论：** AI-R01 至 AI-R04 与 AI-R06 共五项有可追溯的 AI 输出或来源和实际修订。AI-R06 属于实验交付范围决策，供课程评阅按其口径认定。AI-R05 单列为有架构、实施和验收证据的回顾性候选，原始 AI 输出仍未恢复。18 条 D 编号决策保持不变。
 
 
 ### AI-R05：完整授权名单导出的决策复盘
@@ -38,9 +39,9 @@
 此案例完整记录了候选方案、团队判断、最终选择、决策价值和工程验证；不将回顾性内容视为恢复的原始 AI 输出。
 
 
-补充过程证据（不计入上述五项）：[PR #108](docs/ai/pr108-review-evidence-excerpts.md) 中 C 要求 AI 放弃人工截图取证并重试直接读取 PR 差异，属于可核验的评审工作方式调整；[#103](https://github.com/83985151/BMAD-Project/pull/103#pullrequestreview-6124945458) 中 C 修正实验计时起点，属于指标说明审查，其原始 AI 来源未核实。两者均不用于凑足产品或工程实质修订数量。完整证据分类见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
+补充过程证据（不计入实质修订）：[PR #108](docs/ai/pr108-review-evidence-excerpts.md) 中 C 要求 AI 放弃人工截图取证并重试直接读取 PR 差异，属于可核验的评审工作方式调整；[#103](https://github.com/83985151/BMAD-Project/pull/103#pullrequestreview-6124945458) 中 C 修正实验计时起点，属于指标说明审查，其原始 AI 来源未核实。两者均不用于凑足产品或工程实质修订数量。完整证据分类见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
 
-另附 C 提供的两条原始会话。[#107](docs/ai/pr107-handoff-decision-excerpts.md)记录 C 调整录屏交接时机及送审安排。[#98](docs/ai/pr98-experiment-scope-excerpts.md)记录 C 纠正实验 A 的交付范围，并链接实际修订与后续验收。#98 讨论实验是否必做，AI-R03 则讨论候选结果如何验收。这两条作为补充材料独立核对，上表计数沿用 #115 的口径。
+另附 C 提供的 [#107 原始会话](docs/ai/pr107-handoff-decision-excerpts.md)，记录录屏交接时机及送审安排，作为协作过程补充。
 
 ---
 
