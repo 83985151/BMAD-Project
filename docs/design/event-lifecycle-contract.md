@@ -93,6 +93,6 @@ mvn -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settings.x
 | 驳回与重提 | 启用社团的现任负责人可修改被驳回活动并重提，保留活动 ID、创建信息和审核历史，回到 `PENDING_REVIEW`。用快照检查避免旧审核请求应用到新版本。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [审核及重提验证](../verification/event-review-checks.md) |
 | 过去时间与过期审核 | 创建及驳回重提要求报名截止晚于服务器当前时间，且早于活动开始。审核通过在锁内重新检查，过期的待审核活动仍可按规则驳回。V12 若提供报名开始时间，还须早于截止。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [审核验证](../verification/event-review-checks.md) · [V12 回归](../verification/B-final-v12-regression-20261204.md) |
 | 手动关闭与自然截止后的容量 | 截止前手动关闭仍允许符合条件的容量调整，扩容不递补。服务器时间达到截止时拒绝容量调整。重复手动关闭的只读幂等处理按原规则。 | [容量和关闭验收](../verification/B-story26-27-closeout/README.md) |
-| 草稿保存与独立结束状态 | 当前创建入口直接进入待审核。学生端按已发布且已截止展示，首版查询契约未引入独立「已结束」状态。是否需要草稿保存入口、独立结束触发及相应状态转换，保留为 Q-06 的剩余决策。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [学生活动查询契约](student-event-query-contract.md) |
+| 草稿保存与独立结束状态 | 当前创建入口直接进入待审核。学生端按已发布且已截止展示，首版查询契约未引入独立「已结束」状态。独立草稿保存入口、独立结束触发及相应状态转换明确不纳入本期交付，留待后续迭代。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [学生活动查询契约](student-event-query-contract.md) |
 
-上述结项核对沿用已有验收。待决的状态转换仍按 [Sprint 中央台账](../../_bmad-output/implementation-artifacts/sprint-status.yaml)跟踪。
+上述结项核对沿用已有验收。2026-12-09 结项确认：独立草稿保存与独立「已结束」状态均不纳入本期交付，列为后续迭代候选。本期创建直接提交待审核；不新增 DRAFT/ENDED 状态、入口或结束触发，报名截止由服务端时间判定，不改既有生命周期、驳回重提、审核、关闭、容量和报名规则。Q-06 按本期范围关闭（closed），不再阻塞交付；不宣称延期功能已实现或测试。 见 [Sprint 中央台账](../../_bmad-output/implementation-artifacts/sprint-status.yaml)。
