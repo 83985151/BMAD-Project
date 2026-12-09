@@ -40,6 +40,7 @@
 
 补充过程证据（不计入上述五项）：[PR #108](docs/ai/pr108-review-evidence-excerpts.md) 中 C 要求 AI 放弃人工截图取证并重试直接读取 PR 差异，属于可核验的评审工作方式调整；[#103](https://github.com/83985151/BMAD-Project/pull/103#pullrequestreview-6124945458) 中 C 修正实验计时起点，属于指标说明审查，其原始 AI 来源未核实。两者均不用于凑足产品或工程实质修订数量。完整证据分类见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
 
+另附 C 提供的两条原始会话。[#107](docs/ai/pr107-handoff-decision-excerpts.md)记录 C 调整录屏交接时机及送审安排。[#98](docs/ai/pr98-experiment-scope-excerpts.md)记录 C 纠正实验 A 的交付范围，并链接实际修订与后续验收。#98 讨论实验是否必做，AI-R03 则讨论候选结果如何验收。这两条作为补充材料独立核对，上表计数沿用 #115 的口径。
 
 ---
 
