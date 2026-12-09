@@ -2,6 +2,16 @@
 
 系统支持学生浏览活动、报名、候补和取消，支持社团负责人管理活动、名额和报名名单，也支持管理员审核活动、处置异常报名并查询审计记录。项目使用 Vue、Spring Boot、MySQL 和 Flyway。按[本机一键启动](#本机一键启动项目独立数据库)运行，按[本机开发账号](#本机开发账号)准备演示账号。
 
+## 课程交付与评阅入口
+
+| 核对事项 | 证据 |
+| --- | --- |
+| 启动与演示 | [本机一键启动](#本机一键启动项目独立数据库) · [本机开发账号](#本机开发账号) · [演示录屏](docs/demo/club-system-2026-12-02.mp4) |
+| 需求追溯与进度 | [FR → ADR → Story → 测试](docs/handoff/C-fr-traceability-20261130.md)（并发报名、完整 Excel 导出） · [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| 测试与版本范围 | [六项 NFR 证据入口](docs/verification/B-final-acceptance-audit-20261125/remaining-work.md#六项nfr的已有入口与边界) · [交付版 V12 回归](docs/verification/B-final-v12-regression-20261204.md) |
+| 人机决策与协作 | [决策案例速查](decision-log.md#重点案例速查独立的-ai-输出修订与否决) · [AI 使用说明](#ai-使用说明) · [原始会话和评审证据](docs/ai/decision-session-evidence.md) |
+| 实验 A 与项目复盘 | [项目整体度量](retrospective.md#项目整体度量2026-12-09-结项补充) · [实验 A 对课件三问的回答](retrospective.md#实验-a-对课件三问的回答) |
+
 ## 演示录屏与本次界面更新
 
 - [观看系统操作录屏](docs/demo/club-system-2026-12-02.mp4)（2026-12-02，原始 MP4，使用 Git LFS 保存；克隆后运行 `git lfs pull` 获取视频）。录屏展示的是录制时的本机数据与页面，不替代自动化测试结果。
@@ -270,7 +280,7 @@ C 在 [#90](https://github.com/83985151/BMAD-Project/pull/90) 对固定版本 `c
 ### AI 使用过程及证据
 
 - [A、B、C 关键会话与决策过程](docs/ai/decision-session-evidence.md)：按成员整理需求裁剪、AI 候选纠偏、环境约束及独立验收等案例；区分可核实的 AI 会话原文、PR 评审原件和回顾性摘要。
-- [项目决策记录](decision-log.md)：18 条关键决策、ADR 方案比较与团队取舍。D-01 至 D-07 的 ADR 方案比较原件仍待核实。已恢复的[早期规划会话](docs/ai/early-planning-excerpts.md)包含下架规则修订及其他规则确认。
+- [项目决策记录](decision-log.md)：18 条关键决策、ADR 方案比较与团队取舍。案例区分原始会话、PR 评审和回顾性记录。另附 C 的 [#98 实验交付范围修订](docs/ai/pr98-experiment-scope-excerpts.md)与 [#107 交接时机调整](docs/ai/pr107-handoff-decision-excerpts.md)。
 - [实验 A 正式记录 #100](https://github.com/83985151/BMAD-Project/pull/100) 与 [定稿复核 #103](https://github.com/83985151/BMAD-Project/pull/103)：保留实际干预、反馈、评分原件索引与候选版本绑定；完整会话按归档说明保存在 B 的隔离环境。X/Y 首轮均 9/10，最终均 10/10，返工 2/1 轮，人工干预 3/2 次；正式完成耗时均未登记。
 
 团队依据需求、真实运行证据及正式评审决定采纳、修改或否决 AI 建议。未执行的验证、未知的历史模型配置和缺失的会话原件如实登记，不用 AI 生成文字替代原始过程证据。
