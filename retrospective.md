@@ -4,6 +4,80 @@
 
 
 
+## 项目整体度量（2026-12-09 结项补充）
+
+**统计口径：** 文档与交付状态以主线固定快照 `6fbe956f3a71849a67ef3a719094a59cdf6078fe` 为准；测试数字引用各次实际执行的原始报告，保留各自产品版本、测试环境与限制。本节是结项汇总，不是一次新的系统测试或团队工时调查。项目范围为社团活动报名与名额管理系统首版。
+
+### 1. 计划、交付与决策度量
+
+| 维度 | 指标 | 计划或课程要求 | 实际结果 | 证据与说明 |
+| --- | --- | --- | --- | --- |
+| 需求 | 功能需求组数 | 按 PRD 编号 | 9 组（FR-001～009） | [PRD](_bmad-output/planning-artifacts/club-event-registration/prd.md)，按编号计数，不把组内子条款重复累计 |
+| 需求 | 非功能需求数 | 至少 2 项可测 NFR | 6 项（NFR-001～006） | [PRD](_bmad-output/planning-artifacts/club-event-registration/prd.md)，数量达标不等于全部项目级验收通过 |
+| 交付 | Epic 完成数 | 4 | 4/4，100% | [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)，按 done 计数 |
+| 交付 | Story 完成数 | 项目计划 21，课程至少 12 | 21/21，100% | [Story 文件](_bmad-output/planning-artifacts/club-event-registration/stories)及[Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)，不计 optional 的 Epic 回顾项 |
+| 架构 | ADR 数量 | 至少 5 条 | 7 条 | [架构决策](_bmad-output/planning-artifacts/club-event-registration/architecture.md)，含候选方案、否决理由、最终选择及验证方式 |
+| 规范 | 编号业务与技术约束 | 至少 8 条 | 17 条 | [项目上下文](project-context.md)第 4 节 |
+| 决策 | 关键决策日志 | 至少 15 条 | 18 条（D-01～D-18） | [决策日志](decision-log.md) |
+| AI 治理 | 独立重点修订/否决案例 | 至少 5 条实质修改或否决 AI 输出 | 5 个案例；其中 4 项有可支持的 AI 来源/修订材料，1 项为回顾性架构候选 | [AI-R01～R05](decision-log.md#重点案例速查独立的-ai-输出修订与否决)；严格原始证据口径不宣称 5 条全部核实 |
+| 团队协作 | 成员与评审关系 | 三人交叉评审 | A、B、C 各负责 7 个 Story；A→B、B→C、C→A | [分工台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)、[Git 协作约定](GIT_WORKFLOW.md)；故事数量相等不代表实际工时相等 |
+| 过程管理 | 冲刺状态与变更追踪 | Git 中多次更新 | 已版本化，4 个 Epic 均完成登记 | [Sprint 文件历史](https://github.com/83985151/BMAD-Project/commits/main/_bmad-output/implementation-artifacts/sprint-status.yaml) |
+| 交付运行 | 独立电脑按 README 复现 | 可启动、可验证 | NFR-005 定向复验 PASS | [复验登记](docs/verification/B-nfr005-recheck-registration.json)，仅限固定版本和指定范围 |
+
+#### Epic 交付分布
+
+| Epic | 计划 Story | done | 完成率 |
+| --- | ---: | ---: | ---: |
+| Epic 1 用户、角色及社团基础 | 4 | 4 | 100% |
+| Epic 2 活动生命周期与查询 | 8 | 8 | 100% |
+| Epic 3 报名、候补与名单 | 6 | 6 | 100% |
+| Epic 4 管理员查询、审计与异常处置 | 3 | 3 | 100% |
+| 合计 | 21 | 21 | 100% |
+
+完成率 = done Story 数 / 计划 Story 数。21 个 Story 的功能签收不等于全部 NFR、全部浏览器场景、压力场景或历史 NOT_RUN/PARTIAL 项已执行。
+
+### 2. 质量与用户体验度量
+
+| 指标 | 实际结果 | 判定与证据 |
+| --- | --- | --- |
+| 前端交付回归 | 34 个测试文件，415 项通过，生产构建成功 | [2026-12-04 V12 回归报告](docs/verification/B-final-v12-regression-20261204.md) |
+| 普通后端交付回归 | 552 项登记；251 项通过、301 项条件跳过、0 失败、0 错误 | 同上；已执行项通过率 251/251 = 100%，登记项执行率 251/552 = 45.47%，不把跳过计为通过 |
+| 活动创建专项 | 32 项通过，0 跳过 | 同上；独立 MySQL 实际迁移至 V12 |
+| 报名 HTTP 专项 | 43 项通过，0 跳过 | 同上；真实 HTTP、MySQL、Session、CSRF，含报名开始时间边界 |
+| 列表查询 P95 | 16.0402 ms（100 次，0 失败） | [NFR-002 原性能报告](docs/verification/C-query-performance/report.md)，阈值 2000 ms |
+| 搜索查询 P95 | 12.2726 ms（100 次，0 失败） | 同上，约 1000 条活动数据 |
+| 空报名详情 P95 | 5.8480 ms（100 次，0 失败） | 同上，空报名场景 |
+| 非空报名详情 P95 | 5.1591 ms（100 次，0 失败） | [非空详情补证](docs/verification/B-query-stories-closeout/story25-nonempty/README.md)，单独运行，不与旧样本合并计算 P95 |
+| 真人学生操作 | 6 名非作者学生，12/12 轮 PASS，25.48～57.91 秒 | [NFR-003/Q-14 真人证据](docs/verification/C-story32-q14-formal-20261121/README.md)，逐轮满足 180 秒阈值并按冻结判据识别报名结果 |
+| 跨机 README 定向复验 | PASS；8 项运行检查通过 | [NFR-005 登记](docs/verification/B-nfr005-recheck-registration.json)，固定独立 Windows 电脑；保留排错及 298 项历史条件跳过 |
+
+不同测试批次可能覆盖相同断言，不求和为独立测试总数，不以测试条目数代替代码覆盖率。查询性能为本机 loopback 串行请求，不能外推到公网或并发负载；真人样本规模有限，不能推断所有学生均可在相同时间内完成。
+
+### 3. 工时、效率与过程缺口
+
+| 指标 | 当前记录 | 处理方式 |
+| --- | --- | --- |
+| 项目实际总工时、成员工时及可用容量 | 未形成完整可审计记录 | Q-05 保持 open；不得由 Git 时间戳、PR 数或故事数反推 |
+| 历史需求、架构及故事规划投入 | 未完整登记 | 不计算历史规划成本与 ROI |
+| 实验 A 正式完成耗时 | X/Y 均未登记 | 首次交付、达到全部验收通过的观察耗时独立记录，详见后文 |
+| 项目级缺陷总数、返工总工时 | 未形成统一去重台账 | 实验 A 的首轮缺陷和返工次数按其独立口径使用，不外推为全项目缺陷率 |
+| AI Token、费用、代码生成比例、节省工时 | 未形成完整可核验记录 | 不以估计值充当实际度量 |
+| 代码覆盖率 | 本次未取得统一覆盖率报告 | 不用测试通过数代替覆盖率 |
+
+来源：[Q-05 台账](docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md)、[Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml)、[AI 使用证据](docs/ai/decision-session-evidence.md)及后文实验 A 复盘。
+
+### 4. 度量结论与后续改进
+
+| 复盘维度 | 观察到的效果与不足 | 下一次行动建议 |
+| --- | --- | --- |
+| 交付与协作 | 4/4 Epic、21/21 Story 完成；交叉评审与版本化状态提供可追溯交付入口。三人各 7 个故事只能说明数量分配，无法证明负载均衡。 | 建议 B 在每个 Story 领取、开始、评审和关闭时维护估算、实际工时及容量；A/C 核对各自记录。 |
+| 质量管理 | 并发一致性、权限、时间边界等已有真实专项证据；最新普通后端回归仍有 301 项条件跳过。 | 建议 C 按需求编号维护证据矩阵，分别登记 PASS、FAIL、NOT_RUN、PARTIAL、条件跳过和被测 SHA；有必要时才补定向测试。 |
+| 规划效果 | ADR、接口契约和项目规则帮助确定模块责任与验收边界；实验 A 的首次交付和全部验收通过耗时方向相反。 | 建议下次在相同环境预检后进行多组匹配切片实验，记录实际规划投入与正式签认时间，避免把单次观察解释为确定因果。 |
+| AI 辅助治理 | 18 条决策和 5 个重点案例形成索引，仍有一项原始 AI 输出未恢复；已有返工说明表明 AI 自述完成不能替代外部验收。 | 建议 A/B/C 在关键否决发生时即时保存脱敏 AI 输出、人工理由、修订 diff 和实际验证结果；不事后虚构。 |
+| 用户体验与复现 | 12/12 真人轮次达到三分钟目标，独立 Windows 复验通过；样本、版本与环境适用范围有限。 | 建议 C 保留同样的计时和判定标准，新增场景时报告独立批次；B 维护 README 与依赖排障步骤。 |
+
+**课程实验 B 的处理：** 仓库[实验 A 方案](docs/testing/C-experiment-A-plan.md)记录“实验B按用户说明已课堂取消，不再纳入”。本复盘据该项目记录不新增实验 B 的虚构数据或结论；若课程最终口径变化，应以教师要求为准。
+
 ## 实验 A 结果与 C 的复核范围（2026-11-30增补）
 
 证据版本：PR #100最新头 `3f0007f79a5e63ff5eb27ae3a0f9705d6b6fde6f`；远端refs/pull/100/head核对一致。已合并至main，实际merge为958e05c1d7da47206698409f70977e698a3299d0（Git合并记录核实）；不是把merge当实验被测版本。以下使用该PR头的runId experiment-a-20261130-b-002，较旧BLOCKED记录已有后续正式执行，不改写原历史。
