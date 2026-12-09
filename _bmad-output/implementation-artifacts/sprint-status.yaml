@@ -287,8 +287,7 @@ story_metadata:
     estimate:
     depends_on:
     - 2-1-负责人创建活动并提交待审核
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # Q-06 已按本期范围关闭
     blocking_items: []
     readiness: done
     readiness_note: 仅收尾PR23已交付的PENDING_REVIEW编辑范围；Q-06范围外条款与完整NFR不计为本故事已验收
@@ -318,8 +317,7 @@ story_metadata:
     depends_on:
     - 2-1-负责人创建活动并提交待审核
     - 2-2-负责人修改本社团待审核活动
-    open_questions:
-    - 'Q-06'
+    open_questions: [] # Q-06 已按本期范围关闭
     blocking_items: []
     readiness: done
     readiness_note: "本故事审核/驳回/重提范围已通过C正式评审并合并；Q-06其他生命周期边界不阻塞本故事已交付范围"
@@ -532,7 +530,7 @@ story_metadata:
       fix_verification:
       - 历史交接仅整理与补证；现以PR81明确签收为准，本次无新增执行
     readiness_note: A在PR81签收AC1–AC7；限制见B登记索引，不扩大NFR或全局问题关闭范围
-    question_scope_note: Q-11已有确认；项目其他Q-06/Q-13保留范围，不重复审批本切片既定字段/排序方向
+    question_scope_note: Q-11、Q-06 已关闭；Q-13 以中央台账为准，不重复审批本切片既定字段/排序方向
   3-2-学生查看本人报名和历史状态:
     story_id: '3.2'
     title: 学生查看本人报名和历史状态
@@ -853,12 +851,12 @@ blocking_items:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
 - id: Q-06
   title: 剩余活动生命周期
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
   - C
-  owner_confirmed: false
+  owner_confirmed: true
   affected_stories:
   - '2.1'
   - '2.2'
@@ -873,8 +871,8 @@ blocking_items:
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 确认是否需要独立草稿保存与结束触发，以及对应状态转换与验收；已批准的动作边界按现有契约。
-  resolution:
-  partial_resolution: 驳回重提、过期审核、自然截止容量动作和 V12 开始时间已按既有规则及验收登记；独立草稿与结束状态仍待决。
+  resolution: "2026-12-09 结项确认：独立草稿保存与独立「已结束」状态均不纳入本期交付，列为后续迭代候选。本期创建直接提交待审核；不新增 DRAFT/ENDED 状态、入口或结束触发，报名截止由服务端时间判定，不改既有生命周期、驳回重提、审核、关闭、容量和报名规则。Q-06 按本期范围关闭（closed），不再阻塞交付；不宣称延期功能已实现或测试。"
+  partial_resolution: 驳回重提、过期审核、自然截止容量动作和 V12 开始时间已按既有规则及验收登记。
   evidence:
   - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md
   - docs/verification/B-final-v12-regression-20261204.md
