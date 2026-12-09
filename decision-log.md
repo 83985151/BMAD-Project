@@ -21,7 +21,7 @@
 | **候选 · NFR-002 性能验收裁剪**。#28 评审 Story 2.4/2.5 性能方案。 | [C 提交的草案说明](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6791047698)及后续评审能核对原方案范围。草案的 AI 来源仍待核验。 | A 根据 NFR-002 和工期简化范围，B 要求遵守正文长度约束并区分空、非空详情。[A 的决定](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6792705516) | C 删除多轮、并发和深分页矩阵，改为约 1000 条数据、三个接口各串行 100 次、分别计算 P95。[C 的修订](https://github.com/83985151/BMAD-Project/pull/28#issuecomment-6795611032) | [空报名基线](docs/verification/C-query-performance/report.md)及[非空详情补证](docs/verification/B-query-stories-closeout/story25-nonempty/README.md)分别保留运行条件。 |
 | **候选 · D-07 完整授权名单导出**。FR-008、Story 3.6 的架构取舍。 | ADR-007 记录 AI 辅助比较前端导出已加载数据、后端生成完整 Excel 等方案，来源为回顾性整理。 | 团队依据 FR-008 和 ADR-007 选择服务端授权查询，避免分页截断及由客户端决定权限范围。 | 后端查询完整授权名单并生成 Excel。[Story 3.6](_bmad-output/planning-artifacts/club-event-registration/stories/3-6-export-excel-roster.md) | [真实 HTTP/MySQL 下载验证摘要](docs/verification/C-story36-export/story36-final-delivery-summary.md)记录 8 项通过。正式签收见 [#81](https://github.com/83985151/BMAD-Project/pull/81)。 |
 
-C 的 [#108 会话](docs/ai/pr108-review-evidence-excerpts.md)记录评审取证方式的调整，保留为关键会话证据。C 的 [#107 会话](docs/ai/pr107-handoff-decision-excerpts.md)另有人工调整交付时机的原文与合并记录，供核对为独立候选。关于不同来源能支持的结论，见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
+C 的 [#108 会话](docs/ai/pr108-review-evidence-excerpts.md)记录评审取证方式的调整，保留为关键会话证据。C 的 [#107 会话](docs/ai/pr107-handoff-decision-excerpts.md)另有人工调整交付时机的原文与合并记录，供核对为独立候选。C 的 [#98 会话](docs/ai/pr98-experiment-scope-excerpts.md)另有实验交付范围的人工纠正及实际修订，可独立于 D-17 候选返工核对。关于不同来源能支持的结论，见 [AI 决策过程证据](docs/ai/decision-session-evidence.md)。
 
 ---
 
