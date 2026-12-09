@@ -83,3 +83,16 @@ mvn -gs ../tools/maven-central-settings.xml -s ../tools/maven-central-settings.x
 ## 2026-11-10：同步已合并主分支
 
 本分支已同步main提交90f3f735f7eca5538bc3bc08650853902b90c003，包含PR11对接文档及PR13身份权限实现。上文07b615d为创建分支时的历史基线；状态识别接口、四个常量和C策略保持原样。社团功能仍在独立本地分支，未因本次同步加入当前分支。
+
+## Q-06 结项核对 · 2026-12-09
+
+本文前部为 11 月 10 日报名入口最小映射的历史记录。后续已合并的规则及验证按下表核对。
+
+| 生命周期事项 | 已确认、已实现的边界 | 依据 |
+| --- | --- | --- |
+| 驳回与重提 | 启用社团的现任负责人可修改被驳回活动并重提，保留活动 ID、创建信息和审核历史，回到 `PENDING_REVIEW`。用快照检查避免旧审核请求应用到新版本。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [审核及重提验证](../verification/event-review-checks.md) |
+| 过去时间与过期审核 | 创建及驳回重提要求报名截止晚于服务器当前时间，且早于活动开始。审核通过在锁内重新检查，过期的待审核活动仍可按规则驳回。V12 若提供报名开始时间，还须早于截止。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [审核验证](../verification/event-review-checks.md) · [V12 回归](../verification/B-final-v12-regression-20261204.md) |
+| 手动关闭与自然截止后的容量 | 截止前手动关闭仍允许符合条件的容量调整，扩容不递补。服务器时间达到截止时拒绝容量调整。重复手动关闭的只读幂等处理按原规则。 | [容量和关闭验收](../verification/B-story26-27-closeout/README.md) |
+| 草稿保存与独立结束状态 | 当前创建入口直接进入待审核。学生端按已发布且已截止展示，首版查询契约未引入独立「已结束」状态。是否需要草稿保存入口、独立结束触发及相应状态转换，保留为 Q-06 的剩余决策。 | [确认规则](../../_bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md) · [学生活动查询契约](student-event-query-contract.md) |
+
+上述结项核对沿用已有验收。待决的状态转换仍按 [Sprint 中央台账](../../_bmad-output/implementation-artifacts/sprint-status.yaml)跟踪。

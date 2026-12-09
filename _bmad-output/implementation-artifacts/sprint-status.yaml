@@ -847,7 +847,7 @@ blocking_items:
   resolve_by: 后续工时核算与容量复盘时补齐实际工时及团队可用容量记录
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由B转录。
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由B转录。 结项补记已逐人登记实际工时与容量为未登记，并补列后续采集字段。
   evidence:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
@@ -872,12 +872,13 @@ blocking_items:
   - '3.4'
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
-  resolution_criteria: 明确草稿/驳回/结束、过去时间、自然截止后的容量操作；已确认截止比较和下架规则不重问。
+  resolution_criteria: 确认是否需要独立草稿保存与结束触发，以及对应状态转换与验收；已批准的动作边界按现有契约。
   resolution:
-  partial_resolution: 截止边界、V12 报名开始时间与部分容量资格已有证据。草稿、驳回、结束、过去时间和自然截止后的容量规则仍待集中核对，保持 open。
+  partial_resolution: 驳回重提、过期审核、自然截止容量动作和 V12 开始时间已按既有规则及验收登记；独立草稿与结束状态仍待决。
   evidence:
   - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md
   - docs/verification/B-final-v12-regression-20261204.md
+  - docs/design/event-lifecycle-contract.md
 - id: Q-07
   title: 性能测量环境与方法
   status: closed
