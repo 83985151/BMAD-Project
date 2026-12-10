@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-12-09'
+last_updated: '2026-12-10'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -842,10 +842,10 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 后续工时核算与容量复盘时补齐实际工时及团队可用容量记录
+  resolve_by: 后续工时与容量复盘，由 B 汇总 A/B/C 本人的可追溯记录，或由团队确认无法补录后的处置
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由B转录。 结项补记已逐人登记实际工时与容量为未登记，并补列后续采集字段。
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由 B 转录。2026-12-10 结项核对记录 A/B/C 的实际工时和当期可用容量均未登记，已明确补录及归档条件。项目合计仍未登记。
   evidence:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
@@ -1049,7 +1049,7 @@ blocking_items:
   - https://github.com/83985151/BMAD-Project/pull/76#issuecomment-7079461938
 - id: R-UPSTREAM
   title: 已确认规则同步上游
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
@@ -1079,8 +1079,12 @@ blocking_items:
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 将六项已确认规则同步到PRD/简报/架构，消除关闭后递补与下架仅隐藏的旧歧义，不改变已确认内容。
-  resolution:
-  evidence: []
+  resolution: 2026-12-10 按 BR-01 至 BR-06 同步 PRD、产品简报及架构。补齐已发布核心字段锁定、容量与关闭/截止边界、再报名及下架统一失效的口径，关闭上游文档同步事项。
+  evidence:
+  - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md
+  - _bmad-output/planning-artifacts/club-event-registration/prd.md
+  - _bmad-output/planning-artifacts/club-event-registration/product-brief.md
+  - _bmad-output/planning-artifacts/club-event-registration/architecture.md
 - id: R-CONTRACT
   title: 公共接口和质量契约
   status: open
@@ -1111,12 +1115,17 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 后续维护报名公共契约时，由 B 汇总复合错误优先级和锁故障整体重试口径
   resolution_criteria: 
     BR-07/08的重复请求成功语义已确认；仍须固定HTTP/业务码与字段、跨轮次幂等/响应丢失/故障恢复、状态检查优先级、锁超时/死锁重试、时间精度与序列化，以及测试隔离和数据清理；每个受影响故事开工前收敛。
   resolution:
-  evidence: []
-  partial_resolution: 2026-11-01，谭园园确认BR-07和BR-08；其余事项保持open，不自动提高故事状态。
+  partial_resolution: 2026-11-01 已确认 BR-07/08。2026-12-10 补登已落地的首次/再报名 HTTP 字段与响应、跨轮次幂等和同意图恢复、UTC 毫秒边界以及真实 HTTP 隔离库清理。现有契约要求死锁或锁超时整体回滚且不重试局部步骤，仍缺覆盖各入口的整事务重试约定，以及多种拒绝条件同时成立时的统一对外错误优先级。保持 open，沿用各专项原验证范围。
+  evidence:
+  - docs/design/registration-http-first-draft.md
+  - docs/design/registration-http-reapply-contract.md
+  - docs/design/registration-contract.md
+  - docs/verification/C-registration-reapply-http/summary.json
+  - docs/verification/B-final-v12-regression-20261204.md
 - id: R-SYNC
   title: 工程评审与同步证据
   status: open
@@ -1147,10 +1156,18 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 补登 A 的独立同步及全栈启动记录后由 B 核对
   resolution_criteria: 'PR #2据本人操作已关闭；后续文档PR需正式评审与合并，并记录各成员同步和独立启动结果。远程分支存在不等于最新本地修改已上传。'
   resolution:
-  evidence: []
+  partial_resolution: '2026-12-10 核对：#2 已由作者关闭，后续正式文档评审及合并见 #96。B 有本机数据库和前后端完整停启、V12 独立工作树验证记录。C 有 #90 跨机启动及 #96 固定版本重新克隆和定向启动复验，A 已评审 #96。A 有构建、隔离测试及演示记录，仍未定位 A 本人独立同步后按启动入口运行全栈的固定提交及结果，保持 open。'
+  evidence:
+  - https://github.com/83985151/BMAD-Project/pull/2
+  - https://github.com/83985151/BMAD-Project/pull/96
+  - docs/database-integration-report.md
+  - docs/verification/B-final-v12-regression-20261204.md
+  - docs/verification/B-nfr005-recheck-registration.json
+  - docs/verification/A-login-test-results.md
+  - https://github.com/83985151/BMAD-Project/pull/121
 course_deliverables:
   project_context:
     path: project-context.md
