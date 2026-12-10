@@ -34,6 +34,15 @@ Q-05 保持 open。关闭仍需逐项真实工作量及成员可用容量，必�
 
 沿用 A、C 在 [#108](https://github.com/83985151/BMAD-Project/pull/108) 登记的交付处置。Q-05 保持开放，待后续工时与容量复盘，本次交付可继续。
 
+## B 的历史时间证据补登 · 2026-12-10
+
+| 可核实记录 | 覆盖范围 | Q-05 取值 |
+| --- | --- | --- |
+| 2026-11-30 19:57–23:57（北京时间），B、C 确认实验 A 重开窗口，共 4 小时 | 当晚这一次实验的共同预约，仅登记该次实际采用的窗口。见[重开确认](../B-experiment-a-readiness/experiment-a-20261130-b-002/restart-preflight-20261130.json)。 | 单次可用窗口已登记，当期可用容量仍未登记。 |
+| 实验 A，X 组 3 次、Y 组 2 次人工干预均有事件时间。各组开始至十项通过的经过时间为 X 组 1466.073 秒、Y 组 1591.294 秒 | 实验配置登记 B 为操作人。事件提供操作时点，组别计时包含 AI 执行和等待。见[实验配置](../B-experiment-a-readiness/experiment-a-20261130-b-002/formal-preflight/profile-set.json)、[干预对照](../B-experiment-a-readiness/experiment-a-20261130-b-002/final-review-handoff-20261201/02-operator-interventions.json)和[计时原件](../B-experiment-a-readiness/experiment-a-20261130-b-002/final-review-handoff-20261201/03-timing-endpoint.json)。 | B 实际工时仍未登记。 |
+
+B 的七项故事已有[集成与评审交接记录](../../handoff/B-technical-closeout-20261125/integration-and-review.md)，该记录也注明缺少统一计时日志。后续取得个人原始记录时，可按任务补录其覆盖范围。
+
 ## 补录与归档条件 · 2026-12-10
 
 1. A、B、C 各自提供已有记录的出处，注明覆盖日期或冲刺区间。实际投入按任务登记，可用容量按同一统计区间单独登记。查无记录的成员可明确回复「未记录」或「原记录无法恢复」，并注明适用区间。
