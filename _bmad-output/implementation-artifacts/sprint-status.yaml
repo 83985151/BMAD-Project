@@ -1157,7 +1157,7 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: A 在本人环境同步最终交付提交并记录独立全栈启动结果后，由 B 核对
+  resolve_by: 本次保留开放记录。提交、环境与运行结果齐备时按原关闭条件核对。
   resolution_criteria: 'PR #2据本人操作已关闭；后续文档PR需正式评审与合并，并记录各成员同步和独立启动结果。远程分支存在不等于最新本地修改已上传。'
   resolution:
   partial_resolution: >-
@@ -1165,8 +1165,13 @@ blocking_items:
     C 有 #90 跨机启动及 #96 固定版本重新克隆和定向启动复验，A 已评审 #96。
     A 本人确认 2026-11-09 已在 feat/A-login 独立运行 MySQL（3307）、Spring Boot（8080）与 Vue/Vite（5173），前端构建成功，
     后端 84 项全部通过，学生登录、CSRF、Session 复用和退出失效已验证。历史报告随 0822f97 提交并经 #10 合并，报告登记了验证分支。
-    当前核对的远程 main 为 dc6deda62a2928627416cf72e4200b3f1472a896。A 的历史全栈记录已补齐，
-    R-SYNC 仍 open，待补 A 在最终交付版本上的实际同步、检出提交与启动结果。
+    最终交付提交为 dc6deda62a2928627416cf72e4200b3f1472a896，远程 main 已核对。A 于 2026-12-10 的回执记录检出该提交，
+    Node v22.14.0，终端输出为 PowerShell 5.1.22621.4391（Desktop）和 MySQL 8.0.41。A 报告数据库启动及连通、
+    后端启动及健康检查 HTTP 200、前端页面和 API 代理 HTTP 200，摘要自报 7 项通过。
+    该输出使用的 PowerShell 和 MySQL 版本与交付 README 的 PowerShell 7、MySQL 8.4 要求不符。
+    固定版本 Test-LocalDev.ps1 的默认核验有 8 项，首项校验实际连接的 MySQL 为 8.4，
+    回执未附该次生成的 local-runtime-checks.json，现有摘要无法核验全部 8 项。R-SYNC 保持 open。
+    课程要求按 README 在评审机器上可运行，此处登记的是 A 本机最终版本复现的证据缺口。
   evidence:
   - https://github.com/83985151/BMAD-Project/pull/2
   - https://github.com/83985151/BMAD-Project/pull/96
