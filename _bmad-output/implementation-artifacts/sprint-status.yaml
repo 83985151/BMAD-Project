@@ -1157,10 +1157,16 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 补登 A 的独立同步及全栈启动记录后由 B 核对
+  resolve_by: A 在本人环境同步最终交付提交并记录独立全栈启动结果后，由 B 核对
   resolution_criteria: 'PR #2据本人操作已关闭；后续文档PR需正式评审与合并，并记录各成员同步和独立启动结果。远程分支存在不等于最新本地修改已上传。'
   resolution:
-  partial_resolution: '2026-12-10 核对：#2 已由作者关闭，后续正式文档评审及合并见 #96。B 有本机数据库和前后端完整停启、V12 独立工作树验证记录。C 有 #90 跨机启动及 #96 固定版本重新克隆和定向启动复验，A 已评审 #96。A 有构建、隔离测试及演示记录，仍未定位 A 本人独立同步后按启动入口运行全栈的固定提交及结果，保持 open。'
+  partial_resolution: >-
+    2026-12-10 核对：#2 已由作者关闭，后续正式文档评审及合并见 #96。B 有本机数据库和前后端完整停启、V12 独立工作树验证记录。
+    C 有 #90 跨机启动及 #96 固定版本重新克隆和定向启动复验，A 已评审 #96。
+    A 本人确认 2026-11-09 已在 feat/A-login 独立运行 MySQL（3307）、Spring Boot（8080）与 Vue/Vite（5173），前端构建成功，
+    后端 84 项全部通过，学生登录、CSRF、Session 复用和退出失效已验证。历史报告随 0822f97 提交并经 #10 合并，报告登记了验证分支。
+    当前核对的远程 main 为 dc6deda62a2928627416cf72e4200b3f1472a896。A 的历史全栈记录已补齐，
+    R-SYNC 仍 open，待补 A 在最终交付版本上的实际同步、检出提交与启动结果。
   evidence:
   - https://github.com/83985151/BMAD-Project/pull/2
   - https://github.com/83985151/BMAD-Project/pull/96
@@ -1168,6 +1174,7 @@ blocking_items:
   - docs/verification/B-final-v12-regression-20261204.md
   - docs/verification/B-nfr005-recheck-registration.json
   - docs/verification/A-login-test-results.md
+  - https://github.com/83985151/BMAD-Project/pull/10
   - https://github.com/83985151/BMAD-Project/pull/121
 course_deliverables:
   project_context:
