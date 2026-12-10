@@ -6,7 +6,7 @@
 
 | 核对事项 | 证据 |
 | --- | --- |
-| 启动与演示 | [本机一键启动](#本机一键启动项目独立数据库) · [本机开发账号](#本机开发账号) · [演示录屏](docs/demo/club-system-2026-12-02.mp4) |
+| 启动与演示 | [本机一键启动](#本机一键启动项目独立数据库) · [本机开发账号](#本机开发账号) · [演示录屏](#演示录屏与本次界面更新) |
 | 需求追溯与进度 | [FR → ADR → Story → 测试](docs/handoff/C-fr-traceability-20261130.md)（并发报名、完整 Excel 导出） · [Sprint 状态](_bmad-output/implementation-artifacts/sprint-status.yaml) |
 | 测试与版本范围 | [六项 NFR 证据入口](docs/verification/B-final-acceptance-audit-20261125/remaining-work.md#六项nfr的已有入口与边界) · [交付版 V12 回归](docs/verification/B-final-v12-regression-20261204.md) |
 | 人机决策与协作 | [决策案例速查](decision-log.md#重点案例速查独立的-ai-输出修订与否决) · [AI 使用说明](#ai-使用说明) · [原始会话和评审证据](docs/ai/decision-session-evidence.md) |
