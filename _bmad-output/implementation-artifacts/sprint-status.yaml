@@ -845,10 +845,11 @@ blocking_items:
   resolve_by: 后续工时与容量复盘，由 B 汇总 A/B/C 本人的可追溯记录，或由团队确认无法补录后的处置
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由 B 转录。2026-12-10 结项核对记录 A/B/C 的实际工时和当期可用容量均未登记，已明确补录及归档条件。项目合计仍未登记。
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由 B 转录。2026-12-10 结项核对记录 A/B/C 的实际工时和当期可用容量均未登记，已明确补录及归档条件。项目合计仍未登记。后续补录 C 于 2026-11-25 为 NFR-005 异机复现安排的单项任务可用时段 15:00–18:00（北京时间，共 3 小时），个人实际工时、当日及冲刺总容量仍未登记。
   evidence:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
+  - docs/verification/C-nfr005-cross-machine-20261125/README.md
 - id: Q-06
   title: 剩余活动生命周期
   status: closed
