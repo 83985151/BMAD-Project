@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 12:32
-last_updated: '2026-12-09'
+last_updated: '2026-12-10'
 project: BMAD-Project
 project_key: NOKEY
 tracking_system: file-system
@@ -842,13 +842,14 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 后续工时核算与容量复盘时补齐实际工时及团队可用容量记录
+  resolve_by: 后续工时与容量复盘，由 B 汇总 A/B/C 本人的可追溯记录，或由团队确认无法补录后的处置
   resolution_criteria: 逐项确认建议负责人、工作量和冲刺容量，若过载调整计划；不凭生成草案视为领取。
   resolution:
-  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由B转录。 结项补记已逐人登记实际工时与容量为未登记，并补列后续采集字段。
+  partial_resolution: 2026-11-25已登记21项实际故事分工与剩余任务。2026-12-01 A、C确认保持open，后续补实际工时及团队可用容量证据，本次交付和结项继续。确认由 B 转录。2026-12-10 结项核对记录 A/B/C 的实际工时和当期可用容量均未登记，已明确补录及归档条件。项目合计仍未登记。后续补录 C 于 2026-11-25 为 NFR-005 异机复现安排的单项任务可用时段 15:00–18:00（北京时间，共 3 小时），个人实际工时、当日及冲刺总容量仍未登记。
   evidence:
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.md
   - docs/verification/B-final-acceptance-audit-20261125/q05-workload-ledger.json
+  - docs/verification/C-nfr005-cross-machine-20261125/README.md
 - id: Q-06
   title: 剩余活动生命周期
   status: closed
@@ -1049,7 +1050,7 @@ blocking_items:
   - https://github.com/83985151/BMAD-Project/pull/76#issuecomment-7079461938
 - id: R-UPSTREAM
   title: 已确认规则同步上游
-  status: open
+  status: closed
   proposed_owner: A
   collaborators:
   - B
@@ -1079,8 +1080,12 @@ blocking_items:
   - '4.3'
   resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
   resolution_criteria: 将六项已确认规则同步到PRD/简报/架构，消除关闭后递补与下架仅隐藏的旧歧义，不改变已确认内容。
-  resolution:
-  evidence: []
+  resolution: 2026-12-10 按 BR-01 至 BR-06 同步 PRD、产品简报及架构。补齐已发布核心字段锁定、容量与关闭/截止边界、再报名及下架统一失效的口径，关闭上游文档同步事项。
+  evidence:
+  - _bmad-output/planning-artifacts/club-event-registration/confirmed-business-rules.md
+  - _bmad-output/planning-artifacts/club-event-registration/prd.md
+  - _bmad-output/planning-artifacts/club-event-registration/product-brief.md
+  - _bmad-output/planning-artifacts/club-event-registration/architecture.md
 - id: R-CONTRACT
   title: 公共接口和质量契约
   status: open
@@ -1111,12 +1116,17 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 后续维护报名公共契约时，由 B 汇总复合错误优先级和锁故障整体重试口径
   resolution_criteria: 
     BR-07/08的重复请求成功语义已确认；仍须固定HTTP/业务码与字段、跨轮次幂等/响应丢失/故障恢复、状态检查优先级、锁超时/死锁重试、时间精度与序列化，以及测试隔离和数据清理；每个受影响故事开工前收敛。
   resolution:
-  evidence: []
-  partial_resolution: 2026-11-01，谭园园确认BR-07和BR-08；其余事项保持open，不自动提高故事状态。
+  partial_resolution: 2026-11-01 已确认 BR-07/08。2026-12-10 补登已落地的首次/再报名 HTTP 字段与响应、跨轮次幂等和同意图恢复、UTC 毫秒边界以及真实 HTTP 隔离库清理。现有契约要求死锁或锁超时整体回滚且不重试局部步骤，仍缺覆盖各入口的整事务重试约定，以及多种拒绝条件同时成立时的统一对外错误优先级。保持 open，沿用各专项原验证范围。
+  evidence:
+  - docs/design/registration-http-first-draft.md
+  - docs/design/registration-http-reapply-contract.md
+  - docs/design/registration-contract.md
+  - docs/verification/C-registration-reapply-http/summary.json
+  - docs/verification/B-final-v12-regression-20261204.md
 - id: R-SYNC
   title: 工程评审与同步证据
   status: open
@@ -1147,10 +1157,30 @@ blocking_items:
   - '4.1'
   - '4.2'
   - '4.3'
-  resolve_by: 受影响故事放行前；Sprint 1启动时优先分诊
+  resolve_by: 本次保留开放记录。提交、环境与运行结果齐备时按原关闭条件核对。
   resolution_criteria: 'PR #2据本人操作已关闭；后续文档PR需正式评审与合并，并记录各成员同步和独立启动结果。远程分支存在不等于最新本地修改已上传。'
   resolution:
-  evidence: []
+  partial_resolution: >-
+    2026-12-10 核对：#2 已由作者关闭，后续正式文档评审及合并见 #96。B 有本机数据库和前后端完整停启、V12 独立工作树验证记录。
+    C 有 #90 跨机启动及 #96 固定版本重新克隆和定向启动复验，A 已评审 #96。
+    A 本人确认 2026-11-09 已在 feat/A-login 独立运行 MySQL（3307）、Spring Boot（8080）与 Vue/Vite（5173），前端构建成功，
+    后端 84 项全部通过，学生登录、CSRF、Session 复用和退出失效已验证。历史报告随 0822f97 提交并经 #10 合并，报告登记了验证分支。
+    最终交付提交为 dc6deda62a2928627416cf72e4200b3f1472a896，远程 main 已核对。A 于 2026-12-10 的回执记录检出该提交，
+    Node v22.14.0，终端输出为 PowerShell 5.1.22621.4391（Desktop）和 MySQL 8.0.41。A 报告数据库启动及连通、
+    后端启动及健康检查 HTTP 200、前端页面和 API 代理 HTTP 200，摘要自报 7 项通过。
+    该输出使用的 PowerShell 和 MySQL 版本与交付 README 的 PowerShell 7、MySQL 8.4 要求不符。
+    固定版本 Test-LocalDev.ps1 的默认核验有 8 项，首项校验实际连接的 MySQL 为 8.4，
+    回执未附该次生成的 local-runtime-checks.json，现有摘要无法核验全部 8 项。R-SYNC 保持 open。
+    课程要求按 README 在评审机器上可运行，此处登记的是 A 本机最终版本复现的证据缺口。
+  evidence:
+  - https://github.com/83985151/BMAD-Project/pull/2
+  - https://github.com/83985151/BMAD-Project/pull/96
+  - docs/database-integration-report.md
+  - docs/verification/B-final-v12-regression-20261204.md
+  - docs/verification/B-nfr005-recheck-registration.json
+  - docs/verification/A-login-test-results.md
+  - https://github.com/83985151/BMAD-Project/pull/10
+  - https://github.com/83985151/BMAD-Project/pull/121
 course_deliverables:
   project_context:
     path: project-context.md
